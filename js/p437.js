@@ -81,7 +81,7 @@ function abordage437(fin){window.BTUON=1;const el=document.createElement('div');
   const f=P.querySelector('#aboF');if(f)f.onclick=()=>quit()}
  function centre(t,touches,ms,o){try{invite432(touches,t,ms||1800,o)}catch(e){}}
  const K={};const kd=e=>{const q=(e.key||'').toLowerCase();if(q==='escape'){quit();return}if(G.fini)return;
-  if(G.ph==='fers'){if(q===' '&&typeof ACC442!=='undefined'&&ACC442.tenir){e.preventDefault();K[' ']=1;centre('Maintenez Espace',['Espace'],600,{on:1});return}if(q===' '){e.preventDefault();G.mash+=1;centre('Brisez vos fers !',['Espace'],600,{tout:1});if(G.mash>=14){G.ph='combat';G.msg='Les fers cèdent. Trois marins se retournent : battez-vous ! (1, 2, 3 et leurs enchaînements)';vague([['homme_chemise',4,2,3],['homme_chemise',6,-1.5,3],['homme_chemise',9,1,3]]);ui()}}return}
+  if(G.ph==='fers'){if(q===' '&&typeof ACC442!=='undefined'&&ACC442.tenir){e.preventDefault();K[' ']=1;centre('Maintenez Espace',['Espace'],600,{on:1});return}if(q===' '){e.preventDefault();G.mash+=1;centre('Brisez vos fers !',['Espace'],600,{tout:1});if(G.mash>=14){G.ph='combat';G.msg='Les fers cèdent. Trois marins se retournent : battez-vous ! (1, 2, 3 — rangée du haut ou pavé numérique — et leurs enchaînements ; à la manette A, B, X)';vague([['homme_chemise',4,2,3],['homme_chemise',6,-1.5,3],['homme_chemise',9,1,3]]);ui()}}return}
   if(['1','2','3'].includes(q)){frappe(q);return}if(q==='e'){ouvrir();return}if(q==='enter'){barreP();return}K[q]=1};
  const ku=e=>{K[(e.key||'').toLowerCase()]=0};addEventListener('keydown',kd);addEventListener('keyup',ku);
  let yaw=Math.PI,pitch=.36,dist=5.2;let drag=null;cv.oncontextmenu=e=>e.preventDefault();cv.onmousedown=e=>{if(e.button===2){drag=[e.clientX,e.clientY,yaw,pitch];e.preventDefault()}};addEventListener('mouseup',()=>drag=null);
@@ -101,7 +101,7 @@ function abordage437(fin){window.BTUON=1;const el=document.createElement('div');
  const libre=(x,z)=>Math.abs(x)<14.3&&Math.abs(z)<3.6&&!(Math.abs(x+2)<1.4&&Math.abs(z)<1.4&&G.ph!=='fers');
  function maj(dt){const now=performance.now()/1000;mer.position.y=-1.1;{const rl=typeof acc442==='function'?acc442().roulis:1;nav.position.y=Math.sin(now*.8)*.12*rl;nav.rotation.z=Math.sin(now*.6)*.025*rl;nav.rotation.x=Math.sin(now*.7)*.015*rl}
   {const a=mg.attributes.position;for(let i=0;i<a.count;i++){const x=mp0[i*3],z=mp0[i*3+2];a.setY(i,Math.sin(x*.08+now)*.35+Math.cos(z*.07+now*.8)*.3)}a.needsUpdate=true}
-  if(G.ph==='fers'&&typeof ACC442!=='undefined'&&ACC442.tenir&&K[' ']){G.mash+=dt*7;if(G.mash>=14){G.ph='combat';G.msg='Les fers cèdent. Trois marins se retournent : battez-vous ! (1, 2, 3 et leurs enchaînements)';vague([['homme_chemise',4,2,3],['homme_chemise',6,-1.5,3],['homme_chemise',9,1,3]]);ui()}}
+  if(G.ph==='fers'&&typeof ACC442!=='undefined'&&ACC442.tenir&&K[' ']){G.mash+=dt*7;if(G.mash>=14){G.ph='combat';G.msg='Les fers cèdent. Trois marins se retournent : battez-vous ! (1, 2, 3 — rangée du haut ou pavé numérique — et leurs enchaînements ; à la manette A, B, X)';vague([['homme_chemise',4,2,3],['homme_chemise',6,-1.5,3],['homme_chemise',9,1,3]]);ui()}}
   if(G.fini)return;H.att=Math.max(0,H.att-dt);
   let ix=0,iz=0;if(K.z||K.w||K.arrowup)iz-=1;if(K.s||K.arrowdown)iz+=1;if(K.q||K.a||K.arrowleft)ix-=1;if(K.d||K.arrowright)ix+=1;H.mv=0;
   if((ix||iz)&&G.ph!=='fers'&&H.att<=0){const L=Math.hypot(ix,iz),c=Math.cos(yaw),s=Math.sin(yaw),mx=(ix*c+iz*s)/L,mz=(-ix*s+iz*c)/L,st=3.2*dt;if(libre(H.x+mx*st,H.z))H.x+=mx*st;if(libre(H.x,H.z+mz*st))H.z+=mz*st;H.dir=Math.atan2(mz,mx);H.mv=1}
