@@ -1,0 +1,108 @@
+// p427 : le Devant-derrière en vraie partie, à tour de rôle, en 3D sur le vrai relief (moteur des incarnations).
+// Au départ : le lieu (piton d'Anchaing, Grotte des Premiers Français, le Ti-Train à la Grande Chaloupe, le car courant d'air
+// sur la route de Cilaos), le nombre de joueurs (2 à 6), leurs noms, leur personnage, et qui est joué par l'ordinateur.
+// Les joueurs s'assoient en rond autour d'une natte ; les cartes sont tirées et posées en vrai, devant et derrière.
+const LIEUX427={
+ anchaing:{n:'Le piton d’Anchaing',route:[[55.4905,-21.0705],[55.4832,-21.0748]],deco:'piton',b0:2,b1:3,
+  intro:'Au sommet du piton, au-dessus de Salazie. La tradition y fait vivre Anchaing et Héva, loin des habitations.',v:'🗣 Tradition : Anchaing et Héva sur le piton (Vinson, Leal) ; le piton porte son nom sur les cartes. La partie, elle, est du jeu.'},
+ grotte:{n:'La Grotte des Premiers Français',route:[[55.2745,-21.0150],[55.2702,-21.0118]],deco:'grotte',b0:0,b1:1,
+  intro:'À Saint-Paul, au pied de la falaise, la grotte où l’on dit qu’ont vécu les premiers habitants de l’île.',v:'✅ La grotte existe et porte ce nom, à Saint-Paul. 🗣 Qu’y aient vécu les douze exilés de 1646, puis les premiers colons de 1663, relève de la tradition.'},
+ train:{n:'Le Ti-Train, à la Grande Chaloupe',route:[[55.3850,-20.8935],[55.3800,-20.8955]],deco:'train',b0:0,b1:1,
+  intro:'À la gare de la Grande Chaloupe, entre deux tunnels, le train attend. On joue sur le quai.',v:'✅ La ligne de chemin de fer, ouverte en 1882 entre Saint-Benoît et Saint-Pierre, passait par la Grande Chaloupe ; la gare est aujourd’hui un musée.'},
+ car:{n:'Le car courant d’air, route de Cilaos',route:[[55.4720,-21.2150],[55.4760,-21.1950]],deco:'car',b0:1,b1:2,
+  intro:'Sur la route de Cilaos, le car courant d’air s’est arrêté pour laisser refroidir le moteur. Les passagers sortent les cartes.',v:'✅ Les cars « courant d’air », caisses en bois ouvertes sur châssis de camion, ont roulé des années 1920 aux années 1970 ; la route de Cilaos est ouverte en 1932.'}};
+const PERS427=[['conte_tijean','Ti Jean'],['conte_kal','Grand-mère Kal'],['vieux','Le gramoun'],['vieille','La gramoune'],['femme_drapee','La tisaneuse'],['indienne','L’engagée indienne'],['indien','L’engagé indien'],
+ ['chinois','Le boutiquier chinois'],['simangavole','Simangavole'],['raharianne','Raharianne'],['jeune_pagne','Le jeune du piton'],['moraingy','Le lutteur de moraingy'],['p7_colon','Le petit colon'],['colone','La dame créole'],['servante','La servante'],['pretre','Le curé'],['gouverneur','Le gouverneur']];
+const OBJ427={piastre:[1,'💰','une piastre'],cafe:[3,'☕','un sac de café'],titre:[8,'📜','un titre d’esclave'],bijou:[4,'💍','une bague d’or'],cierge:[1,'🕯','un cierge'],riz:[1,'🍚','un sac de riz'],
+ poule:[3,'🐓','une poule noire'],miel:[2,'🍯','une calebasse de miel'],plumes:[2,'🪶','des plumes de papangue'],solitaire:[6,'🐦','un solitaire'],ody:[4,'🧿','un ody']};
+const MARRON427=['simangavole','raharianne','jeune_pagne','femme_drapee','moraingy','conte_kal','conte_tijean'];
+const AV427={gouverneur:{piastre:6,cafe:2,titre:3},p7_colon:{piastre:4,cafe:2,titre:1},colone:{piastre:4,bijou:1,titre:1},pretre:{piastre:3,cierge:3},servante:{piastre:1,riz:2},
+ indien:{piastre:2,riz:3},indienne:{piastre:2,riz:3},chinois:{piastre:5,riz:2},vieux:{piastre:1,riz:2,poule:1},vieille:{piastre:1,riz:2,poule:1},
+ simangavole:{poule:2,miel:2,plumes:2,solitaire:1},raharianne:{poule:2,miel:1,ody:2},jeune_pagne:{poule:1,miel:2,plumes:2,solitaire:1},femme_drapee:{poule:2,miel:2,ody:1},moraingy:{poule:2,plumes:2,miel:1},
+ conte_kal:{poule:3,ody:2},conte_tijean:{miel:2,poule:1,piastre:1}};
+const val427=j=>Object.entries(j.inv).reduce((a,[k,n])=>a+OBJ427[k][0]*n,0);
+const T427={cfg:null,I:null,G:null,cartes:[],tw:[]};
+function cfg427(){let c=null;try{c=JSON.parse(localStorage.getItem('dd427')||'null')}catch(e){}if(!c)c={lieu:'grotte',n:4,J:[['Vous','vieux',1],['Tonton Lucien','conte_tijean',0],['Madame Payet','vieille',0],['Ti Paul','jeune_pagne',0],['Marie','femme_drapee',0],['Jacques','indien',0]]};return c}
+function menu427(retour){const c=cfg427(),e=document.createElement('div');e.id='m427';e.style.cssText='position:fixed;inset:0;z-index:95;background:#1a120a;color:#f1e6cc;font-family:Georgia,serif;overflow:auto';
+ const lig=i=>{const j=c.J[i];return '<div class="l" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0"><b style="width:22px">'+(i+1)+'</b><input id="n427_'+i+'" value="'+j[0].replace(/"/g,'')+'" maxlength="18" style="flex:1;min-width:120px;font:15px Georgia,serif;padding:4px"><select id="p427_'+i+'" style="font:15px Georgia,serif">'+PERS427.map(([m,n])=>'<option value="'+m+'"'+(m===j[1]?' selected':'')+'>'+n+'</option>').join('')+'</select><label style="font-size:14px"><input type="checkbox" id="h427_'+i+'"'+(j[2]?' checked':'')+'> joué par une personne</label></div>'};
+ e.innerHTML='<div style="max-width:720px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-left,0px))"><h1 style="margin:0 0 6px">Devant-derrière</h1><p style="opacity:.85;margin:0 0 12px">Une vraie partie, à tour de rôle sur le même écran. Choisissez le lieu, puis les joueurs.</p>'+
+  '<h3 style="margin:10px 0 6px">Le lieu</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px">'+Object.entries(LIEUX427).map(([k,L])=>'<button class="bt'+(k===c.lieu?'':' sec')+'" data-l="'+k+'" style="text-align:left"><b>'+L.n+'</b></button>').join('')+'</div>'+
+  '<h3 style="margin:14px 0 6px">Les joueurs <select id="nb427" style="font:15px Georgia,serif">'+[2,3,4,5,6].map(n=>'<option'+(n===c.n?' selected':'')+'>'+n+'</option>').join('')+'</select></h3><div id="j427"></div>'+
+  '<p style="font-size:13px;opacity:.8">Le premier joueur tient le paquet au début. On mise ce qu’on a : le gouverneur et les colons des piastres, du café, des titres d’esclaves ; les marrons une poule noire, du miel, des plumes de papangue, un solitaire, un ody. Un titre d’esclave gagné par un marron libère la personne.</p><p style="font-size:12.5px;opacity:.75">✅ À Bourbon, les lettres patentes de 1723 font des esclaves des « biens meubles » : on pouvait les vendre, les léguer, les mettre en gage. 🎮 Les jouer aux cartes, et les libérer en gagnant, c’est le jeu qui l’imagine.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="bt" id="go427">S’asseoir à la table</button><button class="bt sec" id="vite427">Table rapide, sans 3D</button><button class="bt sec" id="ret427">← Retour</button></div></div>';
+ document.body.appendChild(e);const J=()=>{e.querySelector('#j427').innerHTML=Array.from({length:c.n},(_,i)=>lig(i)).join('')};J();
+ const lire=()=>{for(let i=0;i<c.n;i++){const n=e.querySelector('#n427_'+i);if(!n)continue;c.J[i]=[n.value.trim()||('Joueur '+(i+1)),e.querySelector('#p427_'+i).value,e.querySelector('#h427_'+i).checked?1:0]}try{localStorage.setItem('dd427',JSON.stringify(c))}catch(x){}};
+ e.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{lire();c.lieu=b.dataset.l;e.querySelectorAll('[data-l]').forEach(x=>x.className='bt'+(x===b?'':' sec'))});
+ e.querySelector('#nb427').onchange=ev=>{lire();c.n=+ev.target.value;J()};
+ e.querySelector('#ret427').onclick=()=>{e.remove();retour&&retour()};
+ e.querySelector('#vite427').onclick=()=>{lire();e.remove();try{DD425.J=c.J.slice(0,c.n).map(([n,m,h])=>({n,g:20,moi:h?1:0}));DD425.gag=0}catch(x){}ouvrir425(()=>menu427(retour))};
+ e.querySelector('#go427').onclick=()=>{lire();e.remove();table427(c,retour)}}
+function table427(c,retour){const L=LIEUX427[c.lieu],J=c.J.slice(0,c.n);T427.cfg=c;
+ INC287.table427={n:'Devant-derrière',sous:L.n,fin:{f:'libre'},ch:[{t:L.n,an:'',heros:{n:J[0][0],m:J[0][1]},comp:J.slice(1).map(j=>({n:j[0],m:j[1]})),obj:'',b0:L.b0,b1:L.b1,chas:0,faux:0,route:L.route,intro:L.intro+' On sort les cartes.',finT:'',v:L.v}]};
+ incOuvrir287('table427',0);if(!INC)return;const back=()=>{try{menu427(retour)}catch(x){}};INC.ret=back;INC.F=back;
+ T427.G={J:J.map(([n,m,h])=>({n,m,h,inv:Object.assign({},AV427[m]||{piastre:3}),mar:MARRON427.includes(m)})),gag:0,adv:1,lib:0};T427.I=null}
+// ---------- la scène : sièges, natte, lampe, décor du lieu, caméra ----------
+function carteTex427(r,c){const cv=document.createElement('canvas');cv.width=128;cv.height=180;const g=cv.getContext('2d');g.fillStyle='#f3e8cf';g.fillRect(0,0,128,180);g.strokeStyle='#8a7a50';g.lineWidth=4;g.strokeRect(3,3,122,174);
+ if(r==null){g.fillStyle='#7a2a20';g.fillRect(12,12,104,156);g.strokeStyle='#e8be5a';g.lineWidth=2;for(let i=0;i<10;i++){g.beginPath();g.moveTo(12,12+i*16);g.lineTo(116,28+i*16);g.stroke()}}
+ else{const C=DD425.C[c];g.fillStyle=C[2];g.font='bold 34px Georgia';g.fillText(r,10,40);g.font='72px Georgia';g.textAlign='center';g.fillText(C[0],64,125)}
+ const t=new THREE.CanvasTexture(cv);t.anisotropy=4;return t}
+function scene427(I){const T=T427,G=T.G,P=I.P,i0=Math.min(P.length-1,6),cx=P[i0][0],cz=P[i0][1],y0=I.hAt(cx,cz);T.I=I;T.c=[cx,y0,cz];I.fini=1;I.el.classList.add('t427');document.body.classList.add('t427');
+ const st=document.createElement('style');st.textContent='#inc287.t427>*:not(#incC):not(#p427):not(#incQ){display:none!important}body.t427 #jour90,body.t427 #aube90,body.t427 #radio222,body.t427 #fig263b{display:none!important}#p427{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:min(760px,calc(100% - 24px));background:rgba(24,18,10,.88);color:#f1e6cc;border:1px solid #8a7a50;border-radius:10px;padding:10px 14px;font:15px Georgia,serif;max-height:46vh;overflow:auto}#p427 .js{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}#p427 .js span{background:rgba(0,0,0,.35);border-radius:6px;padding:3px 7px;font-size:13px}#p427 .js .g{outline:2px solid #e8be5a}#p427 .js .t{outline:2px solid #7ac0e8}#p427 select,#p427 button{font:15px Georgia,serif}#p427 .log{font-size:13px;opacity:.85;margin-top:4px}';I.el.appendChild(st);
+ const n=G.J.length,R=1.55;T.sieges=G.J.map((_,k)=>{const a=k/n*Math.PI*2;return [cx+Math.sin(a)*R,cz+Math.cos(a)*R]});
+ const tous=[I.h].concat(I.cps);tous.forEach((o,k)=>{const s=T.sieges[k];o.x=s[0];o.z=s[1];o.ang=Math.atan2(cx-o.x,cz-o.z)});T.tous=tous;try{if(I.man397){I.S3.remove(I.man397.g);I.man397=null}}catch(x){}
+ // la natte de vacoa
+ const cv=document.createElement('canvas');cv.width=cv.height=256;const g=cv.getContext('2d');g.fillStyle='#b89a5a';g.fillRect(0,0,256,256);for(let k=0;k<256;k+=8){g.fillStyle=k%16?'rgba(90,60,20,.25)':'rgba(255,240,200,.18)';g.fillRect(k,0,4,256);g.fillRect(0,k+2,256,3)}
+ const nat=new THREE.Mesh(new THREE.CircleGeometry(1.05,40),new THREE.MeshLambertMaterial({map:new THREE.CanvasTexture(cv)}));nat.rotation.x=-Math.PI/2;let yN=y0;for(let a=0;a<6.3;a+=.5)for(const rr of[.5,1.05])yN=Math.max(yN,I.hAt(cx+Math.cos(a)*rr,cz+Math.sin(a)*rr));T.c[1]=yN;nat.position.set(cx,yN+.03,cz);I.S3.add(nat);
+ // la lampe
+ const lp=new THREE.PointLight(0xffb060,1.6,9);lp.position.set(cx,y0+1.6,cz);I.S3.add(lp);const fl=new THREE.Mesh(new THREE.SphereGeometry(.05,8,6),new THREE.MeshBasicMaterial({color:0xffc070}));fl.position.set(cx+.6,y0+.35,cz+.3);I.S3.add(fl);
+ T.dos=carteTex427(null);T.paquet=new THREE.Mesh(new THREE.BoxGeometry(.2,.05,.28),new THREE.MeshLambertMaterial({map:T.dos}));I.S3.add(T.paquet);
+ // le décor du lieu
+ const L=LIEUX427[T.cfg.lieu];
+ if(L.deco==='grotte'){const gg=new THREE.SphereGeometry(7,28,16,0,Math.PI*2,0,Math.PI*.55);const p=gg.attributes.position;for(let k=0;k<p.count;k++){const f=1+(Math.sin(p.getX(k)*1.7)*Math.cos(p.getZ(k)*1.3)+Math.sin(p.getY(k)*2.3))*.06;p.setXYZ(k,p.getX(k)*f,p.getY(k)*f*.55,p.getZ(k)*f)}gg.computeVertexNormals();
+  const d=new THREE.Mesh(gg,new THREE.MeshLambertMaterial({color:0x4a4038,side:THREE.BackSide}));d.position.set(cx,y0-.3,cz);I.S3.add(d);lp.intensity=2.4}
+ if(L.deco==='train'||L.deco==='car'){const nm=L.deco==='train'?'veh_vapeur':'veh_courant',lg=L.deco==='train'?9:7.5;try{mod104(nm).then(Tm=>{if(INC!==I)return;const o=clone104(Tm,lg,true);o.position.set(cx+4.2,I.hAt(cx+4.2,cz-1),cz-1);o.rotation.y=.3;I.S3.add(o)}).catch(()=>{})}catch(x){}}
+ // la caméra : derrière celui qui joue, tournée vers la natte
+ const r0=I.R.render.bind(I.R);T.camA=0;I.R.render=(s,cam)=>{try{const k=T.qui!=null?T.qui:0,se=T.sieges[k],dx=se[0]-cx,dz=se[1]-cz,dl=Math.hypot(dx,dz)||1,tx=cx+dx/dl*3.4,tz=cz+dz/dl*3.4,ty=y0+2.5;
+  T.cp=T.cp||[tx,ty,tz];T.cp=T.cp.map((v,q)=>v+([tx,ty,tz][q]-v)*.06);cam.position.set(T.cp[0],Math.max(T.cp[1],I.hAt(T.cp[0],T.cp[2])+.6),T.cp[2]);cam.lookAt(cx,y0+.25,cz)}catch(x){}r0(s,cam)};
+ const pn=document.createElement('div');pn.id='p427';I.el.appendChild(pn);T.pn=pn;manche427()}
+{const b0=incBoucle287;incBoucle287=function(){const I=INC;const r=b0.apply(this,arguments);try{if(!I||INC!==I||I.k!=='table427')return r;if(T427.I!==I){scene427(I);return r}
+  const T=T427;T.tous.forEach((o,k)=>{const sg=T.sieges[k];o.x=sg[0];o.z=sg[1];o.ang=Math.atan2(T.c[0]-o.x,T.c[2]-o.z);if(!o.root)return;o.root.position.set(o.x,I.hAt(o.x,o.z),o.z);o.root.rotation.y=o.ang;const a=(o.anim||[]).some(x=>x.name==='assis')?'assis':'repos_debout';if(o.clip!==a)incClip287(o,a)});
+  // le paquet dans la main du gagnant ; les cartes qui volent vers leur tas
+  const se=T.sieges[T.G.gag],c=T.c;T.paquet.position.set(c[0]+(se[0]-c[0])*.62,c[1]+.08,c[2]+(se[1]-c[2])*.62);
+  const now=performance.now();T.tw=T.tw.filter(w=>{const u=Math.min(1,(now-w.t0)/320);w.m.position.set(w.a[0]+(w.b[0]-w.a[0])*u,w.a[1]+(w.b[1]-w.a[1])*u+Math.sin(u*Math.PI)*.25,w.a[2]+(w.b[2]-w.a[2])*u);w.m.rotation.y=w.ry*u;return u<1})}catch(e){}return r}}
+// ---------- la partie ----------
+function inv427(j){return Object.entries(j.inv).filter(([,n])=>n>0).map(([k,n])=>OBJ427[k][1]+(n>1?n:'')).join(' ')||'—'}
+function js427(){const G=T427.G;return '<div class="js">'+G.J.map((j,i)=>'<span class="'+(i===G.gag?'g':i===T427.qui?'t':'')+'">'+(i===G.gag?'🂠 ':'')+j.n+(j.h?'':' 🤖')+' : '+inv427(j)+'</span>').join('')+(G.lib?'<span>⛓ libérés : '+G.lib+'</span>':'')+'</div>'}
+function donne427(de,a,k){const G=T427.G;if(!de.inv[k])return '';de.inv[k]--;if(k==='titre'&&a.mar){G.lib++;return ' '+a.n+' déchire le titre : la personne est libre, elle monte vers les Hauts.'}a.inv[k]=(a.inv[k]||0)+1;return ''}
+function paye427(de,a,v){const L=Object.keys(de.inv).filter(k=>de.inv[k]>0).sort((x,y)=>OBJ427[x][0]-OBJ427[y][0]);const k=L.find(k=>OBJ427[k][0]>=v)||L[L.length-1];if(!k)return ' ('+de.n+' n’a plus rien.)';return ' '+de.n+' donne '+OBJ427[k][2]+' à '+a.n+'.'+donne427(de,a,k)}
+function nettoie427(){const T=T427;T.cartes.forEach(m=>{T.I.S3.remove(m);m.material.map&&m.material.map.dispose();m.material.dispose();m.geometry.dispose()});T.cartes=[]}
+function manche427(){const T=T427,G=T.G,pn=T.pn;if(!pn||!T.I)return;nettoie427();G.adv=(G.gag+1)%G.J.length;let s=0;while(val427(G.J[G.adv])<=0&&s++<G.J.length)G.adv=(G.adv+1)%G.J.length;T.qui=G.adv;
+ const a=G.J[G.adv],g=G.J[G.gag];pn.innerHTML=js427()+'<div id="a427"></div><div class="log" id="l427">'+g.n+' tient le paquet. '+a.n+' annonce la carte. Devant, le tas de '+a.n+' ; derrière, celui de '+g.n+'.</div>';
+ const A=pn.querySelector('#a427');
+ if(a.h){A.innerHTML='<b>'+a.n+'</b>, annoncez : <select id="r427">'+DD425.R.map(r=>'<option value="'+r+'">'+(DD425.RN[r]||r)+'</option>').join('')+'</select> <select id="c427"><option value="">tout court</option>'+DD425.C.map((c,i)=>'<option value="'+i+'">de '+c[1]+'</option>').join('')+'</select> <button class="bt" id="ok427">Annoncer</button>';
+  A.querySelector('#ok427').onclick=()=>{const c=A.querySelector('#c427').value;annonce427(A.querySelector('#r427').value,c===''?null:+c)}}
+ else setTimeout(()=>{const r=DD425.R[Math.floor(Math.random()*13)],c=Math.random()<.4?Math.floor(Math.random()*4):null;annonce427(r,c)},1200)}
+function annonce427(r,c){const T=T427,G=T.G;G.cible=[r,c];G.mise={};T.pn.querySelector('#a427').innerHTML='« '+nomCarte425(r,c)+(c==null?' tout court':'')+' »';
+ T.parieurs=G.J.map((_,i)=>i).filter(i=>i!==G.gag&&i!==G.adv&&val427(G.J[i])>0);mise427()}
+function mise427(){const T=T427,G=T.G,A=T.pn.querySelector('#a427'),lg=T.pn.querySelector('#l427');const i=T.parieurs.shift();
+ if(i==null){T.qui=G.gag;const g=G.J[G.gag];T.pn.querySelector('.js').outerHTML=js427();if(g.h){A.innerHTML+=' — <b>'+g.n+'</b>, tirez le paquet : <button class="bt" id="t427">Tirer les cartes</button>';A.querySelector('#t427').onclick=()=>{A.querySelector('#t427').remove();tirage427()}}else setTimeout(tirage427,900);return}
+ T.qui=i;T.pn.querySelector('.js').outerHTML=js427();const j=G.J[i];
+ if(j.h){const z=document.createElement('div');z.innerHTML='<b>'+j.n+'</b>, vous misez <select id="m427">'+Object.keys(j.inv).filter(k=>j.inv[k]>0).map(k=>'<option value="'+k+'">'+OBJ427[k][1]+' '+OBJ427[k][2]+'</option>').join('')+'</select> sur <button class="bt" data-c="d">Devant</button> <button class="bt" data-c="r">Derrière</button> <button class="bt sec" data-c="">Passer</button>';A.appendChild(z);
+  z.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.c)G.mise[i]={cote:b.dataset.c,k:z.querySelector('#m427').value};z.remove();lg.textContent=j.n+(b.dataset.c?' mise '+OBJ427[G.mise[i].k][2]+' sur '+(b.dataset.c==='d'?'devant':'derrière'):' passe')+'. '+lg.textContent;mise427()})}
+ else setTimeout(()=>{const ks=Object.keys(j.inv).filter(k=>j.inv[k]>0);if(ks.length&&Math.random()<.85){G.mise[i]={cote:Math.random()<.5?'d':'r',k:ks[Math.floor(Math.random()*ks.length)]};lg.textContent=j.n+' mise '+OBJ427[G.mise[i].k][2]+' sur '+(G.mise[i].cote==='d'?'devant':'derrière')+'. '+lg.textContent}else lg.textContent=j.n+' passe. '+lg.textContent;mise427()},900)}
+function tirage427(){const T=T427,G=T.G,I=T.I,c=T.c;const P=[];DD425.R.forEach(r=>DD425.C.forEach((_,k)=>P.push([r,k])));for(let i=P.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[P[i],P[j]]=[P[j],P[i]]}
+ const sa=T.sieges[G.adv],sg=T.sieges[G.gag],pos=(s,k)=>[c[0]+(s[0]-c[0])*.3+(Math.random()-.5)*.05,c[1]+.04+k*.004,c[2]+(s[1]-c[2])*.3+(Math.random()-.5)*.05];const [r,cc]=G.cible;let k=0,nd=0,nr=0;
+ const pas=()=>{if(INC!==I)return;const x=P[k],dv=k%2===0;const ok=x[0]===r&&(cc==null||x[1]===cc);
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(.2,.28),new THREE.MeshLambertMaterial({map:carteTex427(x[0],x[1]),side:THREE.DoubleSide}));m.rotation.x=-Math.PI/2;if(ok)m.material.emissive=new THREE.Color(0x553300);I.S3.add(m);T.cartes.push(m);
+  const a=T.paquet.position.toArray(),b=pos(dv?sa:sg,dv?nd++:nr++);T.tw.push({m,a,b,t0:performance.now(),ry:(Math.random()-.5)*.6});k++;
+  if(ok)return setTimeout(()=>fin427(dv?'d':'r',x),700);if(k<P.length)setTimeout(pas,matchMedia('(prefers-reduced-motion:reduce)').matches?120:380)};pas()}
+function fin427(cote,x){const T=T427,G=T.G,g=G.J[G.gag],a=G.J[G.adv];let txt='La carte sort '+(cote==='d'?'devant':'derrière')+' : '+nomCarte425(x[0],x[1])+'. ';
+ Object.keys(G.mise).forEach(i=>{const m=G.mise[i],j=G.J[i];if(m.cote===cote)txt+=paye427(g,j,OBJ427[m.k][0]);else txt+=' '+j.n+' perd '+OBJ427[m.k][2]+'.'+donne427(j,g,m.k)});
+ if(cote==='d'){txt+=' '+a.n+' gagne le tirage et prend le paquet.'+paye427(g,a,1);G.gag=G.adv}else{txt+=' '+g.n+' garde le paquet.'+paye427(a,g,1)}
+ if(val427(G.J[G.gag])<=0)G.gag=G.J.findIndex(j=>val427(j)>0);const restants=G.J.filter(j=>val427(j)>0).length;T.qui=G.gag;
+ T.pn.innerHTML=js427()+'<div>'+txt+'</div>'+(restants>1?'<button class="bt" id="s427">Manche suivante</button>':'<div><b>'+G.J[G.gag].n+'</b> a tout gagné.'+(G.lib?' '+G.lib+' personne(s) libérée(s) pendant la partie.':'')+'</div>')+' <button class="bt sec" id="q427">Quitter la table</button>';
+ const s=T.pn.querySelector('#s427');if(s)s.onclick=manche427;T.pn.querySelector('#q427').onclick=()=>incQuitter287()}
+// le menu des petits jeux ouvre désormais le choix du lieu et des joueurs
+{const l0=lancerPJ;lancerPJ=function(k){if(k==='devder'){menu427(()=>{try{menuPJ()}catch(e){}});return}return l0.apply(this,arguments)}}
+try{const e=EV.devder425;if(e){const c0=choisir;choisir=function(id,k){if(id==='devder425'&&k===0){const r=c0.apply(this,arguments);setTimeout(()=>{try{document.getElementById('dd425')&&fermer425()}catch(x){}menu427(()=>{})},120);return r}return c0.apply(this,arguments)}}}catch(e){}
+try{Object.assign(window.TR363=window.TR363||{},{'S’asseoir à la table':'Sit at the table','Table rapide, sans 3D':'Quick table, no 3D','Manche suivante':'Next round','Quitter la table':'Leave the table'})}catch(e){}
+{const f0=incFermer287;incFermer287=function(){const I=INC;try{if(I&&I.k==='table427'){document.body.classList.remove('t427');T427.I=null;T427.pn=null;T427.tw=[];T427.cartes=[]}}catch(e){}return f0.apply(this,arguments)}}
