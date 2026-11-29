@@ -40,16 +40,35 @@ function songeCure272(fin){window.BTUON=1;window.FILM=1;let fini=false;
  const hud=document.createElement('div');hud.style.cssText='position:absolute;left:0;right:0;top:12px;text-align:center;color:#f2ead6;font:600 14px Montserrat,system-ui;letter-spacing:.06em;text-shadow:0 2px 4px #000;pointer-events:none';d.appendChild(hud);
  const aide=document.createElement('div');aide.style.cssText='position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#d8cdb4;font:13px system-ui;opacity:.85;pointer-events:none';aide.textContent='↑ / Z : avancer · ↓ / S : reculer · ← → : regarder · Échap : se réveiller';d.appendChild(aide);
  const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.outputEncoding=THREE.sRGBEncoding;const sc=new THREE.Scene();sc.background=new THREE.Color(0x070915);sc.fog=new THREE.FogExp2(0x0b0e1c,.022);
- const cam=new THREE.PerspectiveCamera(62,1,.1,300);sc.add(new THREE.HemisphereLight(0x8090c0,0x10101a,.55));
+ const cam=new THREE.PerspectiveCamera(62,1,.1,300);sc.add(new THREE.HemisphereLight(0x9fb0e0,0x1a1a26,.85));{const lu=new THREE.DirectionalLight(0xc8d6ff,.75);lu.position.set(-30,50,20);sc.add(lu)}sc.fog=new THREE.FogExp2(0x101626,.016);
  // le ciel : des étoiles
  {const g=new THREE.BufferGeometry(),P=[];for(let k=0;k<1400;k++){const a=Math.random()*6.283,b=Math.random()*1.3,r=140;P.push(Math.cos(a)*Math.cos(b)*r,Math.sin(b)*r+5,Math.sin(a)*Math.cos(b)*r)}g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));sc.add(new THREE.Points(g,new THREE.PointsMaterial({color:0xfff6e0,size:.6,sizeAttenuation:true,fog:false})))}
  // le chemin de lumière : une courbe douce
  const N=SC272.length,L=N*22+20;const pts=[];for(let k=0;k<=40;k++){const z=-k*L/40;pts.push(new THREE.Vector3(Math.sin(k*.55)*7+Math.sin(k*.21)*4,Math.sin(k*.3)*1.2,z))}
  const crb=new THREE.CatmullRomCurve3(pts);
- {const tg=new THREE.TubeGeometry(crb,400,.9,8,false);const m=new THREE.Mesh(tg,new THREE.MeshBasicMaterial({color:0xffcf7a,transparent:true,opacity:.3}));m.scale.y=.08;m.position.y=-.05;sc.add(m);
-  const g=new THREE.BufferGeometry(),P=[];for(let k=0;k<900;k++){const u=k/900,p=crb.getPointAt(u);P.push(p.x+(Math.random()-.5)*2.2,p.y+Math.random()*.15,p.z+(Math.random()-.5)*1.2)}g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));sc.add(new THREE.Points(g,new THREE.PointsMaterial({color:0xffe3a0,size:.12,transparent:true,opacity:.9})))}
- // des silhouettes d'arbres et de mornes, très sombres, au loin
- for(let k=0;k<70;k++){const u=Math.random(),p=crb.getPointAt(u),s=(Math.random()<.5?-1:1)*(9+Math.random()*25);const h=3+Math.random()*9;const m=new THREE.Mesh(new THREE.ConeGeometry(1.5+Math.random()*3,h,6),new THREE.MeshLambertMaterial({color:0x11182a}));m.position.set(p.x+s,p.y+h/2-1.5,p.z+(Math.random()-.5)*10);sc.add(m)}
+ // (p450) le sol : la vraie terre de forêt de l'île, et le chemin en terre rouge ; la lumière du rêve n'est plus qu'une poussière dorée
+ const TL=k=>{const t=new THREE.TextureLoader().load(TEX125[k]);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.sRGBEncoding;return t};
+ const PX=[];for(let k=0;k<=400;k++){const q=crb.getPointAt(k/400);PX.push(q)}
+ const proche=(x,z)=>{let b=1e9,y=0;for(let i=0;i<PX.length;i+=2){const q=PX[i],d=(q.x-x)*(q.x-x)+(q.z-z)*(q.z-z);if(d<b){b=d;y=q.y}}return [Math.sqrt(b),y]};
+ const bruit=(x,z)=>Math.sin(x*.21+z*.13)*Math.cos(z*.17-x*.07)+.5*Math.sin(x*.53-z*.41);
+ const hSol=(x,z)=>{const [d,y]=proche(x,z);const f=Math.max(0,d-2.2);return y-.2+Math.min(1,f/5)*(f*.09+.2+bruit(x,z)*.6)};
+ {const g=new THREE.PlaneGeometry(120,L+60,120,Math.round((L+60)/1.5));g.rotateX(-Math.PI/2);g.translate(0,0,-L/2);const q=g.attributes.position;for(let i=0;i<q.count;i++)q.setY(i,hSol(q.getX(i),q.getZ(i)));g.computeVertexNormals();
+  const t=TL('leaves_forest_ground');t.repeat.set(30,(L+60)/4);sc.add(new THREE.Mesh(g,new THREE.MeshLambertMaterial({map:t,color:0x6a7068})))}
+ {const n=400,P=[],U=[],I=[];for(let k=0;k<=n;k++){const u=k/n,q=crb.getPointAt(u),tg=crb.getTangentAt(u),nx=-tg.z,nz=tg.x;[-1.5,1.5].forEach((o,j)=>{P.push(q.x+nx*o,q.y+.06,q.z+nz*o);U.push(j,u*L/3)})}
+  for(let k=0;k<n;k++){const a=k*2;I.push(a,a+2,a+1,a+1,a+2,a+3)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.setIndex(I);g.computeVertexNormals();
+  const t=TL('red_laterite_soil_stones');sc.add(new THREE.Mesh(g,new THREE.MeshLambertMaterial({map:t,color:0xf0b888,polygonOffset:true,polygonOffsetFactor:-2})))}
+ const rond=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),gr=x.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,240,200,1)');gr.addColorStop(.3,'rgba(255,215,130,.7)');gr.addColorStop(1,'rgba(255,200,100,0)');x.fillStyle=gr;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
+ {const g=new THREE.BufferGeometry(),P=[];for(let k=0;k<500;k++){const u=k/500,p=crb.getPointAt(u);P.push(p.x+(Math.random()-.5)*2.6,p.y+.2+Math.random()*1.4,p.z+(Math.random()-.5)*1.6)}g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));
+  sc.add(new THREE.Points(g,new THREE.PointsMaterial({map:rond,color:0xffe3a0,size:.22,transparent:true,opacity:.75,depthWrite:false,blending:THREE.AdditiveBlending})))}
+ // (p450) les mornes de l'île au loin, en roche, et les arbres des Hauts le long du chemin (tamarins, fanjans, palmistes)
+ {const tr=TL('rock_ground');tr.repeat.set(3,3);const mr=new THREE.MeshLambertMaterial({map:tr,color:0x7a8494});
+  for(let k=0;k<34;k++){const u=Math.random(),p=crb.getPointAt(u),cote=Math.random()<.5?-1:1,dx=cote*(28+Math.random()*30),r=6+Math.random()*12;const g=new THREE.IcosahedronGeometry(r,3);const q=g.attributes.position;
+   for(let i=0;i<q.count;i++){const x=q.getX(i),y=q.getY(i),z=q.getZ(i),n=1+.22*Math.sin(x*.7+z*.4)+.12*Math.sin(y*1.3+x*.5);q.setXYZ(i,x*n,Math.max(-r*.2,y*n*(1.2+Math.random()*.02)),z*n)}g.computeVertexNormals();
+   const m=new THREE.Mesh(g,mr);m.scale.y=.8+Math.random()*.9;m.position.set(p.x+dx,hSol(p.x+dx,p.z)-r*.25,p.z+(Math.random()-.5)*20);sc.add(m)}}
+ if(typeof arbGeo153==='function'){const M=new THREE.Matrix4(),Q=new THREE.Quaternion(),Sc=new THREE.Vector3(),V=new THREE.Vector3();
+  [['plante_tamarin',5],['plante_palmiste',6],['plante_arbre',5]].forEach(([n,H0],j)=>{const L2=[];for(let k=0;k<70;k++){const u=Math.random(),p=crb.getPointAt(u),tg=crb.getTangentAt(u),c=Math.random()<.5?-1:1,o=c*(9+Math.random()*22);const x=p.x-tg.z*o,z=p.z+tg.x*o;
+    if(SC272.some((_,i)=>Math.abs((i+1)/(N+1)-u)*L<4&&Math.sign(o)===(i%2?1:-1)))continue;L2.push([x,z])}
+   arbGeo153(n).then(G=>{if(fini)return;G.forEach(o=>{const mt=(Array.isArray(o.mat)?o.mat:[o.mat]).map(m=>{const c=m.clone();if(c.color)c.color.multiplyScalar(.5);return c});const im=new THREE.InstancedMesh(o.ge,Array.isArray(o.mat)?mt:mt[0],L2.length);L2.forEach((a,i)=>{const H=H0*(.75+((i*37)%10)/22);M.compose(V.set(a[0],hSol(a[0],a[1])-.05,a[1]),Q.setFromAxisAngle(new THREE.Vector3(0,1,0),i*2.3),Sc.set(H,H,H));im.setMatrixAt(i,M)});im.instanceMatrix.needsUpdate=true;sc.add(im)})}).catch(()=>{})})}
  // les tableaux : peints sur toile, posés sur un chevalet de lumière
  const peint=(k)=>{const c=document.createElement('canvas');c.width=512;c.height=340;const g=c.getContext('2d');pein272(g,SC272[k].peint,512,340);return c};
  const tab=SC272.map((s,k)=>{const u=(k+1)/(N+1),p=crb.getPointAt(u),tng=crb.getTangentAt(u);const side=k%2?1:-1;const nx=-tng.z*side,nz=tng.x*side;
@@ -60,9 +79,12 @@ function songeCure272(fin){window.BTUON=1;window.FILM=1;let fini=false;
   const lum=new THREE.PointLight(0xffd890,0,10);lum.position.set(grp.position.x,grp.position.y,grp.position.z);sc.add(lum);
   return {u,grp,toile,cadre,lum,vu:false,c}});
  // les lumignons à ramasser le long du chemin
- const LUM=[];for(let k=0;k<36;k++){const u=.03+k/36*.94,p=crb.getPointAt(u);const m=new THREE.Mesh(new THREE.SphereGeometry(.12,8,6),new THREE.MeshBasicMaterial({color:0xffd27a}));m.position.set(p.x+(Math.random()-.5)*1.4,p.y+.7,p.z);sc.add(m);LUM.push({u,m,pris:false})}
+ const LUM=[];for(let k=0;k<36;k++){const u=.03+k/36*.94,p=crb.getPointAt(u);const m=new THREE.Sprite(new THREE.SpriteMaterial({map:rond,color:0xffd27a,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));m.scale.set(.7,.7,1);m.position.set(p.x+(Math.random()-.5)*1.4,p.y+.8,p.z);sc.add(m);LUM.push({u,m,pris:false})}
  // le curé : une silhouette en soutane, sa lanterne
- const cure=new THREE.Group();{const so=new THREE.Mesh(new THREE.ConeGeometry(.35,1.3,10),new THREE.MeshLambertMaterial({color:0x15131a}));so.position.y=.65;cure.add(so);const te=new THREE.Mesh(new THREE.SphereGeometry(.17,10,8),new THREE.MeshLambertMaterial({color:0xd9b896}));te.position.y=1.45;cure.add(te);const ch=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,.05,12),new THREE.MeshLambertMaterial({color:0x111}));ch.position.y=1.6;cure.add(ch);const la=new THREE.Mesh(new THREE.SphereGeometry(.09,8,6),new THREE.MeshBasicMaterial({color:0xffe0a0}));la.position.set(.35,.8,0);cure.add(la);const pl=new THREE.PointLight(0xffd890,1.1,9);pl.position.set(.35,.9,0);cure.add(pl)}
+ // (p450) le curé : le vrai prêtre de l'île (soutane, chapeau), qui marche quand il avance ; sa lanterne éclaire le chemin
+ const cure=new THREE.Group();let CX=null;{const la=new THREE.Sprite(new THREE.SpriteMaterial({map:rond,color:0xffe0a0,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));la.scale.set(.5,.5,1);la.position.set(.38,.95,.1);cure.add(la);const pl=new THREE.PointLight(0xffd890,1.3,11);pl.position.set(.38,1,.1);cure.add(pl)}
+ const ph=new THREE.Mesh(new THREE.ConeGeometry(.3,1.4,10),new THREE.MeshLambertMaterial({color:0x15131a}));ph.position.y=.7;cure.add(ph);
+ try{p3Charge('pretre').then(()=>p3Instance('pretre')).then(X=>{if(fini)return;CX=X;cure.remove(ph);const o=X.g.scene;o.rotation.y=0;cure.add(o);const A=X.g.animations,cl=n=>A.find(a=>a.name===n);CX.ac={m:cl('marche')&&X.mx.clipAction(cl('marche')),r:cl('repos_debout')&&X.mx.clipAction(cl('repos_debout'))};if(CX.ac.r)CX.ac.r.play();CX.cur='r'}).catch(()=>{})}catch(e){}
  sc.add(cure);
  let u=.005,look=0,pris=0,att={g:0,d:0,p:0},pause=false;const K={};
  const kd=e=>{K[e.key.toLowerCase()]=1;if(e.key==='Escape')quitter(false)},ku=e=>{K[e.key.toLowerCase()]=0};addEventListener('keydown',kd);addEventListener('keyup',ku);
@@ -79,7 +101,7 @@ function songeCure272(fin){window.BTUON=1;window.FILM=1;let fini=false;
  let t0=performance.now(),raf=0;
  function boucle(now){if(fini)return;const dt=Math.min(.05,(now-t0)/1000);t0=now;
   if(!pause){const av=(K['arrowup']||K['z']||K['w']||tch)?1:0,re=(K['arrowdown']||K['s'])?1:0;u=Math.max(.002,Math.min(.998,u+(av-re*.7)*dt*.018));if(K['arrowleft']||K['q']||K['a'])look=Math.min(1.2,look+dt*1.5);else if(K['arrowright']||K['d'])look=Math.max(-1.2,look-dt*1.5);else look*=.96}
-  const p=crb.getPointAt(u),tg=crb.getTangentAt(u);cure.position.copy(p);cure.rotation.y=Math.atan2(tg.x,tg.z)+Math.PI;cure.position.y+=Math.sin(now/300)*.03;
+  const u0=boucle.u0==null?u:boucle.u0;boucle.u0=u;const p=crb.getPointAt(u),tg=crb.getTangentAt(u);cure.position.copy(p);cure.position.y=p.y+.06;cure.rotation.y=Math.atan2(tg.x,tg.z)+(u<u0?Math.PI:0);if(!CX)cure.position.y+=Math.sin(now/300)*.03;else{const va=Math.abs(u-u0)>1e-6?'m':'r';if(va!==CX.cur&&CX.ac[va]){const a=CX.ac[va],b=CX.ac[CX.cur];a.reset().play();if(b)a.crossFadeFrom(b,.25,false);CX.cur=va}CX.mx.update(dt)}
   const ca=Math.cos(look),sa=Math.sin(look),bx=-tg.x*ca+tg.z*sa,bz=-tg.z*ca-tg.x*sa;cam.position.set(p.x+bx*4.2,p.y+2.3,p.z+bz*4.2);cam.lookAt(p.x-bx*3,p.y+1.4,p.z-bz*3);
   // les tableaux s'allument quand on approche
   tab.forEach((T,k)=>{const dd=Math.abs(T.u-u)*L;const a=Math.max(0,Math.min(1,1-(dd-3)/14));T.toile.material.opacity=.15+.85*a;T.cadre.material.opacity=.15+.6*a;T.lum.intensity=a*1.6;if(!T.vu&&!pause&&dd<2.2)ouvre(k)});
