@@ -1047,7 +1047,7 @@ function filmOut(k,done){window.FILM=1;const o=OUT[k],e=EV['ep_'+k+'1'];let txt=
 const PASSES={m:[
  ['hist','L’histoire réelle','Vos ancêtres ont survécu aux grandes battues en se cachant toujours plus haut. Peu de liens, des camps discrets.','Savoirs des Hauts, deux camps, traque modérée.'],
  ['myst','La voie des anciens','Les camps ont gardé les rites malgaches et africains : doany, sanctuaire, transes et songes.','Savoir des Anciens et des zerbaz, doany et sanctuaire, mystique +25, début du mythe d’avant le Nil.'],
- ['libert','L’alliance des pirates','Les camps ont commercé avec les pirates du nord de Madagascar et Libertalia : armes, liens, nouvelles du large.','Comptoirs de Madagascar et de Maurice fondés, alliance pirate, fusils, riz des hautes terres.'],
+ ['libert','L’alliance des pirates','Dans cette uchronie, les camps ont commercé avec les pirates du nord de Madagascar et Libertalia : armes, liens, nouvelles du large.','Comptoirs de Madagascar et de Maurice fondés, alliance pirate, fusils, riz des hautes terres.'],
  ['roy','Le royaume des Hauts','Les chefs des camps se sont unis et ont élu un grand roi. Plus de monde, plus de camps, mais la colonie veut leur tête.','Trois camps, un roi élu, conseil des chefs, traque haute.']],
  c:[
  ['hist','L’histoire réelle','Des habitations de café sur la côte sous le Vent, des esclaves, une Assemblée coloniale qui refuse le décret.','Vergers, élevage, cari ; deux quartiers.'],

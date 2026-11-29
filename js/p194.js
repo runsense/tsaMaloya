@@ -19,7 +19,7 @@ try{if(typeof PRE72!=='undefined'&&typeof SONCH!=='undefined'){let cur=null,curK
     const intro=boucle194(c,bus,'intro_kabar',1.1,1);let suite=null;const h=setTimeout(()=>{suite=boucle194(c,bus,nom,.85)},14800);
     cur={nom,sp:bus,F,ctx:c,stop(){clearTimeout(h);try{intro&&intro.stop()}catch(e){}try{suite&&suite.stop()}catch(e){}}}}
    else cur=boucle194(c,SND.out,nom,.85);window.CUR194=cur;
-   if(cur){curK=k;o.d=3600}else{o.d=3.6;if(PRE72.maloya68)PRE72.maloya68.f()}}};PRE72[k]=o};
+   if(cur){curK=k;o.d=3600}else{o.d=3.6;if(PRE72.maloya68)PRE72.maloya68.f()}}};o.reset=()=>{if(cur&&curK===k){const c0=cur;cur=null;curK=null;window.CUR194=null;try{if(c0.sp&&c0.ctx)c0.sp.gain.setTargetAtTime(0,c0.ctx.currentTime,.5)}catch(e){}setTimeout(()=>{try{c0.stop()}catch(e){}},1600)}o.d=3.6};PRE72[k]=o};
  const KB=['kabare','maligasse','kasse'];
  // le kabar selon l'époque : avant 1850, la « danse des Noirs » et le premier shéga, sans triangle (il n'arrive qu'au milieu du XIXᵉ) ;
  // de 1850 à 1920, le séga des origines avec son triangle ; à partir de 1921, le maloya, tous les ensembles

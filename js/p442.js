@@ -1,0 +1,13 @@
+
+// ===== p442 : l'accessibilité des jeux d'action, à la manière de God of War (2018) — réglages mémorisés, dans « Petits jeux » (♿) :
+// maintenir Espace au lieu de marteler ; mode « raconte-moi l'histoire » (les ennemis frappent moins fort) ; détection plus lente
+// dans l'espion et les Commandos ; roulis du navire coupé (mal des transports) ; invites au centre plus grandes. =====
+const ACC442={tenir:false,histoire:false,lent:false,roulis:true,grand:false};
+try{Object.assign(ACC442,JSON.parse(localStorage.getItem('acc442')||'{}'))}catch(e){}
+const acc442=()=>({deg:ACC442.histoire?.4:1,det:ACC442.lent?.5:1,roulis:ACC442.roulis?1:0});
+function css442(){let s=document.getElementById('css442');if(!s){s=document.createElement('style');s.id='css442';document.head.appendChild(s)}s.textContent=ACC442.grand?'#inv432{transform:translate(-50%,-50%) scale(1.45)!important}#inv432 p{font-size:19px}':''}css442();
+function panneau442(){const e=$('ecran');e.hidden=false;const L=[['tenir','Maintenir Espace au lieu de marteler','Pour briser les fers et les autres gestes répétés.'],['histoire','Mode « raconte-moi l’histoire »','Les ennemis frappent bien moins fort.'],['lent','Détection plus lente','Espion et Commandos : les gardes mettent deux fois plus de temps à vous repérer.'],['roulis','Roulis du navire','Décochez si le mouvement du pont vous gêne.'],['grand','Invites et sous-titres plus grands','Les touches affichées au centre de l’écran.']];
+ e.innerHTML='<div class="bloc"><h1>♿ Accessibilité</h1><p class="note">Pour l’abordage, les Commandos et l’espion. Les réglages restent d’une partie à l’autre.</p>'+L.map(([k,t,d])=>'<label style="display:flex;gap:10px;align-items:flex-start;margin:10px 0;cursor:pointer"><input type="checkbox" data-k="'+k+'"'+(ACC442[k]?' checked':'')+' style="margin-top:4px;width:20px;height:20px"><span><b>'+t+'</b><br><small style="opacity:.75">'+d+'</small></span></label>').join('')+'<button class="bt" id="a442">Retour</button></div>';
+ e.querySelectorAll('input[data-k]').forEach(i=>i.onchange=()=>{ACC442[i.dataset.k]=i.checked;try{localStorage.setItem('acc442',JSON.stringify(ACC442))}catch(x){}css442()});e.querySelector('#a442').onclick=()=>menuPJ()}
+{const mp=menuPJ;menuPJ=function(){const r=mp.apply(this,arguments);try{const e=$('ecran');if(!e||e.querySelector('[data-acc442]'))return r;const b=document.createElement('button');b.className='bt sec';b.dataset.acc442=1;b.textContent='♿ Accessibilité des jeux d’action';b.style.margin='10px 0';b.onclick=()=>panneau442();
+  const q=e.querySelector('#pjq432');(q&&q.parentNode?q.parentNode.insertBefore(b,q.nextSibling):e.insertBefore(b,e.firstChild))}catch(_){}return r}}

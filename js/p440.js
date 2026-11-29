@@ -1,0 +1,73 @@
+
+// ===== p440 : s'asseoir sur quelque chose, poser un saisie qui épouse le sol, voir les mises, entendre les joueurs.
+// · Le saisie n'est plus une planche : une toile souple qui suit le relief (table de cartes, nattes du camp).
+// · Qui s'assoit a un siège sous lui, à la hauteur de son bassin : banc (gouverneur, colons, curé), tronc (anciens),
+//   marmite renversée (Grand-mère Kal), galet ou caisse retournée (les autres) — à la table de cartes, au camp, en incarnation.
+// · Devant-derrière : les mises se voient (l'objet vole de la main du joueur vers le tas), les paiements aussi, et les
+//   joueurs parlent (bulles). Les paroles sont en français, en attendant les tournures créoles de l'auteur (PAROLES440). =====
+// ---------- le saisie souple ----------
+function drape440(m,hW,lift){try{m.updateMatrixWorld(true);const g=m.geometry,a=g.attributes.position,M=m.matrixWorld,Mi=new THREE.Matrix4().copy(M).invert(),v=new THREE.Vector3();
+ for(let i=0;i<a.count;i++){v.fromBufferAttribute(a,i).applyMatrix4(M);v.y=hW(v.x,v.z)+(lift||.03);v.applyMatrix4(Mi);a.setXYZ(i,v.x,v.y,v.z)}a.needsUpdate=true;g.computeVertexNormals()}catch(e){}}
+try{const n0=natte350;natte350=function(w,d){const m=n0.apply(this,arguments);try{m.geometry.dispose();m.geometry=new THREE.PlaneGeometry(w||1.8,d||1.2,16,12).rotateX(-Math.PI/2);m.userData.drape440=1;m.material.side=THREE.DoubleSide}catch(e){}return m}}catch(e){}
+{const c0=vpCamp152;vpCamp152=function(V){const r=c0.apply(this,arguments);try{V.sc.updateMatrixWorld(true);V.sc.traverse(o=>{if(o.isMesh&&o.userData.drape440)drape440(o,(x,z)=>V.h(x,z),.035)})}catch(e){}return r}}
+// ---------- les sièges ----------
+function sorte440(m){m=m||'';if(/gouverneur|p7_colon|colone|pretre|jeune_colon|enfant_colon|desbassayns/.test(m))return 'banc';if(/vieux|vieille/.test(m))return 'tronc';if(/kal/.test(m))return 'marmite';return ['galet','caisse','galet','tronc'][(m.length*7)%4]}
+function siege440(k,h){const g=new THREE.Group(),M=c=>new THREE.MeshLambertMaterial({color:c});h=Math.max(.12,h);
+ if(k==='banc'){const p=new THREE.Mesh(new THREE.BoxGeometry(1.1,.06,.34),M(0x6a4a2a));p.position.y=h-.03;g.add(p);for(const x of[-.45,.45]){const l=new THREE.Mesh(new THREE.BoxGeometry(.07,h-.06,.28),M(0x5a3a22));l.position.set(x,(h-.06)/2,0);g.add(l)}}
+ else if(k==='tronc'){const t=new THREE.Mesh(new THREE.CylinderGeometry(h/2,h/2*1.05,1,10),M(0x6a4a2c));t.rotation.z=Math.PI/2;t.position.y=h/2;g.add(t);const c=new THREE.Mesh(new THREE.CircleGeometry(h/2*.95,10),M(0xb08a5a));c.position.set(.501,h/2,0);c.rotation.y=Math.PI/2;g.add(c)}
+ else if(k==='marmite'){const m=new THREE.Mesh(new THREE.SphereGeometry(.3,14,8,0,6.29,0,Math.PI/2),new THREE.MeshLambertMaterial({color:0x221c18,side:THREE.DoubleSide}));m.scale.y=h/.3;g.add(m)}
+ else if(k==='caisse'){const b=new THREE.Mesh(new THREE.BoxGeometry(.5,h,.42),M(0x8a6a44));b.position.y=h/2;g.add(b);for(let i=1;i<4;i++){const l=new THREE.Mesh(new THREE.BoxGeometry(.51,.012,.43),M(0x4a3420));l.position.y=h*i/4;g.add(l)}}
+ else{const s=new THREE.Mesh(new THREE.DodecahedronGeometry(.32,1),M(0x7a726a));s.scale.set(1.1,h/.64*1.05,1);s.position.y=h*.5;g.add(s)}
+ g.userData.siege440=1;return g}
+// sous le bassin : on mesure la hanche une fois la pose prise, et l'on glisse le siège dessous
+function assoit440(o,sc,hW,m){try{if(!o.root)return;const assis=o.clip==='assis'||o.clip==='s_asseoir';if(!assis){if(o.sg440)o.sg440.visible=false;o.t440=0;return}
+  const now=performance.now();if(!o.t440)o.t440=now;if(now-o.t440<(o.clip==='s_asseoir'?7600:350))return;
+  if(!o.hips440)o.root.traverse(b=>{if(b.isBone&&b.name==='Hips'&&!o.hips440)o.hips440=b});if(!o.hips440)return;const v=o.hips440.getWorldPosition(new THREE.Vector3()),g0=hW(v.x,v.z),h=v.y-g0-.1;
+  if(o.sg440&&Math.hypot(o.sg440.position.x-v.x,o.sg440.position.z-v.z)<.15&&o.sg440.visible)return;if(h<.1){if(o.sg440)o.sg440.visible=false;return}
+  if(o.sg440)sc.remove(o.sg440);const s=siege440(sorte440(m||(o.d&&o.d.m)||o.n||o.m||''),h);s.position.set(v.x,g0,v.z);s.rotation.y=(o.root.rotation.y||0)+Math.PI/2;sc.add(s);o.sg440=s}catch(e){}}
+// au camp (vue du camp)
+{const vl=vpVilBoucle;vpVilBoucle=function(dt){vl.apply(this,arguments);try{const V=VP;(V.vil||[]).forEach(o=>assoit440(o,V.sc,(x,z)=>V.h(x,z),o.n))}catch(e){}}}
+// en incarnation (compagnons) et à la table de cartes
+{const b0=incBoucle287;incBoucle287=function(){const I=INC;const r=b0.apply(this,arguments);try{if(!I||INC!==I)return r;const L=I.k==='table427'&&typeof T427!=='undefined'&&T427.tous?T427.tous:(I.cps||[]);L.forEach(o=>assoit440(o,I.S3,I.hAt,(o.d&&o.d.m)||o.m));
+  if(I.k==='table427')mises440(I)}catch(e){}return r}}
+// ---------- Devant-derrière : le saisie souple, les mises visibles, les paroles ----------
+const PAROLES440={annonce:['Le {c} !','Je dis : {c}.','{c}, et rien d’autre !'],mise:['{o}, sur {s} !','Je mets {o} {s}.','Tiens : {o}, {s}.'],passe:['Je passe.','Pas cette fois.','Je regarde.'],
+ tire:['Devant… derrière…','Regardez bien.','Une devant, une derrière.'],gagne:['Ha ! C’est pour moi.','Le tas est à moi !','Je le savais.'],perd:['Aïe…','La prochaine, je l’aurai.','Pas de chance.'],libere:['Ce papier ne vaut plus rien : tu es libre.']};
+function dit440(k,i,rep){try{const T=T427,o=T.tous&&T.tous[i];if(!o||!T.I)return;const L=PAROLES440[k]||[k],t=L[Math.floor(Math.random()*L.length)].replace(/\{(\w)\}/g,(_,c)=>(rep&&rep[c])||'');
+ const cv=document.createElement('canvas');cv.width=640;cv.height=150;const x=cv.getContext('2d');x.font='600 40px Georgia,serif';const w=Math.min(600,x.measureText(t).width+50);x.fillStyle='rgba(250,244,228,.96)';x.strokeStyle='#5a4628';x.lineWidth=4;
+ const X0=(640-w)/2;x.beginPath();x.roundRect?x.roundRect(X0,10,w,90,26):x.rect(X0,10,w,90);x.fill();x.stroke();x.beginPath();x.moveTo(300,98);x.lineTo(320,140);x.lineTo(345,98);x.fillStyle='rgba(250,244,228,.96)';x.fill();x.fillStyle='#2a1a0a';x.textAlign='center';x.textBaseline='middle';x.fillText(t,320,56);
+ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),transparent:true,depthTest:false,sizeAttenuation:false}));s.scale.set(.36,.084,1);s.renderOrder=6;
+ if(o.bul440)T.I.S3.remove(o.bul440);o.bul440=s;parle440(t,i);T.I.S3.add(s);s.position.set(o.x,T.I.hAt(o.x,o.z)+2.05,o.z);setTimeout(()=>{try{T.I.S3.remove(s);if(o.bul440===s)o.bul440=null}catch(e){}},2600)}catch(e){}}
+// les objets misés, en 3D
+function objet440(k){const g=new THREE.Group(),M=c=>new THREE.MeshLambertMaterial({color:c});
+ if(k==='piastre'){for(let i=0;i<3;i++){const p=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.012,14),M(0xd8b040));p.position.y=.006+i*.013;g.add(p)}}
+ else if(k==='cafe'||k==='riz'){const s=new THREE.Mesh(new THREE.SphereGeometry(.09,10,8).scale(1,1.2,.8),M(k==='cafe'?0x8a6a44:0xe8e0cc));s.position.y=.1;g.add(s)}
+ else if(k==='titre'){const t=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,.2,8),M(0xf0e8d0));t.rotation.z=Math.PI/2;t.position.y=.025;g.add(t);const r=new THREE.Mesh(new THREE.TorusGeometry(.027,.006,5,10),M(0xa02020));r.rotation.y=Math.PI/2;r.position.y=.025;g.add(r)}
+ else if(k==='bijou'){const r=new THREE.Mesh(new THREE.TorusGeometry(.03,.009,6,14),M(0xe0c040));r.rotation.x=Math.PI/2;r.position.y=.01;g.add(r)}
+ else if(k==='cierge'){const c=new THREE.Mesh(new THREE.CylinderGeometry(.015,.015,.18,8),M(0xf4f0e0));c.position.y=.09;g.add(c);const f=new THREE.Mesh(new THREE.SphereGeometry(.012,6,5),new THREE.MeshBasicMaterial({color:0xffb040}));f.position.y=.19;g.add(f)}
+ else if(k==='poule'||k==='solitaire'){const T=typeof M393!=='undefined'&&M393.creche_poule_noire;if(T&&k==='poule'){const o=clone104(T,.16);g.add(o)}else{const b=new THREE.Mesh(new THREE.SphereGeometry(.06,8,6).scale(1.3,1,1),M(k==='poule'?0x1a1a1a:0x8a7a6a));b.position.y=.07;g.add(b)}}
+ else if(k==='miel'){const j=new THREE.Mesh(new THREE.CylinderGeometry(.04,.05,.09,10),M(0xc88a20));j.position.y=.045;g.add(j)}
+ else if(k==='plumes'){for(let i=0;i<3;i++){const p=new THREE.Mesh(new THREE.ConeGeometry(.012,.16,4),M(0x5a4a3a));p.position.set(i*.025,.02,0);p.rotation.z=1.3;g.add(p)}}
+ else{const p=new THREE.Mesh(new THREE.SphereGeometry(.04,8,6),M(0x3a2a1a));p.position.y=.04;g.add(p)}return g}
+function vol440(I,obj,a,b,fin){const t0=performance.now(),D=650;I.S3.add(obj);const f=()=>{if(INC!==I)return;const u=Math.min(1,(performance.now()-t0)/D);obj.position.set(a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u+Math.sin(u*Math.PI)*.35,a[2]+(b[2]-a[2])*u);if(u<1)requestAnimationFrame(f);else fin&&fin()};f()}
+function siegeMain440(i){const T=T427,o=T.tous[i],c=T.c;if(!o)return [c[0],c[1]+.6,c[2]];return [o.x+(c[0]-o.x)*.25,T.I.hAt(o.x,o.z)+.75,o.z+(c[2]-o.z)*.25]}
+function mises440(I){const T=T427,G=T.G;if(!G||!T.c)return;T.m440=T.m440||{};T.tok440=T.tok440||[];
+ // le saisie souple (une fois)
+ if(!T.nat440){T.nat440=1;I.S3.traverse(o=>{if(o.isMesh&&o.geometry&&o.geometry.type==='PlaneGeometry'&&o.geometry.parameters&&o.geometry.parameters.width===1.9){const p=o.geometry.parameters;o.geometry.dispose();o.geometry=new THREE.PlaneGeometry(1.9,1.45,24,18);o.material.side=THREE.DoubleSide;o.children.slice().forEach(ch=>o.remove(ch));drape440(o,I.hAt,.035)}})}
+ Object.keys(G.mise||{}).forEach(i=>{const m=G.mise[i];const cle=i+':'+m.cote+':'+m.k+':'+(G.n440||0);if(T.m440[cle])return;T.m440[cle]=1;
+  const pile=T.sieges[m.cote==='d'?G.adv:G.gag],c=T.c,b=[c[0]+(pile[0]-c[0])*.42+(Math.random()-.5)*.25,c[1]+.04,c[2]+(pile[1]-c[2])*.42+(Math.random()-.5)*.25],ob=objet440(m.k);ob.position.set(...siegeMain440(+i));T.tok440.push(ob);vol440(I,ob,siegeMain440(+i),b);
+  dit440('mise',+i,{o:OBJ427[m.k][2],s:m.cote==='d'?'devant':'derrière'})})}
+// les paroles et les paiements aux bons moments
+{const a0=annonce427;annonce427=function(r,c){const res=a0.apply(this,arguments);try{dit440('annonce',T427.G.adv,{c:nomCarte425(r,c)+(c==null?' tout court':'')})}catch(e){}return res}}
+{const t0=tirage427;tirage427=function(){try{dit440('tire',T427.G.gag)}catch(e){}return t0.apply(this,arguments)}}
+{const d0=donne427;donne427=function(de,a,k){const G=T427.G,i=G.J.indexOf(de),j=G.J.indexOf(a);const r=d0.apply(this,arguments);try{const I=T427.I;if(I&&i>=0&&j>=0){const ob=objet440(k);vol440(I,ob,siegeMain440(i),siegeMain440(j).map((v,q)=>q===1?I.hAt(T427.tous[j].x,T427.tous[j].z)+.05:v),()=>{setTimeout(()=>{try{I.S3.remove(ob)}catch(e){}},1500)});
+   setTimeout(()=>dit440(/libre/.test(r)?'libere':'gagne',j),300);setTimeout(()=>dit440('perd',i),900)}}catch(e){}return r}}
+{const p0=mise427;mise427=function(){try{const T=T427,G=T.G;const avant=Object.keys(G.mise||{}).length;setTimeout(()=>{try{}catch(e){}},0)}catch(e){}return p0.apply(this,arguments)}}
+{const n0=nettoie427;nettoie427=function(){try{const T=T427;(T.tok440||[]).forEach(o=>{try{T.I.S3.remove(o)}catch(e){}});T.tok440=[];T.G.n440=(T.G.n440||0)+1}catch(e){}return n0.apply(this,arguments)}}
+
+// la voix : la synthèse du navigateur, une voix par joueur (plus grave, plus aiguë, plus lente, plus vive) ; 🗣 pour couper
+const VOIX440={on:true};try{VOIX440.on=localStorage.getItem('voix440')!=='0'}catch(e){}
+function parle440(t,i){try{if(!VOIX440.on||!window.speechSynthesis)return;const L=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang));const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';
+ if(L.length)u.voice=L[i%L.length];u.pitch=[.75,1.25,.9,1.1,.65,1.35][i%6];u.rate=[.9,1.05,.85,1.1,.8,1][i%6];u.volume=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+{const b0=incBoucle287;incBoucle287=function(){const I=INC;const r=b0.apply(this,arguments);try{if(I&&I.k==='table427'&&I.el&&!I.el.querySelector('#v440')){const b=document.createElement('button');b.id='v440';b.className='bt sec';b.style.cssText='position:absolute;right:12px;top:12px;margin:0;z-index:5';
+  const maj=()=>{b.textContent=VOIX440.on?'🗣 Voix':'🔇 Voix';b.title=VOIX440.on?'Les joueurs parlent (synthèse vocale du navigateur) : toucher pour couper':'Toucher pour entendre les joueurs'};maj();b.onclick=()=>{VOIX440.on=!VOIX440.on;try{localStorage.setItem('voix440',VOIX440.on?'1':'0')}catch(e){}if(!VOIX440.on)try{speechSynthesis.cancel()}catch(e){}maj()};I.el.appendChild(b)}}catch(e){}return r}}

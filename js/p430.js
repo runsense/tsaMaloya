@@ -9,7 +9,7 @@ function esp3D430(k,fin){const D=ESP279.M[k]||ESP279.M.registre,T=ESP430.T;windo
   '<div style="position:absolute;left:0;right:0;top:0;padding:8px 12px;background:#14110ddd;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b>🕵 '+D.n+'</b><small style="opacity:.75">'+D.lieu+'</small><span id="espI" style="margin-left:auto"></span><button class="bt sec" id="espQ" style="margin:0">Quitter</button></div>'+
   '<div id="espD" style="position:absolute;left:50%;top:48px;transform:translateX(-50%);width:220px;height:8px;background:#0008;border-radius:4px;overflow:hidden"><i style="display:block;height:100%;width:0;background:#d83a26"></i></div>'+
   '<div id="espP" style="position:absolute;left:0;right:0;bottom:0;padding:8px 12px;background:#14110ddd"></div>';
- document.body.appendChild(el);const stl=document.createElement('style');stl.textContent='#radio222,#radio222p,#fig263b,#jour90,#aube90{display:none!important}';document.head.appendChild(stl);
+ document.body.appendChild(el);const stl=document.createElement('style');stl.textContent='#radio222,#radio222p,#fig263b,#jour90,#aube90,#mus438b{display:none!important}';document.head.appendChild(stl);
  const cv=el.querySelector('canvas');let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true})}catch(e){el.remove();stl.remove();window.BTUON=0;return ESP279.ouvrir(k,fin)}
  R.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
  const MP=D.map.map(r=>r.split('')),RW=MP[0].length,RH=MP.length;let hx=1.5,hy=1.5;MP.forEach((r,y)=>r.forEach((c,xx)=>{if(c==='h'){hx=xx+.5;hy=y+.5;r[xx]='.'}}));
@@ -80,7 +80,7 @@ function esp3D430(k,fin){const D=ESP279.M[k]||ESP279.M.registre,T=ESP430.T;windo
   G.g.forEach(g=>{if(g.ko)return;let cible=null;if(g.bruit)cible=g.bruit;else if(g.p.length>1)cible=[g.p[g.i][0]+.5,g.p[g.i][1]+.5];g.mv=0;
    if(g.att>0){g.att-=dt;g.dir+=dt*1.3;if(g.att<=0&&g.bruit&&g.bruit.vu)g.bruit=null;return}
    if(cible){const dx=cible[0]-g.x,dy=cible[1]-g.y,d=Math.hypot(dx,dy);if(d<.1){if(g.bruit){g.bruit.vu=1;g.att=2}else{g.i=(g.i+1)%g.p.length;g.att=.8}}else{const sp=(g.m?1.1:1.5)*dt;g.dir=Math.atan2(dy,dx);g.x+=dx/d*Math.min(d,sp);g.y+=dy/d*Math.min(d,sp);g.mv=1}}else g.dir+=dt*.8});
-  let v=0,parM=false;G.g.forEach(g=>{const w=voit(g,h);if(w>v){v=w;parM=g.m}});if(v>0)h.det=Math.min(1,h.det+dt*v*1.1);else h.det=Math.max(0,h.det-dt*.4);
+  let v=0,parM=false;G.g.forEach(g=>{const w=voit(g,h);if(w>v){v=w;parM=g.m}});if(v>0)h.det=Math.min(1,h.det+dt*v*1.1*(typeof acc442==='function'?acc442().det:1));else h.det=Math.max(0,h.det-dt*.4);
   if(h.det>=1){G.fini=true;G.ok=false;G.msg=parM&&h.deg?'Le maître vous regarde : « Toi, je ne te connais pas. » Il appelle la garde. La mission échoue.':'Alerte ! On vous a vu. La mission échoue.';ui()}
   if(!G.obj&&t==='O'){if(D.but==='rite'){G.rite+=dt;if(G.rite>=2){G.obj=true;G.msg='La poudre est mouillée : les fusils ne partiront pas demain. Vite, la sortie.';ui()}}else{G.obj=true;G.msg=k==='messager'?'Elle a entendu : la nuit de la nouvelle lune, par la ravine. Repartez par la sortie.':k==='geole'?'La porte de la geôle s’ouvre : il vous suit. La ravine, vite.':'C’est fait. Rejoignez la sortie.';if(OBJ.O)OBJ.O.visible=false;ui()}}else if(t!=='O')G.rite=Math.max(0,G.rite-dt);
   if(G.obj&&t==='X'){G.fini=true;G.ok=true;G.msg='Mission réussie : '+D.n+'.';ui()}}

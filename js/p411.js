@@ -11,9 +11,9 @@ const VAR411={kabare:['kabare','maligasse','kasse'],maligasse:['maligasse','kaba
  const S0={nom,sp:bus,F,ctx,cur:null,h:null,fini:0,der:nom};
  const B=()=>{try{return sons193(ctx)}catch(e){return null}},L=n=>{const b=B()&&B()['boucle_'+n];return b?Math.min(b.duration,(typeof BCL194!=='undefined'&&BCL194[n])||b.duration):12};
  const joue=n=>{if(S0.fini)return;const r=b0.call(this,ctx,bus,n,v,false);if(!r){S0.h=setTimeout(()=>joue(n),1500);return}S0.cur=r;S0.der=n;
-  const tours=L(n)>25?1:2+(Math.random()<.5?1:0),duree=Math.min(48,tours*L(n));
+  const tours=L(n)>25?1:1+(Math.random()<.5?1:0),duree=Math.min(48,tours*L(n));
   S0.h=setTimeout(()=>{try{r.stop()}catch(e){}S0.cur=null;const pause=12000+Math.random()*13000;
-   S0.h=setTimeout(()=>{const an=(typeof S!=='undefined'&&S&&S.year)||1700,G=(VAR411[n]||[n]).filter(x=>B()&&B()['boucle_'+x]&&(ANNEE411[x]||0)<=an);const autres=G.filter(x=>x!==n);const suiv=autres.length?autres[Math.floor(Math.random()*autres.length)]:n;joue(suiv)},pause)},duree*1000)};
+   S0.h=setTimeout(()=>{const an=(typeof S!=='undefined'&&S&&S.year)||1700,G=(VAR411[n]||[n]).filter(x=>B()&&B()['boucle_'+x]&&(ANNEE411[x]||0)<=an);const autres=G.filter(x=>x!==n);const suiv=autres.length?autres[Math.floor(Math.random()*autres.length)]:n;if(!autres.length){S0.h=setTimeout(()=>joue(suiv),25000+Math.random()*20000);return}joue(suiv)},pause)},duree*1000)};
  joue(nom);
  S0.stop=function(){S0.fini=1;clearTimeout(S0.h);try{S0.cur&&S0.cur.stop()}catch(e){}};return S0}}
 // les morceaux synthétisés
