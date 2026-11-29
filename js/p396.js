@@ -81,7 +81,8 @@ function legende407(ph,k){const c=cvs407();c.style.opacity=1;const W=c.width=inn
  const JAVA=[[105.2,-5.9],[108,-6.3],[111,-6.6],[114.5,-7.6],[114.4,-8.7],[110,-8.2],[106,-7.3],[105.2,-6.8]],INDOCH=[[98,17],[99,8],[103,1.5],[104,3],[102,7],[100,12],[103,10],[106,10],[109,13],[107,17],[102,19]];
  const sur=[['arabie',PL407.arabie.p,[17.09,-25.92],0,.85],['ethiopie',ETH,[6.72,-16.04],-28,1.16,1],['inde',PL407.inde.p,[1.29,-41.47],0,1.4],['australie',PL407.australie.p,[-1,-8],0],['indochine',INDOCH,[-1,-30],15]];
  const ud=det<=0?0:det>=1?1:det*det*(3-2*det),dp=d=>[d[0]*(1-ud),d[1]*(1-ud)];
- const mv=(L,d0,r0,s0,vr)=>{let cx=0,cy=0;L.forEach(p=>{cx+=p[0];cy+=p[1]});cx/=L.length;cy/=L.length;const a=(r0*(1-ud)-(vr?720*(1-ud)*(1-ud):0))*Math.PI/180,sk=(s0||1)+(1-(s0||1))*ud,co=Math.cos(a)*sk,si=Math.sin(a)*sk,d=dp(d0);
+ const T396={ethiopie:[.12,.75],arabie:[.26,.75],inde:[.05,.75]},udN=n=>{const t=T396[n];if(!t)return ud;const v=cl0((P0-t[0])/(t[1]-t[0]));return v*v*(3-2*v)};
+ const mv=(L,d0,r0,s0,vr,uN)=>{const uu=uN==null?ud:uN;const dp=d=>[d[0]*(1-uu),d[1]*(1-uu)];let cx=0,cy=0;L.forEach(p=>{cx+=p[0];cy+=p[1]});cx/=L.length;cy/=L.length;const a=(r0*(1-uu)-(vr?720*(1-uu)*(1-uu):0))*Math.PI/180,sk=(s0||1)+(1-(s0||1))*uu,co=Math.cos(a)*sk,si=Math.sin(a)*sk,d=dp(d0);
   return L.map(([lo,la])=>{const X=lo-cx,Y=la-cy;return[cx+X*co-Y*si+d[0],cy+X*si+Y*co+d[1]]})};
  {const dy=18*(1-ud),AN=[[-30,-100]];for(let lo=-30;lo<=200;lo+=7)AN.push([lo,-67+2.2*Math.sin(lo*.21)+1.6*Math.sin(lo*.07+1)]);AN.push([200,-100]);trace(AN.map(q=>P([q[0],q[1]+dy])));x.closePath();x.fillStyle='rgb('+Math.round(200+40*ud)+','+Math.round(204+38*ud)+','+Math.round(200+44*ud)+')';x.fill();x.strokeStyle='rgba(120,80,30,.6)';x.lineWidth=2;x.stroke();
   x.font='600 '+Math.max(10,Math.round(s*1.6))+'px Georgia,serif';x.textAlign='center';x.fillStyle='#4a4a5a';const [X,Y]=P([150,-70+dy]);x.fillText('Antarctique',X,Y)}
@@ -97,11 +98,11 @@ function legende407(ph,k){const c=cvs407();c.style.opacity=1;const W=c.width=inn
   SH.forEach(t=>{const d=(Lw-t.c[1])/7;if(d<=0||d>=1)return;const e=d*d;tri(t,e*s*2.6,1-.4*e);x.globalAlpha=1-e;x.fillStyle=rp;x.fill();x.fillStyle='rgba(40,24,10,'+(.55*d)+')';x.fill();x.strokeStyle='rgba(30,18,8,.8)';x.lineWidth=1;x.stroke();x.globalAlpha=1});
   SH.forEach(t=>{const d=(Lw-t.c[1])/7;if(d>-.45&&d<=0){tri(t,0,1);x.strokeStyle='rgba(40,22,8,'+Math.min(.85,(d+.45)/.45*.85)+')';x.lineWidth=1.3;x.stroke()}})}
  x.restore();
- {const al=1;if(al>0){x.globalAlpha=al;sur.forEach(([n,L,d0,r0,s0,vr])=>{trace(mv(L,d0,r0,s0,vr).map(P));x.closePath();x.fillStyle=relief396(x);x.fill();x.strokeStyle='rgba(120,80,30,.75)';x.lineWidth=2;x.stroke()});x.globalAlpha=1}}
+ {const al=1;if(al>0){x.globalAlpha=al;sur.forEach(([n,L,d0,r0,s0,vr])=>{trace(mv(L,d0,r0,s0,vr,udN(n)).map(P));x.closePath();x.fillStyle=relief396(x);x.fill();x.strokeStyle='rgba(120,80,30,.75)';x.lineWidth=2;x.stroke()});x.globalAlpha=1}}
  // la fracture : là où l'Éthiopie, l'Arabie et l'Inde se détachent
  if(false){x.strokeStyle='rgba(60,30,10,'+(.8*(1-det))+')';x.setLineDash([4,3]);x.lineWidth=2;[[[41,2],[50,5],[62,6],[72,7]],[[77,7.6],[80,5.6]]].forEach(L=>{trace(L.map(P));x.stroke()});x.setLineDash([])}
  x.font='600 '+Math.max(10,Math.round(s*1.7))+'px Georgia,serif';x.textAlign='center';x.fillStyle='#4a3014';
- [['Arabie',[46,22],[17.09,-25.92]],['Éthiopie',[39,9],[6.72,-16.04]],['Inde',[78,20],[1.29,-41.47]],['Australie',[134,-25],[-1,-8]],['Cambodge · Thaïlande',[104,15],[-1,-30]]].forEach(([n,p,d0])=>{const d=dp(d0);const [X,Y]=P([p[0]+d[0],p[1]+d[1]]);x.fillText(n,X,Y)});x.globalAlpha=1;
+ [['Arabie',[46,22],[17.09,-25.92]],['Éthiopie',[39,9],[6.72,-16.04]],['Inde',[78,20],[1.29,-41.47]],['Australie',[134,-25],[-1,-8]],['Cambodge · Thaïlande',[104,15],[-1,-30]]].forEach(([n,p,d0])=>{const u={'Arabie':udN('arabie'),'Éthiopie':udN('ethiopie'),'Inde':udN('inde')}[n],d=u==null?dp(d0):[d0[0]*(1-u),d0[1]*(1-u)];const [X,Y]=P([p[0]+d[0],p[1]+d[1]]);x.fillText(n,X,Y)});x.globalAlpha=1;
  // la terre collée à l'Australie glisse dessous : de cette terre passée dessous naissent les îles d'Indonésie et leurs volcans
  if(ud>.3){const a=Math.min(1,(ud-.3)/.6);x.globalAlpha=a;
   x.strokeStyle='rgba(40,40,70,.7)';x.setLineDash([5,4]);x.lineWidth=2;trace([[93,1],[99,-7],[106,-10.5],[114,-11.6],[123,-11.2]].map(P));x.stroke();x.setLineDash([]);
@@ -130,7 +131,7 @@ function legende407(ph,k){const c=cvs407();c.style.opacity=1;const W=c.width=inn
   x.font='italic 600 '+Math.max(10,Math.round(s*1.5))+'px Georgia,serif';x.fillStyle='#4a3014';[['Himalaya',[83,38]],['Afghanistan',[66,40]],['Inde du Nord',[79,26.5]]].forEach(([n,p])=>{const [X,Y]=P(p);x.fillText(n,X,Y)});x.globalAlpha=1}
  x.font='600 '+Math.max(11,Math.round(s*2))+'px Georgia,serif';x.textAlign='center';
  const cite=(p,n,disp)=>{const [X,Y]=P(p);x.globalAlpha=disp?.35:1;x.fillStyle=disp?'#2a4a6a':'#5a2a10';x.beginPath();x.arc(X,Y,s*.7,0,7);x.fill();x.fillText(n,X,Y-s*1.4);x.globalAlpha=1};
- cite([76,-24],'Then Madurai',ph>=1&&(ph>1||k>.5));cite([80,-6],'Kapatapuram',ph>=2&&(ph>2||k>.5));cite([78+1.29*(1-ud),9.9-41.47*(1-ud)],'Madurai',false);
+ cite([76,-24],'Then Madurai',ph>=1&&(ph>1||k>.5));cite([80,-6],'Kapatapuram',ph>=2&&(ph>2||k>.5));cite([78+1.29*(1-udN('inde')),9.9-41.47*(1-udN('inde'))],'Madurai',false);
  x.fillStyle='#5a3a1a';{const [X,Y]=P([93,-24]);x.fillText(ph<2?'Kumari Nadu':'',X,Y)}{const [X,Y]=P([68,-8]);if(ph<2)x.fillText('rivière Pahruli',X,Y)}
  // au premier Sangam, les dieux parmi les poètes : le trident de Shiva, la lance (vel) de Murugan, le cercle des sages
  if(ph<=1){const [X,Y]=P([76,-25]),a=ph===0?Math.min(1,k*2):1-k,pu=.7+.3*Math.sin(performance.now()/400);x.globalAlpha=a;const r=x.createRadialGradient(X,Y-s*4,1,X,Y-s*4,s*7);r.addColorStop(0,'rgba(255,230,150,'+(.8*pu)+')');r.addColorStop(1,'rgba(255,230,150,0)');x.fillStyle=r;x.beginPath();x.arc(X,Y-s*4,s*7,0,7);x.fill();
