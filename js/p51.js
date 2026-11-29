@@ -4,7 +4,7 @@
  if(partie!==S){partie=S;connus=new Set(Object.keys(S.sv).filter(k=>S.sv[k]));return}
  const neufs=Object.keys(S.sv).filter(k=>S.sv[k]&&!connus.has(k)&&SAVOIRS[k]);neufs.forEach(k=>connus.add(k));
  // acheté par le joueur dans l'onglet : rien à annoncer
- if(!neufs.length||onglet==='sav')return;
+ if(!neufs.length||onglet==='sav'||document.body.classList.contains('pjOut'))return;
  onglet='sav';drawer();$('drawer').hidden=false;
  setTimeout(()=>{neufs.forEach(k=>{const n=SAVOIRS[k].n,el=[...document.querySelectorAll('#drawer .sv')].find(d=>{const b=d.querySelector('b');return b&&b.textContent.trim()===n});if(el){el.classList.add('neuf');el.scrollIntoView({block:'center',behavior:'smooth'})}});
   if(typeof toast==='function')toast('Nouveau savoir : '+neufs.map(k=>SAVOIRS[k].n).join(', ')+'.')},120)}catch(e){}},700)}
