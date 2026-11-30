@@ -41,7 +41,9 @@ const ECH=(()=>{
  const RELIQ={grisgris:{n:'Gris-gris',d:'Le premier des vôtres pris dans une bataille revient à la fin.'},brume:{n:'Brume des esprits',d:'Les tireurs ennemis ne voient rien pendant les deux premiers tours.'},lave:{n:'Pierre de lave',d:'Plus de rochers sur l’échiquier : de quoi se cacher.'},tambour:{n:'Tambour du kabar',d:'Vos guerriers commencent la bataille aguerris.'}};
  function carte(R){const L=[];for(let r=0;r<5;r++){const n=r===4?1:r===0?2:2+Math.floor(R()*2);const row=[];for(let i=0;i<n;i++){const t=r===4?'boss':r===0?'combat':['combat','combat','decouv','rune','recrue','enigme'][Math.floor(R()*6)];row.push({t,x:(i+1)/(n+1),r})}L.push(row)}
   // chaque nœud mène à un ou deux nœuds du rang suivant
-  L.forEach((row,r)=>row.forEach((nd,i)=>{if(r===4)return;const nx=L[r+1];nd.vers=nx.map((q,j)=>j).filter(j=>Math.abs(nx[j].x-nd.x)<.42);if(!nd.vers.length)nd.vers=[0]}));return L}
+  L.forEach((row,r)=>row.forEach((nd,i)=>{if(r===4)return;const nx=L[r+1];nd.vers=nx.map((q,j)=>j).filter(j=>Math.abs(nx[j].x-nd.x)<.3);if(!nd.vers.length){let bj=0;nx.forEach((q,j)=>{if(Math.abs(q.x-nd.x)<Math.abs(nx[bj].x-nd.x))bj=j});nd.vers=[bj]}}));
+  // v473 : routes courtes seulement (plus de longue diagonale qui croise tout) ; chaque lieu garde au moins une route qui y mène
+  L.forEach((row,r)=>{if(r===4)return;L[r+1].forEach((q,j)=>{if(row.some(n=>n.vers.includes(j)))return;let b=row[0];row.forEach(n=>{if(Math.abs(n.x-q.x)<Math.abs(b.x-q.x))b=n});b.vers.push(j);b.vers.sort((u,v)=>u-v)})});return L}
  function ouvrir(k,fin){const D=C[k]||C.detache,rm=document.getElementById('retM');if(rm)rm.style.visibility='hidden';window.BTUON=1;
   const dif=(typeof S!=='undefined'&&S&&S.dif)||'normal',HZ=dif==='histoire'?12:dif==='expert'?.5:3;
   let sd=Date.now();const R=()=>{sd=(sd*9301+49297)%233280;return sd/233280};

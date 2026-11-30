@@ -13,7 +13,7 @@
   const v=o.v||.3,a=o.a||.006;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0008,t+d);s.connect(g);let x=g;
   if(o.fl){const F=c.createBiquadFilter();F.type=o.ft||'lowpass';F.frequency.setValueAtTime(o.fl,t);if(o.flv)F.frequency.exponentialRampToValueAtTime(o.flv,t+d);if(o.q)F.Q.value=o.q;g.connect(F);x=F}
   x.connect(SND.out);s.start(t);s.stop(t+d+.05);return {g,t}}
- function bruit(d,o={}){const c=C();if(!c||!SND.bruit)return;const t=c.currentTime+(o.t||0),s=c.createBufferSource();s.buffer=SND.bruit;s.loop=true;const F=c.createBiquadFilter();F.type=o.ft||'bandpass';F.frequency.value=o.f||1000;F.Q.value=o.q||1;const g=c.createGain(),v=o.v||.2;
+ function bruit378(d,o={}){const c=C();if(!c||!SND.bruit)return;const t=c.currentTime+(o.t||0),s=c.createBufferSource();s.buffer=SND.bruit;s.loop=true;const F=c.createBiquadFilter();F.type=o.ft||'bandpass';F.frequency.value=o.f||1000;F.Q.value=o.q||1;const g=c.createGain(),v=o.v||.2;
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+(o.a||.004));g.gain.exponentialRampToValueAtTime(.0008,t+d);s.connect(F);F.connect(g);g.connect(SND.out);s.start(t,Math.random()*1.5);s.stop(t+d+.05)}
  // corde pincée (Karplus-Strong), mise en cache par hauteur
  const KS={};function corde(f,d,o={}){const c=C();if(!c)return;const sr=c.sampleRate,cle=Math.round(f)+':'+(o.brill||.55);let b=KS[cle];
@@ -21,13 +21,13 @@
   const s=c.createBufferSource();s.buffer=b;const g=c.createGain();g.gain.value=o.v||.45;const F=c.createBiquadFilter();F.type='peaking';F.frequency.value=o.caleb||420;F.Q.value=2.5;F.gain.value=9;s.connect(g);g.connect(F);F.connect(SND.out);s.start(c.currentTime+(o.t||0))}
  try{
   Object.assign(I72,{
-   rouler:(t,v=.5,ouvert=true)=>{t=h(t);v=hv(v);ton(ouvert?78:92,ouvert?.75:.22,{t,v,vers:ouvert?62:70,a:.004});ton(ouvert?156:180,.18,{t,v:v*.25,vers:120});bruit(.05,{t,f:420,q:.9,v:v*.35});if(ouvert)ton(230,.3,{t,v:v*.06,type:'triangle'})},
-   kayamb:(t,v=.12,d=.15)=>{t=h(t,8);const n=22;for(let i=0;i<n;i++){bruit(.012+Math.random()*.01,{t:t+d*Math.pow(i/n,1.4)+Math.random()*.012,f:3800+Math.random()*3200,q:3+Math.random()*4,v:hv(v)*(1-i/n*.6)})}},
-   piker:(t,v=.22)=>{t=h(t,8);v=hv(v);ton(820,.06,{t,v,type:'triangle',vers:760});ton(1640,.03,{t,v:v*.4,type:'triangle'});bruit(.02,{t,f:2600,q:6,v:v*.6})},
-   bobre:(t,f=98,cal=420)=>{corde(f,1.4,{t:h(t),v:.5,caleb:cal});bruit(.02,{t,f:3000,q:2,v:.05})},
-   mbila:(t,f=392,v=.3)=>{const c=C();if(!c)return;t=h(t,10);v=hv(v,.12);ton(f,.9,{t,v,a:.002});ton(f*4,.12,{t,v:v*.25,a:.001});ton(f*9.9,.04,{t,v:v*.08,a:.001});bruit(.012,{t,f:f*6,q:2,v:v*.5});
+   rouler:(t,v=.5,ouvert=true)=>{t=h(t);v=hv(v);ton(ouvert?78:92,ouvert?.75:.22,{t,v,vers:ouvert?62:70,a:.004});ton(ouvert?156:180,.18,{t,v:v*.25,vers:120});bruit378(.05,{t,f:420,q:.9,v:v*.35});if(ouvert)ton(230,.3,{t,v:v*.06,type:'triangle'})},
+   kayamb:(t,v=.12,d=.15)=>{t=h(t,8);const n=22;for(let i=0;i<n;i++){bruit378(.012+Math.random()*.01,{t:t+d*Math.pow(i/n,1.4)+Math.random()*.012,f:3800+Math.random()*3200,q:3+Math.random()*4,v:hv(v)*(1-i/n*.6)})}},
+   piker:(t,v=.22)=>{t=h(t,8);v=hv(v);ton(820,.06,{t,v,type:'triangle',vers:760});ton(1640,.03,{t,v:v*.4,type:'triangle'});bruit378(.02,{t,f:2600,q:6,v:v*.6})},
+   bobre:(t,f=98,cal=420)=>{corde(f,1.4,{t:h(t),v:.5,caleb:cal});bruit378(.02,{t,f:3000,q:2,v:.05})},
+   mbila:(t,f=392,v=.3)=>{const c=C();if(!c)return;t=h(t,10);v=hv(v,.12);ton(f,.9,{t,v,a:.002});ton(f*4,.12,{t,v:v*.25,a:.001});ton(f*9.9,.04,{t,v:v*.08,a:.001});bruit378(.012,{t,f:f*6,q:2,v:v*.5});
     const bz=ton(f,.45,{t:t+.005,type:'sawtooth',v:v*.16,fl:f*3.2,ft:'bandpass',q:3});if(bz){const l=c.createOscillator(),lg=c.createGain();l.frequency.value=f*.5;lg.gain.value=v*.12;l.connect(lg);lg.connect(bz.g.gain);l.start(bz.t);l.stop(bz.t+.5)}},
-   njele:(t,v=.08)=>{t=h(t,10);for(let i=0;i<8;i++)bruit(.02,{t:t+i*.006+Math.random()*.01,f:6500+Math.random()*2000,q:5,v:hv(v)})}});
+   njele:(t,v=.08)=>{t=h(t,10);for(let i=0;i<8;i++)bruit378(.02,{t:t+i*.006+Math.random()*.01,f:6500+Math.random()*2000,q:5,v:hv(v)})}});
   const G=k=>196*Math.pow(2,k/7);// gamme chopi : sept degrés presque égaux par octave
   const timbila=()=>{const u=.17,haut=[7,9,8,10,9,7,8,10,9,11,10,8],mil=[4,null,5,4,null,6,5,null,4,6,null,5],bas=[0,null,null,2,null,null,1,null,null,3,null,null];
    for(let m=0;m<3;m++){const b=m*12*u;for(let i=0;i<12;i++){I72.mbila(b+i*u,G(haut[i]),.2);if(mil[i]!==null)I72.mbila(b+i*u+u*.5,G(mil[i]),.22);if(bas[i]!==null)I72.mbila(b+i*u,G(bas[i])/2,.32);if(i%3===0)I72.njele(b+i*u)}
