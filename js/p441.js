@@ -70,7 +70,7 @@ function commando3D441(k,fin){const D=CMD.M[k];if(!D)return CMD.ouvrir(k,fin);co
    else if(h.path.length){const [px,py]=h.path[0],dx=px-h.x,dy=py-h.y,d=Math.hypot(dx,dy);if(d<=sp){h.x=px;h.y=py;h.path.shift()}else{h.x+=dx/d*sp;h.y+=dy/d*sp}h.dir=Math.atan2(dy,dx);h.mv=1}});
   G.g.forEach(g=>{if(g.ko)return;g.mv=0;let cible=g.bruit||(g.p.length>1?[g.p[g.i][0]+.5,g.p[g.i][1]+.5]:null);if(g.att>0){g.att-=dt;g.dir+=dt*1.2;if(g.att<=0&&g.bruit&&g.bruit.vu)g.bruit=null;return}
    if(cible){const dx=cible[0]-g.x,dy=cible[1]-g.y,d=Math.hypot(dx,dy);if(d<.1){if(g.bruit){g.bruit.vu=1;g.att=2.5}else{g.i=(g.i+1)%g.p.length;g.att=.9}}else{const sp=1.4*dt;g.dir=Math.atan2(dy,dx);g.x+=dx/d*Math.min(d,sp);g.y+=dy/d*Math.min(d,sp);g.mv=1}}else g.dir+=dt*.7});
-  let al=0;G.h.forEach(h=>{let v=0;G.g.forEach(g=>{v=Math.max(v,voit(g,h))});h.det=v>0?Math.min(1,h.det+dt*v*1.1*(typeof acc442==='function'?acc442().det:1)):Math.max(0,h.det-dt*.4);al=Math.max(al,h.det)});G.al=al;
+  let al=0;G.h.forEach(h=>{let v=0;G.g.forEach(g=>{v=Math.max(v,voit(g,h))});h.det=v>0?Math.min(1,h.det+dt*v*1.1*(typeof acc442==='function'?acc442().det:1)*(typeof grace457==='function'?grace457():1)):Math.max(0,h.det-dt*.4);al=Math.max(al,h.det)});G.al=al;
   if(al>=1){G.fini=true;G.ok=false;G.msg='Alerte ! Un garde a crié. La mission échoue.';ui();return}
   // le dos d'un garde à portée : l'invite au centre
   if(HER[sel.k].sk==='couteau'&&G.g.some(g=>!g.ko&&Math.hypot(g.x-sel.x,g.y-sel.y)<1.7)&&!G.inv)centre('Neutraliser',['Espace'],500);
