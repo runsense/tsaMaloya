@@ -166,3 +166,87 @@ filtre432=function(){const e=$('ecran');if(!e)return;const q=norm432(PJQ432.q),g
    if(suiv){bloc.insertBefore(sep,suiv);bout.forEach(x=>bloc.insertBefore(x,suiv))}else{bloc.appendChild(sep);bout.forEach(x=>bloc.appendChild(x))}
    const t=bout.find(x=>/^🏆 Tournoi/.test(x.textContent.trim()));if(t)t.id='tour457'}}
  setTimeout(filtre432,0)}catch(x){}return r}}
+// ===== (p457, suite) en 1794, on connaît déjà le pays =====
+// Une partie commencée en 1794 ne découvrait que deux taches (les camps), reliées par un sentier tracé à travers la brume.
+// Après 130 ans d'histoire, on connaît mieux l'île : le couloir de chaque sentier est découvert ; côté colonie, les villes et la côte
+// habitée ; côté marrons, les Hauts autour des camps.
+{const d0=depart1794;depart1794=function(){const r=d0.apply(this,arguments);try{const vu=(t,rr)=>{try{if(t)ouvrir(t,rr)}catch(e){}};
+ (S.trail||[]).forEach(i=>vu(T[i],1));
+ if(S.voieC){(S.towns||[]).forEach(n=>{const L=(LIEUX||[]).find(l=>l.n===n);if(L)vu(L.t,2)});(LIEUX||[]).filter(l=>l.col).forEach(l=>vu(l.t,2));T.forEach(t=>{if(!t.bare&&t.alt>0&&t.alt<180)vu(t,0)})}
+ else camps().forEach(c=>vu(c,4));
+ try{peindre()}catch(e){}}catch(e){}return r}}
+// ===== (p457, suite) les symboles de la carte se disent au survol, et un camp pris laisse ses ruines =====
+// Un objet de la carte qui porte userData.tip457 affiche une petite bulle quand la souris passe dessus.
+// Les camps marrons historiques (cases rouges, carte des toponymes du marronnage) disent leur nom ; un camp pris par un détachement
+// ne disparaît plus : il reste en ruines — poteaux brûlés — avec l'année où il est tombé. La caverne-abri d'un camp se nomme aussi.
+{const RC=new THREE.Raycaster(),M=new THREE.Vector2();let bulle=null,der=0;
+ const montre=(t,x,y)=>{if(!bulle){bulle=document.createElement('div');bulle.id='tip457';bulle.style.cssText='position:fixed;z-index:9000;pointer-events:none;background:#1d1a16ee;border:1px solid #8a7450;border-radius:8px;padding:6px 10px;color:#f2ead6;font:13px/1.4 system-ui;max-width:280px';document.body.appendChild(bulle)}
+  if(!t){bulle.hidden=true;return}bulle.innerHTML=t;bulle.hidden=false;bulle.style.left=Math.min(innerWidth-300,x+14)+'px';bulle.style.top=Math.max(8,y-10)+'px'};
+ addEventListener('pointermove',e=>{const n=performance.now();if(n-der<90)return;der=n;try{if(typeof cam==='undefined'||typeof scene==='undefined'||!R||e.target!==R.domElement){montre(null);return}
+  const r=R.domElement.getBoundingClientRect();M.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);RC.setFromCamera(M,cam);
+  const cibles=[];scene.traverse(o=>{if(o.userData&&o.userData.tip457&&o.visible!==false)cibles.push(o)});if(!cibles.length){montre(null);return}
+  const h=RC.intersectObjects(cibles,true)[0];let o=h&&h.object;while(o&&!(o.userData&&o.userData.tip457))o=o.parent;montre(o?o.userData.tip457:null,e.clientX,e.clientY)}catch(x){}},{passive:true})}
+const RUINE457=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.strokeStyle='rgba(40,28,20,.95)';x.lineCap='round';
+ [[18,56,14,26],[30,58,32,20],[44,56,50,30],[24,56,40,40]].forEach(([a,b,cc,d],k)=>{x.lineWidth=k===3?4:6;x.beginPath();x.moveTo(a,b);x.lineTo(cc,d);x.stroke()});
+ x.fillStyle='rgba(70,60,52,.55)';x.beginPath();x.ellipse(32,58,26,6,0,0,7);x.fill();x.fillStyle='rgba(200,90,40,.5)';x.beginPath();x.arc(31,21,3,0,7);x.fill();return new THREE.CanvasTexture(c)})();
+setInterval(()=>{try{if(!MAR251||!MAR251.G||!MAR251.vus||!S)return;let k=0;MAR251.vus.forEach((c,i)=>{if(!c.t||!seen(c.t))return;const s=MAR251.G.children[k++];if(!s)return;
+  const fin=typeof fin258==='function'?fin258(i):9999,pris=S.year>=fin&&!(S.cl252&&S.cl252[i]===2);
+  if(pris){if(!s.userData.r457){s.userData.r457=1;s.material=s.material.clone();s.material.map=RUINE457;s.material.opacity=.85;s.scale.set(.13,.13,1);Object.defineProperty(s,'visible',{get:()=>true,set:()=>{},configurable:true})}
+   s.userData.tip457='<b>Ruines du camp '+c.n+'</b><br>Camp marron pris par un détachement vers '+fin+'. Les cases ont brûlé ; restent les poteaux.<br><small>✅ Nom relevé sur la carte des toponymes du marronnage (Service régional de l’archéologie) · 🎮 date de sa chute : fiction du jeu.</small>'}
+  else s.userData.tip457='<b>Camp marron : '+c.n+'</b><br>'+(S.cl252&&S.cl252[i]===2?'Allié à votre bande.':'Un camp des Hauts, connu par la carte des toponymes du marronnage.')+'<br><small>✅ Nom relevé sur la carte du Service régional de l’archéologie · 🎮 son histoire dans la partie.</small>'});
+ if(typeof G387!=='undefined'&&G387.g)G387.g.userData.tip457='<b>La caverne-abri</b><br>Le camp vit sous la roche : un abri sans rien construire, l’entrée tournée vers le bas de la pente.';
+ }catch(e){}},1500);
+// ===== (p457, suite) les grandes cultures et les arbres fruitiers de la colonie, selon l'époque =====
+// On ne voyait que de petits champs près des habitations, en 1806 comme en 1680. Maintenant, autour des villes de la colonie, les bas
+// se couvrent peu à peu selon l'année : jardins vivriers d'abord ; ✅ le café à partir de 1715 sur les pentes de l'ouest et du nord ;
+// ✅ le riz dans les bas humides de Saint-Paul (XVIIIᵉ siècle) ; ✅ le girofle dans l'est (fin XVIIIᵉ) ; ✅ la canne qui prend les bas
+// après 1815 ; ✅ le letchi (introduit en 1764 par Cossigny) et ❓ le manguier (fin XVIIIᵉ) près des habitations.
+// Seulement sur les cases découvertes ; chaque culture se dit au survol.
+const CULT457={g:null,cle:''};
+function cult457(){try{if(typeof scene==='undefined'||!S||!T||!T.length||typeof seen!=='function')return;const y=S.year||1663;if(y<1680)return;
+ const villes=(LIEUX||[]).filter(l=>l.col&&(!S.towns||!S.towns.length||S.towns.includes(l.n)||['Saint-Paul','Saint-Denis'].includes(l.n)));
+ const R=Math.min(11,1.5+Math.max(0,y-1690)/14);const cle=y+'|'+R.toFixed(1)+'|'+T.filter(t=>seen(t)).length;if(cle===CULT457.cle)return;CULT457.cle=cle;
+ if(CULT457.g){scene.remove(CULT457.g);CULT457.g.traverse(o=>{if(o.geometry)o.geometry.dispose()})}const G=new THREE.Group();CULT457.g=G;
+ const sp=(villes.find(l=>l.n==='Saint-Paul')||{}).t;const L={cafe:[],canne:[],riz:[],girofle:[],vivrier:[],fruit:[]};
+ T.forEach(t=>{if(t.bare||t.alt<=2||t.alt>900||!seen(t))return;let d=99;villes.forEach(l=>{const e=Math.hypot(l.t.x-t.x,l.t.z-t.z);if(e<d)d=e});if(d>R)return;
+  const h=Math.abs(Math.sin(t.i*12.9898)*43758.5)%1;let k='vivrier';
+  if(y>=1815&&t.alt<450)k=h<.78?'canne':'vivrier';
+  else if(y>=1715&&y<1860&&t.alt>=150&&t.alt<800&&t.x<=33)k=h<.7?'cafe':'vivrier';
+  else if(y>=1770&&y<1840&&t.x>33&&t.alt<500)k=h<.55?'girofle':'vivrier';
+  if(y>=1715&&y<1830&&sp&&Math.hypot(sp.x-t.x,sp.z-t.z)<3.2&&t.alt<80)k='riz';
+  if(y>=1700&&y<1815&&t.alt<150&&k==='vivrier'&&h<.2)k='canne';
+  L[k].push(t);if(y>=1770&&d<R*.6&&h>.86)L.fruit.push(t)});
+ const mat=c=>new THREE.MeshLambertMaterial({color:c}),geo={cafe:new THREE.SphereGeometry(.018,5,4),canne:new THREE.BoxGeometry(.014,.05,.014),riz:new THREE.BoxGeometry(.06,.004,.04),girofle:new THREE.ConeGeometry(.03,.09,6),vivrier:new THREE.BoxGeometry(.02,.012,.02),fruit:new THREE.SphereGeometry(.05,7,5)},
+  col={cafe:0x2f5a2a,canne:0x9cc85a,riz:0x7fd06a,girofle:0x3c6a34,vivrier:0x8a9a4a,fruit:0x2a4a26},par={cafe:22,canne:30,riz:6,girofle:7,vivrier:8,fruit:1},
+  tip={cafe:'<b>Caféiers</b><br>✅ Le café arrive de Moka en 1715 ; au XVIIIᵉ siècle il couvre les pentes de l’ouest et du nord. Il faut des bras : la traite s’accélère.',
+   canne:'<b>Champs de canne</b><br>✅ Après 1815, la canne prend les bas de l’île ; le sucre remplace le café. Avant, quelques champs seulement, pour l’arak.',
+   riz:'<b>Rizières</b><br>✅ Le riz est cultivé dans les bas humides, autour de l’étang de Saint-Paul, au XVIIIᵉ siècle ; il recule devant la canne après 1815.',
+   girofle:'<b>Girofliers</b><br>✅ Le girofle, rapporté des Moluques par l’intendant Pierre Poivre (années 1770), est planté dans l’est de l’île.',
+   vivrier:'<b>Jardins vivriers</b><br>Maïs, manioc, patates : de quoi nourrir les habitations.',fruit:'<b>Letchis et manguiers</b><br>✅ Le letchi est introduit en 1764 par Cossigny ; ❓ le manguier arrive à la fin du XVIIIᵉ siècle. On les plante près des cases.'};
+ const M4=new THREE.Matrix4(),Q=new THREE.Quaternion(),V=new THREE.Vector3(),Sc=new THREE.Vector3(1,1,1);
+ Object.keys(L).forEach(k=>{const ts=L[k];if(!ts.length)return;const n=ts.length*par[k],m=new THREE.InstancedMesh(geo[k],mat(col[k]),n);let i=0;
+  ts.forEach(t=>{for(let j=0;j<par[k];j++){const a=Math.abs(Math.sin((t.i*31+j)*7.13)*1e4)%1,b=Math.abs(Math.sin((t.i*17+j)*3.71)*1e4)%1;
+   // en rangs : les cultures suivent des lignes, les fruitiers sont épars
+   const rx=k==='fruit'?(a-.5)*.7:((j%6)/5-.5)*.55,rz=k==='fruit'?(b-.5)*.7:(Math.floor(j/6)/5-.5)*.55+(a-.5)*.03;const x=t.x+rx,z=t.z+rz,yy=Math.max(0,alt(x,z))*VX;
+   V.set(x,yy+(k==='canne'?.025:k==='girofle'?.045:k==='fruit'?.05:.01),z);M4.compose(V,Q,Sc);m.setMatrixAt(i++,M4)}});
+  m.count=i;m.instanceMatrix.needsUpdate=true;m.userData.tip457=tip[k];G.add(m)});
+ scene.add(G)}catch(e){console.warn('cult457',e)}}
+setInterval(cult457,4000);
+// les cavernes de la carte se disent aussi au survol
+setInterval(()=>{try{if(typeof CAV160==='undefined'||!CAV160.spr)return;Object.values(CAV160.spr).forEach(s=>{if(s&&s.userData)s.userData.tip457='<b>Caverne</b><br>Explorez-la (1 bras) pour en faire un refuge sûr : on y monte quand vient un cyclone ou une battue.'})}catch(e){}},3000);
+// ===== (p457, suite) Poompuhar, la ville prise par la mer — le vrai port derrière le mythe =====
+try{EV.poompuhar457={tag:'Mémoire',an:'IIIᵉ s. av. J.-C. – IIIᵉ s. apr. J.-C.',si:()=>S&&S.done&&S.done.kumari&&!S.done.poompuhar457,t:'Poompuhar, la ville prise par la mer',
+ b:'À l’embouchure de la Kaveri, le grand port des rois chola recevait les navires de Rome, d’Arabie, de Lanka et de l’Asie du Sud-Est. Deux villes en une : le port des marchands étrangers, ses entrepôts et ses phares ; et la ville du roi. On raconte qu’un roi, accablé par la perte de son fils, oublia la grande fête d’Indra ; la déesse de la mer, Manimekhalai, lâcha la vague. La ville est sous l’eau.',
+ v:'Derrière le continent rêvé, il y a une vraie ville engloutie.',
+ h:'✅ Poompuhar (Kaveripoompattinam) fut le port des premiers Chola ; le Pattinappalai, le Silappatikaram et le Manimekalai la décrivent, et le Périple de la mer Érythrée connaît les ports de cette côte. ✅ Le récit de la fête d’Indra négligée et de la vague envoyée par la déesse vient de l’épopée Manimekalai. ✅ Des plongées archéologiques (Institut national d’océanographie, années 1990) ont trouvé sous la mer des structures en brique et des puits en terre cuite. ❓ Les causes (érosion, affaissement du delta, tsunamis) et les découvertes des campagnes les plus récentes sont encore étudiées. Kumari Kandam reste un mythe ; Poompuhar, elle, a existé.',
+ o:[{n:'Garder ce récit',d:'Savoir +1, mystique +1.',fx:{savoir:1,myst:1}}]}}catch(e){}
+try{Object.assign(window.TR363=window.TR363||{},{"Poompuhar, la ville prise par la mer":"Poompuhar, the city taken by the sea","Derrière le continent rêvé, il y a une vraie ville engloutie.":"Behind the dreamed continent, there is a real drowned city.","Garder ce récit":"Keep this story","Savoir +1, mystique +1.":"Knowledge +1, mystic +1.",
+ "À l’embouchure de la Kaveri, le grand port des rois chola recevait les navires de Rome, d’Arabie, de Lanka et de l’Asie du Sud-Est. Deux villes en une : le port des marchands étrangers, ses entrepôts et ses phares ; et la ville du roi. On raconte qu’un roi, accablé par la perte de son fils, oublia la grande fête d’Indra ; la déesse de la mer, Manimekhalai, lâcha la vague. La ville est sous l’eau.":"At the mouth of the Kaveri, the great port of the Chola kings received ships from Rome, Arabia, Lanka and Southeast Asia. Two towns in one: the port of foreign merchants, with its warehouses and lighthouses; and the king’s town. It is said that a king, crushed by the loss of his son, forgot the great festival of Indra; the sea goddess, Manimekhalai, let loose the wave. The city lies under the water."})}catch(e){}
+// ===== (p457, suite) la pluie de verre — un vrai cataclysme, bien avant les hommes de l'île =====
+try{EV.verre457={tag:'Mythe',nat:'Mythe du jeu, appuyé sur des faits et une hypothèse réelle : voir la base historique.',an:'',si:()=>S&&S.done&&(S.done.kumari||S.done.poompuhar457)&&!S.done.verre457,t:'L’ouverture',
+ b:'Les anciens racontent qu’au commencement, une pierre grande comme un monde heurta la Terre. Le choc la fit pencher — de là viennent les saisons — et ses éclats montèrent former la Lune. Le cœur de la pierre, lui, coula jusqu’au fond du monde, et y dort encore, chaud et lourd. Sur ses bords, le feu du dessous trouve ses chemins : des points chauds s’allument sous la mer. L’un d’eux brûla l’Inde, puis fit naître Maurice et La Réunion. Bien plus tard, une autre pierre tomba sur l’Est et versa du verre sur l’océan, mais elle n’ouvrit rien.',
+ v:'Dans le mythe, l’île est née de la blessure du commencement.',
+ h:'🎮 Le récit relie librement des faits et des hypothèses. ✅ Théia, une protoplanète de la taille de Mars, a heurté la Terre il y a environ 4,5 milliards d’années ; c’est l’explication la plus admise de la naissance de la Lune, et le choc a pu jouer sur l’inclinaison de l’axe. ❓ En 2023, une équipe (Yuan et al., Nature) propose que les deux immenses réservoirs chauds et denses à la base du manteau (sous l’Afrique-océan Indien et sous le Pacifique, les LLSVP) soient des restes du manteau de Théia. ✅ La plupart des grands panaches — La Réunion, Kerguelen, Hawaï — naissent sur les bords de ces réservoirs ; leur moteur reste la chaleur du noyau, pas celle du choc. ✅ Le point chaud de La Réunion : les trapps du Deccan (du suédois trappa, « escalier ») il y a environ 66 millions d’années, plus d’un million de km³ de basalte ; puis les Laquedives et les Maldives (60 à 55 Ma), les Chagos et Saya de Malha (50 à 35 Ma), Maurice (8 à 10 Ma), La Réunion aujourd’hui. ✅ Rodrigues, plus jeune (environ 1,5 Ma), est née sur une crête à l’est, pas avant Maurice. ✅ Son voisin, le point chaud de Kerguelen, a donné les trapps de Rajmahal (vers 118 Ma) et la ride du 90° Est, qui longe les Andaman. ✅ Les éruptions du Deccan avaient commencé avant l’impact de Chicxulub ; l’impact a pu les accélérer (hypothèse de Richards et al., 2015), pas créer le point chaud. ✅ La pluie de verre australasienne (vers 788 000 ans, cratère ❓ aux Bolovens, au Laos) est un vrai impact, mais sans volcanisme durable. On compte 40 à 50 points chauds actifs sur Terre.',
+ o:[{n:'Garder ce récit',d:'Mystique +1, savoir +1.',fx:{myst:1,savoir:1}}]}}catch(e){}
+try{Object.assign(window.TR363=window.TR363||{},{"L’ouverture":"The Opening","Dans le mythe, l’île est née de la blessure du commencement.":"In the myth, the island was born of the wound of the beginning.","Mystique +1, savoir +1.":"Mystic +1, knowledge +1.","Les anciens racontent qu’au commencement, une pierre grande comme un monde heurta la Terre. Le choc la fit pencher — de là viennent les saisons — et ses éclats montèrent former la Lune. Le cœur de la pierre, lui, coula jusqu’au fond du monde, et y dort encore, chaud et lourd. Sur ses bords, le feu du dessous trouve ses chemins : des points chauds s’allument sous la mer. L’un d’eux brûla l’Inde, puis fit naître Maurice et La Réunion. Bien plus tard, une autre pierre tomba sur l’Est et versa du verre sur l’océan, mais elle n’ouvrit rien.":"The elders say that in the beginning a stone as big as a world struck the Earth. The blow tilted it — that is where the seasons come from — and its shards rose to form the Moon. The heart of the stone sank to the bottom of the world and sleeps there still, hot and heavy. At its edges, the fire below finds its ways: hot spots light up beneath the sea. One of them burned India, then gave birth to Mauritius and Réunion. Much later, another stone fell on the East and poured glass over the ocean, but it opened nothing.","Garder ce savoir":"Keep this knowledge","Savoir +1.":"Knowledge +1.",
+ "Une météorite géante frappe l’Asie du Sud-Est. La roche fondue monte dans le ciel puis retombe en gouttes de verre — des larmes, des billes, des haltères — sur un dixième de la Terre, de la Chine à l’Antarctique, jusque dans l’océan Indien. Au fond du golfe du Bengale, les sondeurs en retrouvent encore les grains dans l’argile.":"A giant meteorite strikes Southeast Asia. Molten rock rises into the sky and falls back as drops of glass — teardrops, beads, dumbbells — over a tenth of the Earth, from China to Antarctica, into the Indian Ocean. At the bottom of the Bay of Bengal, drillers still find the grains in the clay."})}catch(e){}

@@ -1,5 +1,5 @@
 // ===== p306 : le prologue montre ce qu'il raconte — chaque date a son tableau, peint et animé, à côté du texte,
-// au lieu de l'île qui tourne seule : la carte d'al-Idrisi (le sud en haut), les ravines du peuple d'Hanuman,
+// au lieu de l'île qui tourne seule : la carte d'al-Idrisi (le sud en haut), les ravines du peuple d'Adaman,
 // les pyramides de l'île sœur, la razzia, le planisphère de Cantino, la caravelle de Santa Apolonia,
 // les armes du roi, les exilés de Fort-Dauphin, et les traces du Sud. =====
 const PRL306={raf:0,cv:null,k:-1,t0:0};

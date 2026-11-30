@@ -764,7 +764,7 @@ const RET186={
   cafe:{v:[{vivres:8},'Les navires rapportent des plants et de l’argent : le café s’étend dans les Hauts.'],d:[{vivres:-4},'Le café attendra.']},
   arab:{v:[{vivres:6,coh:2},'Les marchands arabes ouvrent la route de Madras à vos navires.'],d:[{coh:-2},'La route se ferme.']}},
  anciens:{h:{v:[{},'Le rêve finit au matin : on s’en souvient longtemps au camp.',{myst:2}],d:[{},'Le rêve se brouille.']},
-  anc:{v:[{coh:3},'Le peuple d’Hanuman tient le pilier : la voie des anciens s’élargit.',{myst:6}],d:[{coh:-3},'Le pilier tremble.',{myst:-3}]},
+  anc:{v:[{coh:3},'Le peuple d’Adaman tient le pilier : la voie des anciens s’élargit.',{myst:6}],d:[{coh:-3},'Le pilier tremble.',{myst:-3}]},
   centre:{v:[{coh:3},'L’île centre du monde tient son pilier.',{myst:6}],d:[{coh:-3},'Le centre vacille.',{myst:-3}]},
   ombre:{v:[{},'L’ombre recule pour un temps.',{myst:4}],d:[{coh:-5},'L’ombre gagne du terrain.']},
   sir:{v:[{coh:2},'Les sirènes chantent sous les falaises : le pont des profondeurs se rapproche.',{myst:5}],d:[{},'La mer se tait.']}}};

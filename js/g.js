@@ -1,11 +1,11 @@
 
 // ===== Le royaume souterrain : labyrinthe en 2D (vue de côté), autonome =====
-// ouvrirGaleries(fin, opt) : opt.lieu (lieu-dit de l'entrée, fixe la graine), opt.hanuman (savoir du peuple d'Hanuman).
+// ouvrirGaleries(fin, opt) : opt.lieu (lieu-dit de l'entrée, fixe la graine), opt.hanuman (savoir du peuple d'Adaman).
 // Rend la main par fin({zeo,fresques,fini,secret,savoir,pilier,chutes,lieu}).
 const GAL=(()=>{
  const TS=24,CW=12,CH=7,MW=6,MH=4,LW=3;
  const FRESQUES=['Avant la mer, une terre immense s’étendait au sud de l’Inde : les anciens l’appelaient le pays englouti.',
-  'Le peuple d’Adaman y vivait avec le peuple d’Hanuman, gardiens des passages, et les Dravidiens bâtisseurs.',
+  'Le peuple d’Adaman y vivait avec le peuple d’Adaman, gardiens des passages, et les Dravidiens bâtisseurs.',
   'Leurs villes de pierre lisaient le ciel au-dessus des volcans, et l’eau chaude des sources les soignait.',
   'Puis la terre trembla : le centre s’enfonça sous la mer, et seuls les sommets restèrent.',
   'Ce qui monta forma l’Himalaya, la Birmanie et les montagnes jusqu’à la Chine.',
@@ -68,7 +68,7 @@ const GAL=(()=>{
   function mort(m){if(G.fini)return;if(G.gg>0){G.gg--;G.ggUse++;G.pv=50;P.x=P.cx;P.y=P.cy;P.vy=0;dire('<b>Le gris-gris brûle dans votre main</b><br>'+m+' Mais les ancêtres vous rendent le souffle, plus haut dans la galerie.',4500);return}G.pv=0;G.fini=true;G.issue='mort';finMort('<b>Mort dans la lave</b><br>'+m+' Le corps ne remontera pas. Au camp, on chantera son nom.')}
   function finMort(h){dire(h+'<br><button class="bt" id="galok">Remonter</button>',60000);setTimeout(()=>{const b=el.querySelector('#galok');if(b)b.onclick=quit},50)}
   const cellDe=()=>[Math.floor((P.x+P.w/2)/TS/CW),Math.floor((P.y+P.h/2)/TS/CH)];
-  dire('<b>Le royaume souterrain</b><br>Un labyrinthe de tubes de lave sous '+lieu+'. Flèches ou Q/D pour marcher, Z ou espace pour sauter et monter aux échelles de racines, S pour ramper et descendre.'+(han?' Le savoir du peuple d’Hanuman vous montre le chemin : suivez les signes dorés.':''),8000);
+  dire('<b>Le royaume souterrain</b><br>Un labyrinthe de tubes de lave sous '+lieu+'. Flèches ou Q/D pour marcher, Z ou espace pour sauter et monter aux échelles de racines, S pour ramper et descendre.'+(han?' Le savoir du peuple d’Adaman vous montre le chemin : suivez les signes dorés.':''),8000);
   function maj(dt){G.t+=dt;const ech=touche('|');
    if(ech&&(K.s||K.b))P.ech=true;if(!ech)P.ech=false;
    const veut=K.b&&P.sol&&!ech;if(veut&&!P.bas){P.bas=true;P.y+=12;P.h=14}else if(!veut&&P.bas&&!heurte(P.x,P.y-12,P.w,26)){P.bas=false;P.y-=12;P.h=26}
@@ -122,7 +122,7 @@ const GAL=(()=>{
    x.fillStyle='#300';x.fillRect(14,74,160,10);x.fillStyle=G.pv>50?'#7c6':G.pv>25?'#da4':'#d44';x.fillRect(14,74,160*Math.max(0,G.pv)/100,10);
    const mw=11,mx=W-(MW+LW)*mw-14,my=74;x.fillStyle='rgba(0,0,0,.55)';x.fillRect(mx-4,my-4,(MW+LW)*mw+8,MH*mw+8);G.vu.forEach(k=>{const [a,b]=k.split(',').map(Number);x.fillStyle=a>=MW?'#a04a2a':'#6a5a48';x.fillRect(mx+a*mw,my+b*mw,mw-2,mw-2)});{const c=cellDe();x.fillStyle='#e2bd74';x.fillRect(mx+c[0]*mw+2,my+c[1]*mw+2,mw-6,mw-6)}}
   let t0=performance.now();function boucle(t){if(stop)return;const dt=Math.min(.035,(t-t0)/1000);t0=t;if(!G.fini)maj(dt);dessin();requestAnimationFrame(boucle)}
-  function fin2(){dire('<b>La sortie</b><br>Vous ressortez avec '+G.zeo+' zéolithe'+(G.zeo>1?'s':'')+' et '+G.fres+' fresque'+(G.fres>1?'s':'')+' lue'+(G.fres>1?'s':'')+'.'+(G.savoir?' Les savoirs anciens remontent avec vous.':han?'':' Certaines parois semblaient sonner creux : le savoir du peuple d’Hanuman les ouvrirait.')+'<br><button class="bt" id="galok">Remonter</button>',60000);setTimeout(()=>{const b=el.querySelector('#galok');if(b)b.onclick=quit},50)}
+  function fin2(){dire('<b>La sortie</b><br>Vous ressortez avec '+G.zeo+' zéolithe'+(G.zeo>1?'s':'')+' et '+G.fres+' fresque'+(G.fres>1?'s':'')+' lue'+(G.fres>1?'s':'')+'.'+(G.savoir?' Les savoirs anciens remontent avec vous.':han?'':' Certaines parois semblaient sonner creux : le savoir du peuple d’Adaman les ouvrirait.')+'<br><button class="bt" id="galok">Remonter</button>',60000);setTimeout(()=>{const b=el.querySelector('#galok');if(b)b.onclick=quit},50)}
   function quit(){if(stop)return;stop=true;removeEventListener('keydown',kd);removeEventListener('keyup',ku);removeEventListener('resize',taille);el.remove();if(rm)rm.style.visibility='';if(fin)fin({zeo:G.zeo,fresques:G.fres,fini:G.fini&&!G.issue,secret:G.secret,savoir:G.savoir,pilier:G.pilier,chutes:G.chutes,lieu,issue:G.issue,ggUse:G.ggUse,gg:G.gg})}
   el.querySelector('#galq').onclick=quit;requestAnimationFrame(boucle);window.__gal={P,G,M};
   return {quit,etat:()=>({...G,P:{...P}}),K,M,L}}
