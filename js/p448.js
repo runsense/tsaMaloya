@@ -16,7 +16,10 @@ const POUV448={
  c:[{k:'benir',ic:'✝️',n:'Bénédiction des armes',c:30,d:'Le prêtre bénit les fusils : tir plus juste pendant 20 s.'},
     {k:'teDeum',ic:'✝️',n:'Procession et Te Deum',c:45,d:'Moral +25 pour tous les vôtres ; les escouades débandées se reprennent.'},
     {k:'serment',ic:'📐',n:'Le serment de la loge',c:40,d:'Les rangs tiennent : aucune débandade pendant 20 s, la fatigue retombe.'},
-    {k:'carte',ic:'📐',n:'La carte juste',c:30,d:'Tout l’ennemi se montre pendant 20 s, même caché en forêt.'}]};
+    {k:'carte',ic:'📐',n:'La carte juste',c:30,d:'Tout l’ennemi se montre pendant 20 s, même caché en forêt.'},
+    {k:'terreur',ic:'⛓',n:'La terreur',c:45,d:'Les chiens, la prime, le châtiment public : moral −25 pour l’ennemi proche de vos escouades. Mais ceux qui tiennent bon s’endurcissent (+15).'}]};
+// p448b : « La terreur » des maîtres — ✅ chiens de chasse aux marrons, ✅ prime de capture, ✅ châtiments du Code noir de 1723
+// (oreilles coupées, fleur de lys au fer). Effet 🎮 : peur près des escouades coloniales ; ceux qui ne cassent pas en sortent plus durs.
 function trad448(j){const L=BT.S.filter(s=>s.joueur===j);const m=L.filter(s=>s.cote==='m').length;return m>=L.length/2?'m':'c'}
 {const x0=btOuvrir;btOuvrir=function(){const r=x0.apply(this,arguments);try{if(BT&&!BT.lieux448){const tJ=trad448(1),tE=trad448(0),pick=t=>Object.keys(LIEU448).filter(k=>LIEU448[k].t===t);
  const types=[...new Set([tJ,tE])].flatMap(t=>pick(t)),N=Math.min(5,Math.max(3,types.length)),L=[];
@@ -34,6 +37,7 @@ function pouvoir448(j,k){const P=POUV448[BT.tr448[j]].find(p=>p.k===k);if(!P||BT
  if(k==='teDeum')nous.forEach(s=>{s.mor=Math.min(100,s.mor+25);if(s.rout&&s.mor>30)s.rout=0});
  if(k==='serment')nous.forEach(s=>{s.loge448=t+20;s.fat=Math.max(0,(s.fat||0)-40)});
  if(k==='carte')BT.rev448={j,t:t+20};
+ if(k==='terreur')eux.forEach(s=>{if(!nous.some(o=>Math.hypot(o.x-s.x,o.y-s.y)<260))return;s.mor-=25;if(s.mor>=40){s.mor=Math.min(100,s.mor+15);fx443&&fx443(s.x,s.y,'tient bon','#9fd08a')}else fx443&&fx443(s.x,s.y,'la peur','#c05040')});
  btMsg((j===1?'Vous : ':'En face : ')+P.ic+' '+P.n+'.',j===1?'#f0c46a':'#ff9a7a');ui448();return true}
 {const v0=btVisible;btVisible=function(s){try{if(s.inv448>BT.tps)return false;if(BT.rev448&&BT.rev448.t>BT.tps&&s.joueur!==BT.rev448.j)return true}catch(e){}return v0.apply(this,arguments)}}
 {const t0=btTirer;btTirer=function(s){if(s.ben448>BT.tps){const sv=s.salve;s.salve=1;const r=t0.apply(this,arguments);s.salve=sv;return r}return t0.apply(this,arguments)}}
@@ -52,4 +56,5 @@ function ui448(){if(!BT||!BT.el)return;let p=document.getElementById('pw448');if
   x.fillStyle='rgba(20,16,10,.75)';x.beginPath();x.arc(l.x,l.y,15,0,6.283);x.fill();x.font='18px serif';x.fillText(LIEU448[l.k].ic,l.x,l.y+1);x.font='600 10px sans-serif';x.fillStyle='#fff3d8';x.fillText(LIEU448[l.k].n,l.x,l.y+26)});
  BT.S.forEach(s=>{if(!btVivant(s))return;const f=[s.inv448>BT.tps?'🌫':'',s.ben448>BT.tps?'✝':'',s.loge448>BT.tps?'📐':''].join('');if(f){x.font='13px serif';x.fillText(f,s.x,s.y-btRayon(s)-12)}});x.restore()}catch(e){}return r}}
 {const x0=btAide;btAide=function(){const r=x0.apply(this,arguments);try{const bx=document.querySelector('#btAide .bx'),bt=bx&&bx.querySelector('button');if(bt){const d=document.createElement('div');d.style.cssText='margin:8px 0;font-size:13px;opacity:.9';
- d.innerHTML='<b>Les lieux de pouvoir</b> (panneau à droite) : pierre levée, arbre ancien, champ des morts pour les marrons ; croix de mission et loge pour les colons. Tenez-les pour remplir votre réserve, puis lancez un pouvoir. Celui de l’arbre qui cache agit sur les escouades choisies.';bx.insertBefore(d,bt)}}catch(e){}return r}}
+ d.innerHTML='<b>Les lieux de pouvoir</b> (panneau à droite) : pierre levée, arbre ancien, champ des morts pour les marrons ; croix de mission et loge pour les colons (les maîtres ont aussi ⛓ la terreur : elle brise les faibles, endurcit ceux qui tiennent). Tenez-les pour remplir votre réserve, puis lancez un pouvoir. Celui de l’arbre qui cache agit sur les escouades choisies.';bx.insertBefore(d,bt)}}catch(e){}return r}}
+try{Object.assign(window.TR363=window.TR363||{},{"La terreur":"Terror","Les chiens, la prime, le châtiment public : moral −25 pour l’ennemi proche de vos escouades. Mais ceux qui tiennent bon s’endurcissent (+15).":"The dogs, the bounty, public punishment: morale −25 for enemies near your squads. But those who hold firm grow harder (+15).","tient bon":"holds firm","la peur":"fear"})}catch(e){}
