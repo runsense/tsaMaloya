@@ -52,8 +52,13 @@ function cav160Jeu(seed,fin){const el=document.createElement('div');el.id='cav16
    coch.forEach(c=>{if(c.parti){if(c.x>0){c.cd-=dt;if(c.cd<=0){c.cd=.15;c.x-=1;if(G[c.y][c.x]!==0){c.x=0}}}return}c.cd-=dt;if(c.cd<=0){c.cd=.8+rnd();const d=[[1,0],[-1,0],[0,1],[0,-1]][Math.floor(rnd()*4)];if(G[c.y+d[1]]&&G[c.y+d[1]][c.x+d[0]]===0&&!(c.x+d[0]===P.x&&c.y+d[1]===P.y)){c.x+=d[0];c.y+=d[1]}}});verif()}
   // dessin
   x.fillStyle='#000';x.fillRect(0,0,W,H);const fl=.85+.15*Math.sin(t/90)*Math.sin(t/37);
-  for(let Y=0;Y<R;Y++)for(let X=0;X<C;X++){const k=X+','+Y,d=Math.hypot(X-P.x,Y-P.y);if(!vu.has(k))continue;const proche=d<3.2,l=proche?Math.max(.25,1-d/3.6)*fl:.16;
-   if(G[Y][X]){x.fillStyle='rgba('+Math.round(92*l)+','+Math.round(80*l)+','+Math.round(66*l)+',1)';x.fillRect(X*cs,Y*cs,cs,cs)}else{x.fillStyle='rgba('+Math.round(48*l+8)+','+Math.round(40*l+6)+','+Math.round(30*l+5)+',1)';x.fillRect(X*cs,Y*cs,cs,cs)}}
+  for(let Y=0;Y<R;Y++)for(let X=0;X<C;X++){const k=X+','+Y,d=Math.hypot(X-P.x,Y-P.y);if(!vu.has(k))continue;const proche=d<3.2,l=proche?Math.max(.35,1-d/3.6)*fl:.3;
+   // p455 : la roche se distingue du passage — plus claire, en relief, avec un liseré du côté du passage ; ce qu'on a vu reste lisible
+   if(G[Y][X]){x.fillStyle='rgb('+Math.round(150*l+14)+','+Math.round(126*l+12)+','+Math.round(98*l+10)+')';x.fillRect(X*cs,Y*cs,cs,cs);
+    x.fillStyle='rgba(255,235,200,'+(.18*l)+')';x.fillRect(X*cs,Y*cs,cs,cs*.18);x.fillStyle='rgba(0,0,0,'+(.35)+')';x.fillRect(X*cs,Y*cs+cs*.82,cs,cs*.18);
+    x.strokeStyle='rgba(240,205,150,'+Math.min(.9,.35+l*.6)+')';x.lineWidth=Math.max(2,cs*.07);x.beginPath();
+    [[0,-1,0,0,1,0],[0,1,0,1,1,1],[-1,0,0,0,0,1],[1,0,1,0,1,1]].forEach(([ox,oy,a1,b1,a2,b2])=>{const r=G[Y+oy];if(r&&r[X+ox]===0&&vu.has((X+ox)+','+(Y+oy))){x.moveTo((X+a1)*cs,(Y+b1)*cs);x.lineTo((X+a2)*cs,(Y+b2)*cs)}});x.stroke()}
+   else{x.fillStyle='rgb('+Math.round(40*l+6)+','+Math.round(32*l+5)+','+Math.round(24*l+4)+')';x.fillRect(X*cs,Y*cs,cs,cs)}}
   x.font=Math.round(cs*.8)+'px system-ui';x.textAlign='center';x.textBaseline='middle';
   fos.forEach(f=>{if(f.vue||(vu.has(f.x+','+f.y)&&Math.hypot(f.x-P.x,f.y-P.y)<1.6)){f.vue=1;x.fillStyle='#000';x.beginPath();x.ellipse((f.x+.5)*cs,(f.y+.5)*cs,cs*.42,cs*.3,0,0,7);x.fill();x.strokeStyle='#7a6a50';x.stroke()}});
   obj.forEach(o=>{if(!o.pris&&vu.has(o.x+','+o.y)&&Math.hypot(o.x-P.x,o.y-P.y)<3.3)x.fillText(o.ic,(o.x+.5)*cs,(o.y+.5)*cs)});

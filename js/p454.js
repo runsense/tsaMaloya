@@ -83,7 +83,7 @@ function poste454(cfg){PO454.push(cfg);
  poste454({k:'vanner',clip:'vanner',T:[6.5,-31.9],S:[6.5,-31.35],pour:(r,p)=>r.k439==='cuis'||tacheDe(p)==='champ'||tacheDe(p)==='cueil',
   decor:(g,V)=>{const pa=new THREE.MeshLambertMaterial({color:0xc9a66b,side:THREE.DoubleSide});
    // la natte où retombe le riz, et un sac de paddy
-   const n=new THREE.Mesh(new THREE.PlaneGeometry(1.1,.9).rotateX(-Math.PI/2),pa);n.position.y=.01;g.add(n);
+   const n=new THREE.Mesh(new THREE.PlaneGeometry(1.1,.9,10,8).rotateX(-Math.PI/2),pa);n.position.y=.01;n.userData.drape440=1;g.add(n);
    const sac=new THREE.Mesh(new THREE.CylinderGeometry(.13,.17,.38,8),new THREE.MeshLambertMaterial({color:0x7d6845}));sac.position.set(.55,.19,.3);g.add(sac);
    const pts=[[0,0],[.26,.015],[.3,.07],[.29,.075]].map(([r,y])=>new THREE.Vector2(r,y));van=new THREE.Mesh(new THREE.LatheGeometry(pts,18),pa);van.visible=false;V.sc.add(van)},
   suit:o=>{if(!van)return;if(!o){van.visible=false;return}const m=mains(o);if(!m.g||!m.d)return;o.root.updateMatrixWorld(true);m.g.getWorldPosition(A);m.d.getWorldPosition(B);
@@ -94,7 +94,7 @@ function poste454(cfg){PO454.push(cfg);
   decor:(g,V)=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.fillStyle='#cfae72';x.fillRect(0,0,64,64);
    for(let i=0;i<8;i++)for(let j=0;j<8;j++){x.fillStyle=(i+j)%2?'#b8955a':'#ddc08a';x.fillRect(i*8+(j%2?0:4)-4,j*8,8,4);x.fillRect(i*8,j*8+4,4,8)}
    const tx=new THREE.CanvasTexture(c);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.repeat.set(3,2);
-   const n=new THREE.Mesh(new THREE.PlaneGeometry(1.2,.8).rotateX(-Math.PI/2),new THREE.MeshLambertMaterial({map:tx}));n.position.set(0,.012,-.05);g.add(n);
+   const n=new THREE.Mesh(new THREE.PlaneGeometry(1.2,.8,12,8).rotateX(-Math.PI/2),new THREE.MeshLambertMaterial({map:tx,side:THREE.DoubleSide}));n.position.set(0,.012,-.05);n.userData.drape440=1;g.add(n);
    // lanières de vacoa pas encore tressées, qui dépassent du bord, et une botte de feuilles à côté
    const la=new THREE.MeshLambertMaterial({color:0xd8c08c,side:THREE.DoubleSide});for(let i=0;i<9;i++){const l=new THREE.Mesh(new THREE.PlaneGeometry(.035,.5).rotateX(-Math.PI/2),la);l.position.set(-.5+i*.12,.014,.42);g.add(l)}
    for(let i=0;i<7;i++){const l=new THREE.Mesh(new THREE.PlaneGeometry(.04,.9).rotateX(-Math.PI/2),la);l.position.set(.85+i*.02,.02+i*.004,.0);l.rotation.y=.3+i*.08;g.add(l)}}});}
