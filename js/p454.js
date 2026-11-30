@@ -72,7 +72,7 @@ try{Object.assign(MX186,{"Vanner":{"F":55,"fps":30,"pk":0,"b":{"Hips":{"dir":[0.
 const PO454=[];
 function poste454(cfg){PO454.push(cfg);
  {const p0=postes439;postes439=function(V){const P=p0.apply(this,arguments);try{cfg.qui=null;const g=new THREE.Group();g.position.set(cfg.T[0],V.h(cfg.T[0],cfg.T[1]),cfg.T[1]);V.sc.add(g);cfg.decor(g,V);P[cfg.k]={c:cfg.T,s:[cfg.S]};cfg.P=P[cfg.k]}catch(e){console.warn('p454',cfg.k,e)}return P}}
- {const v0=vpPoste;vpPoste=function(p){const r=v0.apply(this,arguments);try{if(r&&cfg.P&&!['pilon','riz'].concat(PO454.map(c=>c.k)).includes(r.k439)&&cfg.pour(r,p)&&(cfg.qui===null||cfg.qui===p.id)&&ST454.qui!==p.id&&ST454.quiR!==p.id&&!PO454.some(c=>c!==cfg&&c.qui===p.id)){cfg.qui=p.id;return {x:cfg.S[0],z:cfg.S[1],vers:cfg.T,k439:cfg.k,i439:0}}}catch(e){}return r}}
+ {const v0=vpPoste;vpPoste=function(p){const r=v0.apply(this,arguments);try{if(cfg.P&&!(r&&['pilon','riz'].concat(PO454.map(c=>c.k)).includes(r.k439))&&cfg.pour(r||{},p)&&(cfg.qui===null||cfg.qui===p.id)&&ST454.qui!==p.id&&ST454.quiR!==p.id&&!PO454.some(c=>c!==cfg&&c.qui===p.id)){cfg.qui=p.id;return {x:cfg.S[0],z:cfg.S[1],vers:cfg.T,k439:cfg.k,i439:0}}}catch(e){}return r}}
  {const vl=vpVilBoucle;vpVilBoucle=function(dt){vl.apply(this,arguments);try{if(!cfg.P)return;let vu=null;(VP.vil||[]).forEach(o=>{if(!o.root)return;const ici=o.poste&&o.poste.k439===cfg.k&&!o.ordre&&Math.hypot(o.poste.x-o.x,o.poste.z-o.z)<.6;
   const f='g454'+cfg.k;if(!ici){if(o[f]){o[f]=false;o.riz454=false;o.pil454=false;o.clip=null}return}
   o.x=cfg.S[0];o.z=cfg.S[1];o.root.position.x=o.x;o.root.position.z=o.z;o.root.rotation.y=Math.atan2(cfg.T[0]-o.x,cfg.T[1]-o.z)+(cfg.dos||0);
