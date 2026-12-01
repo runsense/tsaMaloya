@@ -2,7 +2,9 @@
 // jusqu'à l'arrivée de Regnault en 1665, ou une grotte trouvée par un camp marron) n'a pas de cases : on voit une paroi
 // de roche avec son entrée sombre, et devant, les cultures en rangs (maïs, patates douces, tabac) et le foyer. =====
 function grotte387(t,o){try{if(!S)return false;if((S.grotteI||[]).includes(t.i))return true;
+ if(o&&o.ville105==='Saint-Paul'&&S.year<1666&&!S.regn386)return true;
  if(S.voieC&&S.year<1666&&!S.regn386&&camps().length&&camps()[0].i===t.i)return true}catch(e){}return false}
+// v482 : côté marron aussi, en 1663-1665, la Saint-Paul des premiers colons (Payen et les Malgaches) est la grotte, pas des cases
 const G387={g:null,cle:''};
 function grotteDessin387(t){if(typeof scene==='undefined')return;
  if(!G387.g){G387.g=new THREE.Group();scene.add(G387.g)}

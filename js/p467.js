@@ -1,11 +1,12 @@
-// ===== p467 : un premier essai « à la God of War » sur une seule incarnation — « Anchaing et Héva, la fuite ».
+// ===== p467 : « à la God of War » — essayé d'abord sur « Anchaing et Héva », étendu (v481) à toutes les incarnations ;
+// les paroles d'Héva restent propres à « Anchaing et Héva, la fuite ».
 // 1) La caméra à l'épaule : proche (2,8 m), décalée à droite du héros, regard un peu plus bas. La molette garde la main.
 // 2) Des gestes liés au décor, sur le vrai chemin : un tronc couché à enjamber, une faille entre deux roches où se glisser,
 //    un gué de pierres pour passer la rivière. On s'approche, l'invite « E » apparaît, la caméra se resserre pendant le geste.
 // 3) Héva n'est plus muette : elle guette et parle à mesure qu'on remonte (paroles 🎮, d'après la tradition 🗣 du couple).
 // Si l'essai te plaît, on l'étend aux autres incarnations, puis on ajoute le combat rapproché. =====
 const GOW467={k:'simang',ci:0};
-function gow467(I){if(!I||I.gow467||I.k!==GOW467.k||I.ci!==GOW467.ci||!I.P||!I.S3||!I.cam)return;I.gow467=1;I.dist=2.8;I.pit=Math.min(I.pit||0,.12);
+function gow467(I){if(!I||I.gow467||!I.P||!I.S3||!I.cam)return;const heva=I.k===GOW467.k&&I.ci===GOW467.ci;I.gow467=1;I.dist=2.8;I.pit=Math.min(I.pit||0,.12);
  // la caméra à l'épaule : on décale la caméra et sa visée vers la droite, juste avant qu'elle regarde
  const lk=I.cam.lookAt.bind(I.cam);I.cam.lookAt=function(x,y,z){if(typeof x==='number'&&!I.vueTete&&I.dist<5.5){const k=Math.min(1,(5.5-I.dist)/2.5)*.75,rx=Math.cos(I.yaw)*k,rz=-Math.sin(I.yaw)*k;this.position.x+=rx;this.position.z+=rz;x+=rx;z+=rz;y+=.12}return lk(x,y,z)};
  // les gestes du décor
@@ -17,9 +18,9 @@ function gow467(I){if(!I||I.gow467||I.k!==GOW467.k||I.ci!==GOW467.ci||!I.P||!I.S
   g.position.set(p[0],I.hAt(p[0],p[1]),p[1]);g.rotation.y=ang+(type==='gue'?0:Math.PI/2*0);if(type!=='gue')g.rotation.y=ang+Math.PI/2;I.S3.add(g);
   return {i,x:p[0],z:p[1],ang,type,fait:0,g}};
  I.gestes467=[mk(.3,'tronc'),mk(.55,'faille'),mk(.78,'gue')];
- setTimeout(()=>{try{if(INC===I)incMsg287('Héva, tout bas : « On remonte la rivière. Reste près de moi, et ne marche pas sur la piste quand on entend les chiens. »')}catch(e){}},3500)}
+ if(heva)setTimeout(()=>{try{if(INC===I)incMsg287('Héva, tout bas : « On remonte la rivière. Reste près de moi, et ne marche pas sur la piste quand on entend les chiens. »')}catch(e){}},3500)}
 const NOM467={tronc:['Enjamber le tronc','Le tronc est enjambé.'],faille:['Se glisser dans la faille','Vous passez entre les roches, de profil, le souffle retenu.'],gue:['Passer à gué','Les pierres tiennent. L’eau froide efface vos traces pour les chiens.']};
-function geste467(I,G){I.pause=1;G.fait=1;const x0=I.h.x,z0=I.h.z,j=Math.min(I.N-1,G.i+(G.type==='gue'?6:4)),p=I.P[j],x1=p[0],z1=p[1],d0=I.dist,t0=performance.now(),D=G.type==='faille'?2200:1600;I.h.ang=Math.atan2(x1-x0,z1-z0);
+function geste467(I,G){I.pause=1;G.fait=1;const x0=I.h.x,z0=I.h.z,j=Math.min(I.N-1,G.i+(G.type==='gue'?6:4)),p=I.P[j],x1=p[0],z1=p[1],d0=I.dist,t0=performance.now(),D=G.type==='faille'?2200:1600;I.h.ang=Math.atan2(x1-x0,z1-z0);try{incClip287(I.h,G.type==='faille'?'cacher':G.type==='gue'?'marche':'course')}catch(e){}
  const f=()=>{if(INC!==I)return;const u=Math.min(1,(performance.now()-t0)/D),e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;I.h.x=x0+(x1-x0)*e;I.h.z=z0+(z1-z0)*e;
   I.h.yo=G.type==='tronc'?Math.sin(u*Math.PI)*.9:G.type==='gue'?Math.abs(Math.sin(u*Math.PI*3))*.25:0;I.baisse=G.type==='faille'&&u<.9;
   I.dist=d0+(Math.min(1.7,d0)-d0)*Math.sin(u*Math.PI);
@@ -32,5 +33,5 @@ setInterval(()=>{try{const I=INC;if(!I||!I.gestes467||I.pause)return;const G=I.g
  if(G&&INV467!==G){INV467=G;if(typeof invite432==='function')invite432(['E'],NOM467[G.type][0],2600)}if(!G)INV467=null;
  // Héva parle à mesure qu'on avance
  const L=[[.15,'Héva : « Les cannes s’arrêtent ici. Après, c’est la forêt : elle nous cache, mais elle ment aussi — il y a des sentiers qui ne mènent nulle part. »'],[.42,'Héva : « Écoute… L’eau. Tant qu’on l’entend à gauche, on remonte la bonne vallée. »'],[.65,'Héva : « Si un chien aboie, ne cours pas. Baisse-toi, et laisse-le passer. »'],[.88,'Héva : « Là-haut, le piton. Personne ne grimpera jusqu’à nous. »']];
- I.hev467=I.hev467||0;const c=I.cp||0;while(I.hev467<L.length&&c>=L[I.hev467][0]){incMsg287(L[I.hev467][1]);I.hev467++}}catch(e){}},400);
+ if(!(I.k===GOW467.k&&I.ci===GOW467.ci))return;I.hev467=I.hev467||0;const c=I.cp||0;while(I.hev467<L.length&&c>=L[I.hev467][0]){incMsg287(L[I.hev467][1]);I.hev467++}}catch(e){}},400);
 try{Object.assign(window.TR363=window.TR363||{},{"Enjamber le tronc":"Climb over the log","Se glisser dans la faille":"Squeeze through the gap","Passer à gué":"Ford the river"})}catch(e){}
