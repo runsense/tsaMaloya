@@ -1,14 +1,12 @@
 // ===== p473 : de la carte à l'incarnation en un seul plan. Avant d'ouvrir une incarnation, la caméra de la carte plonge vers
 // le point de départ du chemin (au lieu d'un changement d'écran sec), un voile court masque la bascule, puis la caméra de
 // l'incarnation arrive d'en haut et se pose sur l'épaule du héros. Le combat, lui, se joue déjà sur place (p468). =====
+// v490 : la plongée sur la carte AVANT l'ouverture est retirée. Elle retardait l'ouverture de 1,45 s, et tous ceux qui ouvrent une
+// incarnation puis lui disent « au retour, reviens ici » (menu des vies p406, épopées p302, table p427, marche p327, chapitre
+// suivant, reprise après capture) trouvaient INC encore vide : en quittant, on restait bloqué sur la carte nue, la musique du
+// menu derrière. L'incarnation s'ouvre donc tout de suite, sous un voile noir qui s'efface, et la caméra descend du ciel. =====
 let PLONGE473=0;
-{const o0=incOuvrir287;incOuvrir287=function(k,ci){const self=this,args=arguments;try{
-  if(!PLONGE473&&typeof camGo!=='undefined'&&typeof scene!=='undefined'&&typeof xz==='function'&&!(typeof VP!=='undefined'&&VP)){const E=INC287[k],C=E&&E.ch[ci||0],r=C&&C.route&&C.route[0];
-   if(r){const [x,z]=xz(r[0],r[1]);let y=0;try{y=Math.max(0,altTri(x,z))*VX}catch(e){}
-    const a0=(typeof az==='number')?az:0;camGo={v:new THREE.Vector3(x,y,z),d:1.4,p:1.3,a:a0};
-    const v=document.createElement('div');v.style.cssText='position:fixed;inset:0;z-index:69;background:#0b0d10;opacity:0;transition:opacity .45s;pointer-events:none';document.body.appendChild(v);
-    PLONGE473=1;setTimeout(()=>{v.style.opacity=1},950);setTimeout(()=>{PLONGE473=0;o0.apply(self,args);setTimeout(()=>{v.style.opacity=0;setTimeout(()=>v.remove(),500)},350);arrivee473()},1450);return}}}catch(e){console.warn('p473',e)}
- const r=o0.apply(this,arguments);arrivee473();return r}}
+{const o0=incOuvrir287;incOuvrir287=function(k,ci){const r=o0.apply(this,arguments);try{if(INC){const v=document.createElement('div');v.style.cssText='position:fixed;inset:0;z-index:69;background:#0b0d10;opacity:1;transition:opacity .6s;pointer-events:none';document.body.appendChild(v);setTimeout(()=>{v.style.opacity=0;setTimeout(()=>v.remove(),700)},120)}}catch(e){}arrivee473();return r}}
 // la caméra de l'incarnation descend du ciel jusqu'à l'épaule
 function arrivee473(){let n=0;const w=()=>{const I=INC;if(!I||!I.cam){if(n++<40)setTimeout(w,200);return}if(I.arr473)return;I.arr473=1;const d1=I.dist||2.8,p1=I.pit==null?.12:I.pit,t0=performance.now();I.dist=16;I.pit=.95;let touche=false;
   const stop=()=>{touche=true};addEventListener('wheel',stop,{once:true,capture:true});
