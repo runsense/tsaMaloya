@@ -20,21 +20,21 @@ function combat468(I,o,chien,perdu){const niv=typeof incNiv287==='function'?incN
  C.lueur=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:0}));C.lueur.scale.set(1.4,1.4,1);I.S3.add(C.lueur);
  C.msg=t=>{const m=document.getElementById('c468m');if(m)m.textContent=t};C.msg('Il approche…');C.last=performance.now();
  const maj=()=>{const h=document.querySelector('#c468h i'),c=document.querySelector('#c468c i');if(h)h.style.width=Math.max(0,C.pvH/C.pvHm*100)+'%';if(c)c.style.width=Math.max(0,C.pvC/C.pvCm*100)+'%'};
- const coup=(qui,d)=>{if(qui==='C'){C.pvC-=d;if(C.lourdC){C.lourdC=0}C.msg(d>=15?'Coup lourd !':'Touché.');try{incClip287(o,'marche_blesse');setTimeout(()=>{if(C468===C&&!C.fin)incClip287(o,'garde')},350)}catch(e){}}
+ const coup=C.coup=(qui,d)=>{if(qui==='C'){C.pvC-=d;if(C.lourdC){C.lourdC=0}C.msg(d>=15?'Coup lourd !':'Touché.');try{incClip287(o,'marche_blesse');setTimeout(()=>{if(C468===C&&!C.fin)incClip287(o,'garde')},350)}catch(e){}}
   else{if(C.esq>0){C.msg('Esquivé.');return}let dd=d;if(C.parade){const juste=C.t-C.tPar<.28;dd=Math.round(d*(juste?0:.2));if(juste){C.vac=1.1;C.msg('Parade juste : il vacille !')}else C.msg('Paré.')}else C.msg('Il vous touche.');C.pvH-=dd;if(C.lourd&&dd>0){C.lourd=0;C.msg('Votre coup lourd est interrompu.')}}maj();
   if(C.pvC<=0)fin(true);else if(C.pvH<=0)fin(false)};
  const fin=ok=>{if(C.fin)return;C.fin=1;C468=null;setTimeout(()=>{try{hud.remove();I.S3.remove(C.lueur)}catch(e){}if(INC!==I)return;I.pause=0;I.last=performance.now();
   if(ok){try{incClip287(o,'chute_mort')}catch(e){}o.hs=1;setTimeout(()=>{if(o.root)o.root.visible=false;if(o.chien)o.chien.visible=false},1600);incMsg287(chien?'Le chasseur et son chien sont à terre. Le chemin est libre.':'Le chasseur est à terre. Le chemin est libre.')}
   else{o.def464=0;perdu()}},ok?900:400)};
- C.act=k=>{if(C.fin||C.etat)return;if(k==='leger'){C.etat='leger';C.tEtat=.38;try{incClip287(I.h,arme==='fusil'?'fusil':arme==='sagaie'?'sagaie':'baton_coup')}catch(e){}}
-  else if(k==='lourd'){C.etat='lourd';C.tEtat=.85;C.lourd=1;try{incClip287(I.h,arme==='sagaie'?'sagaie':'baton_coup')}catch(e){}C.msg('Coup lourd…')}
+ C.act=k=>{if(C.fin||C.etat)return;if(k==='leger'){C.etat='leger';C.tEtat=.38;try{incClip287(I.h,arme==='fusil'?'fusil':arme==='sagaie'?'sagaie':arme==='sabre'?'sabre':'baton_coup')}catch(e){}}
+  else if(k==='lourd'){C.etat='lourd';C.tEtat=.85;C.lourd=1;try{incClip287(I.h,arme==='sagaie'?'sagaie':arme==='sabre'?'sabre':'baton_coup')}catch(e){}C.msg('Coup lourd…')}
   else if(k==='esq'){C.etat='esq';C.tEtat=.55;C.esq=.45;try{incClip287(I.h,'rouler')}catch(e){}const s=Math.random()<.5?1:-1,a2=I.h.ang+Math.PI/2*s;I.h.x+=Math.sin(a2)*1.2;I.h.z+=Math.cos(a2)*1.2}};
  const tick=()=>{if(C468!==C||INC!==I)return;const n=performance.now(),dt=Math.min(.05,(n-C.last)/1000);C.last=n;C.t+=dt;
   // on se regarde
   const a=Math.atan2(o.x-I.h.x,o.z-I.h.z);I.h.ang=a;o.ang=a+Math.PI;const d=Math.hypot(o.x-I.h.x,o.z-I.h.z);if(d>2.4){o.x-=Math.sin(a)*dt*1.6;o.z-=Math.cos(a)*dt*1.6}
   if(C.esq>0)C.esq-=dt;if(C.vac>0)C.vac-=dt;
   // les gestes du héros
-  if(C.etat){C.tEtat-=dt;if(C.tEtat<=0){const e=C.etat;C.etat='';if(e==='leger'&&d<3.2)coup('C',arme==='fusil'?11:arme==='sagaie'?10:8);if(e==='lourd'&&C.lourd&&d<3.4){C.lourd=0;coup('C',arme==='sagaie'?20:17)}try{incClip287(I.h,'repos_debout')}catch(e2){}}}
+  if(C.etat){C.tEtat-=dt;if(C.tEtat<=0){const e=C.etat;C.etat='';if(e==='leger'&&d<3.2)coup('C',arme==='fusil'?11:arme==='sagaie'||arme==='sabre'?10:8);if(e==='lourd'&&C.lourd&&d<3.4){C.lourd=0;coup('C',arme==='sagaie'?20:17)}try{incClip287(I.h,'repos_debout')}catch(e2){}}}
   // le chasseur : il prévient, puis frappe
   if(C.vac<=0){C.prochC-=dt;if(C.prochC<=0&&!C.lourdC){C.lourdC=.75;C.msg('Il lève son arme !');try{incClip287(o,Math.random()<.5?'sabre':'baton_coup')}catch(e){}}
    if(C.lourdC){C.lourdC-=dt;C.lueur.material.opacity=.4+.5*Math.sin(n/60);if(C.lourdC<=0){C.lourdC=0;C.lueur.material.opacity=0;if(d<3.4)coup('H',13+niv*2);C.prochC=1.3+Math.random()*1.1;try{incClip287(o,'garde')}catch(e){}}}}
