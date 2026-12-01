@@ -42,6 +42,10 @@ function combat468(I,o,chien,perdu){const niv=typeof incNiv287==='function'?incN
   C.lueur.position.set(o.x,I.hAt(o.x,o.z)+1.7,o.z);
   // le chien mord si l'on ne roule pas
   if(chien&&o.chien){C.chienT-=dt;const a2=o.ang+1.1;o.chien.position.set(I.h.x+Math.sin(a2)*1.3,I.hAt(I.h.x,I.h.z),I.h.z+Math.cos(a2)*1.3);o.chien.rotation.y=a2+Math.PI/2;if(C.chienT<=0){C.chienT=2.6+Math.random()*1.6;if(C.esq>0)C.msg('Le chien mord dans le vide.');else{C.pvH-=6;C.msg('Le chien vous mord !');maj();if(C.pvH<=0)fin(false)}}}
+  // les compagnons aident : un coup de bâton de temps en temps, ou ils détournent le chien (v485)
+  if(!C.fin&&I.cps&&I.cps.length){C.compT=(C.compT==null?3:C.compT)-dt;I.cps.forEach((cp,k)=>{if(!cp)return;const a3=I.h.ang+(k%2?-1:1)*(1.9+k*.3);cp.x+=(I.h.x+Math.sin(a3)*1.6-cp.x)*Math.min(1,dt*3);cp.z+=(I.h.z+Math.cos(a3)*1.6-cp.z)*Math.min(1,dt*3);cp.ang=Math.atan2(o.x-cp.x,o.z-cp.z)});
+   if(C.compT<=0){C.compT=3.4+Math.random()*1.6;const cp=I.cps[Math.floor(Math.random()*I.cps.length)],nm=(cp&&((cp.d&&cp.d.n)||cp.n))||'votre compagnon';
+    if(chien&&Math.random()<.5){C.chienT+=2.5;C.msg(nm+' détourne le chien.')}else{try{incClip287(cp,'baton_coup');setTimeout(()=>{try{incClip287(cp,'garde')}catch(e){}},500)}catch(e){}coup('C',5);if(!C.fin)C.msg(nm+' frappe le chasseur.')}}}
   if(!C.fin)requestAnimationFrame(tick)};tick()}
 // les touches du combat (en capture : rien d'autre ne bouge pendant le corps à corps)
 const PAR468=(k,c)=>k==='l'||k==='shift'||c==='Numpad3'||c==='Digit3';

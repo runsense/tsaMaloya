@@ -33,5 +33,8 @@ setInterval(()=>{try{const I=INC;if(!I||!I.gestes467||I.pause)return;const G=I.g
  if(G&&INV467!==G){INV467=G;if(typeof invite432==='function')invite432(['E'],NOM467[G.type][0],2600)}if(!G)INV467=null;
  // Héva parle à mesure qu'on avance
  const L=[[.15,'Héva : « Les cannes s’arrêtent ici. Après, c’est la forêt : elle nous cache, mais elle ment aussi — il y a des sentiers qui ne mènent nulle part. »'],[.42,'Héva : « Écoute… L’eau. Tant qu’on l’entend à gauche, on remonte la bonne vallée. »'],[.65,'Héva : « Si un chien aboie, ne cours pas. Baisse-toi, et laisse-le passer. »'],[.88,'Héva : « Là-haut, le piton. Personne ne grimpera jusqu’à nous. »']];
- if(!(I.k===GOW467.k&&I.ci===GOW467.ci))return;I.hev467=I.hev467||0;const c=I.cp||0;while(I.hev467<L.length&&c>=L[I.hev467][0]){incMsg287(L[I.hev467][1]);I.hev467++}}catch(e){}},400);
+ if(!(I.k===GOW467.k&&I.ci===GOW467.ci)){const cmp=(I.C&&I.C.comp||[])[0];if(!cmp)return;const n=cmp.n.charAt(0).toUpperCase()+cmp.n.slice(1);
+  const L2=[[.2,n+' : « Marche dans l’eau quand tu peux : les chiens perdent la trace. »'],[.5,n+' : « On a passé la moitié. Là-haut, il fera froid la nuit : il faudra du feu, mais petit. »'],[.8,n+' : « Je vois les crêtes. Encore un effort. »']];
+  I.cmp467=I.cmp467||0;const c2=I.cp||0;while(I.cmp467<L2.length&&c2>=L2[I.cmp467][0]){incMsg287(L2[I.cmp467][1]);I.cmp467++}return}
+ I.hev467=I.hev467||0;const c=I.cp||0;while(I.hev467<L.length&&c>=L[I.hev467][0]){incMsg287(L[I.hev467][1]);I.hev467++}}catch(e){}},400);
 try{Object.assign(window.TR363=window.TR363||{},{"Enjamber le tronc":"Climb over the log","Se glisser dans la faille":"Squeeze through the gap","Passer à gué":"Ford the river"})}catch(e){}
