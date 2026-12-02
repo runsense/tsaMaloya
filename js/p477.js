@@ -10,3 +10,7 @@ let DEJA477=0;
 setInterval(()=>{try{if(!jeuOuvert477())return;if(ACC203.joue){ACC203.joue.stop(true);ACC203.joue=null}const A=window.AUD451;if(A&&!A.paused){A.pause();A.dataset.coupe=1}}catch(e){}},400);
 // l'ouverture lancée par l'écran de chargement compte aussi
 setInterval(()=>{try{const A=window.AUD451;if(A&&!A.paused)DEJA477=1}catch(e){}},1000);
+// v495 : « Reprendre » une partie sauvegardée ne coupait pas l'ouverture chantée — elle continuait (ou repartait au premier clic)
+// dans la partie. Dès qu'une partie est à l'écran (menu fermé, pas de cinématique d'ouverture), elle s'éteint.
+setInterval(()=>{try{const e=$('ecran');if(typeof S==='undefined'||!S||!e||!e.hidden)return;if(typeof CINE!=='undefined'&&CINE)return;
+ if(ACC203.joue){ACC203.joue.stop(true);ACC203.joue=null}DEJA477=1;const A=window.AUD451;if(A&&!A.paused)A.pause()}catch(x){}},500);

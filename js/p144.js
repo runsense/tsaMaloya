@@ -62,9 +62,9 @@ setInterval(()=>{try{if(!S||typeof scene==='undefined'||K||(typeof VP!=='undefin
   const met=(nom,o,x,z,ry,s)=>tpl144(nom,o).then(T0=>{const c=T0.clone(true);c.position.set(x,Y(x,z)-.004,z);c.rotation.y=ry;c.scale.setScalar(s||1);G.add(c)}).catch(()=>{});
   let nC=0,nR=0,nB=0;P.forEach(t=>{const o=S.t[t.i]||{};
    // cocotiers : plantés sur le littoral (on en voit sur les côtes dès le XVIIIᵉ siècle)
-   if(S.year>=1720&&t.alt<40&&!t.bare&&nC<14&&typeof cotier==='function'&&cotier(t)&&h(t,1)<.5){const n=1+Math.floor(h(t,2)*2);for(let j=0;j<n;j++){nC++;met('sk_cocotier',{h:.6},t.x+(h(t,3+j)-.5)*.6,t.z+(h(t,5+j)-.5)*.6,h(t,7+j)*6.28,.8+h(t,9+j)*.4)}}
+   if(S.year>=1720&&t.alt<40&&!t.bare&&nC<14&&typeof cotier==='function'&&cotier(t)&&h(t,1)<.5){const n=1+Math.floor(h(t,2)*2);for(let j=0;j<n;j++){const cx=t.x+(h(t,3+j)-.5)*.6,cz=t.z+(h(t,5+j)-.5)*.6;if(alt(cx,cz)<2)continue;nC++;met('sk_cocotier',{h:.6},cx,cz,h(t,7+j)*6.28,.8+h(t,9+j)*.4)}}
    // rochers : coulées, pentes raides, lits de rivière
-   if(nR<16&&(t.bare||t.slope>28||t.riv)&&h(t,11)<.55){nR++;met('sk_pierre',{h:.12,long:true},t.x+(h(t,13)-.5)*.5,t.z+(h(t,14)-.5)*.5,h(t,15)*6.28,.7+h(t,16)*.8)}
+   if(nR<16&&(t.bare||t.slope>28||t.riv)&&h(t,11)<.55){const rx=t.x+(h(t,13)-.5)*.5,rz=t.z+(h(t,14)-.5)*.5;/* v492 : jamais au-dessus de la mer (un rocher d'embouchure flottait sur l'eau) */if(alt(rx,rz)>3&&alt(rx+.06,rz)>2&&alt(rx-.06,rz)>2&&alt(rx,rz+.06)>2&&alt(rx,rz-.06)>2){nR++;met('sk_pierre',{h:.12,long:true},rx,rz,h(t,15)*6.28,.7+h(t,16)*.8)}}
    // en forêt : branche moussue à terre, tronc mort debout
    if(nB<16&&t.forest&&!o.c&&h(t,17)<.4){nB++;met('sk_branche',{h:.18,long:true},t.x+(h(t,19)-.5)*.6,t.z+(h(t,20)-.5)*.6,h(t,21)*6.28,1)}})}catch(e){}},700);
 // les rochers du décor (blocs noirs à facettes) prennent la forme et la texture du rocher scanné, à la même taille
