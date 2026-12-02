@@ -49,7 +49,7 @@ try{const t0=PRE72.tambGuerre.f;PRE72.tambGuerre.f=function(){if(enBat456()&&(BT
 try{const m0=mus237;mus237=function(k){if(k==='combat'&&enBat456()&&(BTM456.cur||BTM456.off))return {stop(){}};return m0.apply(this,arguments)}}catch(e){}
 setInterval(()=>{try{const enB=enBat456();let b=document.getElementById('btm456');
  if(!enB){if(b)b.remove();if(BTM456.cur){BTM456.cur.stop();BTM456.cur=null;BTM456.k=''}return}
- if(!b){b=document.createElement('button');b.id='btm456';b.className='bt sec';b.style.cssText='position:fixed;top:12px;right:12px;z-index:10040;font:600 14px system-ui;padding:6px 12px';
+ if(!b){b=document.createElement('button');b.id='btm456';b.className='bt sec';b.style.cssText='position:fixed;top:58px;right:12px;z-index:10040;font:600 14px system-ui;padding:6px 12px';
   b.onclick=e=>{e.stopPropagation();const n=performance.now();BTM456.clics=BTM456.clics.filter(x=>n-x<1500);BTM456.clics.push(n);
    if(BTM456.off){BTM456.off=false;BTM456.clics=[];try{localStorage.setItem('btm456','1')}catch(_){}joue456(hasard456());return}
    if(BTM456.clics.length>=3){BTM456.off=true;BTM456.clics=[];try{localStorage.setItem('btm456','0')}catch(_){}if(BTM456.cur){BTM456.cur.stop();BTM456.cur=null}majB456();return}

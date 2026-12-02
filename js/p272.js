@@ -72,7 +72,7 @@ function songeCure272(fin){window.BTUON=1;window.FILM=1;let fini=false;
  // les tableaux : peints sur toile, posés sur un chevalet de lumière
  const peint=(k)=>{const c=document.createElement('canvas');c.width=512;c.height=340;const g=c.getContext('2d');pein272(g,SC272[k].peint,512,340);return c};
  const tab=SC272.map((s,k)=>{const u=(k+1)/(N+1),p=crb.getPointAt(u),tng=crb.getTangentAt(u);const side=k%2?1:-1;const nx=-tng.z*side,nz=tng.x*side;
-  const c=peint(k);const tex=new THREE.CanvasTexture(c);tex.encoding=THREE.sRGBEncoding;
+  const c=peint(k);const tex=new THREE.CanvasTexture(c);tex.encoding=THREE.sRGBEncoding;/* v520 : le tableau qui a sa vraie image la montre déjà au mur, voilée (flou, sépia), nette une fois le puzzle fait */try{const ph=typeof PHOTO499!=='undefined'&&PHOTO499[s.peint];if(ph){const im=new Image();im.onload=()=>{const g=c.getContext('2d');const net=()=>{g.filter='none';g.drawImage(im,0,0,512,340);tex.needsUpdate=true};g.filter='blur(5px) sepia(.7) brightness(.8)';g.drawImage(im,-10,-10,532,360);g.filter='none';tex.needsUpdate=true;s.net520=net};im.src=ph}}catch(e){}
   const grp=new THREE.Group();const toile=new THREE.Mesh(new THREE.PlaneGeometry(4.2,2.8),new THREE.MeshBasicMaterial({map:tex,transparent:true,opacity:.25}));grp.add(toile);
   const cadre=new THREE.Mesh(new THREE.PlaneGeometry(4.6,3.2),new THREE.MeshBasicMaterial({color:0xb08a3a,transparent:true,opacity:.2}));cadre.position.z=-.02;grp.add(cadre);
   grp.position.set(p.x+nx*3.6,p.y+2.2,p.z+nz*3.6);grp.lookAt(p.x,p.y+2,p.z);sc.add(grp);
@@ -99,7 +99,7 @@ function songeCure272(fin){window.BTUON=1;window.FILM=1;let fini=false;
   s.o.forEach(([n,k2])=>{const bt=document.createElement('button');bt.className='op';bt.style.cssText='display:block;width:100%;text-align:left;margin:5px 0';bt.innerHTML='<b>'+n+'</b>';bt.onclick=()=>{att[k2]++;o.remove();pause=false;T.vu=true};b.appendChild(bt)});
 };
   /* v517 : le tableau qui a son image devient un puzzle (p499) ; sinon la toile peinte, comme avant */
-  if(typeof PHOTO499!=='undefined'&&PHOTO499[s.peint]&&typeof puzzle499==='function'){o.appendChild(b);d.appendChild(o);puzzle499(b,PHOTO499[s.peint],suite)}else{const im=T.c;im.style.cssText='width:100%;border-radius:6px;display:block;margin-bottom:8px';b.appendChild(im);suite();o.appendChild(b);d.appendChild(o)}}
+  if(typeof PHOTO499!=='undefined'&&PHOTO499[s.peint]&&typeof puzzle499==='function'){/* v520 : l'image remplace la scène : fond plein écran, l'église du songe disparaît derrière */o.style.background='#000';o.style.overflow='hidden';{const fd=document.createElement('div');fd.style.cssText='position:absolute;inset:-60px;background:url('+PHOTO499[s.peint]+') center/cover;filter:blur(26px) brightness(.42) saturate(.8)';o.appendChild(fd)}b.style.position='relative';o.appendChild(b);d.appendChild(o);puzzle499(b,PHOTO499[s.peint],()=>{try{s.net520&&s.net520()}catch(e){}suite()})}else{const im=T.c;im.style.cssText='width:100%;border-radius:6px;display:block;margin-bottom:8px';b.appendChild(im);suite();o.appendChild(b);d.appendChild(o)}}
  let t0=performance.now(),raf=0;
  function boucle(now){if(fini)return;const dt=Math.min(.05,(now-t0)/1000);t0=now;
   if(!pause){const av=(K['arrowup']||K['z']||K['w']||tch)?1:0,re=(K['arrowdown']||K['s'])?1:0;u=Math.max(.002,Math.min(.998,u+(av-re*.7)*dt*.018));if(K['arrowleft']||K['q']||K['a'])look=Math.min(1.2,look+dt*1.5);else if(K['arrowright']||K['d'])look=Math.max(-1.2,look-dt*1.5);else look*=.96}
