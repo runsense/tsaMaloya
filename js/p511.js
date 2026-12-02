@@ -10,7 +10,7 @@
 // marronnage. 🎮 Le classement de chaque camp, les effectifs et les réactions sont des choix du jeu. =====
 const BAN511={L:null,G:null,cle:'',tex:{}};
 const TYPES511={cirque:{e:'🛖',n:'camp des cirques',h:'cases de bois et de paille sur un îlet, des cultures',taille:[14,30]},caverne:{e:'🕳',n:'gens des cavernes',h:'un abri sous roche, au pays de la pluie',taille:[5,12]},guet:{e:'👁',n:'guetteurs des crêtes',h:'un poste sur la crête, d’où l’on voit les sentiers',taille:[6,14]},nomade:{e:'👣',n:'nomades',h:'pas de camp : quelques nuits ici, puis ailleurs',taille:[4,10]}};
-function type511(n,lo,la){if(/Caverne|Koute|Cotte|Fournaise|Pays Brûlé|Grand Pays|Deux Issues|Maron$|Rivière de l’Est|Marovalavou|Villers/.test(n)||lo>55.56)return 'caverne';
+function type511(n,lo,la){/* Cilaos : abris sous roche (✅ fouilles de la Vallée secrète, de l'Îlet à Cordes et du Tapcal) */if(Math.hypot(lo-55.45,la+21.15)<.05)return 'caverne';if(/Caverne|Koute|Cotte|Fournaise|Pays Brûlé|Grand Pays|Deux Issues|Maron$|Rivière de l’Est|Marovalavou|Villers/.test(n)||lo>55.56)return 'caverne';
  if(/Dimitile|Cimandef|Fenêtre|Piton|Bonnet|Gros Morne|Plateforme|Kelval|Brûlé$/.test(n))return 'guet';
  const cir=[[55.42,-21.06,.065],[55.46,-21.14,.06],[55.51,-21.05,.06]];if(cir.some(([a,b,r])=>Math.hypot(lo-a,la-b)<r))return 'cirque';return 'guet'}
 function h511(s){let x=Math.sin(s*12.9898)*43758.5453;return x-Math.floor(x)}

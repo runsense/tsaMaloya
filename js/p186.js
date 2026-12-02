@@ -324,6 +324,13 @@ function grotte186(t){const G=new THREE.Group();let best=null;for(let r of [.18,
  // le fond qui s'enfonce dans la pente
  const fond=new THREE.Mesh(new THREE.CylinderGeometry(R,R,.12,14,1,true,0,Math.PI).rotateX(Math.PI/2).rotateZ(Math.PI/2),noir);fond.position.set(0,0,-.06);G.add(fond);
  [[-1,.3],[1,.25],[-.6,-.2]].forEach(([u,v],i)=>{const c=new THREE.Mesh(new THREE.DodecahedronGeometry(R*(.35+.1*i)),roche);c.position.set(u*R*1.3,R*.15+v*.02,.01);G.add(c)});
+ /* v532 : devant la caverne, la vie du camp — un petit champ cultivé (songes, maïs) et une table de pierre dehors */
+ {const loc=(lx,lz)=>{const c=Math.cos(ang),s2=Math.sin(ang),wx=x+lx*c+lz*s2,wz=z-lx*s2+lz*c;return altTri(wx,wz)*VX-yb+.004};
+  const ter=new THREE.MeshLambertMaterial({color:0x6a4a2c}),ve=new THREE.MeshLambertMaterial({color:0x4e7a2e}),ve2=new THREE.MeshLambertMaterial({color:0x6a9a3a}),pi=new THREE.MeshLambertMaterial({color:0x7a7268});
+  const cz=R*2.6,cx=R*1.2;const ch=new THREE.Mesh(new THREE.PlaneGeometry(R*2.2,R*1.5).rotateX(-Math.PI/2),ter);ch.position.set(cx,loc(cx,cz)+.002,cz);G.add(ch);
+  for(let r=0;r<4;r++)for(let c=0;c<5;c++){const px=cx-R*.9+c*R*.45,pz=cz-R*.55+r*R*.37;const pl=new THREE.Mesh(new THREE.ConeGeometry(R*.09,R*.32,5),(r+c)%2?ve:ve2);pl.position.set(px,loc(px,pz)+R*.16,pz);G.add(pl)}
+  const tx=-R*1.3,tz=R*1.6;[[-1,-1],[1,-1],[0,1]].forEach(([u,v])=>{const p2=new THREE.Mesh(new THREE.DodecahedronGeometry(R*.14),pi);p2.position.set(tx+u*R*.3,loc(tx+u*R*.3,tz+v*R*.2)+R*.12,tz+v*R*.2);G.add(p2)});
+  const dal=new THREE.Mesh(new THREE.CylinderGeometry(R*.55,R*.6,R*.1,7),pi);dal.position.set(tx,loc(tx,tz)+R*.27,tz);dal.scale.set(1,1,.75);G.add(dal)}
  G.rotation.y=ang;// la face ouverte regarde vers l'aval
  G.position.set(x-dx*.012,yb-.004,z-dz*.012);// un peu enfoncée dans la paroi
  return G}

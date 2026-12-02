@@ -27,9 +27,9 @@ function veg506(I){if(!I||!I.S3||!I.hAt||I.v506)return;const R=typeof region337=
  try{const b=new THREE.Box3(),c=new THREE.Vector3(),s=new THREE.Vector3();I.S3.children.forEach(o=>{if(o.isInstancedMesh||o.isLight||o.userData.v506)return;b.setFromObject(o);if(b.isEmpty())return;b.getSize(s);if(s.x>60||s.z>60||Math.max(s.x,s.z)<1.2)return;b.getCenter(c);V.obs.push([c.x,c.z,Math.max(s.x,s.z)*.6+1])})}catch(e){}
  const libre=(x,z,m)=>{try{if(I.dPiste&&I.dPiste(x,z)<1.6+(m||0))return false}catch(e){}for(const o of V.obs)if(Math.hypot(x-o[0],z-o[1])<o[2]+(m||0))return false;if(I.riv)for(const r of I.riv)if(Math.hypot(r[0]-x,r[1]-z)<(r[2]||3)+1.2)return false;return true};
  const pool=(k,geo,mat,n)=>{const im=new THREE.InstancedMesh(geo,mat,n);im.count=0;im.userData.v506=1;im.frustumCulled=false;I.S3.add(im);return V.pools[k]={im,n,L:[]}};
- pool('herbe',CROIX506,mat506('herbe',sec?[0xb8b068,0xa89a50,0xc8c07a]:H),5200);
- pool('fougere',CROIX506,mat506('fougere',sec?[0x8a9a4a,0x7a8a3a,0x5a6a2a]:[0x4a8a3a,0x3a7a2e,0x2e5a22]),900);
- pool('arbuste',CROIX506,mat506('arbuste',sec?[0x8a9450,0x6e7a3a,0xa0a060]:[0x3e6e2e,0x4e8a3a,0x2e5a24]),700);
+ pool('herbe',CROIX506,mat506('herbe',sec?[0xb8b068,0xa89a50,0xc8c07a]:H),9000);
+ pool('fougere',CROIX506,mat506('fougere',sec?[0x8a9a4a,0x7a8a3a,0x5a6a2a]:[0x4a8a3a,0x3a7a2e,0x2e5a22]),1800);
+ pool('arbuste',CROIX506,mat506('arbuste',sec?[0x8a9450,0x6e7a3a,0xa0a060]:[0x3e6e2e,0x4e8a3a,0x2e5a24]),1400);
  if(!sec)pool('fanjan',CROIX506,mat506('fanjan',[0x4a7a32,0x5a8a3e,0x2e4a1e]),260);
  // les arbres de la région (sans le fanjan en 3D, trop lourd : il est peint)
  const ess=(R.arb||[]).filter(n=>n!=='plante_fanjan').slice(0,3);V.arb=[];
@@ -41,11 +41,11 @@ function veg506(I){if(!I||!I.S3||!I.hAt||I.v506)return;const R=typeof region337=
  V.maj=()=>{const hr=I.h;if(!hr||hr.x==null)return;const cx=Math.floor(hr.x/C),cz=Math.floor(hr.z/C),key=cx+','+cz;if(V.cell===key)return;V.cell=key;
   for(const k in V.pools)V.pools[k].im.count=0;const AR=V.arb.map(a=>({a,L:[]}));
   for(let i=-RAY;i<=RAY;i++)for(let j=-RAY;j<=RAY;j++){if(i*i+j*j>RAY*RAY+1)continue;const gx=cx+i,gz=cz+j,s0=gx*7919+gz*104729;const loin=Math.hypot(i,j);
-   const nh=loin>3.5?14:30;for(let q=0;q<nh;q++){const x=(gx+h506(s0+q*3.1))*C,z=(gz+h506(s0+q*5.7))*C;if(!libre(x,z,0))continue;const t=.5+h506(s0+q*9.3)*.7;pose(V.pools.herbe,x,z,t*(sec?1.1:.9),t*1.3,q)}
-   const nf=Math.floor(h506(s0+.7)*(sec?3:7));for(let q=0;q<nf;q++){const x=(gx+h506(s0+q*11.3+1))*C,z=(gz+h506(s0+q*13.9+2))*C;if(!libre(x,z,.5))continue;const t=.8+h506(s0+q*2.2)*.9;pose(V.pools.fougere,x,z,t,t*1.6,q)}
-   const na=Math.floor(h506(s0+.3)*(sec?5:4));for(let q=0;q<na;q++){const x=(gx+h506(s0+q*17.3+3))*C,z=(gz+h506(s0+q*19.1+4))*C;if(!libre(x,z,.8))continue;const t=1.3+h506(s0+q*4.4)*1.4;pose(V.pools.arbuste,x,z,t,t*1.1,q)}
+   const DN=I.dens506||1,nh=Math.round((loin>3.5?14:30)*DN);for(let q=0;q<nh;q++){const x=(gx+h506(s0+q*3.1))*C,z=(gz+h506(s0+q*5.7))*C;if(!libre(x,z,0))continue;const t=.5+h506(s0+q*9.3)*.7;pose(V.pools.herbe,x,z,t*(sec?1.1:.9),t*1.3,q)}
+   const nf=Math.floor(h506(s0+.7)*(sec?3:7)*DN);for(let q=0;q<nf;q++){const x=(gx+h506(s0+q*11.3+1))*C,z=(gz+h506(s0+q*13.9+2))*C;if(!libre(x,z,.5))continue;const t=.8+h506(s0+q*2.2)*.9;pose(V.pools.fougere,x,z,t,t*1.6,q)}
+   const na=Math.floor(h506(s0+.3)*(sec?5:4)*DN);for(let q=0;q<na;q++){const x=(gx+h506(s0+q*17.3+3))*C,z=(gz+h506(s0+q*19.1+4))*C;if(!libre(x,z,.8))continue;const t=1.3+h506(s0+q*4.4)*1.4;pose(V.pools.arbuste,x,z,t,t*1.1,q)}
    if(V.pools.fanjan){const nj=h506(s0+.9)<(R.n==='hauts'?.8:.45)?1+Math.floor(h506(s0+1.9)*2):0;for(let q=0;q<nj;q++){const x=(gx+h506(s0+q*23.3+5))*C,z=(gz+h506(s0+q*29.7+6))*C;if(!libre(x,z,1))continue;const t=3.5+h506(s0+q*6.1)*2.5;pose(V.pools.fanjan,x,z,t,t*.9,q)}}
-   if(AR.length){const nt=Math.floor(h506(s0+.5)*(sec?2:3.2));for(let q=0;q<nt;q++){const x=(gx+h506(s0+q*31.1+7))*C,z=(gz+h506(s0+q*37.3+8))*C;if(!libre(x,z,2.5))continue;const A=AR[(q+gx+gz+999)%AR.length];A.L.push([x,z,(sec?5:6.5)*(.75+h506(s0+q*8.8)*.6),q*2.3+gx])}}}
+   if(AR.length){const nt=Math.floor(h506(s0+.5)*(sec?2:3.2)*Math.sqrt(DN));for(let q=0;q<nt;q++){const x=(gx+h506(s0+q*31.1+7))*C,z=(gz+h506(s0+q*37.3+8))*C;if(!libre(x,z,2.5))continue;const A=AR[(q+gx+gz+999)%AR.length];A.L.push([x,z,(sec?5:6.5)*(.75+h506(s0+q*8.8)*.6),q*2.3+gx])}}}
   AR.forEach(({a,L})=>a.parts.forEach(im=>{im.count=0;L.forEach(([x,z,t,r])=>{if(im.count>=400)return;M.compose(P.set(x,I.hAt(x,z)-.08,z),Q.setFromAxisAngle(Y,r),S.set(t,t,t));im.setMatrixAt(im.count++,M)});im.instanceMatrix.needsUpdate=true}));
   for(const k in V.pools)V.pools[k].im.instanceMatrix.needsUpdate=true};
  V.maj()}
