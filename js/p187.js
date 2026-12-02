@@ -72,7 +72,9 @@ let rouge187=()=>0;function rallye187(fin){window.BTUON=1;window.FILM=1;
   const GX=240,GZ=Math.max(20,Math.round(GX*(zmax-zmin)/(xmax-xmin)));const gp=[],guv=[],gi=[],gcol=[];const W0=(NX-1)*ST,H0=(NY-1)*ST;const bins={},BS=60;RP.forEach((p,i)=>{const k2=Math.floor(p.x/BS)+','+Math.floor(p.z/BS);(bins[k2]=bins[k2]||[]).push(i)});
   const proche=(X,Z)=>{let bd=1e9,bi=-1;const bx=Math.floor(X/BS),bz=Math.floor(Z/BS);for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const L2=bins[(bx+a)+','+(bz+b)];if(L2)L2.forEach(i=>{const p=RP[i],dd=(p.x-X)**2+(p.z-Z)**2;if(dd<bd){bd=dd;bi=i}})}return [Math.sqrt(bd),bi]};
   // le sol, à l'échelle réelle : loin de la route le vrai relief ; près de la route il descend en douceur jusqu'au niveau de la chaussée
-  const w2=larg()/2;PROCHE=proche;HS=(X,Z,hint)=>{const y0=hR(X,Z);const C=branches(X,Z);if(ET.mer&&alt(X/K+P0[0],Z/K+P0[1])<=1){/* v499 : au-dessus de la mer, la chaussée d'abord (on passait sous le viaduc) */if(C.length&&C[0][0]<w2+1.2)return C[0][2]+.05;return y0>0?y0:-2}if(!C.length)return y0;
+  const w2=larg()/2;PROCHE=proche;HS=(X,Z,hint)=>{const y0=hR(X,Z);const C=branches(X,Z);if(ET.mer&&alt(X/K+P0[0],Z/K+P0[1])<=1){/* v499 : au-dessus de la mer, la chaussée d'abord (on passait sous le viaduc) */if(C.length&&C[0][0]<w2+1.2)return C[0][2]+.05;return y0>0?y0:-2}
+    /* v500 : côté mer de la route du Littoral, c'est la mer — même là où le relief de la carte, trop grossier, met de la terre (la route passait dans une tranchée) */
+    if(ET.mer&&C.length&&C[0][0]>w2+1.2){if(!HS.ter||HS.ter.length!==NP+1){HS.ter=RP.map((p,i)=>{const n=RN[i];return hR(p.x+n.x*40,p.z+n.z*40)>hR(p.x-n.x*40,p.z-n.z*40)?1:-1})}const bi=C[0][1],p=RP[bi],n=RN[bi],lat=(X-p.x)*n.x+(Z-p.z)*n.z;if(lat*HS.ter[bi]<0)return -2}if(!C.length)return y0;
    // dans les lacets, deux bouts de route passent l'un près de l'autre : on suit celui où l'on roule (hint), et le sol ne recouvre jamais une route
    let br=C[0];if(hint!=null){const h=C.find(c=>Math.abs(c[1]-hint)<90);if(h&&h[0]<w2+10)br=h}const [dd,bi,ry0]=br;
    if(hint!=null&&dd<w2+.6)return ry0+.05;const ry=ry0-.12,k=Math.min(1,Math.max(0,(dd-(w2+1.5))/45));let y=ry+(y0-ry)*k*k*(3-2*k);
@@ -131,6 +133,27 @@ let rouge187=()=>0;function rallye187(fin){window.BTUON=1;window.FILM=1;
    g.position.set(p.x+t.x*10-n.x*(larg()/2+42),p.y,p.z+t.z*10-n.z*(larg()/2+42));g.lookAt(p.x+t.x*10,p.y,p.z+t.z*10);ETG.add(g);fest={g,fo};
    const bar=new THREE.Mesh(new THREE.BoxGeometry(14,1.2,.4),new THREE.MeshBasicMaterial({color:0xd83a2a}));const bx=p.x-n.x*(larg()/2+3),bz=p.z-n.z*(larg()/2+3);bar.position.set(bx,p.y+.8,bz);bar.lookAt(bx+n.x,p.y+.8,bz+n.z);ETG.add(bar)}
   try{bordure187()}catch(e){console.warn('bordure187',e)}
+  // v500 : la route du Littoral vivante — des arbres accrochés à la falaise, des paille-en-queue qui la longent (ils nichent dans les
+  // trous de la falaise ✅), et au bout de l'étape la Grande Chaloupe : la ravine, le lazaret et la petite gare de l'ancien chemin de fer ✅.
+  if(ET.osm==='nrl'){try{const w=larg()/2,terre=i=>{const p=RP[i],n=RN[i];return hR(p.x+n.x*40,p.z+n.z*40)>hR(p.x-n.x*40,p.z-n.z*40)?1:-1};
+   const r=a=>{const x=Math.sin(a*91.7+3.1)*43758.5453;return x-Math.floor(x)};
+   ['plante_vacoa','plante_arbre','plante_latanier','plante_bois_chandelle'].forEach((nm,j)=>{if(typeof mod104!=='function')return;mod104(nm).then(T0=>{if(!ETG||ET.osm!=='nrl')return;for(let i=10+j*7;i<NP-5;i+=26){const p=RP[i],n=RN[i],sg=terre(i),d=w+14+r(i+j)*50,X=p.x+n.x*sg*d,Z=p.z+n.z*sg*d,y=HS(X,Z);if(y<p.y+2)continue;const o=clone104(T0,7+r(i*3+j)*7);o.position.set(X,y-.3,Z);o.rotation.y=r(i+j*5)*6.28;ETG.add(o)}}).catch(()=>{})});
+   // les paille-en-queue : par deux ou trois, ils planent le long de la falaise et battent des ailes par moments
+   if(typeof mod104==='function')mod104('oi_phaeton').then(T0=>{if(!ETG||ET.osm!=='nrl')return;const G=ETG,B=[];for(let k=0;k<9;k++){const i=Math.floor((k+.5)/9*NP),o=clone104(T0,1.4);try{if(typeof ailes167==='function')ailes167(o,'oi_phaeton',k*1.7)}catch(e){}G.add(o);B.push({o,i,ph:k*2.1,sg:terre(i)})}
+    (function vol(){if(!G.parent)return;requestAnimationFrame(vol);const t=performance.now()/1000;B.forEach(b=>{const j=Math.min(NP-1,Math.max(1,b.i+Math.round(Math.sin(t*.12+b.ph)*40))),p=RP[j],n=RN[j],d=w+22+Math.sin(t*.4+b.ph)*10,X=p.x+n.x*b.sg*d,Z=p.z+n.z*b.sg*d,Y=Math.max(p.y+14,HS(X,Z)+6)+Math.sin(t*.7+b.ph)*3;
+     const o=b.o,ox=o.position.x,oz=o.position.z;o.position.set(X,Y,Z);if(Math.hypot(X-ox,Z-oz)>1e-3)o.rotation.y=Math.atan2(X-ox,Z-oz);o.rotation.z=Math.sin(t*.9+b.ph)*.25})})()}).catch(()=>{});
+   // la Grande Chaloupe : au bout, côté terre, le lazaret (longs bâtiments de pierre blanchie) et la petite gare
+   {const i=NP-40,p=RP[i],n=RN[i],t=RT[i],sg=terre(i),M=c=>new THREE.MeshLambertMaterial({color:c}),mur=M(0xe8e2d2),toit=M(0x6a6460),G=new THREE.Group();
+    const bat=(lx,lz,h,x,z)=>{const b=new THREE.Mesh(new THREE.BoxGeometry(lx,h,lz),mur);b.position.set(x,h/2,z);G.add(b);const r2=new THREE.Mesh(new THREE.CylinderGeometry(lz*.62,lz*.62,lx,3,1),toit);r2.rotation.z=Math.PI/2;r2.scale.set(1,1,.55);r2.position.set(x,h+lz*.15,z);G.add(r2)};
+    bat(34,8,5,0,0);bat(34,8,5,0,16);bat(12,7,4.5,30,6);
+    const pan=document.createElement('canvas');pan.width=256;pan.height=64;const cx=pan.getContext('2d');cx.fillStyle='#f2eee2';cx.fillRect(0,0,256,64);cx.fillStyle='#1a1a1a';cx.font='bold 26px sans-serif';cx.textAlign='center';cx.fillText('LA GRANDE CHALOUPE',128,42);
+    const pm=new THREE.Mesh(new THREE.PlaneGeometry(10,2.5),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(pan),side:THREE.DoubleSide}));pm.position.set(30,6.2,1.6);G.add(pm);
+    const X=p.x+n.x*sg*(w+70),Z=p.z+n.z*sg*(w+70);G.position.set(X,HS(X,Z),Z);G.rotation.y=Math.atan2(t.x,t.z)+Math.PI/2;ETG.add(G);
+    // le panneau de la sortie, au bord de la route
+    const q=RP[Math.max(0,NP-160)],qn=RN[Math.max(0,NP-160)],sx=q.x+qn.x*sg*(w+2),sz=q.z+qn.z*sg*(w+2),c2=document.createElement('canvas');c2.width=256;c2.height=96;const g2=c2.getContext('2d');g2.fillStyle='#1d4f9a';g2.fillRect(0,0,256,96);g2.strokeStyle='#fff';g2.lineWidth=4;g2.strokeRect(6,6,244,84);g2.fillStyle='#fff';g2.font='bold 24px sans-serif';g2.textAlign='center';g2.fillText('La Grande Chaloupe',128,44);g2.font='18px sans-serif';g2.fillText('Lazaret · 1 km',128,74);
+    const sp=new THREE.Mesh(new THREE.PlaneGeometry(6,2.25),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c2),side:THREE.DoubleSide}));sp.position.set(sx,HS(sx,sz)+4,sz);sp.rotation.y=Math.atan2(RT[Math.max(0,NP-160)].x,RT[Math.max(0,NP-160)].z);ETG.add(sp);
+    const mat=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,4,6),M(0x8a8a8a));mat.position.set(sx,HS(sx,sz)+2,sz);ETG.add(mat)}
+  }catch(e){console.warn('nrl500',e)}}
   // les dos d'âne (en ville) : bombés, rayés de blanc ; à pleine vitesse, on décolle
   ETG.userData.da=[];if(ET.osm==='sp'||ET.osm==='sd'){const dm=new THREE.MeshLambertMaterial({color:0x4a4a4c}),bl=new THREE.MeshBasicMaterial({color:0xece8dc});for(let i=30;i<NP-20;i+=60){ETG.userData.da.push(i);const p=RP[i],t=RT[i],g=new THREE.Group();
     const bo=new THREE.Mesh(new THREE.CylinderGeometry(2.2,2.2,larg(),20,1,false,0,Math.PI),dm);bo.rotation.z=-Math.PI/2;bo.scale.set(.1,1,1);g.add(bo);for(let k=-3;k<=3;k+=2){const b2=new THREE.Mesh(new THREE.BoxGeometry(.5,.02,3.8),bl);b2.position.set(k*larg()/8,.23,0);g.add(b2)}
