@@ -18,12 +18,40 @@ function commando3D441(k,fin){const D=CMD.M[k];if(!D)return CMD.ouvrir(k,fin);co
  const S=new THREE.Scene(),sky=nuit?0x0c1224:0x9fbfc8;R.setClearColor(sky);S.fog=new THREE.Fog(sky,nuit?45:90,nuit?100:200);const cam=new THREE.PerspectiveCamera(45,1,.1,400);
  S.add(new THREE.HemisphereLight(nuit?0x6a7a9a:0xe8f0e8,nuit?0x101418:0x3a3a2a,nuit?.6:.95));const sun=new THREE.DirectionalLight(nuit?0xa8b8e0:0xfff0d0,nuit?.5:.85);sun.position.set(-30,60,20);S.add(sun);const M=c=>new THREE.MeshLambertMaterial({color:c});
  // le sol, puis chaque case
- {const g=new THREE.PlaneGeometry(RW*T+100,RH*T+100,30,20).rotateX(-Math.PI/2),pa=g.attributes.position,col=new Float32Array(pa.count*3);for(let i=0;i<pa.count;i++){const x=pa.getX(i),z=pa.getZ(i),n=.9+.15*Math.sin(x*.6)*Math.cos(z*.5),de=Math.abs(x)<RW*T/2&&Math.abs(z)<RH*T/2;col.set(de?[.44*n,.36*n,.25*n]:[.18*n,.28*n,.14*n],i*3)}g.setAttribute('color',new THREE.BufferAttribute(col,3));S.add(new THREE.Mesh(g,new THREE.MeshLambertMaterial({vertexColors:true})))}
+ {const g=new THREE.PlaneGeometry(RW*T+100,RH*T+100,30,20).rotateX(-Math.PI/2),pa=g.attributes.position,col=new Float32Array(pa.count*3);for(let i=0;i<pa.count;i++){const x=pa.getX(i),z=pa.getZ(i),n=.9+.15*Math.sin(x*.6)*Math.cos(z*.5),de=Math.abs(x)<RW*T/2&&Math.abs(z)<RH*T/2;col.set(de?[.44*n,.36*n,.25*n]:/Yémen|Inde|Madras/i.test(D.lieu)?[.42*n,.36*n,.22*n]:[.18*n,.28*n,.14*n],i*3)}g.setAttribute('color',new THREE.BufferAttribute(col,3));S.add(new THREE.Mesh(g,new THREE.MeshLambertMaterial({vertexColors:true})))}
  const OBJ={};let sd=13;const rn=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+ // v503 : chaque mission a sa matière et son pays (moellons de basalte, palissade de pieux, murs chaulés à chaperon de tuiles),
+ // l'enceinte a son portail (ouvert, côté sortie), et le dehors a son paysage (mer, cocotiers, palmiers, tamarins, collines)
+ const TH=/Inde|Madras|Port-Louis|Yémen|Moka/i.test(D.lieu)?'chaux':/Mozambique|nuit|conte|Fournaise|grotte|Cilaos|Mafate|Salazie|Dimitile|Cimendef|Piton|Bras/i.test(D.lieu)?'pieux':'pierre';
+ const COTE=/Maurice|Mozambique|Port-Louis|Madras|Inde, 1746|Saint-Paul|Saint-Pierre|Sainte-Suzanne|Saint-André/i.test(D.lieu);
+ const MUR={pierre:M(0x5a5650),chaux:M(0xe6dcc6),pieux:M(0x6a4e32)},CHAP={pierre:M(0x4a4640),chaux:M(0xa84a2e),pieux:M(0x5a4028)};
+ const bord=(i,j)=>i===0||j===0||i===RW-1||j===RH-1;
+ // le portail : sur l'enceinte, au plus près de la sortie (ou du départ de l'équipe)
+ const PORTE=[];{const ref=(()=>{for(let j=0;j<RH;j++)for(let i=0;i<RW;i++)if(MP[j][i]==='X')return [i,j];return hs[0]||[1,1]})();let best=null,bd=1e9;
+  for(let j=0;j<RH;j++)for(let i=0;i<RW;i++){if(!bord(i,j)||((i===0||i===RW-1)&&(j===0||j===RH-1)))continue;const ni=i===0?1:i===RW-1?RW-2:i,nj=j===0?1:j===RH-1?RH-2:j;if(MP[nj][ni]!=='.'&&MP[nj][ni]!=='X')continue;const d=Math.hypot(i-ref[0],j-ref[1]);if(d<bd){bd=d;best=[i,j]}}
+  if(best)PORTE.push(best)}
+ const estPorte=(i,j)=>PORTE.some(p=>p[0]===i&&p[1]===j);
+ const pierreBloc=(X,Z,h,lx,lz)=>{const g=new THREE.Group();g.position.set(X,0,Z);let y=0,r=0;while(y<h-.05){const eh=.32+rn()*.12;let x=-lx/2;while(x<lx/2-.05){const w=Math.min(lx/2-x,.45+rn()*.5),b=new THREE.Mesh(new THREE.BoxGeometry(w-.04,eh-.04,lz),new THREE.MeshLambertMaterial({color:new THREE.Color(0x5a5650).offsetHSL(0,0,(rn()-.5)*.12)}));b.position.set(x+w/2,y+eh/2,0);g.add(b);x+=w}y+=eh;r++}
+  const cp=new THREE.Mesh(new THREE.BoxGeometry(lx+.08,.12,lz+.1),CHAP.pierre);cp.position.y=y+.06;g.add(cp);return g};
+ const mur=(X,Z,h,ext,i,j)=>{const horiz=j===0||j===RH-1||(!ext&&(tile(i-1,j)==='#'||tile(i+1,j)==='#')),lx=horiz?T:T*.55,lz=horiz?T*.55:T;
+  if(TH==='pieux'){const g=new THREE.Group();g.position.set(X,0,Z);const n=7;for(let q=0;q<n;q++){const hh=h+.3+rn()*.5,pi=new THREE.Mesh(new THREE.CylinderGeometry(.15,.17,hh,6),new THREE.MeshLambertMaterial({color:new THREE.Color(0x6a4e32).offsetHSL(0,0,(rn()-.5)*.1)}));const u=(q+.5)/n*T-T/2;pi.position.set(horiz?u:0,hh/2,horiz?0:u);g.add(pi);const po=new THREE.Mesh(new THREE.ConeGeometry(.16,.35,6),pi.material);po.position.set(pi.position.x,hh+.17,pi.position.z);g.add(po)}
+   const tr=new THREE.Mesh(new THREE.BoxGeometry(horiz?T:.08,.12,horiz?.08:T),CHAP.pieux);tr.position.set(horiz?0:.18,h*.7,horiz?.18:0);g.add(tr);S.add(g);return}
+  if(TH==='pierre'){const g=pierreBloc(0,0,h,horiz?T:T,horiz?lz:lx);g.position.set(X,0,Z);if(!horiz)g.rotation.y=Math.PI/2;S.add(g);return}
+  const b=new THREE.Mesh(new THREE.BoxGeometry(lx,h,lz),MUR.chaux);b.position.set(X,h/2,Z);S.add(b);const cp=new THREE.Mesh(new THREE.BoxGeometry(lx+.2,.18,lz+.2),CHAP.chaux);cp.position.set(X,h+.09,Z);S.add(cp);
+  const so=new THREE.Mesh(new THREE.BoxGeometry(lx+.04,.35,lz+.04),M(0x9a8a74));so.position.set(X,.17,Z);S.add(so)};
+ // un bâtiment pour les blocs de murs intérieurs assez grands (toit à deux pans)
+ const vuB={};
  for(let j=0;j<RH;j++)for(let i=0;i<RW;i++){const c=MP[j][i],X=wx(i+.5),Z=wz(j+.5);
-  if(c==='#'){const b=new THREE.Mesh(new THREE.BoxGeometry(T,1.7+rn()*.3,T),M(0x6a625a));b.position.set(X,.85,Z);S.add(b)}
+  if(c==='#'&&estPorte(i,j)){MP[j][i]='.';const g=new THREE.Group();g.position.set(X,0,Z);const horiz=j===0||j===RH-1;if(!horiz)g.rotation.y=Math.PI/2;
+   const pm=TH==='chaux'?MUR.chaux:TH==='pierre'?M(0x4a4640):M(0x5a4028);for(const s2 of [-1,1]){const p2=new THREE.Mesh(new THREE.BoxGeometry(.45,2.9,.6),pm);p2.position.set(s2*T/2,1.45,0);g.add(p2);
+    const v=new THREE.Group();v.position.set(s2*(T/2-.25),0,0);const bat=new THREE.Mesh(new THREE.BoxGeometry(T/2-.3,2.1,.1),M(0x6a4a2a));bat.position.set(-s2*(T/4-.15),1.15,0);v.add(bat);for(let q=0;q<3;q++){const tv=new THREE.Mesh(new THREE.BoxGeometry(T/2-.3,.1,.14),M(0x3a2a1a));tv.position.set(-s2*(T/4-.15),.5+q*.65,0);v.add(tv)}v.rotation.y=s2*1.25*(j===0||i===0?-1:1);g.add(v)}
+   if(TH!=='pieux'){const lin=new THREE.Mesh(new THREE.BoxGeometry(T+.6,.35,.7),TH==='chaux'?CHAP.chaux:pm);lin.position.y=3;g.add(lin)}
+   const ch=new THREE.Mesh(new THREE.PlaneGeometry(T,3).rotateX(-Math.PI/2),M(0x8a7454));ch.position.set(0,.03,(j===0||i===0?-1:1)*1.5);g.add(ch);S.add(g);continue}
+  if(c==='#'){const ext=bord(i,j);mur(X,Z,ext?2.1+rn()*.2:1.8+rn()*.3,ext,i,j)}
   else if(c==='='){const b=new THREE.Mesh(new THREE.BoxGeometry(T,2,T*.5),M(0x6a4a2a));b.position.set(X,1,Z);S.add(b)}
+  else if(c==='c'&&rn()<.5){const k2=rn();if(k2<.5){for(let q=0;q<3;q++){const t=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,1.05,10),M(0x6a4a2c));t.position.set(X+(q-1)*.75,.52,Z+(q%2)*.3);S.add(t);for(const yy of [.2,.85]){const ce=new THREE.Mesh(new THREE.TorusGeometry(.43,.03,4,14).rotateX(Math.PI/2),M(0x2a2a2a));ce.position.set(t.position.x,yy,t.position.z);S.add(ce)}}}else{for(let q=0;q<5;q++){const sa=new THREE.Mesh(new THREE.BoxGeometry(.8,.4,.55),M([0xc8b890,0xb8a070,0xd8c8a0][q%3]));sa.position.set(X+(q%3-1)*.7,.2+Math.floor(q/3)*.4,Z+(rn()-.5)*.3);sa.rotation.y=(rn()-.5)*.4;S.add(sa)}}}
   else if(c==='c'){const b=new THREE.Mesh(new THREE.BoxGeometry(T*.8,T*.6,T*.8),M(0x8a6a44));b.position.set(X,T*.3,Z);S.add(b);const l=new THREE.Mesh(new THREE.BoxGeometry(T*.82,.06,T*.82),M(0x4a3420));l.position.set(X,T*.3,Z);S.add(l)}
+  else if(c==='b'&&typeof arbGeo153==='function'){const nm=TH==='chaux'?'plante_cafeier':COTE?'plante_vacoa':'plante_ambaville';const bx=X,bz=Z;arbGeo153(nm==='plante_cafeier'?'plante_branle':nm).then(L=>{if(stop)return;L.forEach(o=>{const mt=(Array.isArray(o.mat)?o.mat:[o.mat]).map(x=>{const c=x.clone();c.side=THREE.DoubleSide;return c});for(let q=0;q<2;q++){const m=new THREE.Mesh(o.ge,mt.length>1?mt:mt[0]);const hh=1.6+Math.random()*.8;m.scale.set(hh*1.3,hh,hh*1.3);m.position.set(bx+(Math.random()-.5)*.9,0,bz+(Math.random()-.5)*.9);m.rotation.y=Math.random()*6;S.add(m)}})}).catch(()=>{});const s2=new THREE.Mesh(new THREE.IcosahedronGeometry(.8,1),M(0x3e6a2c));s2.position.set(X,.5,Z);S.add(s2)}
   else if(c==='b'){for(let q=0;q<3;q++){const s=new THREE.Mesh(new THREE.IcosahedronGeometry(.75+rn()*.35,1),M(q%2?0x3e6a2c:0x4f7a34));s.position.set(X+(rn()-.5)*1.1,.7+rn()*.3,Z+(rn()-.5)*1.1);S.add(s)}}
   else if(c==='~'){const w=new THREE.Mesh(new THREE.PlaneGeometry(T,T).rotateX(-Math.PI/2),new THREE.MeshLambertMaterial({color:0x2f6a8a}));w.position.set(X,.04,Z);S.add(w)}
   else if(c==='O'){const g=new THREE.Group();g.position.set(X,0,Z);if(D.but==='free'){for(let q=0;q<8;q++){const a=q/8*6.28,p=new THREE.Mesh(new THREE.CylinderGeometry(.05,.06,1.8,5),M(0x5a3a22));p.position.set(Math.cos(a)*1,.9,Math.sin(a)*1);g.add(p)}}
@@ -32,6 +60,7 @@ function commando3D441(k,fin){const D=CMD.M[k];if(!D)return CMD.ouvrir(k,fin);co
    else{const a=new THREE.Mesh(new THREE.BoxGeometry(1.2,.7,.7),M(0x6a5a4a));a.position.y=.35;g.add(a)}
    const an=new THREE.Mesh(new THREE.RingGeometry(1.1,1.4,24).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xffd27a,transparent:true,opacity:.7}));an.position.y=.05;g.add(an);S.add(g);OBJ.O={g,x:i+.5,y:j+.5}}
   else if(c==='X'){const an=new THREE.Mesh(new THREE.RingGeometry(.8,1.1,24).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xf0f0d0,transparent:true,opacity:.6}));an.position.set(X,.05,Z);S.add(an);OBJ.X={x:i+.5,y:j+.5}}}
+ try{dehors441(S,RW*T,RH*T,TH,COTE,()=>stop)}catch(e){}
  // les gens
  const charge=(o,m)=>{try{p3Charge(m);const at=()=>{if(stop)return;if(!P3.buf[m]){if(P3.ok[m]===0)return;setTimeout(at,250);return}p3Instance(m).then(X=>{if(stop)return;o.root=X.g.scene;o.anim=X.g.animations;o.mx=X.mx;S.add(o.root)}).catch(()=>{})};at()}catch(e){}};
  const jouer=(o,c,once)=>{if(!o.mx||o.clip===c)return;const a=(o.anim||[]).find(x=>x.name===c)||(o.anim||[]).find(x=>x.name==='repos_debout');if(!a)return;o.mx.stopAllAction();const ac=o.mx.clipAction(a);if(once){ac.setLoop(THREE.LoopOnce);ac.clampWhenFinished=true}ac.reset().play();o.clip=c};
@@ -100,3 +129,10 @@ const CMD441={};
 window.ouvrirCommando=function(k,fin){const D=CMD.M[k];const go=()=>commando3D441(k,fin);if(typeof introJeu==='function'&&D)introJeu({sur:'Commandos d’outre-mer',t:D.n,h:D.t,but:'Atteindre l’objectif, puis la sortie, sans donner l’alerte.',cmd:['Clic au sol : y aller · ZQSD : marcher','1, 2, 3 ou Tab : changer d’équipier','Espace : la compétence de l’équipier (le jeu dit au centre ce qu’elle fera)','C : ramper · les buissons cachent','Clic droit glissé : tourner la vue · molette : zoom','Échap : quitter']},ok=>{if(ok===false){window.BTUON=0;if(fin)fin({ok:false,mission:k});return}go()});else go()};
 // au Morne, le chef marron et sa compagne viennent libérer les leurs : le texte le dit
 try{CMD.M.morne.t='Au pied du Morne, des fuyards repris attendent d’être renvoyés aux habitations. Le chef marron descend avec sa compagne : la fronde du chef détourne les gardes, la lame de sa compagne les neutralise de dos. Libérez-les sans donner l’alerte, puis ressortez par le sentier du bas.'}catch(e){}
+
+// v503 : le paysage autour de l'enceinte
+function dehors441(S,LX,LZ,TH,COTE,fini){const M=c=>new THREE.MeshLambertMaterial({color:c}),R=(a,b)=>a+Math.random()*(b-a);
+ if(COTE){const mer=new THREE.Mesh(new THREE.PlaneGeometry(400,160).rotateX(-Math.PI/2),M(0x2f6f8a));mer.position.set(0,-.05,-LZ/2-95);S.add(mer);const pl=new THREE.Mesh(new THREE.PlaneGeometry(400,22).rotateX(-Math.PI/2),M(0xd8c89a));pl.position.set(0,.01,-LZ/2-22);S.add(pl)}
+ for(let k=0;k<7;k++){const r=R(25,50),g=new THREE.Mesh(new THREE.SphereGeometry(r,14,8,0,6.29,0,1.3),M(TH==='chaux'?0x8a7a5a:0x4f6a3a));g.scale.y=R(.35,.7);const a=R(-.8,.8)+(COTE?Math.PI:0);g.position.set(Math.sin(a)*(LX/2+70),-r*.25,Math.cos(a)*(LZ/2+70));S.add(g)}
+ if(typeof arbGeo153!=='function')return;const esp=TH==='chaux'?['plante_palmiste','plante_tamarin']:COTE?['plante_palmiste','plante_vacoa','plante_tamarin']:['plante_tamarin','plante_bois_chandelle','plante_benjoin'];
+ esp.forEach((n,e)=>arbGeo153(n).then(L=>{if(fini())return;const N=26,Mx=new THREE.Matrix4(),Q=new THREE.Quaternion(),Y=new THREE.Vector3(0,1,0);L.forEach(o=>{const im=new THREE.InstancedMesh(o.ge,o.mat,N);for(let q=0;q<N;q++){let x,z;do{x=R(-LX/2-30,LX/2+30);z=R(-LZ/2-30,LZ/2+30)}while(Math.abs(x)<LX/2+3&&Math.abs(z)<LZ/2+3||(COTE&&z<-LZ/2-12));const h=R(5,9);Mx.compose(new THREE.Vector3(x,0,z),Q.setFromAxisAngle(Y,R(0,6)),new THREE.Vector3(h,h,h));im.setMatrixAt(q,Mx)}S.add(im)})}).catch(()=>{}))}

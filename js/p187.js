@@ -34,7 +34,7 @@ let rouge187=()=>0;function rallye187(fin){window.BTUON=1;window.FILM=1;
  const sc=new THREE.Scene();sc.fog=new THREE.Fog(0x0b1020,60,900);const cam=new THREE.PerspectiveCamera(58,1,.5,9000);
  const hemi=new THREE.HemisphereLight(0xfff6e6,0x404a38,.25),sun=new THREE.DirectionalLight(0xfff0d8,.2);sun.position.set(300,600,-200);sc.add(hemi,sun);
  // ---- l'échelle : 1 km du jeu = K unités ; la hauteur réelle (m) au même facteur
- const K=997,KY=1;const P0=xz(55.47,-21.34);const toR=(lon,lat)=>{const [x,z]=xz(lon,lat);return [(x-P0[0])*K,(z-P0[1])*K]};const hR=(X,Z)=>Math.max(0,alt(X/K+P0[0],Z/K+P0[1]))*KY;
+ const K=997;let KY=1,KY0=0;const P0=xz(55.47,-21.34);const toR=(lon,lat)=>{const [x,z]=xz(lon,lat);return [(x-P0[0])*K,(z-P0[1])*K]};/* v503 : dans le songe, les pentes sont exagérées (🎮) — le relief de l'étape est étiré en hauteur depuis son point le plus bas : ×2,5 au cap La Houssaye, ×1,8 dans les Plaines, etc. Sur la vraie route, les pentes restent sous 10–12 % (✅ au-delà, une route est exceptionnelle) */const hR=(X,Z)=>{const h=Math.max(0,alt(X/K+P0[0],Z/K+P0[1]));return KY===1?h:Math.max(0,KY0+(h-KY0)*KY)};
  // ---- les étapes du tour de l'île (trajets approximatifs, ronds-points marqués « r ») : chacune a sa route, son heure, sa vitesse de rêve
  const ETAPES=[
   {osm:'sp',n:'Saint-Pierre, le front de mer',s:'la nuit, les boîtes de nuit en enfilade',h:'nuit',vmax:180,clubs:1,wp:[[55.4655,-21.3448],[55.4705,-21.3440],[55.4760,-21.3428],[55.4815,-21.3395,'r'],[55.4840,-21.3330]]},
@@ -46,7 +46,7 @@ let rouge187=()=>0;function rallye187(fin){window.BTUON=1;window.FILM=1;
   {osm:'plaines',part:[.55,.65],n:'La route des Plaines',s:'la montée des Hauts, de Saint-Benoît à la Plaine des Cafres',h:'jour',vmax:210,wp:[[55.7130,-21.0340,'r'],[55.6900,-21.0650],[55.6600,-21.1000],[55.6280,-21.1350],[55.6000,-21.1550],[55.5800,-21.1720],[55.5700,-21.1950],[55.5650,-21.2100]]},
   {osm:'volcan',part:[.85,1],n:'La route du volcan',s:'la forêt, la colline, puis la plaine rouge, comme sur Mars',h:'soir',vmax:190,volcan:1,wp:[[55.5650,-21.2110,'r'],[55.5800,-21.2200],[55.5950,-21.2300],[55.6080,-21.2360],[55.6200,-21.2385],[55.6320,-21.2370],[55.6430,-21.2330],[55.6600,-21.2290],[55.6760,-21.2250],[55.6890,-21.2185]]}];
  let vert187=()=>0,ET=ETAPES[0],RP=[],RT=[],RN=[],NP=0,larg=()=>9,ETG=null,ek=0,HS=(X,Z)=>0,PROCHE=(X,Z)=>[1e9,-1];
- function etape(k){ek=k;ET=ETAPES[k];if(ETG){sc.remove(ETG);ETG.traverse(o=>{if(o.userData.partage)return;if(o.geometry)o.geometry.dispose();(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(m&&m.map&&m.map!==SATT&&m.map.dispose)m.map.dispose()})})}ETG=new THREE.Group();sc.add(ETG);
+ function etape(k){ek=k;ET=ETAPES[k];KY=1;KY0=0;if(ETG){sc.remove(ETG);ETG.traverse(o=>{if(o.userData.partage)return;if(o.geometry)o.geometry.dispose();(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(m&&m.map&&m.map!==SATT&&m.map.dispose)m.map.dispose()})})}ETG=new THREE.Group();sc.add(ETG);
   // le trajet, avec les ronds-points : on tourne autour de l'îlot, dans le sens inverse des aiguilles d'une montre
   const W=ET.wp.map(([lo,la,f])=>{const [X,Z]=toR(lo,la);return {X,Z,r:f==='r'}});const pts=[];
   W.forEach((w,i)=>{if(!w.r||i===0||i===W.length-1||(ET.osm&&typeof OSM187!=='undefined'&&OSM187[ET.osm])){pts.push(new THREE.Vector3(w.X,0,w.Z));return}const a=W[i-1],b=W[i+1],rr=16,th=(x,z)=>Math.atan2(-(z-w.Z),x-w.X);let t0=th(a.X,a.Z),t1=th(b.X,b.Z);while(t1<=t0+.6)t1+=Math.PI*2;
@@ -62,6 +62,7 @@ let rouge187=()=>0;function rallye187(fin){window.BTUON=1;window.FILM=1;
     i=j}}
   const C=new THREE.CatmullRomCurve3(pts,false,'centripetal');const L=C.getLength();NP=Math.max(60,Math.round(L/(O?2.5:4)));RP=[];RT=[];RN=[];
   for(let i=0;i<=NP;i++){const u=i/NP,p=C.getPointAt(u),t=C.getTangentAt(u);t.y=0;t.normalize();p.y=hR(p.x,p.z);RP.push(p);RT.push(t);RN.push(new THREE.Vector3(t.z,0,-t.x))}
+  {const ky=({sg:2.6,plaines:1.8,volcan:1.6,sd:2,laves:1.4})[ET.osm]||1;if(ky!==1){KY0=Math.min(...RP.map(p=>p.y));KY=ky;RP.forEach(p=>p.y=hR(p.x,p.z))}}
   {const Y=RP.map(p=>p.y);for(let r=0;r<3;r++)for(let i=0;i<=NP;i++){let s2=0,n=0;for(let k2=-12;k2<=12;k2++){const j=i+k2;if(j>=0&&j<=NP){s2+=Y[j];n++}}RP[i].y=s2/n}RP.forEach(p=>p.y=Math.max(p.y,ET.mer?1.6:.6));/* v499 : la route du Littoral reste au pied de la falaise, au ras de la mer (elle grimpait à 26 m, à près de 20 %) */if(ET.mer){RP.forEach(p=>p.y=Math.min(p.y,6.5));for(let r=0;r<2;r++)for(let i=1;i<NP;i++)RP[i].y=(RP[i-1].y+RP[i].y*2+RP[i+1].y)/4}}
   larg=()=>ET.large?14:7;window.larg187=()=>larg()/2;
   // la Plaine des Sables : le sol lui-même rougit (plus de nappe posée dessus, qui flottait au-dessus des creux et coupait les bosses)
