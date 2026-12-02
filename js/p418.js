@@ -18,8 +18,15 @@ function theme418(tx){tx=tx.toLowerCase();
  return 'feu'}
 const GESTES418={feu:['parler','rire_assis','vieux_repos','parler','rire_assis'],fete:['danse_maloya','tambour','danse_maloya_homme','joue_rouler','danse_maloya'],culte:['prier','ceremonie','genou','prier','vieux_repos'],
  deuil:['genou','prier','vieux_repos','genou','parler'],chasse:['fusil','chasse_traque','guetteur','marche','fusil'],travail:['cueillir_mx','porter','ramasser','cueillir_mx','parler']};
-function modeles418(tx){const colon=S.voieC?!/marron|esclave|fugitif|camp marron|kabar|maloya/i.test(tx):/colon|habitant|gouverneur|compagnie|milice|maître/i.test(tx)&&!/marron|camp/i.test(tx);
- return colon?['p7_colon','femme_travail','homme_chemise','colone','commandeur']:['p1a_chasseur','femme_sagaie','mystique','jeune_pagne','femme_drapee']}
+function modeles418(tx,th){/* v536 : côté marron, la scène est toujours au camp, avec les gens du camp — un mot comme « sans colons » mettait une dame colon au camp */const colon=S.voieC?!/marron|esclave|fugitif|camp marron|kabar|maloya/i.test(tx):false;
+ /* v533 : jamais maîtres et esclaves assis ensemble autour du même feu. Une scène = un seul monde social :
+    au travail, les esclaves et le commandeur qui surveille ; chez les maîtres (dame, habitant, conseil, bal…), les colons entre eux ;
+    sinon, le camp des esclaves, le soir, entre eux. */
+ if(S.voieC&&/esclave|atelier|kalbanon|camp des noirs/i.test(tx)&&!/marron|fugitif/i.test(tx))return th==='travail'?['femme_travail','homme_chemise','femme_travail','homme_chemise','commandeur']:['femme_travail','homme_chemise','femme_drapee','homme_chemise'];
+ if(colon){if(th==='travail')return ['femme_travail','homme_chemise','femme_travail','homme_chemise','commandeur'];
+  if(/maître|maîtresse|colons?\b|habitants?\b|gouverneur|dame|madame|conseil|bal\b|notaire|curé|compagnie/i.test(tx)&&!/esclave|atelier|camp des noirs|kalbanon/i.test(tx))return ['p7_colon','colone','p7_colon','colone'];
+  return ['femme_travail','homme_chemise','femme_drapee','homme_chemise']}
+ return ['p1a_chasseur','femme_sagaie','mystique','jeune_pagne','femme_drapee']}
 // le lieu évoqué : un nom de lieu dans le texte, sinon le camp ou le quartier du joueur
 function lieu418(tx){const L=(typeof LIEUX!=='undefined'?LIEUX.map(l=>[l[0],l[1],l[2]]):[]).concat(LX418);let best=null,bi=1e9;
  L.forEach(([n,lo,la])=>{const i=tx.indexOf(n);if(i>=0&&i<bi){bi=i;best=[lo,la]}});
@@ -28,9 +35,10 @@ function fin418(){const avait=!!SC418.t;SC418.id=null;SC418.dec=0;SC418.N=null;S
 function debut418(id,e){fin418();SC418.id=id;let tx='';try{tx=(e.t||'')+' '+(typeof e.b==='string'?e.b:'')}catch(x){}
  if(typeof PH417!=='undefined'&&PH417[id]){document.body.classList.add('ph418');return}// la photo suffit : la carte reste visible derrière
  if(/^bat/.test(id)||e.sys||e.noScene)return;const t=lieu418(tx);if(!t||typeof mfPoser!=='function')return;
- SC418.N=T.filter(u=>Math.hypot(u.x-t.x,u.z-t.z)<2.2).map(u=>(u.row*COLW+u.col)*4);const th=theme418(tx),G=GESTES418[th],M=modeles418(tx),n=th==='chasse'?3:th==='travail'?4:5;SC418.t=t;SC418.t0=performance.now();
+ SC418.N=T.filter(u=>Math.hypot(u.x-t.x,u.z-t.z)<2.2).map(u=>(u.row*COLW+u.col)*4);const th=theme418(tx),G=GESTES418[th],M=modeles418(tx,th),n=th==='chasse'?3:th==='travail'?4:5;SC418.t=t;SC418.t0=performance.now();
  for(let i=0;i<n;i++){const a=i/n*Math.PI*2+.4,r=th==='fete'?.2:th==='travail'?.28:.15;SC418.F.push({cle:'sc418_'+i,m:M[i%M.length],dx:Math.cos(a)*r,dz:Math.sin(a)*r,ry:th==='chasse'?-.6:Math.atan2(-Math.cos(a),-Math.sin(a)),g:G[i%G.length]})}
- if(th!=='travail'&&th!=='chasse'){const g=new THREE.Group(),y=(t.alt||0)*VX;g.position.set(t.x,y+.01,t.z);
+ /* v535 : règle du 17/11 — pas de feu de camp dans une scène de maîtres (côté colon) */const maitres418=M.some(m=>m==='p7_colon'||m==='colone');
+ if(th!=='travail'&&th!=='chasse'&&!maitres418){const g=new THREE.Group(),y=(t.alt||0)*VX;g.position.set(t.x,y+.01,t.z);
   const bois=new THREE.MeshLambertMaterial({color:0x4a3020});for(let k=0;k<3;k++){const b=new THREE.Mesh(new THREE.CylinderGeometry(.005,.005,.07,5),bois);b.rotation.set(Math.PI/2,k*1.05,0);b.position.y=.005;g.add(b)}
   const fl=new THREE.Mesh(new THREE.ConeGeometry(.02,.055,7),new THREE.MeshBasicMaterial({color:0xff8a2a,transparent:true,opacity:.9}));fl.position.y=.03;g.add(fl);g.userData.fl=fl;SC418.feu=g;scene.add(g)}
  document.body.classList.add('sc418');try{conteVoir(t,1.3);if(camGo)camGo.p=.92}catch(x){}requestAnimationFrame(boucle418)}
@@ -39,7 +47,7 @@ function debut418(id,e){fin418();SC418.id=id;let tx='';try{tx=(e.t||'')+' '+(typ
  const id=S.evq[0];if(id!==SC418.id)debut418(id,EV[id]||{})}catch(e){}return r}}
 // à chaque image : les personnages de la scène à leur place, leurs gestes, le feu qui danse (boucle propre : la carte ne se redessine pas à chaque image)
 function boucle418(){if(!SC418.t||!SC418.F.length)return;requestAnimationFrame(boucle418);try{const m=$('modal');if(!m||m.hidden){fin418();return}const t=SC418.t,now=performance.now();
- if(!SC418.dec&&now-SC418.t0<20000&&typeof camGo!=='undefined'&&!camGo&&(Math.hypot(camT.x-t.x,camT.z-t.z)>.6||dist>2.2))try{conteVoir(t,1.3);if(camGo)camGo.p=.92}catch(x){}
+ if(!SC418.dec&&!SC418.lache&&now-SC418.t0<7000&&typeof camGo!=='undefined'&&!camGo&&(Math.hypot(camT.x-t.x,camT.z-t.z)>.6||dist>2.2))try{conteVoir(t,1.3);if(camGo)camGo.p=.92}catch(x){}
  if(!SC418.dec&&typeof camGo!=='undefined'&&!camGo&&dist<2&&innerWidth>700){SC418.dec=1;try{const rv=new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld,0);rv.y=0;rv.normalize();const k=dist*.3;camT.x+=rv.x*k;camT.z+=rv.z*k}catch(x){}}
  try{let ch=0;(SC418.N||[]).forEach(k=>{if(stData[k]){stData[k]=0;ch=1}});if(ch)stTex.needsUpdate=true}catch(x){}
  SC418.F.forEach(f=>{const x=t.x+f.dx,z=t.z+f.dz;mfPoser(f.cle,f.m,x,alt(x,z)*VX+.01,z,f.ry,f.g);const F=MF.L[f.cle];if(F&&F.mx){const dt=Math.min(.1,(now-(F.tp418||now))/1000);F.tp418=now;F.mx.update(dt)}});
@@ -52,3 +60,7 @@ EV.guepes418={y:1700,tag:'Mémoire',an:'XVIIIᵉ siècle',si:()=>S&&S.year>=1690
  h:'✅ Fait attesté : la récolte et la consommation des larves de guêpes (« rod lo gèp ») figurent à l’inventaire du patrimoine culturel immatériel en France. 🗣 Tradition : on la fait venir des savoirs malgaches et africains, et on la prête aux marrons des Hauts et aux familles pauvres des cirques ; aucune archive du XVIIIᵉ siècle connue ici ne la décrit. Elle s’est ensuite liée au Carême, les larves n’étant pas tenues pour de la viande. Aujourd’hui, c’est un mets rare et cher.',
  o:[{n:'Dénicher les nids',d:'Vivres +3, santé -1 (les piqûres)',fx:{vivres:3,sante:-1}},{n:'Laisser les guêpes tranquilles',d:'Cohésion +1',fx:{coh:1}}]};
 try{Object.assign(window.TR363=window.TR363||{},{'Les nids de guêpes jaunes':'The yellow wasp nests','Dénicher les nids':'Take down the nests','Laisser les guêpes tranquilles':'Leave the wasps alone'})}catch(e){}
+
+// v533 : la caméra de la scène lâche prise dès que le joueur bouge la vue (molette, glisser, flèches)
+['wheel','pointerdown','keydown'].forEach(ev=>addEventListener(ev,e=>{try{if(SC418&&SC418.t&&(ev!=='keydown'||/^Arrow|^[zqsd]$/i.test(e.key)))SC418.lache=1}catch(_){}},true));
+{const f0=fin418;fin418=function(){try{SC418.lache=0}catch(e){}return f0.apply(this,arguments)}}
