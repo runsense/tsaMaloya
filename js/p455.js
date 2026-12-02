@@ -10,7 +10,7 @@
 // Sinon la caméra reste où elle est. Rien ne bouge quand on joue soi-même (hors conte).
 const REG455={id:null,der:0};
 function regCible455(e){if(!e||typeof T==='undefined')return null;const tx=((e.t||'')+' '+(typeof e.b==='string'?e.b:'')).replace(/<[^>]+>/g,' ');
- const c=(typeof camps==='function'&&camps()[0])||T[typeof TSTART!=='undefined'?TSTART.i:0];const pres=(f)=>T.filter(f).sort((a,b)=>Math.hypot(a.x-c.x,a.z-c.z)-Math.hypot(b.x-c.x,b.z-c.z))[0];
+ const c=(typeof camps==='function'&&camps()[0])||T[typeof TSTART!=='undefined'?TSTART.i:0];/* v529 : seulement ce que le joueur a déjà découvert — la caméra n'allait plus montrer une région encore masquée */const vu=t=>{try{return typeof connu75!=='function'||connu75(t.i)}catch(e){return true}};const pres=(f)=>T.filter(t=>f(t)&&vu(t)).sort((a,b)=>Math.hypot(a.x-c.x,a.z-c.z)-Math.hypot(b.x-c.x,b.z-c.z))[0];
  // 1. une personne du jeu, nommée
  try{const p=(S.pp||[]).filter(p=>p&&p.n&&!p.mort).find(p=>{const pn=p.n.split(/[ ,]/)[0];return pn.length>2&&new RegExp('(^|[^\\wÀ-ÿ])'+pn+'([^\\wÀ-ÿ]|$)').test(tx)});
   if(p){const t=(p.lieu!=null&&T[p.lieu])||(typeof campDe==='function'&&T[campDe(p)])||c;return {k:'pers',t,d:2.6,n:p.n}}}catch(_){}

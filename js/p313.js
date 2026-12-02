@@ -14,7 +14,8 @@ function sol313(x,W,H,k,cs){const L=SOLK313[k]||SOLK313.morne,p=motif313(x,L[0],
  // la lumière de la carte : un peu plus chaude au centre, plus sombre vers la forêt
  const g=x.createRadialGradient(W/2,H/2,Math.min(W,H)*.2,W/2,H/2,Math.max(W,H)*.7);g.addColorStop(0,'rgba(255,230,180,.06)');g.addColorStop(1,'rgba(0,0,0,.28)');x.fillStyle=g;x.fillRect(0,0,W,H);return true}
 function peint313(c,MP,RW,RH,cs,k){const x=c.getContext('2d'),T=(i,j)=>(MP[j]&&MP[j][i])||'#';let s=91+k.length*13;const r=()=>{s=(s*16807)%2147483647;return s/2147483647};
- const pont=k==='negrier';const mer=pont||k==='chantier'||k==='moka';// v379 : le port de Port-Louis et la rade de Moka sont la mer, pas une mare à nénupharsconst W=RW*cs,H=RH*cs;
+ const pont=k==='negrier';const mer=pont||k==='chantier'||k==='moka';// v379 : le port de Port-Louis et la rade de Moka sont la mer, pas une mare à nénuphars
+ const W=RW*cs,H=RH*cs;
  // feuilles mortes, cailloux, brindilles sur le sol
  if(!pont){for(let i=0;i<RW*RH*1.2;i++){const X=r()*W,Y=r()*H,ti=T(Math.floor(X/cs),Math.floor(Y/cs));if(ti!=='.'&&ti!==' '&&ti!=='X')continue;const q=r();
   if(q<.45){x.fillStyle=['#8a6a3a','#a07a40','#6a5a30','#7a8a40'][Math.floor(r()*4)];x.globalAlpha=.55;x.save();x.translate(X,Y);x.rotate(r()*6.28);x.beginPath();x.ellipse(0,0,cs*.07,cs*.035,0,0,7);x.fill();x.restore()}

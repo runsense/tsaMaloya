@@ -8,13 +8,13 @@
 const ARR452=[
  {n:'Saint-Denis',k:'gare',t:'Saint-Denis, 1882 : la gare. ✅ La ligne vient d’ouvrir ; on monte en voiture de bois, la locomotive siffle.'},
  {n:'La falaise',k:'falaise',t:'✅ Au pied de la falaise, entre la montagne et la mer : avant le train, on passait par le sentier du Colorado ou par la mer.'},
- {n:'La Grande Chaloupe',k:'tunnel',t:'✅ Le grand tunnel, environ 10 km sous la montagne : dans la voiture, on allume la lampe ; la fumée entre par les fenêtres.'},
+ {n:'La Grande Chaloupe',k:'tunnel',t:'✅ La gare de la Grande Chaloupe, et à côté les lazarets, où les engagés arrivés par la mer faisaient leur quarantaine. Puis le grand tunnel, environ 10 km sous la montagne : dans la voiture, on allume la lampe ; la fumée entre par les fenêtres.'},
  {n:'La Possession',k:'gare',t:'La Possession. ✅ La voie sort des tunnels et retrouve le soleil.'},
  {n:'Le Port',k:'ville',t:'✅ Le port de la Pointe des Galets, creusé en même temps que la ligne (ouvert en 1886) : le train y porte le sucre aux navires.'},
  {n:'L’étang de Saint-Paul',k:'etang',t:'✅ L’étang de Saint-Paul : autrefois des rizières ; la canne a pris presque toutes les terres basses.'},
  {n:'Saint-Paul',k:'gare',t:'Saint-Paul, la première ville de l’île. ✅ Sur le front de mer, les vieux canons de la route des Indes regardent la rade ; au bout du débarcadère, les chaloupes chargent encore le sucre sur la plage.'},
  {n:'Les champs de canne',k:'canne',t:'✅ La canne partout, et les cheminées des usines sucrières : le train emporte les sacs de sucre vers le port.'},
- {n:'Saint-Leu',k:'gare',t:'Saint-Leu.'},
+ {n:'Saint-Leu',k:'gare',t:'Saint-Leu, ses champs de canne qui descendent jusqu’à la mer.'},{n:'Le viaduc de la Petite Ravine',k:'pont',t:'✅ Le viaduc de la Petite Ravine, à Saint-Leu : la ligne enjambe la ravine sur un pont de pierre et de fer. Ses restes sont encore étudiés aujourd’hui par les archéologues.'},
  {n:'La côte sous le vent',k:'canne',t:'✅ La côte ouest, sèche et chaude : des savanes, des cases, des engagés indiens qui reviennent des champs.'},
  {n:'Saint-Louis',k:'gare',t:'Saint-Louis.'},
  {n:'Saint-Pierre',k:'gare',t:'Saint-Pierre, le terminus. ✅ La ligne roulera jusqu’en 1963 ; le dernier tronçon, Saint-Denis – La Possession, ferme en 1976.'}];
@@ -67,7 +67,13 @@ function train452(fin,cfg){cfg=cfg||VOYAGES453.train;const ARR=cfg.arr,VOY=cfg.v
  let fin452=false;const moi=CAR?{x:.55,z:.4}:{x:.7,z:0};assoit(cfg.moi||'homme_chemise',moi.x+(CAR?0:.2),moi.z+.05,Math.PI);
  VOY.forEach((v,i)=>{const b=(CAR?[[-.5,.4],[.5,-.8],[-.5,-.8],[.5,1.6],[-.5,1.6],[-.55,-3.75]]:[[.7,-1.1],[-.7,0],[-.7,1.1],[.7,2.2],[-.7,-2.2],[.7,-3.3]])[i];if(b)assoit(v[0],b[0]+(CAR?0:(b[0]>0?.2:-.2)),b[1]+.05,Math.PI)});
  // ---------- le paysage qui défile (la voiture reste, le monde passe) ----------
- const monde=new THREE.Group();sc.add(monde);const TUI=60;const tuiles=[];const V493=(typeof init493==='function')?(()=>{try{return init493({sc,voit,cfg,CAR,WV,LV,monde})}catch(e){console.warn('p493',e);return null}})():null;
+ const monde=new THREE.Group();sc.add(monde);
+ /* v525 : la caméra des cinématiques ne rentre plus dans la roche : on lance un rayon du train vers elle ; s'il touche la falaise,
+    le tunnel ou un bâtiment, la caméra se pose juste devant. La liste des obstacles est refaite deux fois par seconde. */
+ const RC452=new THREE.Raycaster();let OBS452=[],tObs=0;
+ const anti452=(cam,tg)=>{try{const now=performance.now();if(now-tObs>500){tObs=now;OBS452=[];monde.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh&&o.visible&&!(o.material&&o.material.transparent))OBS452.push(o)})}
+  const dir=cam.position.clone().sub(tg),L=dir.length();if(L<.5)return;dir.divideScalar(L);RC452.set(tg,dir);RC452.far=L;const h=RC452.intersectObjects(OBS452,false)[0];
+  if(h&&h.distance<L){const d=Math.max(.6,h.distance-.8);cam.position.copy(tg).addScaledVector(dir,d);return d<2.5}}catch(e){}return false};window.ANTI452=anti452;const TUI=60;const tuiles=[];const V493=(typeof init493==='function')?(()=>{try{return init493({sc,voit,cfg,CAR,WV,LV,monde})}catch(e){console.warn('p493',e);return null}})():null;
  const mer=new THREE.Mesh(new THREE.PlaneGeometry(800,800),new THREE.MeshLambertMaterial({color:0x2f6f9a}));mer.rotation.x=-Math.PI/2;mer.position.set(390,-.6,0);sc.add(mer);if(cfg.mer===false)mer.visible=false;
  const merTex=ctx2(128,128,(g,w,h)=>{g.fillStyle='#2f6f9a';g.fillRect(0,0,w,h);for(let i=0;i<120;i++){g.fillStyle='rgba(255,255,255,'+Math.random()*.25+')';g.fillRect(Math.random()*w,Math.random()*h,6+Math.random()*12,1)}});merTex.wrapS=merTex.wrapT=THREE.RepeatWrapping;merTex.repeat.set(60,60);mer.material.map=merTex;mer.material.needsUpdate=true;
  const sol={herbe:TL('leaves_forest_ground',8,8),lat:TL('red_laterite_soil_stones',8,8),roche:TL('rock_ground',3,6),sable:TL('coast_sand_01',4,8),gal:TL('ganges_river_pebbles',2,20)};
@@ -188,11 +194,11 @@ function train452(fin,cfg){cfg=cfg||VOYAGES453.train;const ARR=cfg.arr,VOY=cfg.v
    else if(t<38){const u=(t-28)/10;P=[sm(-42,-34,u),sm(-9,-4,u),sm(-34,-6,u)];L=[0,-2,sm(-22,-12,u)]}
    else if(t<48){const u=(t-38)/10;P=[2.4,.35,sm(-24,-33,u)];L=[.9,.6,-29.5]}
    else{const u=(t-48)/12,v=(u-.4)/.6;P=[sm(-2.6,-12,u),sm(1.8,32,v),sm(12,24,u)];L=[sm(-1,-6,u),sm(1.3,60,v),sm(-10,-30,u)];sc.background.copy(new THREE.Color(0x9cc4e0)).lerp(new THREE.Color(0xf2c98a),Math.max(0,Math.min(1,u*1.3)));sc.fog.color.copy(sc.background);/* v516 : pas de noir, on passe en jeu */}
-   try{V493&&V493.maj(dt,vit,(tuiles[1]||tuiles[0]).p.k)}catch(e){}cam.position.set(P[0],P[1],P[2]).add(voit.position);cam.lookAt(new THREE.Vector3(L[0],L[1],L[2]).add(voit.position));
+   try{V493&&V493.maj(dt,vit,(tuiles[1]||tuiles[0]).p.k)}catch(e){}cam.position.set(P[0],P[1],P[2]).add(voit.position);{const tg=new THREE.Vector3(L[0],L[1],L[2]).add(voit.position);anti452(cam,tg);cam.lookAt(tg)}
    voit.position.y=Math.sin(performance.now()/170)*.012*(vit/12);MX.forEach(m=>m.update(dt));pous.rotation.y+=dt*.02;
    if(t>=60.5){try{finCine()}catch(e){console.warn('finCine452',e.message,(e.stack||'').slice(0,300));noir.style.opacity=0;passer.hidden=true;cine=-1}}R.render(sc,cam);raf=requestAnimationFrame(boucle);return}
   // la gare : on ralentit, on s'arrête, on repart
-  const tu=tuiles[1]||tuiles[0];const p=tu.p;if(p.a!==cur){cur=p.a;const a=ARR[cur];tg.textContent='· '+a.n;dire(a.t);if(a.k==='gare')arret=1}
+  const tu=tuiles[1]||tuiles[0];const p=tu.p;if(p.a!==cur){cur=p.a;const a=ARR[cur];tg.textContent='· '+a.n;dire(a.t);try{if(typeof arch503==='function'&&!CAR)arch503(a.k)}catch(e){}if(a.k==='gare')arret=1}
   if(arret===1){vit=Math.max(0,vit-dt*5);if(vit<=0){arret=2;setTimeout(()=>{arret=0},cur===ARR.length-1?99999:3500)}}else if(arret===0)vit=Math.min(vitMax,vit+dt*2.2);
   if(cur===ARR.length-1&&arret===2&&!boucle.fini){boucle.fini=1;dire(ARR[cur].t+'<br><button class="bt" id="tf452" style="margin-top:6px">'+(CAR?'Descendre du car':'Descendre du train')+'</button>');setTimeout(()=>{const b=d.querySelector('#tf452');if(b)b.onclick=()=>quitter(true)},50);msgT=1e15}
   const dz=vit*dt;parcouru+=dz;tuiles.forEach(T=>T.g.position.z+=dz);merTex.offset.y-=dz/800*60/60;
