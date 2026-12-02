@@ -67,7 +67,7 @@ function train452(fin,cfg){cfg=cfg||VOYAGES453.train;const ARR=cfg.arr,VOY=cfg.v
  let fin452=false;const moi=CAR?{x:.55,z:.4}:{x:.7,z:0};assoit(cfg.moi||'homme_chemise',moi.x+(CAR?0:.2),moi.z+.05,Math.PI);
  VOY.forEach((v,i)=>{const b=(CAR?[[-.5,.4],[.5,-.8],[-.5,-.8],[.5,1.6],[-.5,1.6],[-.55,-3.75]]:[[.7,-1.1],[-.7,0],[-.7,1.1],[.7,2.2],[-.7,-2.2],[.7,-3.3]])[i];if(b)assoit(v[0],b[0]+(CAR?0:(b[0]>0?.2:-.2)),b[1]+.05,Math.PI)});
  // ---------- le paysage qui défile (la voiture reste, le monde passe) ----------
- const monde=new THREE.Group();sc.add(monde);const TUI=60;const tuiles=[];
+ const monde=new THREE.Group();sc.add(monde);const TUI=60;const tuiles=[];const V493=(typeof init493==='function')?(()=>{try{return init493({sc,voit,cfg,CAR,WV,LV})}catch(e){console.warn('p493',e);return null}})():null;
  const mer=new THREE.Mesh(new THREE.PlaneGeometry(800,800),new THREE.MeshLambertMaterial({color:0x2f6f9a}));mer.rotation.x=-Math.PI/2;mer.position.set(390,-.6,0);sc.add(mer);if(cfg.mer===false)mer.visible=false;
  const merTex=ctx2(128,128,(g,w,h)=>{g.fillStyle='#2f6f9a';g.fillRect(0,0,w,h);for(let i=0;i<120;i++){g.fillStyle='rgba(255,255,255,'+Math.random()*.25+')';g.fillRect(Math.random()*w,Math.random()*h,6+Math.random()*12,1)}});merTex.wrapS=merTex.wrapT=THREE.RepeatWrapping;merTex.repeat.set(60,60);mer.material.map=merTex;mer.material.needsUpdate=true;
  const sol={herbe:TL('leaves_forest_ground',8,8),lat:TL('red_laterite_soil_stones',8,8),roche:TL('rock_ground',3,6),sable:TL('coast_sand_01',4,8),gal:TL('ganges_river_pebbles',2,20)};
@@ -80,7 +80,7 @@ function train452(fin,cfg){cfg=cfg||VOYAGES453.train;const ARR=cfg.arr,VOY=cfg.v
     if(i%2===0){const hgt=-.6-Y(z1);if(hgt>.3){const po=new THREE.Mesh(new THREE.BoxGeometry(.08,hgt,.08),fe);po.position.set(x,Y(z1)+hgt/2,z1);g.add(po)}}}});
    for(let i=0;i<4;i++){const pi=new THREE.Mesh(new THREE.BoxGeometry(2.6,22,2),new THREE.MeshLambertMaterial({map:sol.roche,color:0x8a8070}));pi.position.set(0,-11.6,-TUI/2+i*20);g.add(pi)}
    if(typeof arbGeo153==='function')arbGeo153('plante_palmiste').then(G=>G.forEach(o=>{const im=new THREE.InstancedMesh(o.ge,o.mat,14),M=new THREE.Matrix4();for(let i=0;i<14;i++){const H=6+Math.random()*4;M.compose(new THREE.Vector3(-50+Math.random()*90,-22,(Math.random()-.5)*TUI),new THREE.Quaternion(),new THREE.Vector3(H,H,H));im.setMatrixAt(i,M)}g.add(im)})).catch(()=>{});
-   monde.add(g);return g}
+   try{V493&&V493.deco(g,k,z0,sol,TUI)}catch(e){}monde.add(g);return g}
   if(k==='gareF'){for(let i=0;i<6;i++){const x=-8-Math.random()*16,z=(Math.random()-.5)*TUI,tr=new THREE.Mesh(new THREE.CylinderGeometry(.25,.4,4,6),new THREE.MeshLambertMaterial({color:0x5a4030}));tr.position.set(x,1.5,z);g.add(tr);
     const rouge=i%2===0;for(let j=0;j<7;j++){const f=new THREE.Mesh(new THREE.SphereGeometry(1.6+Math.random(),8,6),new THREE.MeshLambertMaterial({color:rouge?(j%3?0xd8402a:0xe86a2a):(j%2?0x3a6a2a:0x4a7a30)}));f.scale.y=.55;f.position.set(x+(Math.random()-.5)*4,4.2+Math.random()*1.2,z+(Math.random()-.5)*4);g.add(f)}}
    [['femme_drapee',-3.2,3],['vieux',-3.6,5],['indien',-3.3,-4],['enfant_colon',-3.0,4],['homme_chemise',-3.9,-6],['femme_travail',-3.4,-2]].forEach(([m,x,z],i)=>{try{p3Charge(m).then(()=>p3Instance(m)).then(X=>{const o=X.g.scene;o.position.set(x,0,z);o.rotation.y=Math.PI/2+(Math.random()-.5)*.6;g.add(o);const a=X.g.animations.find(c=>c.name==='repos_debout');if(a)X.mx.clipAction(a).play();MX.push(X.mx)}).catch(()=>{})}catch(e){}});
@@ -114,7 +114,7 @@ function train452(fin,cfg){cfg=cfg||VOYAGES453.train;const ARR=cfg.arr,VOY=cfg.v
    const b=new THREE.Mesh(new THREE.BoxGeometry(6,4,14),new THREE.MeshLambertMaterial({color:0xe8dcc0}));b.position.set(-9,1.5,0);g.add(b);const t=new THREE.Mesh(new THREE.ConeGeometry(9,2.4,4),new THREE.MeshLambertMaterial({color:0x8a3a2a}));t.rotation.y=Math.PI/4;t.scale.z=1.8;t.position.set(-9,4.7,0);g.add(t);
    if(nom){const p=panneau(nom);p.position.set(-5.4,2.6,6);p.rotation.y=Math.PI/2;g.add(p)}}
   if(!['tunnel','falaise','ravine','cirque','plaine','foret','geranium'].includes(k)&&typeof arbGeo153==='function'){const nm=k==='canne'?'plante_latanier':k==='etang'?'plante_vacoa':'plante_tamarin';arbGeo153(nm).then(G=>{G.forEach(o=>{const im=new THREE.InstancedMesh(o.ge,o.mat,6);const M=new THREE.Matrix4();for(let i=0;i<6;i++){const H=4+Math.random()*3;M.compose(new THREE.Vector3(-8-Math.random()*30,-.5,(Math.random()-.5)*TUI),new THREE.Quaternion(),new THREE.Vector3(H,H,H));im.setMatrixAt(i,M)}g.add(im)})}).catch(()=>{})}
-  monde.add(g);return g}
+  try{V493&&V493.deco(g,k,z0,sol,TUI)}catch(e){}monde.add(g);return g}
  {const mr=new THREE.MeshLambertMaterial({map:sol.roche,color:0xb09a8a});for(let k=0;k<9;k++){const r=40+Math.random()*40,g=new THREE.IcosahedronGeometry(r,2),q=g.attributes.position;for(let i=0;i<q.count;i++){const x=q.getX(i),y=q.getY(i),z=q.getZ(i),n=1+.25*Math.sin(x*.08+z*.05)+.15*Math.sin(y*.11);q.setXYZ(i,x*n,Math.max(-r*.1,y*n),z*n)}g.computeVertexNormals();const m=new THREE.Mesh(g,mr);m.scale.y=1+Math.random()*.8;m.position.set(-170-Math.random()*90,-10,-200+k*55);sc.add(m)}}
  // le trajet : chaque arrêt dure un certain nombre de tuiles
  const plan=[];ARR.forEach((a,i)=>{const n=a.k==='gare'?3:a.k==='tunnel'?6:5;for(let j=0;j<n;j++)plan.push({a:i,k:a.k,nom:a.k==='gare'&&j===1?a.n:null})});
@@ -176,7 +176,7 @@ function train452(fin,cfg){cfg=cfg||VOYAGES453.train;const ARR=cfg.arr,VOY=cfg.v
    else if(t<38){const u=(t-28)/10;P=[sm(-42,-34,u),sm(-9,-4,u),sm(-34,-6,u)];L=[0,-2,sm(-22,-12,u)]}
    else if(t<48){const u=(t-38)/10;P=[2.4,.35,sm(-24,-33,u)];L=[.9,.6,-29.5]}
    else{const u=(t-48)/12,v=(u-.4)/.6;P=[sm(-2.6,-12,u),sm(1.8,32,v),sm(12,24,u)];L=[sm(-1,-6,u),sm(1.3,60,v),sm(-10,-30,u)];sc.background.copy(new THREE.Color(0x9cc4e0)).lerp(new THREE.Color(0xf2c98a),Math.max(0,Math.min(1,u*1.3)));sc.fog.color.copy(sc.background);if(t>58)noir.style.opacity=1}
-   cam.position.set(P[0],P[1],P[2]).add(voit.position);cam.lookAt(new THREE.Vector3(L[0],L[1],L[2]).add(voit.position));
+   try{V493&&V493.maj(dt,vit,(tuiles[1]||tuiles[0]).p.k)}catch(e){}cam.position.set(P[0],P[1],P[2]).add(voit.position);cam.lookAt(new THREE.Vector3(L[0],L[1],L[2]).add(voit.position));
    voit.position.y=Math.sin(performance.now()/170)*.012*(vit/12);MX.forEach(m=>m.update(dt));pous.rotation.y+=dt*.02;
    if(t>=60.5)finCine();R.render(sc,cam);raf=requestAnimationFrame(boucle);return}
   // la gare : on ralentit, on s'arrête, on repart
@@ -192,7 +192,7 @@ function train452(fin,cfg){cfg=cfg||VOYAGES453.train;const ARR=cfg.arr,VOY=cfg.v
   voit.position.y=Math.sin(now/170)*.012*(vit/vitMax);voit.rotation.z=Math.sin(now/530)*.006*(vit/vitMax);
   fum.forEach(s=>{s.position.z+=dz*1.05+dt*1.5;s.position.y+=dt*.3;if(s.position.z>30){s.position.z=-30;s.position.y=3+Math.random()*1.5;s.position.x=(Math.random()-.5)*6}s.material.opacity=sombre?.75:.45});
   if(K['arrowleft']||K['q'])yaw+=dt*1.4;if(K['arrowright']||K['d'])yaw-=dt*1.4;
-  MX.forEach(m=>m.update(dt));
+  MX.forEach(m=>m.update(dt));try{V493&&V493.maj(dt,vit,(tuiles[1]||tuiles[0]).p.k)}catch(e){}
   // la caméra : derrière l'épaule de son propre personnage assis, ou penchée à la fenêtre
   const hx=moi.x+.2+pench*.75,hy=1.25+pench*.05,hz=moi.z;const cx=hx+Math.sin(yaw)*dist*(pench?.3:1),cz=hz+Math.cos(yaw)*dist*(pench?.3:1);cam.position.set(cx,hy+.25+pitch*-.4,cz);cam.lookAt(hx-Math.sin(yaw)*3,hy+pitch*3,hz-Math.cos(yaw)*3);
   if(now>msgT)tt.style.opacity=0;
@@ -203,7 +203,7 @@ function train452(fin,cfg){cfg=cfg||VOYAGES453.train;const ARR=cfg.arr,VOY=cfg.v
  d.cineT=v=>{cine=v;const dist=v<48?12*v:576+Math.min(48,12*(v-48)-.75*(v-48)*(v-48));const i0=Math.floor(dist/TUI),off=dist-i0*TUI;tuiles.forEach(T=>monde.remove(T.g));tuiles.length=0;ip=i0;for(let i=0;i<devant;i++){const q=plan[ip++];tuiles.push({g:tuile(q.k,q.nom,-i*TUI+off),p:q})}};d.cineG=()=>cine;d.saut=n=>{tuiles.forEach(T=>monde.remove(T.g));tuiles.length=0;ip=n;for(let i=0;i<devant;i++){const q=plan[ip++]||plan[plan.length-1];tuiles.push({g:tuile(q.k,q.nom,-i*TUI),p:q})}vit=vitMax;arret=0};
  const passer=document.createElement('button');passer.className='bt sec';passer.textContent='Passer ⏭';passer.hidden=true;passer.style.cssText='position:absolute;right:14px;bottom:40px;z-index:3';d.appendChild(passer);passer.onclick=()=>{noir.style.opacity=1;setTimeout(finCine,700)};
  raf=requestAnimationFrame(boucle);
- function quitter(ok){if(fin452)return;fin452=true;cancelAnimationFrame(raf);removeEventListener('keydown',kd);removeEventListener('keyup',ku);removeEventListener('resize',fen);try{src&&src.stop()}catch(e){}try{if(MUS452&&MUS452.moteur)MUS452.moteur.slice(0,2).forEach(o=>o.stop())}catch(e){}try{R.dispose()}catch(e){}d.remove();window.BTUON=0;if(fin)fin(!!ok)}}
+ function quitter(ok){if(fin452)return;fin452=true;try{V493&&V493.stop()}catch(e){}cancelAnimationFrame(raf);removeEventListener('keydown',kd);removeEventListener('keyup',ku);removeEventListener('resize',fen);try{src&&src.stop()}catch(e){}try{if(MUS452&&MUS452.moteur)MUS452.moteur.slice(0,2).forEach(o=>o.stop())}catch(e){}try{R.dispose()}catch(e){}d.remove();window.BTUON=0;if(fin)fin(!!ok)}}
 // ===== les autres voyages : le car courant d'air (des années 1920 jusque vers 1970), les grands trajets de la montagne et des plaines =====
 const VCAR453=[['femme_drapee','Une marchande',['Mes soubiques sont sur la galerie : brèdes, bananes, un coq pour le marché.','Quand le car penche dans les virages, on se tient au banc.']],
  ['vieux','Un gramoun',['🗣 Dans les côtes, le chauffeur crie : « Tout le monde descend pousser ! »','Avant le car, on montait à pied, ou porté en chaise.']],

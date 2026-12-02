@@ -222,7 +222,13 @@ let rouge187=()=>0;function rallye187(fin){window.BTUON=1;window.FILM=1;
  function touffe187(){const pos=[];for(let k=0;k<13;k++){const a=k*2.4,r=.22*(k%3),cx=Math.cos(a)*r,cz=Math.sin(a)*r,lx=Math.cos(a)*.6,lz=Math.sin(a)*.6,tx=-Math.sin(a)*.15,tz=Math.cos(a)*.15,hk=.6+(k%4)*.14;
    pos.push(cx-tx,0,cz-tz,cx+tx,0,cz+tz,cx+lx*.5,hk,cz+lz*.5)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.computeVertexNormals();return g}
  // les obstacles du décor : des cercles (x, z, rayon) rangés dans une grille de 8 m ; la voiture rebondit ou s'écrase dessus
- function obs187(X,Z,r){/* v499 : rien de dur sur la chaussée (des obstacles de décor empiétaient sur la route à Saint-Denis : on butait sur du vide) */try{const d=PROCHE(X,Z)[0];if(d<larg()/2+r-.3)return}catch(e){}const O=ETG.userData.obs||(ETG.userData.obs={});const k=Math.floor(X/8)+','+Math.floor(Z/8);(O[k]=O[k]||[]).push([X,Z,r])}
+ // v502 : poser des plantes de l'île en InstancedMesh, avec les géométries peintes de la vue personnage (p153 : les modèles sans texture
+// sont colorés par meshyPeindre ; sans cela on voyait des éclats gris et noirs)
+function plantes187(G0,noms,L,repli,s0,ds){if(typeof arbGeo153!=='function')return repli();let fait=0;setTimeout(()=>{if(!fait)repli()},9000);
+ Promise.all(noms.map(n=>arbGeo153(n).catch(()=>null))).then(TT=>{if(fait||ETG!==G0)return;if(TT.some(t=>!t))return repli();fait=1;const M=new THREE.Matrix4(),P=new THREE.Vector3(),Q=new THREE.Quaternion(),Sc=new THREE.Vector3(),Y=new THREE.Vector3(0,1,0);
+  TT.forEach((LG,e)=>{const Lx=L.filter(a=>a.e===e);if(!Lx.length)return;LG.forEach(o=>{const mt=(Array.isArray(o.mat)?o.mat:[o.mat]).map(m=>{const c=m.clone();c.side=THREE.DoubleSide;return c});const im=new THREE.InstancedMesh(o.ge,mt.length===1?mt[0]:mt,Lx.length);
+   Lx.forEach((a,k)=>{const h=a.h*(s0+((k*37+e*11)%10)/10*ds);M.compose(P.set(a.x,a.y-.15,a.z),Q.setFromAxisAngle(Y,a.ry),Sc.set(h*(.85+(k%5)*.06),h,h*(.85+(k%3)*.08)));im.setMatrixAt(k,M)});im.instanceMatrix.needsUpdate=true;G0.add(im)})})})}
+function obs187(X,Z,r){/* v499 : rien de dur sur la chaussée (des obstacles de décor empiétaient sur la route à Saint-Denis : on butait sur du vide) */try{const d=PROCHE(X,Z)[0];if(d<larg()/2+r-.3)return}catch(e){}const O=ETG.userData.obs||(ETG.userData.obs={});const k=Math.floor(X/8)+','+Math.floor(Z/8);(O[k]=O[k]||[]).push([X,Z,r])}
  // les bâtiments : de vraies boîtes orientées (centre, demi-largeurs, angle), pas des cercles — les coins et les façades bloquent
  function obsBoite187(X,Z,lx,lz,a){(ETG.userData.box||(ETG.userData.box=[])).push([X,Z,lx/2,lz/2,a])}
  function bordure187(){const G=ETG,o=ET.osm,w=larg()/2,q=new THREE.Object3D(),col=new THREE.Color();
@@ -267,9 +273,7 @@ let rouge187=()=>0;function rallye187(fin){window.BTUON=1;window.FILM=1;
     H.push([f[0],f[1]+sc*.45,f[2],rnd(i)*6,sc,1.25,['#2e5226','#3a6a2c','#28471f','#46772f'][(i+s+5)%4]])}
    /* v501 : les haies deviennent de vrais arbustes (ambaville, branle) */
    {const G0=ETG,L=H.map((a,k)=>({x:a[0],y:a[1]-a[4]*.45,z:a[2],h:a[4]*1.7,ry:a[3],e:k%2}));let fait=0;const repli=()=>{if(fait||ETG!==G0)return;fait=1;inst(new THREE.IcosahedronGeometry(1,1).scale(1,.8,1),new THREE.MeshLambertMaterial({color:0xffffff,flatShading:true}),H)};
-    if(typeof mod104!=='function'||!H.length)repli();else{setTimeout(repli,9000);Promise.all(['plante_ambaville','plante_branle'].map(n=>mod104(n).catch(()=>null))).then(TT=>{if(fait||ETG!==G0)return;if(TT.some(t=>!t))return repli();fait=1;const M4=new THREE.Matrix4(),q=new THREE.Object3D();
-     TT.forEach((T0,e)=>{const Lx=L.filter(a=>a.e===e);if(!Lx.length)return;T0.updateMatrixWorld(true);const Hh=T0.userData.h||1;T0.traverse(m=>{if(!m.isMesh)return;const IM=new THREE.InstancedMesh(m.geometry,m.material,Lx.length);
-      Lx.forEach((a,k)=>{q.position.set(a.x,a.y-.1,a.z);q.rotation.set(0,a.ry,0);q.scale.setScalar(a.h/Hh);q.updateMatrix();M4.multiplyMatrices(q.matrix,m.matrixWorld);IM.setMatrixAt(k,M4)});IM.instanceMatrix.needsUpdate=true;G0.add(IM)})})})}}}
+    if(!H.length)repli();else plantes187(G0,['plante_ambaville','plante_branle'],L,repli,1,.25)}}
   // le mur de soutènement en moellons de basalte, côté montagne (Saint-Denis, Saint-Paul, les Hauts)
   if(o==='sd'||o==='sg'||o==='plaines'){const pierre=(()=>{const c=document.createElement('canvas');c.width=256;c.height=128;const x=c.getContext('2d');x.fillStyle='#3a3835';x.fillRect(0,0,256,128);
      for(let k=0;k<90;k++){const px=rnd(k*3)*256,py=rnd(k*7)*128,r=8+rnd(k*11)*12,v=70+Math.floor(rnd(k*13)*50);x.fillStyle='rgb('+v+','+(v-4)+','+(v-8)+')';x.beginPath();x.ellipse(px,py,r,r*.7,rnd(k)*3,0,7);x.fill()}
@@ -340,12 +344,10 @@ let rouge187=()=>0;function rallye187(fin){window.BTUON=1;window.FILM=1;
   for(let i=3;i<NP;i+=5)for(const s of [-1,1]){if(o==='volcan'&&i>NP*.28)continue;if(lave&&(G.userData.coul||[]).some(c=>Math.abs(i-c.i)<c.L+4))continue;if(rnd(i*7+s*13)>P*.8)continue;const off=s*(w+5+rnd(i*3+s)*26),f=at(i,off);if(!libre(f[0],f[2],4))continue;const h=4+rnd(i+s)*5,r=2+rnd(i*9+s)*2.6;
    tronc.push([f[0],f[1],f[2],0,h,1.5/h]);arbre.push([f[0],f[1]+h+r*.4,f[2],rnd(i)*6,r,1.15,['#24451f','#2d5424','#203d1c','#35582a'][(i+s+9)%4]])}
   /* v501 : les arbres de la carte (modèles des plantes de l'île) à la place des sucettes — un InstancedMesh par espèce et par pièce */
-  {const hauts=o==='plaines'||o==='volcan'||o==='sg',esp=hauts?['plante_tamarin','plante_fanjan','plante_branle','plante_arbre']:['plante_arbre','plante_latanier','plante_bois_chandelle','plante_benjoin'];
+  {const hauts=o==='plaines'||o==='volcan'||o==='sg',esp=hauts?['plante_tamarin','plante_bois_chandelle','plante_branle','plante_arbre']:['plante_arbre','plante_latanier','plante_bois_chandelle','plante_benjoin'];
    tronc.forEach(f=>obs187(f[0],f[2],.45));const L=arbre.map((a,k)=>({x:tronc[k]?tronc[k][0]:a[0],y:tronc[k]?tronc[k][1]:a[1]-4,z:tronc[k]?tronc[k][2]:a[2],h:(tronc[k]?tronc[k][4]:4)+a[4]*1.6,ry:a[3]||0,e:Math.floor(rnd(k*13+3)*esp.length)}));const G0=ETG;let fait=0;
    const repli=()=>{if(fait||ETG!==G0)return;fait=1;inst(new THREE.CylinderGeometry(.16,.26,1,5).translate(0,.5,0),new THREE.MeshLambertMaterial({color:0x5a4632}),tronc);inst(new THREE.IcosahedronGeometry(1,1).scale(1,.72,1),new THREE.MeshLambertMaterial({color:0xffffff,flatShading:true}),arbre)};
-   if(typeof mod104!=='function')repli();else{setTimeout(repli,9000);Promise.all(esp.map(n=>mod104(n).catch(()=>null))).then(TT=>{if(fait||ETG!==G0)return;if(TT.some(t=>!t))return repli();fait=1;const M4=new THREE.Matrix4(),q=new THREE.Object3D();
-    TT.forEach((T0,e)=>{const Lx=L.filter(a=>a.e===e);if(!Lx.length)return;T0.updateMatrixWorld(true);const H=T0.userData.h||1;T0.traverse(m=>{if(!m.isMesh)return;const IM=new THREE.InstancedMesh(m.geometry,m.material,Lx.length);
-     Lx.forEach((a,k)=>{const sc=a.h/H*(.85+rnd(k*7+e)*.3);q.position.set(a.x,a.y-.2,a.z);q.rotation.set(0,a.ry,0);q.scale.setScalar(sc);q.updateMatrix();M4.multiplyMatrices(q.matrix,m.matrixWorld);IM.setMatrixAt(k,M4)});IM.instanceMatrix.needsUpdate=true;G0.add(IM)})})})}}
+   plantes187(G0,esp,L,repli,.85,.3)}
   // cocotiers et vacoas, côté mer (front de mer, Saint-Paul, Saint-Denis, la 4 voies)
   if(urb||o==='sg'||o==='voies'){const fM=new THREE.MeshLambertMaterial({color:0x4f7d33,side:THREE.DoubleSide}),tM=new THREE.MeshLambertMaterial({color:0x7a6a52}),palme=new THREE.PlaneGeometry(.9,4.2).translate(0,2.1,0),fut=new THREE.CylinderGeometry(.17,.26,1,6).translate(0,.5,0),touffe=new THREE.ConeGeometry(.9,1.6,7).translate(0,.4,0);
    let n=0;for(let i=6;i<NP&&n<70;i+=7){if(rnd(i*17)>(urb?.75:.4))continue;const s=urb?mer(i):(rnd(i)>.5?1:-1),off=s*(w+(o==='sp'?8+rnd(i)*5:3+rnd(i)*8)),f=at(i,off);if(!libre(f[0],f[2],2.5))continue;const g=new THREE.Group();n++;
