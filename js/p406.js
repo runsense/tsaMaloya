@@ -38,11 +38,11 @@ Object.assign(INC287,{
    intro:'Une habitation de Sainte-Suzanne. Il part la nuit. Au matin, le maître lâche les chiens et un détachement suit. Passer l’eau efface l’odeur ; marcher baissé cache.',
    finT:'Sous les grands arbres, les aboiements s’éloignent. Il faut maintenant trouver un camp qui l’accepte.',
    v:'Reconstitution : un fuyard sans nom, d’après les déclarations de marronnage et les rapports de détachement.'}]},
- vieBebe:{n:'Un bébé du camp',sous:'Né libre, dans les Hauts — on ne peut que crier, téter, faire pipi',fin:{f:'libre'},ch:[
-  {t:'Né au camp',an:'vers 1745',role405:'bebe',heros:{n:'le bébé',m:'jeune_pagne'},comp:[{n:'sa mère',m:'femme_drapee'}],obj:'Vivre une journée dans les bras de sa mère',b0:3,b1:3,chas:0,faux:0,
+ vieBebe:{n:'Une mère et son bébé',sous:'Né libre, dans les Hauts — et un cri d’enfant porte loin',fin:{f:'libre'},ch:[
+  {t:'Né au camp',an:'vers 1745',role405:'bebe',heros:{n:'la mère',m:'femme_drapee'},comp:[{n:'le père',m:'homme_chemise'}],obj:'Garder l’enfant en vie, et en silence quand les chasseurs passent',b0:3,b1:3,chas:0,faux:0,
    route:[[55.470,-21.104],[55.460,-21.108],[55.4513,-21.1117]],
-   intro:'Un enfant est né au camp, sous les Trois Salazes : le premier de sa famille à n’avoir jamais connu de maître. Il ne sait que crier, téter, faire pipi. Mais la nuit, un cri d’enfant porte loin : les chasseurs écoutent.',
-   finT:'Il dort. Le camp aussi.',
+   intro:'Votre enfant est né au camp, sous les Trois Salazes : le premier de la famille à n’avoir jamais connu de maître. Vous le portez dans le dos, noué dans votre toile. Il a faim, il a froid, il pleure — et la nuit, un cri d’enfant porte loin : les chasseurs écoutent. Quand il pleure : 1 le bercer, 2 lui donner le sein (arrêtez-vous), 3 le changer.',
+   finT:'Il dort contre votre dos. Le camp aussi.',
    v:'Reconstitution : les enfants nés dans les camps sont attestés par les rapports de détachement (« petits marrons ») ; cet enfant-là est du jeu.'}]}});
 // ---------- rôles, objets, tâches des nouvelles vies ----------
 {const r0=role405;role405=function(I){const c=I&&I.C&&I.C.role405;if(c)return c;return r0.apply(this,arguments)}}
@@ -65,14 +65,22 @@ Object.assign(TACHE405,{
 {const i0=init405;init405=function(I){const n=I.hr405==null;i0.apply(this,arguments);if(n&&I.C&&I.C.hr405!=null)I.hr405=I.C.hr405;if(n&&role405(I)==='bebe')I.hr405=5.5}}
 // ---------- le bébé : il ne marche pas ; 1 crier, 2 téter, 3 faire pipi ----------
 function bebe406(){const I=typeof INC!=='undefined'?INC:null;return I&&I.C&&role405(I)==='bebe'?I:null}
-{const b0=incBoucle287;incBoucle287=function(){const I=bebe406();if(I&&I.keys){['z','w','s','q','a','d','Shift',' '].forEach(k=>delete I.keys[k]);if(I.h&&I.h.root)I.h.root.scale.setScalar(.38);const m=I.cps&&I.cps[0];if(m&&m.x!=null&&I.h){I.h.x+=(m.x+.3-I.h.x)*.05;I.h.z+=(m.z+.3-I.h.z)*.05}}return b0.apply(this,arguments)}}
-function geste406(n){const I=bebe406();if(!I||I.pause)return;const h=I.hr405||12,nuit=h>=19||h<5,m=I.cps&&I.cps[0],pres=!m||Math.hypot((m.x||0)-I.h.x,(m.z||0)-I.h.z)<3;
- if(n===1){if(nuit){fx405({traque:2},'Un cri d’enfant dans la nuit des Hauts : la mère le serre contre elle, tout le camp se tait.');incMsg287('Ouinnn ! La nuit, un cri porte loin : la mère vous serre contre elle et vous fait taire.')}else incMsg287('Ouinnn ! Sa mère arrive, vous berce, chante tout bas.')}
- if(n===2){if(!pres){incMsg287('Pas de mère à côté : on crie d’abord.');return}if(I.st)I.st.faim=100;if(h<12)I.tete406=1;else I.tete406b=1;incMsg287('Vous tétez. Le monde entier se tait.')}
- if(n===3){incMsg287('Pipi. Le pagne est mouillé ; la mère rit et le change contre un morceau de toile.')}}
+{const b0=incBoucle287;incBoucle287=function(){const I=bebe406();if(I&&I.h&&I.h.root&&!I.dos406){/* v516 : l'enfant noué dans le dos de sa mère */let sp=null;I.h.root.traverse(o=>{if(o.isBone&&!sp&&/Spine02|Spine2|spine_02|Spine1/.test(o.name))sp=o});if(sp){const g=new THREE.Group(),toile=new THREE.Mesh(new THREE.SphereGeometry(.13,10,8),new THREE.MeshLambertMaterial({color:0xc8a878}));toile.scale.set(1.1,1.35,.8);g.add(toile);
+   const t=new THREE.Mesh(new THREE.SphereGeometry(.065,10,8),new THREE.MeshLambertMaterial({color:0x5a3a24}));t.position.set(0,.19,.02);g.add(t);const n=new THREE.Mesh(new THREE.TorusGeometry(.14,.025,6,14),new THREE.MeshLambertMaterial({color:0xa8804a}));n.rotation.x=1.3;n.position.y=.05;g.add(n);
+   const s0=new THREE.Vector3();sp.getWorldScale(s0);g.scale.setScalar(1/(s0.x||1));g.position.set(0,.05/(s0.x||1),-.17/(s0.x||1));sp.add(g);I.dos406=g}else I.dos406=1}
+  if(I&&!I.pause){const now=performance.now();if(!I.pl406)I.pl406=now+20000+Math.random()*20000;
+   if(!I.pleure406&&now>I.pl406){I.pleure406=now;incMsg287('L’enfant pleure ! 1 bercer · 2 le sein (arrêtez-vous) · 3 le changer.')}
+   if(I.pleure406){if(I.dos406&&I.dos406.position)I.dos406.rotation.z=Math.sin(now/90)*.15;const h=I.hr405||12,nuit=h>=19||h<5;if(now-I.pleure406>7000&&!I.alt406){I.alt406=1;if(nuit){try{fx405({traque:2},'Un cri d’enfant dans la nuit des Hauts : les chasseurs tendent l’oreille.')}catch(e){}incMsg287('Il pleure trop longtemps : dans la nuit, les chasseurs ont entendu.')}else incMsg287('Il pleure toujours. Les autres vous regardent : « Fais-le taire. »')}}}
+  return b0.apply(this,arguments)}}
+function geste406(n){const I=bebe406();if(!I||I.pause)return;const k=I.keys||{},bouge=k.z||k.w||k.s||k.q||k.a||k.d;
+ if(!I.pleure406){incMsg287(['Il dort contre votre dos.','Il gazouille, la joue contre votre épaule.','Il dort. Avancez doucement.'][n-1]);return}
+ if(n===1){if(Math.random()<.6){calme406(I,'Vous le bercez en marchant, une berceuse tout bas : il se calme.')}else incMsg287('Vous le bercez… il pleure encore.')}
+ if(n===2){if(bouge){incMsg287('Arrêtez-vous pour lui donner le sein.');return}if(I.st)I.st.faim=Math.max(0,(I.st.faim||0)-5);calme406(I,'Vous vous asseyez à l’abri et lui donnez le sein. Le monde entier se tait.')}
+ if(n===3){if(Math.random()<.5)calme406(I,'Le pagne était mouillé : un morceau de toile sèche, et il se calme.');else incMsg287('Il n’était pas mouillé. Il pleure encore.')}}
+function calme406(I,m){I.pleure406=0;I.alt406=0;I.pl406=performance.now()+25000+Math.random()*30000;if(I.dos406&&I.dos406.rotation)I.dos406.rotation.z=0;incMsg287(m)}
 addEventListener('keydown',e=>{if(!bebe406())return;const m=(e.code||'').match(/^(Digit|Numpad)([1-3])$/);if(!m)return;e.preventDefault();e.stopImmediatePropagation();geste406(+m[2])},true);
 setInterval(()=>{const I=bebe406();if(!I||!I.el)return;let d=document.getElementById('bebe406');if(!d){d=document.createElement('div');d.id='bebe406';d.style.cssText='position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:8px;z-index:5';
- [['😭 Crier','1'],['🍼 Téter','2'],['💧 Pipi','3']].forEach(([t,k],i)=>{const b=document.createElement('button');b.className='bt sec';b.textContent=t+' ['+k+']';b.onclick=()=>geste406(i+1);d.appendChild(b)});I.el.appendChild(d)}},700);
+ [['🤲 Bercer','1'],['🤱 Le sein','2'],['🧺 Changer','3']].forEach(([t,k],i)=>{const b=document.createElement('button');b.className='bt sec';b.textContent=t+' ['+k+']';b.onclick=()=>geste406(i+1);d.appendChild(b)});I.el.appendChild(d)}},700);
 // ---------- le menu ----------
 const VIES406=['vieBuse','vieMussard','vieDesbassayns','vieDebre','vieFuyard','vieBebe'];
 function menu406(){const e=$('ecran');e.hidden=false;e.innerHTML='<div class="bloc"><h1>Incarner une vie</h1><p class="note">À pied, sur le vrai relief, dans la peau de quelqu’un. I : inventaire · P : statut · T : la tâche du moment · molette : jusqu’à ses yeux.</p>'+VIES406.map(k=>{const E=INC287[k];return '<button class="op dif" data-v406="'+k+'"><b>'+E.n+'</b><small>'+E.sous+'</small></button>'}).join('')+'<button class="bt sec" id="r406">← Retour</button></div>';

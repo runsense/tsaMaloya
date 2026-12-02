@@ -37,12 +37,12 @@ const VOYC493={
   ['vieux','Un gramoun',['✅ La route des Plaines traverse l’île entre les deux volcans.','Dans la brume, le chauffeur roule au son du klaxon.']],
   ['indien','Un distillateur',['✅ Le géranium : on le distille dans l’alambic, pour l’essence.','Une tonne de feuilles pour un litre, à peu près. 🗣']],
   ['enfant_colon','Un marmaille',['On voit le volcan ?','J’ai froid aux pieds.']],
-  ['p7_colon','Le chauffeur',['Le Volcan, c’est le car le plus solide de la ligne.','Dans la forêt, la route est glissante, on ne double pas.']]]};
+  ['p7_colon','Le chauffeur',['L’Express des Plaines, c’est le car le plus solide de la ligne.','Dans la forêt, la route est glissante, on ne double pas.']]]};
 // les livrées : caisse, filet, nom ; le chargement ; le temps qu'il fait
 const LIV493={montagne:{liv:[0x2c5a8a,0xece2c8],nom:'L’Hirondelle',charge:'velo',meteo:.25},
  cilaos:{liv:[0xa33a24,0xe8c25a],nom:'La Cilaosienne',charge:'sacs',meteo:.1,poussiere:1},
  salazie:{liv:[0x2f6a3e,0xe8d8a8],nom:'L’Étoile de Salazie',charge:'bananes',meteo:.8},
- plaines:{liv:[0xd8a52a,0x5a3a22],nom:'Le Volcan',charge:'bidons',meteo:.7}};
+ plaines:{liv:[0xd8a52a,0x5a3a22],nom:'L’Express des Plaines',charge:'bidons',meteo:.7}};
 try{for(const k in LIV493){const V=VOYAGES453[k];if(!V)continue;Object.assign(V,LIV493[k]);V.voy=VOYC493[k]||V.voy;V.cle493=k;delete V.pluie}VOYAGES453.train.meteo=.05;VOYAGES453.train.cle493='train'}catch(e){console.warn('p493',e)}
 function init493(o){const {sc,voit,cfg,CAR,WV,LV}=o;const R={},MX=[],PAS=[],al=(a,b)=>a+Math.random()*(b-a);let fini=0,tps=0;VENT493.f.value=1;
  const M=c=>new THREE.MeshLambertMaterial({color:c});
@@ -121,6 +121,12 @@ function init493(o){const {sc,voit,cfg,CAR,WV,LV}=o;const R={},MX=[],PAS=[],al=(
    const bal=new THREE.Mesh(new THREE.BoxGeometry(.08,.08,3),bois);bal.position.set(1.2,.1,0);pi.add(bal);marcheur(g,pi.position.x-1.5,pi.position.z+2,1,['homme_chemise','indien'],'repos_debout')}
   // le vent dans la végétation : on plie les instances (cannes, herbes, arbres), y compris celles chargées plus tard
   const plie=()=>g.traverse(m=>{if(m.isInstancedMesh&&!m.userData.v493&&m.material&&!Array.isArray(m.material)&&m.geometry.type!=='DodecahedronGeometry'&&m.geometry.type!=='SphereGeometry'){m.userData.v493=1;m.material=vent493(m.material)}});plie();setTimeout(plie,1500);setTimeout(plie,5000)}
+ // v516 : aux passages clés du trajet, le jeu redevient cinéma quelques secondes (bandes noires), puis rend la main
+ {let M=null;const vus={},bar=document.createElement('div');bar.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:4;box-shadow:inset 0 70px 0 #000,inset 0 -70px 0 #000;opacity:0;transition:opacity .8s';
+  const PLANS={pont:{d:7,P:[-24,-13,-6],L:[0,1,-12],t:'Le pont, au-dessus de la ravine.'},tunnel:{d:6,P:[2.5,2.2,-48],L:[0,1.5,-26],t:'La sortie du tunnel.'},falaise:{d:7,P:[34,10,6],L:[0,3,-14],t:'Entre la falaise et la mer.'},gare:{d:6,P:[-6.5,1.7,-16],L:[0,1.4,0],t:''},etang:{d:6,P:[-30,6,-10],L:[0,2,-8],t:'L’étang.'},canne:{d:5,P:[-14,2.6,8],L:[0,1.6,-6],t:''}};
+  R.cam=(cam,voit,dt,p,ip)=>{if(!p)return;if(!bar.parentNode){const d=document.getElementById('trn452');if(d)d.appendChild(bar)}const now=performance.now();
+   if(!M){const key=p.k+'#'+(p.a??'')+'#'+(p.k==='gare'?ip:Math.floor((ip||0)/4));const pl=PLANS[p.k];if(pl&&!vus[key]&&!(p.k==='canne'&&Math.random()<.7)){vus[key]=1;M={pl,t0:now};bar.style.opacity=1}}
+   if(M){const u=(now-M.t0)/1000/M.pl.d;if(u>=1){M=null;bar.style.opacity=0;return}const e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2,P=M.pl.P,L=M.pl.L;cam.position.set(P[0],P[1],P[2]+e*6).add(voit.position);cam.lookAt(new THREE.Vector3(L[0],L[1],L[2]+e*4).add(voit.position))}}}
  R.deco=(g,k,z0,sol,TUI)=>{try{deco(g,k,z0,TUI)}catch(e){console.warn('p493 deco',e)}};
  // ---------- à chaque image ----------
  R.maj=(dt,vit,k)=>{if(fini)return;tps+=dt;VENT493.t.value=tps;
@@ -147,4 +153,4 @@ function init493(o){const {sc,voit,cfg,CAR,WV,LV}=o;const R={},MX=[],PAS=[],al=(
   PAS.forEach(p=>{p.o.position.z+=p.dir*p.v*dt});MX.forEach(m=>m.update(dt))};
  R.stop=()=>{fini=1;VENT493.f.value=0;try{const t=SND.ctx.currentTime;[sP,sV].forEach(s=>{if(!s)return;s.g.gain.setTargetAtTime(0,t,.3);setTimeout(()=>{try{s.s.stop()}catch(e){}},1500)})}catch(e){}};
  return R}
-try{Object.assign(window.TR363=window.TR363||{},{"L’Hirondelle":"The Swallow","La Cilaosienne":"The Cilaos Girl","L’Étoile de Salazie":"The Star of Salazie","Le Volcan":"The Volcano"})}catch(e){}
+try{Object.assign(window.TR363=window.TR363||{},{"L’Hirondelle":"The Swallow","La Cilaosienne":"The Cilaos Girl","L’Étoile de Salazie":"The Star of Salazie","L’Express des Plaines":"The Plains Express"})}catch(e){}

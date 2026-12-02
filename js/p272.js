@@ -94,10 +94,12 @@ function songeCure272(fin){window.BTUON=1;window.FILM=1;let fini=false;
  // le tableau s'ouvre : la toile, le texte, et ce que le curé ressent
  function ouvre(k){pause=true;const s=SC272[k],T=tab[k];const o=document.createElement('div');o.style.cssText='position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#000a;z-index:3';
   const b=document.createElement('div');b.className='carte';b.style.cssText='max-width:min(620px,94vw);max-height:92vh;overflow:auto;background:#1b1712;border:1px solid #8a7450;border-radius:10px;padding:14px 16px;color:#f2ead6;font:14px/1.45 system-ui;box-shadow:0 10px 40px #000c';
-  const im=T.c;im.style.cssText='width:100%;border-radius:6px;display:block;margin-bottom:8px';b.appendChild(im);
+  const suite=()=>{
   const h=document.createElement('div');h.innerHTML='<small style="opacity:.7;letter-spacing:.08em;text-transform:uppercase">Le songe du curé · '+s.an+'</small><h2 style="margin:4px 0 6px;font:700 19px Georgia,serif">'+s.t+'</h2><p style="margin:0 0 10px">'+s.b+'</p>';b.appendChild(h);
   s.o.forEach(([n,k2])=>{const bt=document.createElement('button');bt.className='op';bt.style.cssText='display:block;width:100%;text-align:left;margin:5px 0';bt.innerHTML='<b>'+n+'</b>';bt.onclick=()=>{att[k2]++;o.remove();pause=false;T.vu=true};b.appendChild(bt)});
-  o.appendChild(b);d.appendChild(o)}
+};
+  /* v517 : le tableau qui a son image devient un puzzle (p499) ; sinon la toile peinte, comme avant */
+  if(typeof PHOTO499!=='undefined'&&PHOTO499[s.peint]&&typeof puzzle499==='function'){o.appendChild(b);d.appendChild(o);puzzle499(b,PHOTO499[s.peint],suite)}else{const im=T.c;im.style.cssText='width:100%;border-radius:6px;display:block;margin-bottom:8px';b.appendChild(im);suite();o.appendChild(b);d.appendChild(o)}}
  let t0=performance.now(),raf=0;
  function boucle(now){if(fini)return;const dt=Math.min(.05,(now-t0)/1000);t0=now;
   if(!pause){const av=(K['arrowup']||K['z']||K['w']||tch)?1:0,re=(K['arrowdown']||K['s'])?1:0;u=Math.max(.002,Math.min(.998,u+(av-re*.7)*dt*.018));if(K['arrowleft']||K['q']||K['a'])look=Math.min(1.2,look+dt*1.5);else if(K['arrowright']||K['d'])look=Math.max(-1.2,look-dt*1.5);else look*=.96}

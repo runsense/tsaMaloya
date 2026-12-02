@@ -17,7 +17,7 @@ const AQ359={brule:'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEB
 // et de graviers que laissent les grosses pluies
 function riv359(I){if(!I||!I.S3||!I.riv||I.r359)return;I.r359=1;const R=I.riv,N=R.length,h=I.hAt;let sd=97;const rn=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
  const reg=typeof region337==='function'?region337(I.C).n:'est',texS=reg==='ouest'?'sable_dore359':reg==='est'&&rn()<.5?'sable_olivine359':'coast_sand_01';
- const mS=new THREE.MeshLambertMaterial({map:tx125(texS,2),transparent:true,opacity:.95,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}),mG=new THREE.MeshLambertMaterial({map:tx125('ganges_river_pebbles',2),transparent:true,opacity:.95,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});
+ const mS=new THREE.MeshLambertMaterial({map:tx125(texS,10),transparent:true,opacity:.95,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}),mG=new THREE.MeshLambertMaterial({map:tx125('ganges_river_pebbles',12),transparent:true,opacity:.95,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});
  const roc=new THREE.MeshLambertMaterial({color:0x6a6862});const M=new THREE.Matrix4(),P=new THREE.Vector3(),Q=new THREE.Quaternion(),S=new THREE.Vector3(),C=new THREE.Color();
  const G=typeof roc329==='function'?roc329(1,7):new THREE.IcosahedronGeometry(1,2);const im=new THREE.InstancedMesh(G,roc,Math.ceil(N*1.6));let n=0;
  for(let i=2;i<N-2;i++){const a=R[i-2],b=R[i],c=R[i+2],d1=Math.atan2(b[1]-a[1],b[0]-a[0]),d2=Math.atan2(c[1]-b[1],c[0]-b[0]);let tr=d2-d1;while(tr>Math.PI)tr-=6.283;while(tr<-Math.PI)tr+=6.283;const lw=b[2]||2,nx=-Math.sin(d1),nz=Math.cos(d1);
