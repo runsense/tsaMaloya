@@ -128,7 +128,7 @@ const DUE=(()=>{
   const coupe=(o,d)=>{o.pv-=d*(1-(o.f.arm||0))*(o.garde?(o.f.st==='anglaise'?.1:.2):1);o.touche=.15;try{const at=o===B?A:B;at.sg372=Math.min(100,(at.sg372||0)+7);o.sg372=Math.min(100,(o.sg372||0)+4);if(!o.garde)combo369(at,o)}catch(e){}};
   function frappe(a,b,k){const now=performance.now();
    // le joueur : une touche frappée pendant un coup n'est plus perdue — elle attend (180 ms), et deux touches presque ensemble (moins de 90 ms) forment un double coup
-   if(a===A&&(a.cd>0||a.act)&&a.stun<=0){a.buf={k,t:now,sim:a.act&&a.t0&&now-a.t0<90};return}
+   if((a===A||G.deux)&&(a.cd>0||a.act)&&a.stun<=0){a.buf={k,t:now,sim:a.act&&a.t0&&now-a.t0<90};return}
    if(a.cd>0||a.stun>0||a.act)return;a.t0=now;a.pvB=b.pv;const t=atk(a,k);a.act=k;a.at=t.dur;a.cd=t.cd;a.hit=false;a.nA=(a.nA||0)+1;try{if(typeof cmb379==='function')cmb379(a,k,now,dire,a===A)}catch(e){}}
   function pouvoir(a,b,sp,nom){const moi=a===A,info=(t)=>{if(moi)dire(t,1100)};if(a.stun>0){info('Étourdi : '+nom+' impossible pour l’instant.');return}if((a.cds[sp]||0)>0){info(nom+' : encore '+Math.ceil(a.cds[sp])+' s.');return}
    const dd=Math.abs(a.x-b.x);if(sp==='peur'&&dd>=260){info(nom+' : trop loin, approchez-vous.');return}if(sp==='peur'&&b.garde){info(nom+' : '+b.f.n+' est en garde, attendez qu’il la baisse.');return}if(sp==='aveugle'&&dd>=300){info(nom+' : trop loin, approchez-vous.');return}
@@ -152,7 +152,7 @@ const DUE=(()=>{
    // la feinte : lancer un coup puis se mettre en garde (E) aussitôt (moins de 110 ms) — le coup est retenu, l'adversaire qui s'est couvert est découvert
    if(a===A&&G.eT&&G.kT&&G.eT!==G.eU&&G.eT>=G.kT&&G.eT-G.kT<130&&a.act&&!a.hit&&(G.eU=G.eT)){a.act=null;a.cd=.06;a.buf=null;o.feinte=.5;dire('Feinte !',600)}
    // l'enchaînement : un coup léger ou moyen qui a touché peut être annulé dans le suivant (jusqu'à 4 coups), le double coup s'enchaîne dès que le premier a porté
-   if(a.buf){const bf=a.buf,vieux=now-bf.t>(bf.sim?400:180),porte=a.act&&a.hit&&o.pv<(a.pvB??o.pv);
+   if(a.buf){const bf=a.buf,vieux=now-bf.t>(bf.sim?450:420)/* v508 : la touche suivante est gardée plus longtemps (180 → 420 ms) : on peut la taper pendant le coup */,porte=a.act&&a.hit&&o.pv<(a.pvB??o.pv);
     if(vieux)a.buf=null;else if(!a.act&&a.cd<=0){a.buf=null;a.ch=0;frappe(a,o,bf.k)}
     else if(a.act&&(porte||(bf.sim&&a.hit))&&/^(p1|p2|k1|k2|up)$/.test(a.act)&&(a.ch||0)<3){a.ch=(a.ch||0)+1;a.act=null;a.cd=0;a.buf=null;frappe(a,o,bf.k);dire(bf.sim?'Double coup !':'Enchaînement ×'+(a.ch+1),700)}}
    if(!a.act&&a.cd<=0&&!a.buf)a.ch=0;a.garde=!!KK.e&&a.y===0;a.cr=!!KK.b&&a.y===0&&!a.garde;const v=(a.garde||a.cr||a.act)?0:a.f.vit*(a.poison>0?.6:1)*(a.lent>0?.5:1);if(KK.g)a.x-=v*dt;if(KK.d)a.x+=v*dt;if(KK.h&&a.y===0&&!a.cr)a.vy=a.f.st==='kalari'?690:560;

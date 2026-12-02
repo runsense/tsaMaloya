@@ -67,7 +67,7 @@ function train452(fin,cfg){cfg=cfg||VOYAGES453.train;const ARR=cfg.arr,VOY=cfg.v
  let fin452=false;const moi=CAR?{x:.55,z:.4}:{x:.7,z:0};assoit(cfg.moi||'homme_chemise',moi.x+(CAR?0:.2),moi.z+.05,Math.PI);
  VOY.forEach((v,i)=>{const b=(CAR?[[-.5,.4],[.5,-.8],[-.5,-.8],[.5,1.6],[-.5,1.6],[-.55,-3.75]]:[[.7,-1.1],[-.7,0],[-.7,1.1],[.7,2.2],[-.7,-2.2],[.7,-3.3]])[i];if(b)assoit(v[0],b[0]+(CAR?0:(b[0]>0?.2:-.2)),b[1]+.05,Math.PI)});
  // ---------- le paysage qui défile (la voiture reste, le monde passe) ----------
- const monde=new THREE.Group();sc.add(monde);const TUI=60;const tuiles=[];const V493=(typeof init493==='function')?(()=>{try{return init493({sc,voit,cfg,CAR,WV,LV})}catch(e){console.warn('p493',e);return null}})():null;
+ const monde=new THREE.Group();sc.add(monde);const TUI=60;const tuiles=[];const V493=(typeof init493==='function')?(()=>{try{return init493({sc,voit,cfg,CAR,WV,LV,monde})}catch(e){console.warn('p493',e);return null}})():null;
  const mer=new THREE.Mesh(new THREE.PlaneGeometry(800,800),new THREE.MeshLambertMaterial({color:0x2f6f9a}));mer.rotation.x=-Math.PI/2;mer.position.set(390,-.6,0);sc.add(mer);if(cfg.mer===false)mer.visible=false;
  const merTex=ctx2(128,128,(g,w,h)=>{g.fillStyle='#2f6f9a';g.fillRect(0,0,w,h);for(let i=0;i<120;i++){g.fillStyle='rgba(255,255,255,'+Math.random()*.25+')';g.fillRect(Math.random()*w,Math.random()*h,6+Math.random()*12,1)}});merTex.wrapS=merTex.wrapT=THREE.RepeatWrapping;merTex.repeat.set(60,60);mer.material.map=merTex;mer.material.needsUpdate=true;
  const sol={herbe:TL('leaves_forest_ground',8,8),lat:TL('red_laterite_soil_stones',8,8),roche:TL('rock_ground',3,6),sable:TL('coast_sand_01',4,8),gal:TL('ganges_river_pebbles',2,20)};
@@ -182,7 +182,7 @@ function train452(fin,cfg){cfg=cfg||VOYAGES453.train;const ARR=cfg.arr,VOY=cfg.v
   // la gare : on ralentit, on s'arrête, on repart
   const tu=tuiles[1]||tuiles[0];const p=tu.p;if(p.a!==cur){cur=p.a;const a=ARR[cur];tg.textContent='· '+a.n;dire(a.t);if(a.k==='gare')arret=1}
   if(arret===1){vit=Math.max(0,vit-dt*5);if(vit<=0){arret=2;setTimeout(()=>{arret=0},cur===ARR.length-1?99999:3500)}}else if(arret===0)vit=Math.min(vitMax,vit+dt*2.2);
-  if(cur===ARR.length-1&&arret===2&&!boucle.fini){boucle.fini=1;dire(ARR[cur].t+'<br><button class="bt" id="tf452" style="margin-top:6px">Descendre du train</button>');setTimeout(()=>{const b=d.querySelector('#tf452');if(b)b.onclick=()=>quitter(true)},50);msgT=1e15}
+  if(cur===ARR.length-1&&arret===2&&!boucle.fini){boucle.fini=1;dire(ARR[cur].t+'<br><button class="bt" id="tf452" style="margin-top:6px">'+(CAR?'Descendre du car':'Descendre du train')+'</button>');setTimeout(()=>{const b=d.querySelector('#tf452');if(b)b.onclick=()=>quitter(true)},50);msgT=1e15}
   const dz=vit*dt;parcouru+=dz;tuiles.forEach(T=>T.g.position.z+=dz);merTex.offset.y-=dz/800*60/60;
   if(tuiles[0].g.position.z>TUI*1.2){const T=tuiles.shift();monde.remove(T.g);if(ip<plan.length){const q=plan[ip++];tuiles.push({g:tuile(q.k,q.nom,tuiles[tuiles.length-1].g.position.z-TUI),p:q})}else{const last=tuiles[tuiles.length-1];tuiles.push({g:tuile('gare',null,last.g.position.z-TUI),p:last.p})}}
   // la lumière dans le tunnel

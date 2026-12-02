@@ -1,0 +1,137 @@
+// ===== p497 : le car courant d'air roule sur une vraie route d'époque. Avant, le car restait sur un plat infini qui défilait
+// (le monde glissait sous lui, rien ne montait, rien ne tournait vraiment). Maintenant la route est construite pour de bon,
+// tronçon par tronçon, et le car la suit : il monte, il descend, il tourne, il penche — et le paysage tourne avec lui.
+// Ce que montrent les tronçons (✅ ce qu'était la route des Hauts, dans les années 1920 à 1960) :
+// · les lacets : virages en épingle à répétition, la pente sur le flanc, une borne blanche au bord du vide ;
+// · les radiers : la route plonge dans la ravine et la traverse à gué sur une dalle de béton — sèche le plus souvent, elle devient
+//   rivière sous les grosses pluies : on s'arrête, on attend que l'eau baisse, ou on passe dans l'eau ;
+// · le passage à une voie sous la cascade (Salazie) : la route taillée dans le rempart, l'eau tombe sur le toit du car ;
+// · la boue : route de terre, ornières, le car glisse et tangue ;
+// · la vitesse, et l'alcool au volant : ✅ en France, aucun taux d'alcool n'était fixé pour conduire avant la loi de 1970
+//   (0,8 g/L) ; dans le jeu, sur certains trajets, le chauffeur boit un coup de rhum en route (🎮) et le car louvoie. =====
+const ROUTE497={};
+{const i0=init493;init493=function(o){const R=i0.apply(this,arguments);try{if(o&&o.CAR&&o.monde)route497(o,R)}catch(e){console.warn('p497',e)}return R}}
+function route497(o,R){const {sc,voit,cfg,monde}=o;const T=THREE,M=c=>new T.MeshLambertMaterial({color:c});
+ // le plan des tronçons, comme p452 (60 m chacun ; une gare = 3 tronçons, le reste 5)
+ const plan=[];(cfg.arr||[]).forEach((a,i)=>{const n=a.k==='gare'?3:5;for(let j=0;j<n;j++)plan.push({a:i,k:a.k,j,n})});const TU=60;
+ const sal=cfg.cle493==='salazie',ivre=Math.random()<.45;R.ivre497=ivre;
+ // ---------- 1. le tracé : courbure, pente et nature du sol, mètre par mètre ----------
+ const P=[];let x=0,y=0,z=0,th=0;const pas=1;let sgn=1,casc=0,rad=0;
+ const pousse=(L,kap,g,info)=>{for(let s=0;s<L;s+=pas){th+=kap*pas;x+=Math.sin(th)*pas;z-=Math.cos(th)*pas;y+=g*pas;P.push(Object.assign({x,y,z,th,g,kap},info||{}))}};
+ pousse(30,0,0,{k:'gare'});
+ plan.forEach((t,i)=>{const k=t.k;
+  if(k==='gare'){pousse(TU,0,0,{k:'gare'});return}
+  if(k==='canne'){const kk=(i%2?1:-1)*.012;pousse(30,kk,.02,{k});pousse(30,-kk,.03,{k});return}
+  if(k==='ravine'){if(t.j===2&&rad<2){rad++;pousse(22,0,-.16,{k,rad:1});pousse(16,0,0,{k,rad:2});pousse(22,0,.16,{k,rad:1});return}
+   // l'épingle : 22 m de montée puis un demi-tour de 12 m de rayon
+   sgn=-sgn;pousse(22,0,.11,{k,lac:sgn});pousse(Math.PI*12,sgn/12,.05,{k,lac:sgn,ep:1});pousse(60-22-Math.PI*12,0,.1,{k,lac:sgn});return}
+  if(k==='cirque'){if(sal&&!casc){casc=1;pousse(TU,.01,.04,{k,casc:1,une:1});return}const kk=(i%2?1:-1)*.03;pousse(30,kk,.06,{k,lac:Math.sign(kk)});pousse(30,-kk,.06,{k,lac:-Math.sign(kk)});return}
+  if(k==='foret'){const kk=(i%2?1:-1)*.035;const boue=i%3===1;pousse(30,kk,.07,{k,boue,lac:Math.sign(kk)});pousse(30,-kk,.06,{k,boue,lac:-Math.sign(kk)});return}
+  if(k==='plaine'){pousse(TU,(i%2?1:-1)*.008,.03,{k});return}
+  if(k==='geranium'){pousse(TU,(i%2?1:-1)*.012,-.06,{k});return}
+  pousse(TU,0,.02,{k})});
+ pousse(200,0,0,{k:'gare'});
+ // le départ du car est au milieu du premier tronçon : s=0 ↔ P[30+30]
+ const S0=60;
+ // ---------- 2. la route et ses talus ----------
+ const G=new T.Group();G.matrixAutoUpdate=false;sc.add(G);ROUTE497.G=G;monde.visible=false;
+ const tex=(f,w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;return t};
+ const terre=tex((g,w,h)=>{g.fillStyle='#9a5a38';g.fillRect(0,0,w,h);for(let i=0;i<900;i++){g.fillStyle='rgba('+(120+Math.random()*60|0)+','+(70+Math.random()*40|0)+','+(40+Math.random()*30|0)+','+Math.random()*.6+')';g.fillRect(Math.random()*w,Math.random()*h,2+Math.random()*4,2+Math.random()*4)}g.fillStyle='rgba(60,30,18,.35)';g.fillRect(w*.22,0,w*.1,h);g.fillRect(w*.68,0,w*.1,h)},128,128);
+ const boueT=tex((g,w,h)=>{g.fillStyle='#4a3424';g.fillRect(0,0,w,h);for(let i=0;i<500;i++){g.fillStyle='rgba('+(80+Math.random()*40|0)+','+(60+Math.random()*30|0)+','+(40+Math.random()*20|0)+','+Math.random()*.7+')';g.beginPath();g.ellipse(Math.random()*w,Math.random()*h,3+Math.random()*8,1+Math.random()*3,0,0,7);g.fill()}g.fillStyle='rgba(140,150,150,.35)';for(let i=0;i<14;i++){g.beginPath();g.ellipse(Math.random()*w,Math.random()*h,8+Math.random()*10,3,0,0,7);g.fill()}},128,128);
+ const herbeT=tex((g,w,h)=>{g.fillStyle='#4f6a34';g.fillRect(0,0,w,h);for(let i=0;i<1600;i++){g.fillStyle='rgba('+(50+Math.random()*60|0)+','+(80+Math.random()*60|0)+','+(30+Math.random()*30|0)+','+Math.random()*.7+')';g.fillRect(Math.random()*w,Math.random()*h,1,2+Math.random()*4)}},128,128);
+ const rocheT=tex((g,w,h)=>{g.fillStyle='#5a5852';g.fillRect(0,0,w,h);for(let i=0;i<300;i++){const v=60+Math.random()*60|0;g.fillStyle='rgb('+v+','+(v-3)+','+(v-6)+')';g.beginPath();g.ellipse(Math.random()*w,Math.random()*h,4+Math.random()*12,3+Math.random()*8,Math.random()*3,0,7);g.fill()}},128,128);
+ // v511 : les vraies textures du jeu (photographies Poly Haven, CC0) plutôt que des aplats dessinés
+ const TLx=(k,r)=>{try{if(typeof TEX125==='undefined'||!TEX125[k])return null;const t=new T.TextureLoader().load(TEX125[k]);t.wrapS=t.wrapT=T.RepeatWrapping;t.encoding=T.sRGBEncoding;if(r)t.repeat.set(r,r);return t}catch(e){return null}};
+ const terre2=TLx('red_laterite_soil_stones'),boue2=TLx('mud_forest'),herbe2=TLx('leaves_forest_ground'),roche2=TLx('rock_ground'),gal2=TLx('ganges_river_pebbles');
+ const terreR=terre2||terre,boueR=boue2||boueT,herbeR=herbe2||herbeT,rocheR=roche2||rocheT;
+ // la canne et l'herbe : des touffes en plans croisés, peintes feuille à feuille (et non plus des cônes)
+ const plante=(f,w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;return t};
+ const canneTx=plante((g,w,h)=>{for(let i=0;i<9;i++){const x=w*(.1+i*.1)+Math.random()*8;g.strokeStyle=['#9aa050','#b8b060','#7a9040'][i%3];g.lineWidth=5;g.beginPath();g.moveTo(x,h);g.lineTo(x+(Math.random()-.5)*10,h*.25);g.stroke();for(let n=0;n<6;n++){g.strokeStyle='#5a3a20';g.lineWidth=1;g.beginPath();g.moveTo(x-3,h-n*h*.12);g.lineTo(x+3,h-n*h*.12);g.stroke()}
+   for(let l=0;l<7;l++){const y=h*(.12+Math.random()*.4),dx=(Math.random()<.5?-1:1)*(30+Math.random()*40);g.strokeStyle=['#5f8f2e','#7aa83a','#4a7a26','#8ab04a'][l%4];g.lineWidth=3;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+dx*.6,y-20,x+dx,y+30+Math.random()*30);g.stroke()}}},256,256);
+ const herbeTx=plante((g,w,h)=>{for(let i=0;i<60;i++){const x=Math.random()*w,hh=h*(.4+Math.random()*.55);g.strokeStyle=['#5a7a30','#6f8f38','#4a6a28','#8a9a48','#a0a060'][i%5];g.lineWidth=1.5+Math.random()*2;g.beginPath();g.moveTo(x,h);g.quadraticCurveTo(x+(Math.random()-.5)*20,h-hh*.6,x+(Math.random()-.5)*40,h-hh);g.stroke()}},128,128);
+ const croise=(lw,lh)=>{const a=new T.PlaneGeometry(lw,lh).translate(0,lh/2,0),b=a.clone().rotateY(Math.PI/2),c=a.clone().rotateY(Math.PI/4);const g=new T.BufferGeometry(),A=[a,b,c];const pos=[],uv=[],idx=[];let o2=0;A.forEach(q=>{pos.push(...q.attributes.position.array);uv.push(...q.attributes.uv.array);idx.push(...q.index.array.map(i=>i+o2));o2+=q.attributes.position.count});g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();return g};
+ const larg=p=>p.une?3.4:4.6;
+ // la chaussée : un ruban, coupé en morceaux selon le sol (terre / boue / béton du radier)
+ const ruban=(i0,i1,mat,dh)=>{const pos=[],uv=[],idx=[];for(let i=i0;i<=i1;i++){const p=P[i],w=larg(p)/2,nx=Math.cos(p.th),nz=Math.sin(p.th);pos.push(p.x-nx*w,p.y+(dh||0),p.z-nz*w,p.x+nx*w,p.y+(dh||0),p.z+nz*w);uv.push(0,i/4,1,i/4);if(i<i1){const b=(i-i0)*2;idx.push(b,b+1,b+2,b+1,b+3,b+2)}}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();const m=new T.Mesh(g,mat);G.add(m);return m};
+ {let d=0;const typ=p=>p.rad===2?'b':p.boue?'m':'t';for(let i=1;i<P.length;i++)if(typ(P[i])!==typ(P[d])||i===P.length-1){const t=typ(P[d]);ruban(Math.max(0,d-1),i,t==='b'?new T.MeshLambertMaterial({map:rocheR,color:0xd8d2c4}):new T.MeshLambertMaterial({map:t==='m'?boueR:terreR}));d=i}}
+ // les talus : côté montagne (l'intérieur de l'épingle, ou le rempart) on monte ; côté vide on descend
+ {const OFF=[2.45,3.2,4.5,6.5,9.5,13.5,19,26,40],pos=[],col=[],uvb=[],idx=[],NC=OFF.length*2;let row=0;
+  for(let i=0;i<P.length;i+=2){const p=P[i],w=larg(p)/2,nx=Math.cos(p.th),nz=Math.sin(p.th),haut=p.lac||(p.casc?-1:1);
+   const cols=[...OFF.map(o=>-o).reverse(),...OFF];cols.forEach(o0=>{const o=Math.sign(o0)*(w+Math.abs(o0)-2.4),side=Math.sign(o0),mont=side===haut,ao=Math.max(0,Math.abs(o0)-2.4);
+    let h=mont?(p.casc?Math.pow(ao,1.25)*1.4:.55*Math.pow(ao,1.1)):-(p.k==='gare'||p.k==='canne'||p.k==='plaine'||p.k==='geranium'?.04:.5)*ao*(p.rad?.3:1);if(p.rad&&ao<16)h=mont?ao*.9:ao*.9;if(p.k==='gare')h=Math.min(h,.3)*0+(ao>14?ao*.08:0);
+    h+=Math.sin(p.x*.13+o*.21)*Math.min(1,ao/8)*1.2;if(ao<.2)h=-.06;pos.push(p.x+nx*o,p.y+h-.08,p.z+nz*o);uvb.push((o+Math.sign(o)*Math.abs(h))/2.4,i/2.4);const roc=mont&&(p.casc||(p.lac&&ao>6)),v=.85+.15*Math.sin(i*.3+o);col.push(...(roc?[.62*v,.6*v,.56*v]:p.k==='canne'?[.8*v,.95*v,.6*v]:[.75*v,.9*v,.62*v]))});
+   if(row>0){const b=(row-1)*NC;for(let c=0;c<NC-1;c++){if(c===OFF.length-1)continue;idx.push(b+c,b+c+NC,b+c+1,b+c+1,b+c+NC,b+c+NC+1)}}row++}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.setAttribute('uv',new T.Float32BufferAttribute(uvb,2));g.setIndex(idx);g.computeVertexNormals();herbeT.repeat.set(1,1);G.add(new T.Mesh(g,new T.MeshLambertMaterial({map:herbeR,color:0xffffff,vertexColors:true,side:T.DoubleSide})))}
+ // ---------- 3. ce qu'il y a le long de la route ----------
+ const blanc=M(0xece6d6),bois=M(0x6a5038);
+ const CAN=[];P.forEach((p,i)=>{const nx=Math.cos(p.th),nz=Math.sin(p.th),w=larg(p)/2,haut=p.lac||1,vide=-haut;
+  // les bornes blanches au bord du vide, dans les lacets
+  if(p.lac&&i%7===0){const b=new T.Mesh(new T.BoxGeometry(.35,.6,.35),blanc);b.position.set(p.x+nx*vide*(w+.4),p.y+.25,p.z+nz*vide*(w+.4));G.add(b);const c=new T.Mesh(new T.BoxGeometry(.36,.16,.36),M(0xa8402a));c.position.set(b.position.x,p.y+.6,b.position.z);G.add(c)}
+  // la canne, des deux côtés
+  if(p.k==='canne'&&i%2===0)for(const sd of [-1,1])for(let q=0;q<4;q++)CAN.push([p.x+nx*sd*(w+1.2+q*1.8+Math.random()),p.y-.1,p.z+nz*sd*(w+1.2+q*1.8+Math.random())])});
+ {const N=CAN.length;if(N){const im=new T.InstancedMesh(croise(2.2,2.8),new T.MeshLambertMaterial({map:canneTx,alphaTest:.45,side:T.DoubleSide}),N),Mx=new T.Matrix4(),Q=new T.Quaternion(),Y=new T.Vector3(0,1,0);CAN.forEach((c,q)=>{const sc2=.85+Math.random()*.4;Mx.compose(new T.Vector3(...c),Q.setFromAxisAngle(Y,Math.random()*6),new T.Vector3(sc2,sc2,sc2));im.setMatrixAt(q,Mx)});G.add(im)}}
+ // les arbres sur les talus (vraies plantes)
+ if(typeof arbGeo153==='function'){const esp=sal?['plante_bois_chandelle','plante_tamarin']:cfg.cle493==='plaines'?['plante_tamarin','plante_branle']:['plante_tamarin','plante_arbre'];
+  esp.forEach((n,e)=>arbGeo153(n).then(L=>{const N=360,Mx=new T.Matrix4(),Q=new T.Quaternion(),Y=new T.Vector3(0,1,0);L.forEach(oo=>{const im=new T.InstancedMesh(oo.ge,oo.mat,N);for(let q=0;q<N;q++){const p=P[Math.floor(Math.random()*P.length)];if(p.k==='canne'||p.k==='gare'){Mx.makeScale(0,0,0);im.setMatrixAt(q,Mx);continue}
+    const sd=Math.random()<.65?(p.lac||1):-(p.lac||1),o=sd*(larg(p)/2+2.5+Math.pow(Math.random(),1.6)*22),nx=Math.cos(p.th),nz=Math.sin(p.th),mont=sd===(p.lac||1),ao=Math.abs(o),h=mont?.55*Math.pow(ao,1.1):-.5*ao,H=4+Math.random()*5;
+    Mx.compose(new T.Vector3(p.x+nx*o,p.y+h-.3,p.z+nz*o),Q.setFromAxisAngle(Y,Math.random()*6),new T.Vector3(H,H,H));im.setMatrixAt(q,Mx)}G.add(im)})}).catch(()=>{}))}
+ // des touffes et des fougères sur les talus, pour casser les grands pans
+ {const geo=croise(1.3,1.1),N=2600,im=new T.InstancedMesh(geo,new T.MeshLambertMaterial({map:herbeTx,alphaTest:.4,side:T.DoubleSide,color:0xffffff}),N),Mx=new T.Matrix4(),Q=new T.Quaternion(),E2=new T.Euler(),C=new T.Color();
+  for(let q=0;q<N;q++){const p=P[Math.floor(Math.random()*P.length)],sd=Math.random()<.5?-1:1,ao=larg(p)/2+.6+Math.pow(Math.random(),1.4)*20,o=sd*ao,nx=Math.cos(p.th),nz=Math.sin(p.th),mont=sd===(p.lac||(p.casc?-1:1));let h=mont?(p.casc?Math.pow(ao,1.25)*1.4:.55*Math.pow(ao,1.1)):-(p.k==='gare'||p.k==='canne'||p.k==='plaine'||p.k==='geranium'?.04:.5)*ao*(p.rad?.3:1);if(p.rad&&ao<16)h=ao*.9;if(p.k==='gare')h=ao>14?ao*.08:0;
+   const sc2=.6+Math.random()*1.3;E2.set((Math.random()-.5)*.5,Math.random()*6,(Math.random()-.5)*.5);Mx.compose(new T.Vector3(p.x+nx*o,p.y+h-.1,p.z+nz*o),Q.setFromEuler(E2),new T.Vector3(sc2,sc2*(.7+Math.random()*.8),sc2));im.setMatrixAt(q,Mx);C.setHSL(.2+Math.random()*.08,.25+Math.random()*.2,.55+Math.random()*.25);im.setColorAt(q,C)}
+  G.add(im)}
+ // les cases et la gare, aux arrêts
+ const BATS=['case_kreol','bat_case_paille','case_kreol','bat_magasin','bat_chapelle'];
+ P.forEach((p,i)=>{if(p.k!=='gare'||i%22!==0)return;if(typeof mod104==='function'){const nx=Math.cos(p.th),nz=Math.sin(p.th);for(const sd of [-1,1]){if(Math.random()<.3)continue;const nm=BATS[(i/22+(sd>0?1:0))%BATS.length|0],X=p.x+nx*sd*10,Z=p.z+nz*sd*10,Y=p.y,ry=-p.th+(sd>0?-Math.PI/2:Math.PI/2);mod104(nm).then(T0=>{const o=clone104(T0,nm==='bat_chapelle'?9:7,true);o.position.set(X,Y,Z);o.rotation.y=ry;G.add(o)}).catch(()=>{})}return}const nx=Math.cos(p.th),nz=Math.sin(p.th);for(const sd of [-1,1]){if(Math.random()<.35)continue;const o=sd*9,g=new T.Group();g.position.set(p.x+nx*o,p.y,p.z+nz*o);g.rotation.y=-p.th+(sd>0?-Math.PI/2:Math.PI/2);G.add(g);
+   const m=new T.Mesh(new T.BoxGeometry(5,2.6,3.4),M([0xe8dcc0,0xd8e4d0,0xf0d8a8][i%3]));m.position.y=1.3;g.add(m);const t=new T.Mesh(new T.ConeGeometry(4,1.6,4),M(i%2?0xa03a2a:0x6a7078));t.rotation.y=Math.PI/4;t.scale.set(1.05,1,.75);t.position.y=3.4;g.add(t);
+   const va=new T.Mesh(new T.BoxGeometry(5,.12,1.6),bois);va.position.set(0,2.5,2.4);g.add(va);for(const dx of [-2.3,2.3]){const pp=new T.Mesh(new T.BoxGeometry(.12,2.5,.12),blanc);pp.position.set(dx,1.25,3.15);g.add(pp)}}});
+ // ✅ les oratoires de saint Expédit, peints en rouge, au bord des routes de l'île ; une croix au virage où quelqu'un est mort
+ const ORAT=new Set();P.forEach((p,i)=>{if(i%170!==85||p.k==='gare')return;ORAT.add(i);const nx=Math.cos(p.th),nz=Math.sin(p.th),sd=-(p.lac||1),o=sd*(larg(p)/2+1.4),g=new T.Group();g.position.set(p.x+nx*o,p.y,p.z+nz*o);g.rotation.y=-p.th+(sd>0?-Math.PI/2:Math.PI/2);G.add(g);
+  if(i%340===85){const b=new T.Mesh(new T.BoxGeometry(.9,1.3,.7),M(0xb02a1e));b.position.y=.65;g.add(b);const t=new T.Mesh(new T.ConeGeometry(.75,.5,4),M(0x8a1e14));t.rotation.y=Math.PI/4;t.position.y=1.55;g.add(t);const n=new T.Mesh(new T.BoxGeometry(.5,.55,.1),M(0x2a1410));n.position.set(0,.8,.31);g.add(n);
+   const fl=new T.Mesh(new T.SphereGeometry(.1,6,4),new T.MeshBasicMaterial({color:0xffb040}));fl.position.set(0,.6,.33);g.add(fl);for(let q=0;q<5;q++){const f=new T.Mesh(new T.SphereGeometry(.07,5,4),M([0xd84a2a,0xf0c040,0xe86ab0][q%3]));f.position.set(-.3+q*.15,.12,.45);g.add(f)}}
+  else{const v=new T.Mesh(new T.BoxGeometry(.08,1.2,.08),blanc);v.position.y=.6;g.add(v);const h=new T.Mesh(new T.BoxGeometry(.6,.08,.08),blanc);h.position.y=.95;g.add(h)}});
+ // les radiers : la dalle, la ravine, et l'eau qui monte avec la pluie
+ const EAUX=[];{let d=-1;P.forEach((p,i)=>{if(p.rad===2&&d<0)d=i;if(p.rad!==2&&d>=0){const a=P[d],b=P[i-1],cx=(a.x+b.x)/2,cz=(a.z+b.z)/2,th=a.th;
+   const lit=new T.Mesh(new T.PlaneGeometry(9,120),new T.MeshLambertMaterial({map:rocheT,color:0x9a9a90}));lit.rotation.x=-Math.PI/2;lit.rotation.z=-th+Math.PI/2;lit.position.set(cx,a.y-.35,cz);G.add(lit);
+   const e=new T.Mesh(new T.PlaneGeometry(9,120),new T.MeshLambertMaterial({color:0x7a8a7a,transparent:true,opacity:.0}));e.rotation.x=-Math.PI/2;e.rotation.z=-th+Math.PI/2;e.position.set(cx,a.y-.3,cz);G.add(e);EAUX.push({e,y0:a.y});
+   for(let q=0;q<26;q++){const r=new T.Mesh(new T.DodecahedronGeometry(.3+Math.random()*.7,0),M(0x6e6a62));const u=(Math.random()-.5)*110,v=(Math.random()-.5)*8;r.position.set(cx+Math.cos(th)*u-Math.sin(th)*v*0,a.y-.3,cz+Math.sin(th)*u);if(Math.abs(u)<5)continue;G.add(r)}
+   const pn=document.createElement('canvas');pn.width=256;pn.height=64;{const g=pn.getContext('2d');g.fillStyle='#f2ead6';g.fillRect(0,0,256,64);g.strokeStyle='#a83a2a';g.lineWidth=6;g.strokeRect(3,3,250,58);g.fillStyle='#2a2018';g.font='bold 30px Georgia,serif';g.textAlign='center';g.fillText('RADIER',128,44)}
+   const pa=new T.Mesh(new T.PlaneGeometry(1.6,.4),new T.MeshBasicMaterial({map:new T.CanvasTexture(pn),side:T.DoubleSide}));const q0=P[Math.max(0,d-26)];pa.position.set(q0.x+Math.cos(q0.th)*3,q0.y+1.6,q0.z+Math.sin(q0.th)*3);pa.rotation.y=-q0.th;G.add(pa);d=-1}})}
+ // la cascade sur la route (Salazie) : le rempart, l'eau qui tombe en travers, la brume
+ const CASC=[];{const i=P.findIndex(p=>p.casc);if(i>=0){const p=P[i+30]||P[i],nx=Math.cos(p.th),nz=Math.sin(p.th);
+  const f=new T.Mesh(new T.PlaneGeometry(4,60),new T.MeshBasicMaterial({color:0xeef4f8,transparent:true,opacity:.75,side:T.DoubleSide,depthWrite:false}));f.position.set(p.x-nx*1.5,p.y+28,p.z-nz*1.5);f.rotation.y=-p.th+Math.PI/2;G.add(f);CASC.push(f);
+  const f2=f.clone();f2.position.set(p.x+nx*3.5,p.y-10,p.z+nz*3.5);G.add(f2);CASC.push(f2);
+  const pn=document.createElement('canvas');pn.width=256;pn.height=64;{const g=pn.getContext('2d');g.fillStyle='#f2ead6';g.fillRect(0,0,256,64);g.fillStyle='#2a2018';g.font='bold 26px Georgia,serif';g.textAlign='center';g.fillText('VOIE UNIQUE',128,42)}
+  const q0=P[Math.max(0,i-10)],pa=new T.Mesh(new T.PlaneGeometry(1.8,.45),new T.MeshBasicMaterial({map:new T.CanvasTexture(pn),side:T.DoubleSide}));pa.position.set(q0.x+Math.cos(q0.th)*2.6,q0.y+1.7,q0.z+Math.sin(q0.th)*2.6);pa.rotation.y=-q0.th;G.add(pa)}}
+ // la mer, tout en bas, sur la route de la Montagne
+ if(cfg.vueMer){const m=new T.Mesh(new T.PlaneGeometry(4000,4000),M(0x2f6f9a));m.rotation.x=-Math.PI/2;m.position.set(0,-120,0);G.add(m)}
+ // les montagnes au loin
+ {const mr=new T.MeshLambertMaterial({map:rocheT,color:0x8a9a80});for(let k=0;k<14;k++){const a=k/14*Math.PI*2,r=380+Math.random()*120,h=160+Math.random()*220,m=new T.Mesh(new T.ConeGeometry(120+Math.random()*80,h,7),mr);const c=P[Math.floor(P.length/2)];m.position.set(c.x+Math.cos(a)*r,c.y+h/2-60,c.z+Math.sin(a)*r);G.add(m)}}
+ // ---------- 4. le car suit la route ----------
+ let s=0,ivT=0,boit=0;const Mb=new T.Matrix4(),Qb=new T.Quaternion(),E=new T.Euler(0,0,0,'YXZ');
+ const at=u=>{u=Math.max(0,Math.min(P.length-2,u));const i=Math.floor(u),f=u-i,a=P[i],b=P[i+1];return {x:a.x+(b.x-a.x)*f,y:a.y+(b.y-a.y)*f,z:a.z+(b.z-a.z)*f,th:a.th+(b.th-a.th)*f,g:a.g,p:a}};
+ // ce que disent les voyageurs aux passages qui font peur — la foi et la crainte de la route
+ const PAR={ep:['Une vieille fait le signe de croix : « Sainte Vierge, protégez-nous. »','« Pas regarder en bas, marmaille. »','Le chauffeur klaxonne avant l’épingle : on ne voit pas qui vient d’en face.'],
+  rad:['« Si la ravine descend, on dort là. » — 🗣 on attendait parfois des heures que l’eau baisse.','Le chauffeur descend regarder l’eau, puis remonte : « On passe. »'],
+  une:['« Une seule voie : si un car monte, l’un des deux recule jusqu’à la place. »','L’eau de la cascade tambourine sur le toit ; quelqu’un récite un Je vous salue Marie.'],
+  boue:['Les roues patinent ; les hommes descendent pousser dans la boue.','« Les jours de pluie, la route devient rivière de boue. »'],
+  orat:['Le chauffeur lève la main en passant devant l’oratoire rouge : ✅ saint Expédit, le saint des causes urgentes, a ses niches rouges au bord des routes de l’île.','Une femme pose une fleur en pensée : « Pour qu’on arrive. »']};
+ const dit={};const parle=(cle,i)=>{if(dit[cle+i])return;dit[cle+i]=1;const L=PAR[cle];if(!L)return;try{const d=document.querySelector('#trn452');const t=document.createElement('div');t.style.cssText='position:absolute;left:50%;bottom:16%;transform:translateX(-50%);background:#1d1a16e6;border:1px solid #6a5a40;border-radius:10px;padding:7px 14px;color:#f2ead6;font:14px system-ui;z-index:5;max-width:80vw;text-align:center;pointer-events:none';t.innerHTML=L[Math.floor(Math.random()*L.length)];(d||document.body).appendChild(t);setTimeout(()=>t.remove(),6500)}catch(e){}};
+ const m0=R.maj;R.maj=(dt,vit,k)=>{m0(dt,vit,k);try{const pl=R.pluie||0;{const u=Math.floor(S0+s),q=P[Math.min(P.length-1,u+12)];if(q){if(q.ep)parle('ep',Math.floor(u/120));if(q.rad)parle('rad',Math.floor(u/150));if(q.une)parle('une',0);if(q.boue)parle('boue',Math.floor(u/200));if(ORAT.has(Math.floor((u+12)/170)*170+85)&&(u+12)%170>80&&(u+12)%170<90)parle('orat',Math.floor(u/170))}}
+   // la vitesse : on freine dans l'épingle, dans l'eau du radier et sous la cascade ; le chauffeur ivre accélère en ligne droite
+   const here=at(S0+s).p;let f=here.ep?.55:here.rad===2?.4+.3*(1-pl):here.une?.5:here.boue?.75:1;if(ivre&&!here.ep&&!here.une)f*=1.18;s+=vit*dt*f;
+   const c=at(S0+s),a2=at(S0+s+3);let lat=0,lacet=0;if(here.boue)lat=Math.sin(performance.now()/260)*.18;if(ivre&&boit>0){lat+=Math.sin(performance.now()/700)*.55;lacet=Math.sin(performance.now()/900)*.06}
+   const pitch=Math.atan2(a2.y-c.y,3),roll=-(here.kap||0)*vit*.6+(here.boue?Math.sin(performance.now()/190)*.025:0);
+   E.set(pitch,-c.th+lacet,roll);Qb.setFromEuler(E);const nx=Math.cos(c.th),nz=Math.sin(c.th);Mb.compose(new T.Vector3(c.x+nx*lat,c.y+.45,c.z+nz*lat),Qb,new T.Vector3(1,1,1));G.matrix.copy(Mb).invert();G.matrixWorldNeedsUpdate=true;
+   // l'eau du radier monte avec la pluie ; la cascade ruisselle
+   EAUX.forEach(w=>{w.e.material.opacity=Math.min(.8,pl*1.1);w.e.position.y=w.y0-.35+pl*.55});CASC.forEach((f2,i)=>{f2.material.opacity=.6+.15*Math.sin(performance.now()/120+i)});
+   // le chauffeur boit un coup, de temps en temps (🎮)
+   if(ivre){ivT-=dt;if(ivT<=0){ivT=50+Math.random()*30;boit=14;try{const d=document.querySelector('#trn452');const t=document.createElement('div');t.style.cssText='position:absolute;left:50%;top:18%;transform:translateX(-50%);background:#1d1a16e6;border:1px solid #e8be5a;border-radius:10px;padding:8px 14px;color:#f2ead6;font:14px system-ui;z-index:5;max-width:80vw;text-align:center';
+     t.innerHTML='<b>Le chauffeur</b> sort une fiole de rhum : « Un petit coup pour la route ! » Le car louvoie.<br><small>✅ En France, aucun taux d’alcool n’était fixé pour conduire avant la loi de 1970 (0,8 g/L). 🎮 La scène est inventée.</small>';(d||document.body).appendChild(t);setTimeout(()=>t.remove(),7000)}catch(e){}}if(boit>0)boit-=dt}
+  }catch(e){}};
+ ROUTE497.saut=d=>{s+=d};ROUTE497.P=P;ROUTE497.s=()=>S0+s;
+ const st0=R.stop;R.stop=()=>{try{sc.remove(G)}catch(e){}st0&&st0()};
+ // p493 n'ajoute plus ses décors aux tronçons cachés
+ R.deco=()=>{}}
+try{Object.assign(window.TR363=window.TR363||{},{"RADIER":"FORD","VOIE UNIQUE":"SINGLE LANE"})}catch(e){}

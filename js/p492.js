@@ -21,7 +21,13 @@ setInterval(()=>{try{const el=document.getElementById('duel');if(!el)return;cons
 const PL492={cle:'',L:null};
 function plans492(src,W,H,sol){const mk=(a0,a1)=>{const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(src,0,0);if(a0!=null){g.globalCompositeOperation='destination-in';const gr=g.createLinearGradient(0,H*a0,0,H*a1);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'rgba(0,0,0,1)');g.fillStyle=gr;g.fillRect(0,0,W,H)}return c};
  // v502 : le sol (sous la ligne où posent les pieds) est un plan à part, qui ne glisse pas et ne grossit pas : les combattants restent dessus
- const so=document.createElement('canvas');so.width=W;so.height=H;{const g=so.getContext('2d');g.drawImage(src,0,0);g.globalCompositeOperation='destination-in';g.fillStyle='#000';g.fillRect(0,sol-3,W,H)}
+ const so=document.createElement('canvas');so.width=W;so.height=H;{const g=so.getContext('2d');g.drawImage(src,0,0);g.globalCompositeOperation='destination-in';g.fillStyle='#000';g.fillRect(0,sol-3,W,H);
+  /* v508 : le sol se fond dans la peinture — il prend la couleur du bas du tableau (moyenne mesurée juste au-dessus de la ligne), et une bande de lavis
+     adoucit la couture (avant : une bande brune posée sous l'image, qui ne s'y raccordait pas) */
+  try{const x0=src.getContext?src.getContext('2d'):null;if(x0){const d=x0.getImageData(0,Math.max(0,sol-40),W,30).data;let r=0,gg=0,b=0,n=0;for(let i=0;i<d.length;i+=16){r+=d[i];gg+=d[i+1];b+=d[i+2];n++}r=r/n|0;gg=gg/n|0;b=b/n|0;const c='rgb('+r+','+gg+','+b+')';
+   g.globalCompositeOperation='source-atop';g.globalAlpha=.45;g.fillStyle=c;g.fillRect(0,sol-3,W,H);g.globalAlpha=1;g.globalCompositeOperation='source-over';
+   const gr=g.createLinearGradient(0,sol-46,0,sol+60);gr.addColorStop(0,'rgba('+r+','+gg+','+b+',0)');gr.addColorStop(.42,'rgba('+r+','+gg+','+b+',.7)');gr.addColorStop(1,'rgba('+r+','+gg+','+b+',0)');g.fillStyle=gr;g.fillRect(0,sol-46,W,106);
+   for(let i=0;i<W/5;i++){const X=Math.random()*W,h=6+Math.random()*16;g.strokeStyle='rgba('+(r*.7|0)+','+(gg*.75|0)+','+(b*.6|0)+','+(.35+Math.random()*.35)+')';g.lineWidth=1+Math.random();g.beginPath();g.moveTo(X,sol+Math.random()*6);g.quadraticCurveTo(X+(Math.random()-.5)*6,sol-h*.5,X+(Math.random()-.5)*10,sol-h);g.stroke()}}}catch(e){}}
  return [mk(null),mk(.30,.48),mk(.62,.78),so]}
 {const f0=fondDuel184;fondDuel184=function(x,W,H,sol,lk,t){try{const cle=lk+W+'x'+H+'s'+sol,now=performance.now();if(PL492.cle!==cle){PL492.t0=now}if(PL492.cle!==cle||(now-PL492.t0<9000&&now-(PL492.tb||0)>600)){PL492.tb=now;const off=document.createElement('canvas');off.width=W;off.height=H;f0.call(this,off.getContext('2d'),W,H,sol,lk,t);PL492.L=plans492(off,W,H,sol);PL492.cle=cle}
   const D=window.DUEL_EN;let mid=W/2;try{mid=(D.A.x+D.B.x)/2}catch(e){}const d=(mid-W/2)/W,cam=MO492.ang/9;

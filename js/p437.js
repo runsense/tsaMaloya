@@ -68,16 +68,19 @@ function abordage437(fin){window.BTUON=1;const el=document.createElement('div');
  // l'île au loin : Sainte-Marie
  {const il=new THREE.Mesh(new THREE.ConeGeometry(40,9,24),mat(0x3a5a32));il.position.set(-40,-1,-140);S3.add(il)}
  // les personnages
- const pose=(o,m)=>{try{p3Charge(m);const at=()=>{if(stop)return;if(!P3.buf[m]){if(P3.ok[m]===0)return;setTimeout(at,250);return}p3Instance(m).then(X=>{if(stop)return;o.root=X.g.scene;o.anim=X.g.animations;o.mx=X.mx;S3.add(o.root)}).catch(()=>{})};at()}catch(e){}};
- const jouer=(o,c,once)=>{if(!o.mx||o.clip===c)return;const a=(o.anim||[]).find(x=>x.name===c)||(o.anim||[]).find(x=>x.name==='repos_debout');if(!a)return;o.mx.stopAllAction();const ac=o.mx.clipAction(a);if(once){ac.setLoop(THREE.LoopOnce);ac.clampWhenFinished=true}ac.reset().play();o.clip=c};
+ const pose=(o,m)=>{try{p3Charge(m);const at=()=>{if(stop)return;if(!P3.buf[m]){if(P3.ok[m]===0)return;setTimeout(at,250);return}p3Instance(m).then(X=>{if(stop)return;o.root=X.g.scene;o.anim=X.g.animations.slice();o.mx=X.mx;S3.add(o.root);try{mxAjoute437(o)}catch(e){}}).catch(()=>{})};at()}catch(e){}};
+ const jouer=(o,c,once,force,vit)=>{if(!o.mx||(o.clip===c&&!force))return;if(force){const a2=(o.anim||[]).find(x=>x.name===c);if(!a2)return;o.mx.stopAllAction();const ac=o.mx.clipAction(a2);ac.setLoop(THREE.LoopOnce);ac.clampWhenFinished=true;ac.timeScale=vit||1;ac.reset().play();o.clip=c;return}const a=(o.anim||[]).find(x=>x.name===c)||(o.anim||[]).find(x=>x.name==='repos_debout');if(!a)return;o.mx.stopAllAction();const ac=o.mx.clipAction(a);if(once){ac.setLoop(THREE.LoopOnce);ac.clampWhenFinished=true}ac.reset().play();o.clip=c};
  let stop=false;const H={x:-2,z:0,dir:0,pv:100,fers:0,att:0,cl:'',mv:0,seq:[],t:0};pose(H,'jeune_pagne');
  const ENN=[];const vague=n=>n.forEach(([m,x,z,pv])=>{const o={m,x,z,dir:Math.PI,pv,pv0:pv,cd:1+Math.random(),att:0,mort:0};pose(o,m);ENN.push(o)});
  const CAPT=[];const G={ph:'fers',msg:'Vous êtes enchaîné dans la cale ouverte. Les marins ont le dos tourné. Brisez vos fers !',fini:0,ok:0,mash:0};
  // les enchaînements (touches 1, 2, 3)
+ const MXC437={'Le moulinet du forban':'mx:Two_Hand_Club_Combo','La drisse tranchée':'mx:Uppercut_Jab','La rage de la cale':'mx:Quad_Punch'};
+function mxAjoute437(o){if(typeof mxRecible!=='function'||typeof mxDec188!=='function'||!o.root)return;const repos=[];o.root.traverse(b=>{if(b.isBone)repos.push([b,b.quaternion.clone(),b.position.clone()])});
+ ['Punching','Cross_Punch','Mutant_Punch','Elbow_Punch','Bayonet_Stab','Two_Hand_Club_Combo','Uppercut_Jab','Quad_Punch','Hit_To_Body','Big_Hit_To_Head'].forEach(n=>{const c=mxDec188(n);if(!c)return;try{const cl=mxRecible(o.root,c,{nom:'mx:'+n,surPlace:true,repos});if(cl)o.anim.push(cl)}catch(e){}})}
  const COMBO=[{seq:['1','1','2'],n:'Le moulinet du forban',m:2.2,zone:1},{seq:['3','2'],n:'La drisse tranchée',m:1.8},{seq:['2','2','3'],n:'La rage de la cale',m:2.6,zone:1}];
  // interface
  function ui(){const P=el.querySelector('#aboP');{const V=el.querySelector('#aboV');if(!V.querySelector('.vb')){V.innerHTML='<span style="display:inline-flex;align-items:center;gap:6px">❤ <span class="vb" style="position:relative;display:inline-block;width:160px;height:12px;background:#411;border:1px solid #000;border-radius:3px;overflow:hidden"><i class="vt" style="position:absolute;left:0;top:0;bottom:0;background:#f5e2a8;transition:width .8s ease .5s"></i><i class="vf" style="position:absolute;left:0;top:0;bottom:0;transition:width .25s ease,background .3s"></i><i style="position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 15px,rgba(0,0,0,.35) 15px 16px)"></i></span><b class="vn"></b></span> · <span class="ve"></span>'}const r=Math.max(0,Math.min(1,H.pv/100));V.querySelector('.vf').style.width=V.querySelector('.vt').style.width=(r*100)+'%';V.querySelector('.vf').style.background=r>.6?'#7c6':r>.3?'#e0b040':'#e0503a';V.querySelector('.vn').textContent=Math.max(0,Math.round(H.pv));V.querySelector('.ve').textContent='ennemis : '+ENN.filter(o=>!o.mort).length}
-  P.innerHTML='<p style="margin:0 0 6px">'+G.msg+'</p>'+(G.fini?'<button class="bt" id="aboF">Continuer</button>':'<small style="opacity:.65">ZQSD ou flèches : marcher · 1 coup · 2 coup fort · 3 coup d’estoc · enchaînez-les · E : ouvrir · Entrée : la barre · clic droit glissé : tourner la vue · molette : zoom</small>');
+  P.innerHTML='<p style="margin:0 0 6px">'+G.msg+'</p>'+(G.fini?'<button class="bt" id="aboF">Continuer</button>':'<small style="opacity:.65">ZQSD ou flèches : marcher · 1 coup · 2 coup fort · 3 coup d’estoc · enchaînez-les en rythme (la touche suivante peut partir pendant le coup : 1 1 2, 3 2, 2 2 3) · E : ouvrir · Entrée : la barre · clic droit glissé : tourner la vue · molette : zoom</small>');
   const f=P.querySelector('#aboF');if(f)f.onclick=()=>quit()}
  function centre(t,touches,ms,o){try{invite432(touches,t,ms||1800,o)}catch(e){}}
  const K={};const kd=e=>{const q=(e.key||'').toLowerCase();if(q==='escape'){quit();return}if(G.fini)return;
@@ -87,10 +90,18 @@ function abordage437(fin){window.BTUON=1;const el=document.createElement('div');
  let yaw=Math.PI,pitch=.36,dist=5.2;let drag=null;cv.oncontextmenu=e=>e.preventDefault();cv.onmousedown=e=>{if(e.button===2){drag=[e.clientX,e.clientY,yaw,pitch];e.preventDefault()}};addEventListener('mouseup',()=>drag=null);
  cv.onmousemove=e=>{if(!drag)return;yaw=drag[2]-(e.clientX-drag[0])*.006;pitch=Math.max(.2,Math.min(1.3,drag[3]+(e.clientY-drag[1])*.004))};cv.addEventListener('wheel',e=>{e.preventDefault();dist=Math.max(3,Math.min(26,dist*Math.exp(e.deltaY*.0012)))},{passive:false});
  // les coups
- function frappe(k){if(G.ph!=='combat'&&G.ph!=='cale2'||H.att>0)return;const now=performance.now();if(H.seq.length&&now-H.t>1000)H.seq=[];H.seq.push(k);H.t=now;H.seq=H.seq.slice(-3);
+ function frappe(k){if(G.ph!=='combat'&&G.ph!=='cale2')return;const now=performance.now();
+  /* v508 : les touches ne se perdent plus — comme dans God of War : pendant un coup, la touche suivante est gardée en mémoire (0,5 s)
+     et part dès la fenêtre d'enchaînement (la seconde moitié du coup) ; le héros se tourne vers l'ennemi le plus proche et fait un pas vers lui */
+  if(H.att>0){if(H.att<(H.attD||.5)*.5){H.att=0}else{H.buf={k,t:now};return}}H.buf=null;
+  {let best=null,bd=3.2;ENN.forEach(o=>{if(o.mort)return;const d=Math.hypot(o.x-H.x,o.z-H.z);if(d<bd){bd=d;best=o}});if(best){H.dir=Math.atan2(best.z-H.z,best.x-H.x);if(bd>1.2){const st=Math.min(.55,bd-1.1);if(libre(H.x+Math.cos(H.dir)*st,H.z+Math.sin(H.dir)*st)){H.x+=Math.cos(H.dir)*st;H.z+=Math.sin(H.dir)*st}}}}if(H.seq.length&&now-H.t>1000)H.seq=[];H.seq.push(k);H.t=now;H.seq=H.seq.slice(-3);
   let cmb=null;for(const c of COMBO){if(H.seq.length>=c.seq.length&&H.seq.slice(-c.seq.length).join()===c.seq.join()){cmb=c;break}}
-  const dm=(k==='2'?1.6:1)*(cmb?cmb.m:1),po=k==='3'?2.3:1.7;H.att=k==='2'?.6:.4;jouer(H,k==='3'?'sagaie':k==='2'?'baton_coup':'sabre');H.cl='';
-  ENN.forEach(o=>{if(o.mort)return;const dx=o.x-H.x,dz=o.z-H.z,d=Math.hypot(dx,dz);let da=Math.atan2(dz,dx)-H.dir;da=Math.atan2(Math.sin(da),Math.cos(da));if(d<=po&&(Math.abs(da)<.9||(cmb&&cmb.zone&&d<2.4))){o.pv-=dm;o.cd=Math.max(o.cd,.8);if(o.pv<=0){o.mort=1;jouer(o,'chute_mort',1)}}});
+  const dm=(k==='2'?1.6:1)*(cmb?cmb.m:1),po=k==='3'?2.3:1.7;H.nc=(now-(H.tc||0)<1300?(H.nc||0):0)+1;H.tc=now;
+  /* v508 : de vrais gestes (mouvements captés, comme les duels) : 1 alterne direct et crochet, 2 le coup fort (puis le coude), 3 l'estoc ; l'enchaînement complet joue son propre geste ; chaque appui relance le geste */
+  {const pair=H.nc%2===0,g=cmb?MXC437[cmb.n]:k==='1'?(pair?'mx:Cross_Punch':'mx:Punching'):k==='2'?(pair?'mx:Elbow_Punch':'mx:Mutant_Punch'):'mx:Bayonet_Stab';const a=(H.anim||[]).find(x=>x.name===g);
+   if(a){const v=cmb?1.25:1.5;H.att=Math.max(.35,Math.min(cmb?1.4:.75,a.duration/v*.75));jouer(H,g,1,1,v)}else{H.att=k==='2'?.6:.4;jouer(H,k==='3'?'sagaie':k==='2'?'baton_coup':'sabre',0,1)}H.attD=H.att}H.cl='';
+  ENN.forEach(o=>{if(o.mort)return;const dx=o.x-H.x,dz=o.z-H.z,d=Math.hypot(dx,dz);let da=Math.atan2(dz,dx)-H.dir;da=Math.atan2(Math.sin(da),Math.cos(da));if(d<=po&&(Math.abs(da)<.9||(cmb&&cmb.zone&&d<2.4))){o.pv-=dm;o.cd=Math.max(o.cd,.8);H.touche=1;if(o.pv>0)setTimeout(()=>{try{jouer(o,cmb?'mx:Big_Hit_To_Head':'mx:Hit_To_Body',1,1,1.3);o.rx437=performance.now()+700}catch(e){}},120);if(o.pv<=0){o.mort=1;jouer(o,'chute_mort',1)}}});
+  if(H.touche){H.touche=0;G.gel=cmb?.16:.06;G.sec=cmb?.35:.15;if(H.nc>=2)centre(H.nc+' coups'+(cmb?' · '+cmb.n+' !':''),[],700,{tout:1})}
   if(cmb){H.seq=[];centre(cmb.n+' !',cmb.seq.flatMap((s,i)=>i?['›',s]:[s]),1300,{tout:1})}else{let best=null,n=0;for(const c of COMBO){for(let q=Math.min(H.seq.length,c.seq.length-1);q>=1;q--){if(H.seq.slice(-q).join()===c.seq.slice(0,q).join()){if(q>n){n=q;best=c}break}}}if(best)centre(best.n+' — enchaînez',best.seq.flatMap((s,i)=>i?['›',s]:[s]),1000,{on:n*2,next:n*2})}
   ui()}
  function ouvrir(){if(G.ph!=='cale')return;if(Math.hypot(H.x+2,H.z)>2.2){centre('Approchez de la grille de la cale',['E'],1500);return}G.ph='cale_o';G.ouv=0}
@@ -102,7 +113,7 @@ function abordage437(fin){window.BTUON=1;const el=document.createElement('div');
  function maj(dt){const now=performance.now()/1000;mer.position.y=-1.1;{const rl=typeof acc442==='function'?acc442().roulis:1;nav.position.y=Math.sin(now*.8)*.12*rl;nav.rotation.z=Math.sin(now*.6)*.025*rl;nav.rotation.x=Math.sin(now*.7)*.015*rl}
   {const a=mg.attributes.position;for(let i=0;i<a.count;i++){const x=mp0[i*3],z=mp0[i*3+2];a.setY(i,Math.sin(x*.08+now)*.35+Math.cos(z*.07+now*.8)*.3)}a.needsUpdate=true}
   if(G.ph==='fers'&&typeof ACC442!=='undefined'&&ACC442.tenir&&K[' ']){G.mash+=dt*7;if(G.mash>=14){G.ph='combat';G.msg='Les fers cèdent. Trois marins se retournent : battez-vous ! (1, 2, 3 — rangée du haut ou pavé numérique — et leurs enchaînements ; à la manette A, B, X)';vague([['homme_chemise',4,2,3],['homme_chemise',6,-1.5,3],['homme_chemise',9,1,3]]);ui()}}
-  if(G.fini)return;H.att=Math.max(0,H.att-dt);
+  if(G.fini)return;if(G.gel>0){G.gel-=dt;return}H.att=Math.max(0,H.att-dt);if(H.buf&&performance.now()-H.buf.t<500&&H.att<(H.attD||.5)*.5){const b=H.buf;H.buf=null;frappe(b.k)}else if(H.buf&&performance.now()-H.buf.t>=500)H.buf=null;
   let ix=0,iz=0;if(K.z||K.w||K.arrowup)iz-=1;if(K.s||K.arrowdown)iz+=1;if(K.q||K.a||K.arrowleft)ix-=1;if(K.d||K.arrowright)ix+=1;H.mv=0;
   if((ix||iz)&&G.ph!=='fers'&&H.att<=0){const L=Math.hypot(ix,iz),c=Math.cos(yaw),s=Math.sin(yaw),mx=(ix*c+iz*s)/L,mz=(-ix*s+iz*c)/L,st=3.2*dt;if(libre(H.x+mx*st,H.z))H.x+=mx*st;if(libre(H.x,H.z+mz*st))H.z+=mz*st;H.dir=Math.atan2(mz,mx);H.mv=1}
   // ennemis
@@ -123,9 +134,9 @@ function abordage437(fin){window.BTUON=1;const el=document.createElement('div');
  function taille(){const W=innerWidth,Hh=innerHeight;R.setSize(W,Hh,false);cam.aspect=W/Hh;cam.updateProjectionMatrix()}taille();addEventListener('resize',taille);
  let t0=performance.now();function boucle(t){if(stop)return;const dt=Math.min(.1,(t-t0)/1000);t0=t;maj(dt);
   poseM(H,H.x,H.z,H.dir,G.ph==='fers'?'cacher':H.pv<=0?null:H.att>0?null:H.mv?'course':'garde');if(H.mx)H.mx.update(dt);
-  ENN.forEach(o=>{poseM(o,o.x,o.z,o.dir,o.mort?null:o.att>0?null:o.mv?'marche':'garde');if(o.mx)o.mx.update(dt)});
+  ENN.forEach(o=>{poseM(o,o.x,o.z,o.dir,o.mort?null:(o.att>0||performance.now()<(o.rx437||0))?null:o.mv?'marche':'garde');if(o.mx)o.mx.update(dt)});
   CAPT.forEach((o,i)=>{poseM(o,o.x,o.z,Math.PI/2,G.fini&&G.ok?'victoire':'repos_debout');if(o.mx)o.mx.update(dt)});
-  if(!drag&&H.mv){let d=(H.dir+Math.PI)-yaw;d=Math.atan2(Math.sin(d),Math.cos(d));yaw+=d*Math.min(1,dt*2.2)}const tx=H.x-Math.sin(yaw)*.55,tz=H.z+Math.cos(yaw)*.55,ty=nav.position.y+1.45;cam.position.set(tx+Math.cos(yaw)*Math.cos(pitch)*dist,ty+Math.sin(pitch)*dist,tz+Math.sin(yaw)*Math.cos(pitch)*dist);cam.lookAt(tx,ty,tz);R.render(S3,cam);requestAnimationFrame(boucle)}
+  if(!drag&&H.mv){let d=(H.dir+Math.PI)-yaw;d=Math.atan2(Math.sin(d),Math.cos(d));yaw+=d*Math.min(1,dt*2.2)}const tx=H.x-Math.sin(yaw)*.55,tz=H.z+Math.cos(yaw)*.55,ty=nav.position.y+1.45;cam.position.set(tx+Math.cos(yaw)*Math.cos(pitch)*dist,ty+Math.sin(pitch)*dist,tz+Math.sin(yaw)*Math.cos(pitch)*dist);if(G.sec>0){G.sec-=dt;const a=G.sec*.25;cam.position.x+=(Math.random()-.5)*a;cam.position.y+=(Math.random()-.5)*a}cam.lookAt(tx,ty,tz);R.render(S3,cam);requestAnimationFrame(boucle)}
  function quit(){if(stop)return;stop=true;window.BTUON=0;removeEventListener('keydown',kd);removeEventListener('keyup',ku);removeEventListener('resize',taille);try{R.dispose()}catch(e){}el.remove();stl.remove();if(G.ok)try{songe437('forban_misson','Le navire libre')}catch(e){}if(fin)fin(G.ok)}
  el.querySelector('#aboQ').onclick=()=>quit();ui();centre('Brisez vos fers !',['Espace','Espace','Espace'],3000);requestAnimationFrame(boucle);ABO437={G,H,ENN};return {quit,G}}
 let ABO437=null;

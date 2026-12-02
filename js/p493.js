@@ -127,7 +127,7 @@ function init493(o){const {sc,voit,cfg,CAR,WV,LV}=o;const R={},MX=[],PAS=[],al=(
   // les rafales
   const raf=.55+.45*Math.max(0,Math.sin(tps*.37)*Math.sin(tps*.13+1));VENT493.f.value=raf*(1+.6*I);
   // l'averse : selon la route, le lieu, et le moment
-  const lieu=k==='foret'||k==='cirque'?1:k==='plaine'?.8:k==='ravine'?.6:k==='tunnel'?0:.3,ondee=.5+.5*Math.sin(tps*.05+1.3),cible=Math.min(1,(cfg.meteo||0)*lieu*1.6*ondee);I+=(cible-I)*Math.min(1,dt*.25);
+  const lieu=k==='foret'||k==='cirque'?1:k==='plaine'?.8:k==='ravine'?.6:k==='tunnel'?0:.3,ondee=.5+.5*Math.sin(tps*.05+1.3),cible=Math.min(1,(cfg.meteo||0)*lieu*1.6*ondee);I+=(cible-I)*Math.min(1,dt*.25);R.pluie=I;
   const nd=Math.floor(ND*I);rg.setDrawRange(0,nd*2);const vx=(1.5+raf*3);
   for(let i=0;i<nd;i++){const j=i*6;let y=pos[j+1]-dt*15;const dz=vit*dt;pos[j]+=vx*dt*.4;pos[j+3]+=vx*dt*.4;pos[j+2]+=dz;pos[j+5]+=dz;pos[j+1]=y;pos[j+4]=y+.45;if(y<-.6||pos[j+2]>25)goutte(i,true);
    pos[j+3]=pos[j]-vx*.03;pos[j+5]=pos[j+2]-(vit*.03)}
