@@ -477,7 +477,7 @@ function choisir(id,k){if(S.revu&&S.revu[id]){delete S.revu[id];S.evq.shift();S.
 // ===== Personnes : une fiche par personne =====
 // les noms : malgaches pour les gens venus de Madagascar ; pour l'Afrique, des noms bantous du Mozambique et de ses voisins
 // (les déportés venaient surtout de là) — pas de noms arabes, qui n'arrivent qu'avec l'islam ; dans la colonie, l'esclave ne garde qu'un prénom français
-const NOMS={mg:{h:['Rakoto','Andriana','Rabe','Ralay','Bala','Mafate','Dimitile','Cimendef','Anchaing','Rainy','Tsara','Andry','Faly'],f:['Ravao','Soa','Hery','Lalao','Fara','Voahangy','Noro','Tiana','Zara','Rasoa','Haja','Mirana','Héva']},
+const NOMS={mg:{h:['Rakoto','Andriana','Rabe','Ralay','Bala','Rivo','Hasina','Fidy','Mamy','Rainy','Tsara','Andry','Faly'],f:['Ravao','Soa','Hery','Lalao','Fara','Voahangy','Noro','Tiana','Zara','Rasoa','Haja','Mirana','Nirina']},
  af:{h:['Hlengani','Tiyani','Ntsako','Nyiko','Rhulani','Vutomi','Hlulani','Tendai','Farai','Tatenda','Chikondi','Mphatso'],f:['Khensani','Nyeleti','Tsakani','Mihloti','Masingita','Basani','Xikombiso','Chipo','Rufaro','Thoko','Nyassa','Tiwonge']},
  esc:{h:['Jean-Baptiste','Pierre','Paul','Augustin','Philippe','Alexis','Michel','César','Scipion','Hercule','Jupiter','Pompée'],f:['Marie','Geneviève','Agathe','Rose','Madeleine','Victoire','Félicité','Céleste','Flore','Brigitte','Marthe','Suzanne']},
  in:{h:['Ramassamy','Virapin','Moutou','Mounien','Pongérard','Sinimalé','Govindin','Latchoumy','Ponin','Ganess'],f:['Latchimy','Valliamé','Minatchy','Sita','Parvati','Sarojah','Amba','Kamatchy','Nagamah','Radha']},

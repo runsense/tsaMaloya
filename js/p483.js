@@ -50,3 +50,9 @@ function outils483(V,n){const g=new THREE.Group(),Y=(x,z)=>V.h(n.x+x,n.z+z)-V.h(
  // une calebasse de plus
  if(typeof calebasse350==='function'){const c=calebasse350(.3);add(c,-.5,.15,0,0)}
  V.sc.add(g)}
+// v498 : les gens ne traversent plus les cases ni les gros arbres en marchant (leur tête passait à travers le toit quand ils
+// tournaient) : ceux qui marchent sont repoussés hors des grands obstacles du camp, comme les bêtes (p457). Ceux qui sont à leur
+// poste ou assis ne bougent pas.
+setInterval(()=>{try{const V=typeof VP!=='undefined'&&VP;if(!V||!V.obs457||!V.sc)return;gens483(V).forEach(o=>{if(!o.root||o===V.chef||ASSIS483.test(o.clip||''))return;
+ if(o.poste&&Math.hypot(o.poste.x-o.x,o.poste.z-o.z)<.8)return;for(const b of V.obs457){if(b.r<.9)continue;const dx=o.x-b.x,dz=o.z-b.z,d=Math.hypot(dx,dz),r=b.r+.25;
+  if(d<r){const k=d||.01;o.x=b.x+dx/k*r;o.z=b.z+dz/k*r;o.root.position.set(o.x,V.h(o.x,o.z),o.z);break}}})}catch(e){}},100);
