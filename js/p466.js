@@ -9,7 +9,7 @@ addEventListener('keyup',e=>{try{if(!e.isTrusted)return;const c=typeof ctx450===
 // le rappel commun, une fois par mode et par session
 const VU466={};
 setInterval(()=>{try{const c=typeof ctx450==='function'&&ctx450();const id=c?c.id:(document.getElementById('g458q')?'g458':null);if(!id||VU466[id])return;VU466[id]=1;
- const T={inc287:'E agir · C se baisser · Espace sauter · V vue',cmd441:'E prendre · C ramper · Espace action · Tab équipier',esp279:'E agir · C ou Espace se cacher · F signe',abo437:'1 2 3 coups · E trappe · Espace fers',g458:'E ou Espace entrer · flèches ou ZQSD flotter'}[id];
+ const T={inc287:'E agir · C se baisser · Espace sauter · V vue',cmd441:'Espace compétence · E ouvrir une porte · C ramper · F tirer · Tab équipier · M plan',esp279:'E agir · C ou Espace se cacher · F signe',abo437:'1 2 3 coups · E trappe · Espace fers',g458:'E ou Espace entrer · flèches ou ZQSD flotter'}[id];
  if(!T)return;const d=document.createElement('div');d.textContent='Touches — '+T+' · Échap quitter · molette zoom';d.style.cssText='position:fixed;left:50%;top:54px;transform:translateX(-50%);z-index:99991;background:#0b0d10d9;color:#efe9da;border:1px solid #6a5a40;border-radius:8px;padding:6px 12px;font:600 13px system-ui;pointer-events:none;transition:opacity .8s';document.body.appendChild(d);setTimeout(()=>d.style.opacity=0,5200);setTimeout(()=>d.remove(),6200)}catch(e){}},700);
 {const t0=CTX450.find(c=>c.id==='esp279');if(t0){t0.t=[['e','Agir'],['c','Se cacher'],['f','Signe']]}}
 try{Object.assign(window.TR363=window.TR363||{},{"Touches — ":"Keys — "})}catch(e){}
