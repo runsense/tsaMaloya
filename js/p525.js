@@ -36,3 +36,17 @@ setInterval(()=>{try{const I=typeof INC!=='undefined'&&INC;if(!I||!I.C)return;[I
 // Saint-Denis par les rues : les incarnations marquées « ville » hors épopées s'habillent comme les épopées en ville
 {const o=incOuvrir287;incOuvrir287=function(){const r=o.apply(this,arguments);try{const I=INC;if(I&&I.C&&I.C.ville&&!String(I.k).startsWith('epc327_')&&typeof habiller335==='function'&&!I.hab525){I.hab525=1;setTimeout(()=>{try{if(INC===I)habiller335(I,String(I.k),I.ci|0)}catch(e){console.warn('p525 ville',e)}},300)}}catch(e){}return r}}
 try{Object.assign(window.TR363=window.TR363||{},{'Serrer des mains':'Shake hands','Relire son discours':'Read over the speech','Relever les traces':'Read the tracks'})}catch(e){}
+// la cour : un haut personnage ne marche jamais seul. Ceux qui l'entourent sont des gens libres de son monde (famille, officiers,
+// secrétaire, régisseur, élus) — jamais de maîtres et d'esclaves dans la même scène. Ils marchent dans ses pas dès le départ.
+// Exception voulue : les domestiques de la maison (« cafres de salon »), esclaves eux aussi, mais attachés à la grande case — ménage,
+// cuisine, rangement — vêtus propre, et qui vivaient autour des maîtres. Ils ne sont pas les esclaves des champs.
+// ✅ Le gouverneur préside le Conseil supérieur, entouré d'officiers et de conseillers ; Madame Desbassayns dirige l'habitation avec ses
+// fils et un régisseur ; le député en campagne va avec ses collaborateurs et les élus de sa majorité. 🎮 Le nombre et les visages.
+const COUR525={'le gouverneur':[['un officier de la garnison','milicien'],['le secrétaire du Conseil','jeune_colon'],['un conseiller','p7_colon']],
+ 'La Bourdonnais':[['un officier de la garnison','milicien'],['son secrétaire','jeune_colon']],
+ 'Madame Desbassayns':[['un de ses fils','jeune_colon'],['le régisseur','p7_colon'],['une de ses filles','colone'],['une servante de la maison','servante']],
+ 'Michel Debré':[['un collaborateur','p7_colon'],['un élu de la majorité','p7_colon'],['un gendarme','milicien']]};
+function cour525(h,comp){const L=COUR525[h&&h.n];if(!L)return comp||[];const c=(comp||[]).slice();L.forEach(([n,m])=>{if(!c.some(x=>x.n===n))c.push({n,m,cour525:1})});return c}
+try{Object.values(INC287).forEach(E=>(E.ch||[]).forEach(C=>{if(C.heros&&COUR525[C.heros.n])C.comp=cour525(C.heros,C.comp)}))}catch(e){console.warn('p525 cour',e)}
+{const m0=marcher327;marcher327=function(k,ci,C,P,suite){const r=m0.apply(this,arguments);try{const E=INC287['epc327_'+k+'_'+ci],c=E&&E.ch[0];if(c&&c.heros&&COUR525[c.heros.n]&&INC&&INC.C===c&&!INC.cour525){/* l'incarnation est déjà ouverte : on ajoute la cour dans la scène */INC.cour525=1;const I=INC;cour525(c.heros,[]).forEach((d,i)=>{const o={d,x:I.h.x-1-i,z:I.h.z-1.5-i,ang:0,root:null,mx:null,clip:''};p3Charge(d.m);const at=()=>{if(INC!==I)return;if(!P3.buf[d.m]){if(P3.ok[d.m]===0)return;setTimeout(at,300);return}p3Instance(d.m).then(Q=>{if(INC!==I)return;o.root=Q.g.scene;o.anim=Q.g.animations;o.mx=Q.mx;I.S3.add(o.root);incClip287(o,'repos_debout')}).catch(()=>{})};setTimeout(at,40);I.cps.push(o)})}}catch(e){console.warn('p525 cour327',e)}return r}}
+setInterval(()=>{try{const I=typeof INC!=='undefined'&&INC;if(!I||!I.cps)return;I.cps.forEach(o=>{if(o.d&&o.d.cour525&&!o.cour525){o.cour525=1;/* une seule fois : ensuite le joueur peut les envoyer à une tâche */if(o.t428)o.t428.mode='suit';else o.t428={mode:'suit',tp:'paisible',x:o.x,z:o.z,tx:o.x,tz:o.z,tache:null,fin:0}}})}catch(e){}},300);

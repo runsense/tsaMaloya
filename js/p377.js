@@ -25,7 +25,7 @@ function fin377pas(G,Wn,L,dt){const Q=G.seq,S=Q.p[G.si];if(!S){if(!G.fin377)G.fi
  if(G.st<S.t)return;
  // fin de l'étape
  if(S.chute){L.rot=Wn.s*1.45;L.yF=0;G.shake=.35}
- if(S.plaque){L.yF=0;L.vyF=320;L.vx=Wn.s*260;G.frap=1;G.spin=3;G.shake=1.1;G.flash=.4;G.prise=0}
- if(S.trip){G.frap=1;L.vx=Wn.s*380;L.vyF=260;G.spin=7;G.flash=.25}
- if(S.vx){G.frap=1;L.vx=Wn.s*S.vx;L.vyF=S.vy;G.spin=S.spin||8;G.flash=.35;G.shake=.6;G.lev=0}
+ if(S.plaque){/* v548 : plaqué au sol, il y reste — plus de vol en toupie */L.yF=0;L.vyF=60;L.vx=Wn.s*90;G.frap=1;G.spin=0;L.rot=Wn.s*1.5;G.shake=1.1;G.flash=.4;G.prise=0}
+ if(S.trip){G.frap=1;L.vx=Wn.s*140;L.vyF=80;G.spin=0;L.rot=Wn.s*1.45;G.flash=.25}
+ if(S.vx){/* v548 : le dernier coup met à terre (l'adversaire tombe, recule un peu, reste couché) au lieu de l'envoyer voltiger */G.frap=1;L.vx=Wn.s*Math.min(S.vx,170);L.vyF=Math.min(S.vy||0,150);G.spin=0;L.rot=Wn.s*1.45;G.flash=.3;G.shake=.7;G.lev=0}
  G.si++;G.go=0;if(G.si>=Q.p.length)G.fin377=G.pt}

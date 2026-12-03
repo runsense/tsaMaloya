@@ -14,12 +14,13 @@ function region515(I){try{const R=typeof region337==='function'&&I.C?region337(I
 {const o=incOuvrir287;incOuvrir287=function(){const r=o.apply(this,arguments);try{const I=INC;if(!I||!I.S3||typeof tx125!=='function')return r;const G=region515(I);
   I.dens506=G.lux?2:G.vert?1.5:1;
   if(G.vert){const k=herbe515();I.S3.traverse(m=>{if(!m.isMesh||!m.material||!m.geometry||m.geometry.type!=='PlaneGeometry'||!m.material.vertexColors)return;const p=m.geometry.parameters||{};if((p.width||0)<20)return;
-    const t=new THREE.TextureLoader().load(TEX125[k]);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set((p.width||100)/5,(p.height||100)/5);m.material.map=t;m.material.color.setRGB(1.1,1.12,1.02);m.material.needsUpdate=true})}
+    const t=new THREE.TextureLoader().load(TEX125[k]);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set((p.width||100)/11,(p.height||100)/11);t.rotation=.37/* v550 : moins répétitif */;m.material.map=t;m.material.color.setRGB(1.1,1.12,1.02);m.material.needsUpdate=true})}
   // le lit de ravine qui sert de sentier
-  if(G.vert&&I.P&&I.P.length>3){const P=I.P,N=P.length,pos=[],uv=[],idx=[];let acc=0;for(let i=0;i<N;i++){const p=P[i],q=P[Math.min(N-1,i+1)],a=P[Math.max(0,i-1)];let tx=q[0]-a[0],tz=q[1]-a[1];const L=Math.hypot(tx,tz)||1;tx/=L;tz/=L;
+  const route515=I.k==='table427'&&/car courant/i.test((I.C&&I.C.t)||'');/* v550 : pas de lit de galets sous la partie de cartes ; sur la route de Cilaos, une vraie route goudronnée */
+  if(((G.vert&&I.k!=='table427')||route515)&&I.P&&I.P.length>3){const P=I.P,N=P.length,pos=[],uv=[],idx=[];let acc=0;for(let i=0;i<N;i++){const p=P[i],q=P[Math.min(N-1,i+1)],a=P[Math.max(0,i-1)];let tx=q[0]-a[0],tz=q[1]-a[1];const L=Math.hypot(tx,tz)||1;tx/=L;tz/=L;
      const w=1.1+.5*Math.sin(i*.37)+.3*Math.sin(i*1.3);if(i)acc+=Math.hypot(p[0]-P[i-1][0],p[1]-P[i-1][1]);/* v544 : cinq points en travers, chacun posé sur le sol (avant : deux bords seulement, la bande passait au-dessus du creux et cachait les pieds) */for(const sd of [-1,-.5,0,.5,1]){const x=p[0]-tz*w*sd,z=p[1]+tx*w*sd;pos.push(x,I.hAt(x,z)+.02,z);uv.push((sd+1)/2,acc/2.2)}
      if(i<N-1){const b=i*5;for(let k=0;k<4;k++)idx.push(b+k,b+k+1,b+k+5,b+k+1,b+k+6,b+k+5)}}
    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();
-   const t=new THREE.TextureLoader().load(TEX125.ganges_river_pebbles);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1,1);
-   const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({map:t,color:0x9a9488,polygonOffset:true,polygonOffsetFactor:-2,side:THREE.DoubleSide}));m.renderOrder=1;m.userData.lit515=1;I.S3.add(m)}
+   const t=route515?null:new THREE.TextureLoader().load(TEX125.ganges_river_pebbles);if(t){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1,1)}
+   const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({map:t,color:route515?0x3e3e40:0x9a9488,polygonOffset:true,polygonOffsetFactor:-2,side:THREE.DoubleSide}));m.renderOrder=1;m.userData.lit515=1;I.S3.add(m)}
   if(G.lux&&typeof incMsg287==='function')setTimeout(()=>{try{if(INC===I)incMsg287('La forêt est fermée : on suit le lit de la ravine, que les crues ont déblayé.')}catch(e){}},4000)}catch(e){console.warn('p515',e)}return r}}

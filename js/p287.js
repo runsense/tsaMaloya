@@ -190,7 +190,7 @@ function incBoucle287(){const I=INC;if(!I)return;const now=performance.now(),dt=
   if(I.endu==null)I.endu=100;const mv=av||la;
   const run=(k.Shift||I.courir)&&!I.baisse&&I.endu>3,fat=(I.st&&(I.st.soif<=0||I.st.faim<=0)?.7:1)*(I.endu<15?.75:1),h=I.h;
   // ZQSD : avancer, reculer, et de côté, par rapport au regard
-  const v=(I.baisse?2.1:run?7.8:4.2)*fat;let mx=0,mz=0;if(mv){const a=I.yaw,fx=-Math.sin(a),fz=-Math.cos(a),rx=Math.cos(a),rz=-Math.sin(a),n=Math.hypot(av,la)||1;mx=(fx*av+rx*la)/n;mz=(fz*av+rz*la)/n}
+  const v=(I.baisse?2.1:run?7.8:4.2)*fat*(I.allure528||1);let mx=0,mz=0;if(mv){const a=I.yaw,fx=-Math.sin(a),fz=-Math.cos(a),rx=Math.cos(a),rz=-Math.sin(a),n=Math.hypot(av,la)||1;mx=(fx*av+rx*la)/n;mz=(fz*av+rz*la)/n}
   I.endu=Math.max(0,Math.min(100,I.endu+dt*(I.grimpe?-9:run&&mv?-11:I.baisse&&mv?-3:mv?1.5:6)));
   // le saut : une vitesse verticale, la pesanteur ; en l'air, on franchit une marche de terrain
   h.vy=(h.vy||0)-18*dt;h.yo=Math.max(0,(h.yo||0)+h.vy*dt);if(h.yo<=0)h.vy=0;const enAir=h.yo>.25;

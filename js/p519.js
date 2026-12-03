@@ -26,9 +26,9 @@ if(typeof cmbListe379==='function'){const c0=cmbListe379;cmbListe379=function(f)
 function chOk519(c,ch){return String(ch||'').split(',').every(t=>kit519(c,t.trim()))}
 setInterval(()=>{try{const D=window.DUEL_EN;if(!D||!D.A||!D.B||D.G.ch519)return;D.G.ch519=1;[D.A,D.B].forEach(c=>{const f=c.f;if(!f)return;if(!f.chains0)f.chains0=f.chains||[];f.chains=f.chains0.filter(x=>chOk519(c,x.ch))});
  // la vision des enchaînements : ce que VOTRE art permet, toujours sous les yeux
- const L=cmbListe379(D.A.f),C=(D.A.f.chains||[]),NOMK={p1:'1',p2:'2',p3:'3',k1:'4',k2:'5',k3:'6',up:'↓3',bal:'↓6',ret:'←6'};
+ const L=cmbListe379(D.A.f),C=(D.A.f.chains||[]),NOMK={p1:'4',p2:'5',p3:'6',k1:'1',k2:'2',k3:'3',up:'↓6',bal:'↓3',ret:'←3'};
  const d=document.createElement('div');d.id='cmb519';d.style.cssText='position:fixed;right:10px;top:150px;z-index:100000;max-width:230px;background:#1b1712cc;border:1px solid #8a7450;border-radius:8px;padding:6px 9px;color:#f3e6c4;font:12px/1.4 system-ui;pointer-events:none';
- d.innerHTML='<b style="font:700 12px Georgia,serif;color:#ffe2a0">Vos enchaînements</b><br>'+L.map(x=>x.n+' : <b>'+x.seq.map(m=>NOMK[m]||m).join(' → ')+'</b>').join('<br>')+(C.length?'<br>'+C.map(x=>'★ '+x.n+' : <b>'+String(x.ch).split(',').map(t=>{t=t.trim();const r=/^(av|ar)\+(.*)$/.exec(t);return r?(r[1]==='av'?'→':'←')+(NOMK[r[2]]||r[2]):(NOMK[t]||t)}).join(' → ')+'</b>').join('<br>'):'');
+ d.innerHTML='<b style="font:700 12px Georgia,serif;color:#ffe2a0">Vos enchaînements</b><br>'+L.map(x=>x.n+' : <b>'+x.seq.map(m=>typeof nomK528==='function'?nomK528(m):(NOMK[m]||m)).join(' → ')+'</b>').join('<br>')+(C.length?'<br>'+C.map(x=>'★ '+x.n+' : <b>'+String(x.ch).split(',').map(t=>{t=t.trim();const r=/^(av|ar)\+(.*)$/.exec(t);const nk=q=>typeof nomK528==='function'?nomK528(q):(NOMK[q]||q);return r?(r[1]==='av'?'en avançant, ':'en reculant, ')+nk(r[2]):nk(t)}).join(' → ')+'</b>').join('<br>'):'');
  document.querySelectorAll('#cmb519').forEach(x=>x.remove());document.body.appendChild(d);
  const fin=setInterval(()=>{if(!window.DUEL_EN||window.DUEL_EN.G!==D.G||D.G.fini||!document.getElementById('duQ')){d.remove();clearInterval(fin)}},500)}catch(e){}},400);
 function force519(c){const K=kitDe519(c);return (K.p?K.p.length:0)+(K.k?K.k.length:0)+(K.m?3:0)}

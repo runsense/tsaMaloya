@@ -5,7 +5,7 @@
 //   « Mon trésor à qui saura le comprendre ». ❓ Le document qu'on montre aujourd'hui n'apparaît qu'au XXᵉ siècle et son
 //   authenticité est discutée. ✅ Il est écrit dans un alphabet en grilles et en croix (le « chiffre des francs-maçons », pigpen).
 //   Dans le jeu (🎮), on le déchiffre avec la clé : le message est la phrase de la légende, pas le texte du document réel. =====
-Object.assign(OBJ405,{tromblon:['🔫','Tromblon','Un gros pistolet à bouche évasée qui crache de la mitraille. Redoutable de près ; long à recharger. Au corps à corps : pavé 4.'],
+Object.assign(OBJ405,{tromblon:['🔫','Tromblon','Un gros pistolet à bouche évasée qui crache de la mitraille. Redoutable de près ; long à recharger. Au corps à corps : 7.'],
  crypto:['📜','Le cryptogramme','Un papier couvert de grilles et de croix. La légende dit qu’il mène au trésor. Touche Y pour l’étudier.']});
 INV405.pirate=Object.assign({},INV405.pirate,{tromblon:1});
 // le cryptogramme n'existe que le dernier jour
@@ -36,5 +36,5 @@ setInterval(()=>{try{const I=INC;if(!I||I.msg474||!I.inv405||!I.inv405.crypto)re
   const a0=C.act;C.act=k=>{if(k!=='tromb')return a0(k);if(C.fin||C.etat)return;if(C.tromb>0){C.msg('Le tromblon n’est pas rechargé ('+Math.ceil(C.tromb)+' s).');return}C.etat='tromb';C.tEtat=.6;C.tromb=8;try{incClip287(I.h,'fusil')}catch(e){}C.msg('Le tromblon !');
    setTimeout(()=>{if(C468!==C||C.fin)return;if(Math.hypot(o.x-I.h.x,o.z-I.h.z)<5){C.msg('La mitraille le jette en arrière.');try{C.coup('C',26)}catch(e){}}else C.msg('Trop loin : la mitraille se perd dans les feuilles.')},600)};
   const t0=setInterval(()=>{if(C468!==C){clearInterval(t0);return}if(C.tromb>0)C.tromb=Math.max(0,C.tromb-.25)},250)}catch(e){console.warn('p474',e)}return r}}
-addEventListener('keydown',e=>{const C=C468;if(!C||!C.pirate474)return;const c=e.code||'';if(c==='Numpad4'||c==='Digit4'){e.preventDefault();e.stopImmediatePropagation();C.act('tromb')}},true);
+addEventListener('keydown',e=>{const C=C468;if(!C||!C.pirate474)return;const c=e.code||'';if(c==='Numpad7'||c==='Digit7'){e.preventDefault();e.stopImmediatePropagation();C.act('tromb')}},true);
 try{Object.assign(window.TR363=window.TR363||{},{"Le cryptogramme":"The cryptogram","Tromblon":"Blunderbuss","Lire":"Read","Ranger le papier":"Put the paper away"})}catch(e){}

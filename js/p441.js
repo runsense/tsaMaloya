@@ -72,7 +72,7 @@ function commando3D441(k,fin){const D=CMD.M[k];if(!D)return CMD.ouvrir(k,fin);co
  // logique (celle de k.js, simplifiée)
  function chemin(h,tx,ty){const sx=Math.floor(h.x),sy=Math.floor(h.y);if(!passe(h,tx,ty))return [];const prev={},kk=(a,b)=>a+','+b,f=[[sx,sy]];prev[kk(sx,sy)]=null;while(f.length){const [a,b]=f.shift();if(a===tx&&b===ty)break;for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const na=a+dx,nb=b+dy;if(!(kk(na,nb) in prev)&&passe(h,na,nb)){prev[kk(na,nb)]=[a,b];f.push([na,nb])}}}if(!(kk(tx,ty) in prev))return [];const P=[];let u=[tx,ty];while(u){P.unshift([u[0]+.5,u[1]+.5]);u=prev[kk(u[0],u[1])]}return P.slice(1)}
  function vue(a,b,c,d){const n=Math.ceil(Math.hypot(c-a,d-b)*3);for(let i=1;i<n;i++){const t=i/n;if(dur(tile(Math.floor(a+(c-a)*t),Math.floor(b+(d-b)*t))))return false}return true}
- const voit=(g,h)=>{if(g.ko||h.brume>0)return 0;const dx=h.x-g.x,dy=h.y-g.y,d=Math.hypot(dx,dy),pm=h.ramp?3.4:5.5;if(d>pm)return 0;if(tile(Math.floor(h.x),Math.floor(h.y))==='b'&&d>1.6)return 0;let da=Math.atan2(dy,dx)-g.dir;da=Math.atan2(Math.sin(da),Math.cos(da));if(Math.abs(da)>.62&&d>1.2)return 0;return vue(g.x,g.y,h.x,h.y)?(1.6-d/pm)*(h.ramp?.7:1):0};
+ const voit=(g,h)=>{if(g.ko||h.brume>0)return 0;const dx=h.x-g.x,dy=h.y-g.y,d=Math.hypot(dx,dy),pm=(h.ramp?3.4:5.5)*(G.alerteG?1.15:1);if(d>pm)return 0;if(tile(Math.floor(h.x),Math.floor(h.y))==='b'&&d>1.6)return 0;let da=Math.atan2(dy,dx)-g.dir;da=Math.atan2(Math.sin(da),Math.cos(da));if(Math.abs(da)>.62&&d>1.2)return 0;return vue(g.x,g.y,h.x,h.y)?(1.6-d/pm)*(h.ramp?.7:1):0};
  const libre=(h,x,y)=>{const r=.25;return passe(h,Math.floor(x-r),Math.floor(y-r))&&passe(h,Math.floor(x+r),Math.floor(y-r))&&passe(h,Math.floor(x-r),Math.floor(y+r))&&passe(h,Math.floor(x+r),Math.floor(y+r))};
  const K={};let yaw=.55,pitch=.92,dist=32,souris=null;
  function centre(t,touches,ms,o){try{invite432(touches,t,ms||1400,o)}catch(e){}}
@@ -99,8 +99,9 @@ function commando3D441(k,fin){const D=CMD.M[k];if(!D)return CMD.ouvrir(k,fin);co
    else if(h.path.length){const [px,py]=h.path[0],dx=px-h.x,dy=py-h.y,d=Math.hypot(dx,dy);if(d<=sp){h.x=px;h.y=py;h.path.shift()}else{h.x+=dx/d*sp;h.y+=dy/d*sp}h.dir=Math.atan2(dy,dx);h.mv=1}});
   G.g.forEach(g=>{if(g.ko)return;g.mv=0;let cible=g.bruit||(g.p.length>1?[g.p[g.i][0]+.5,g.p[g.i][1]+.5]:null);if(g.att>0){g.att-=dt;g.dir+=dt*1.2;if(g.att<=0&&g.bruit&&g.bruit.vu)g.bruit=null;return}
    if(cible){const dx=cible[0]-g.x,dy=cible[1]-g.y,d=Math.hypot(dx,dy);if(d<.1){if(g.bruit){g.bruit.vu=1;g.att=2.5}else{g.i=(g.i+1)%g.p.length;g.att=.9}}else{const sp=1.4*dt;g.dir=Math.atan2(dy,dx);g.x+=dx/d*Math.min(d,sp);g.y+=dy/d*Math.min(d,sp);g.mv=1}}else g.dir+=dt*.7});
-  let al=0;G.h.forEach(h=>{let v=0;G.g.forEach(g=>{v=Math.max(v,voit(g,h))});h.det=v>0?Math.min(1,h.det+dt*v*1.1*(typeof acc442==='function'?acc442().det:1)*(typeof grace457==='function'?grace457():1)):Math.max(0,h.det-dt*.4);al=Math.max(al,h.det)});G.al=al;
-  if(al>=1){G.fini=true;G.ok=false;G.msg='Alerte ! Un garde a crié. La mission échoue.';ui();return}
+  let al=0;G.h.forEach(h=>{let v=0;G.g.forEach(g=>{v=Math.max(v,voit(g,h))});h.det=v>0?Math.min(1,h.det+dt*v*.65/* v547 : moins dur */*(typeof acc442==='function'?acc442().det:1)*(typeof grace457==='function'?grace457():1)):Math.max(0,h.det-dt*.4);al=Math.max(al,h.det)});G.al=al;
+  if(al>=1&&!G.cri547){/* v547 : un premier cri ne fait pas tout échouer — les gardes se méfient (vue plus longue), on a une seconde chance */G.cri547=1;G.alerteG=1;G.h.forEach(h=>h.det=0);const vu=G.h.reduce((a,h)=>a||(h.det>=0?h:null),null);G.g.forEach(g=>{if(!g.ko&&vu)g.bruit=[sel.x,sel.y]});G.msg='Un garde a crié ! Tout le monde se cache : ils cherchent, et regardent plus loin. Une seconde alerte, et la mission échoue.';ui();return}
+  if(al>=1){G.fini=true;G.ok=false;G.msg='Seconde alerte : la garnison accourt. La mission échoue.';ui();return}
   // le dos d'un garde à portée : l'invite au centre
   if(HER[sel.k].sk==='couteau'&&G.g.some(g=>!g.ko&&Math.hypot(g.x-sel.x,g.y-sel.y)<1.7)&&!G.inv)centre('Neutraliser',['Espace'],500);
   // l'objectif
@@ -114,7 +115,7 @@ function commando3D441(k,fin){const D=CMD.M[k];if(!D)return CMD.ouvrir(k,fin);co
   P.querySelectorAll('.por').forEach(b=>b.onclick=()=>{G.sel=+b.dataset.i;ui()});const f=P.querySelector('#cF441');if(f)f.onclick=()=>{if(G.ok)quit();else{quit(1);commando3D441(k,fin)}};const x=P.querySelector('#cX441');if(x)x.onclick=()=>quit()}
  function taille(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}taille();addEventListener('resize',taille);
  const pose=(o,x,y,dir,clip)=>{if(!o.root)return;o.root.position.set(wx(x),tile(Math.floor(x),Math.floor(y))==='~'?-.5:0,wz(y));o.root.rotation.y=Math.atan2(Math.cos(dir),Math.sin(dir));if(clip)jouer(o,clip)};
- let t0=performance.now(),cx=0,cz=0;function boucle(t){if(stop)return;const dt=Math.min(.1,(t-t0)/1000);t0=t;for(let r=dt;r>1e-4;r-=.05)maj(Math.min(.05,r));
+ let t0=performance.now(),cx=0,cz=0;function boucle(t){if(stop)return;const dt=Math.min(.1,(t-t0)/1000);t0=t;if(!G.plan)for(let r=dt;r>1e-4;r-=.05)maj(Math.min(.05,r));window.__cmd441={G,D,MP};
   G.h.forEach(h=>{const bus=tile(Math.floor(h.x),Math.floor(h.y))==='b';pose(h,h.x,h.y,h.dir,(h.clip==='sagaie'||h.clip==='baton_coup')&&h.mx&&h.mx._actions&&h.mx._actions[0]&&h.mx._actions[0].isRunning()?null:h.mv?(h.ramp?'marche_blesse':'course'):(h.ramp||bus?'cacher':'repos_debout'));if(h.mx)h.mx.update(dt);
    if(h.root)h.root.traverse(m=>{if(m.isMesh&&m.material){m.material.transparent=h.brume>0;m.material.opacity=h.brume>0?.35:1}})});
   G.cap.forEach(c=>{pose(c,c.x,c.y,c.dir||0,c.arr?'victoire':'course');if(c.mx)c.mx.update(dt)});

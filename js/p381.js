@@ -5,13 +5,13 @@
 function aide381(A){const f=A.f,st=f.st,STN={varma:'varma kalai',savate:'boxe française',anglaise:'boxe anglaise',kalari:'kalarippayattu',capoeira:'capoeira',moraingy:'moraingy',kungfu:'kung-fu',escrime:'escrime française'};
  const dir={b:'↓',h:'↑',av:'avant',ar:'arrière'},btn={p:'poing',k:'pied'};
  const sp=(typeof MV372!=='undefined'&&st&&MV372[st])||[];
- const cmb=(typeof cmbListe379==='function')?cmbListe379(f):[];const NOMK={p1:'1',p2:'2',p3:'3',k1:'4',k2:'5',k3:'6',up:'S+3 (uppercut)',bal:'S+6 (balayette)',ret:'arrière+6 (coup retourné)'};
+ const cmb=(typeof cmbListe379==='function')?cmbListe379(f):[];const NOMK={p1:'4',p2:'5',p3:'6',k1:'1',k2:'2',k3:'3',up:'S+6 (uppercut)',bal:'S+3 (balayette)',ret:'arrière+3 (coup retourné)'};
  const rang=(typeof rang379==='function')?{simple:'',boss:' · boss',superboss:' · super boss'}[rang379(f)]:'';
  let h='<h3 style="margin:0 0 4px;font:700 20px Georgia,serif">'+f.n+'<small style="opacity:.7;font-weight:400">'+(st?' · '+(STN[st]||st):'')+rang+'</small></h3>';
- h+='<div class="c381"><div><b>Commandes</b><br>◀ ▶ (Q, D ou flèches) se déplacer · Z sauter · S baisser · E esquiver<br>1 2 3 poings (faible, moyen, fort) · 4 5 6 pieds · 0 coup d’arme<br><small>Au pavé numérique, la place dit le geste : 7 8 9 poings (en haut) · 1 2 3 pieds (en bas) · 4 5 6 pouvoirs · 0 arme</small></div>';
+ h+='<div class="c381"><div><b>Commandes</b><br>◀ ▶ (Q, D ou flèches) se déplacer · Z sauter · S baisser · E esquiver<br>Chiffres (haut du clavier ou pavé, c’est pareil) : <b>7 8 9</b> pouvoirs · <b>4 5 6</b> poings (faible, moyen, fort) · <b>1 2 3</b> pieds (faible, moyen, fort) · <b>0</b> arme</div>';
  h+='<div><b>Pouvoirs</b><br>'+[['sp','spn',7],['sp2','sp2n',8],['sp3','sp3n',9]].filter(([s])=>f[s]).map(([s,n,k])=>k+' · '+(f[n]||f[s])).join('<br>')+'</div>';
  h+='<div><b>Coups spéciaux (à la manette)</b><br>↓ puis avant + poing : projectile<br>avant, ↓, avant + poing : uppercut du ciel<br>↓ puis arrière + pied : pied tournoyant'+sp.map(m=>'<br>'+m.seq.split(',').map(x=>dir[x]||x).join(', ')+' + '+(btn[m.btn]||m.btn)+' : '+m.n).join('')+'</div>';
- h+='<div><b>Enchaînements</b> <small style="opacity:.7">(moins d’une seconde entre deux coups : le dernier frappe 30 % plus fort)</small><br>'+cmb.map(c=>c.n+' : '+c.seq.map(k=>NOMK[k]||k).join(' → ')).join('<br>')+'</div></div>';
+ h+='<div><b>Enchaînements</b> <small style="opacity:.7">(moins d’une seconde entre deux coups : le dernier frappe 30 % plus fort)</small><br>'+cmb.map(c=>c.n+' : '+c.seq.map(k=>typeof nomK528==='function'?nomK528(k):(NOMK[k]||k)).join(' → ')).join('<br>')+'</div></div>';
  return h}
 function panneau381(G,A,el,depart){let d=el.querySelector('#st381');if(d)d.remove();d=document.createElement('div');d.id='st381';
  d.style.cssText='position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:60;max-width:min(860px,94vw);max-height:84vh;overflow:auto;background:rgba(24,18,12,.93);color:#f4ecd8;border:1px solid #c9a24a;border-radius:10px;padding:16px 18px;font:14px/1.5 Georgia,serif;box-shadow:0 10px 40px rgba(0,0,0,.6)';

@@ -8,7 +8,7 @@ function region337(C){const r=(C.route&&C.route[0])||[55.5,-21.1],lo=r[0],la=r[1
  if(b0>=1.5)return {n:'mi',arb:ouest?['plante_benjoin','plante_arbre','plante_fanjan']:['plante_arbre','plante_fanjan','plante_palmiste'],k:1,herbe:[0x5a8a3a,0x4a7a30,0x6a9a44]};
  if(ouest)return {n:'ouest',arb:['plante_latanier','plante_benjoin','plante_bois_chandelle'],k:.45,herbe:[0xb8b068,0xa8a05a,0xc8c07a]};
  if(sud)return {n:'sud',arb:['plante_vacoa','plante_arbre','plante_palmiste'],k:.9,herbe:[0x5a8a3a,0x6a9a44,0x4a7a30]};
- return {n:'est',arb:['plante_arbre','plante_palmiste','plante_fanjan'],k:1,herbe:[0x4a8a3a,0x5a9a44,0x3a7a30]}}
+ return {n:'est',arb:['plante_arbre','plante_palmiste',b0>=1?'plante_fanjan':'plante_vacoa'/* v546 : pas de fanjan au bord de mer, il vit dans les forêts de montagne */],k:1,herbe:[0x4a8a3a,0x5a9a44,0x3a7a30]}}
 function vegetation337(I){if(I.veg337)return;I.veg337=1;const S3=I.S3,h=I.hAt,R=region337(I.C),arb=[],herbe=[],M=new THREE.Matrix4(),P=new THREE.Vector3(),Q=new THREE.Quaternion(),Sc=new THREE.Vector3();
  S3.children.forEach(o=>{if(!o.isInstancedMesh||o.count<10||!o.geometry)return;const g=o.geometry,t=g.type,pr=g.parameters||{};
   if(t==='ConeGeometry'&&pr.radius<=.13){for(let i=0;i<o.count;i++){o.getMatrixAt(i,M);M.decompose(P,Q,Sc);if(Sc.x>0)herbe.push([P.x,P.z])}o.visible=false}
