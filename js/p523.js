@@ -1,0 +1,10 @@
+// ===== p523 : la vision des curés — le diable qu'ils voyaient dans les cultes des esclaves. Côté colon, le curé ; côté marron, ce qu'en
+// pensent ceux qui honorent les razana. ✅ Le Code noir de 1723 impose de baptiser et d'instruire les esclaves dans la religion catholique ;
+// ✅ les prêtres de la Mission (lazaristes) sont à Bourbon à partir de 1714 ; ✅ au Moyen Âge, l'Église a donné son visage au diable
+// (cornes, ailes, griffes). 🎮 Les scènes sont reconstituées. =====
+try{Object.assign(EV,{
+ diable523:{y:1728,tag:'Archive',an:'XVIIIᵉ siècle',t:'Le diable des curés',
+  get b(){return S&&S.voieC?'Le curé de la paroisse a surpris, derrière les cases, une offrande de riz et de rhum posée au pied d’un tamarin, pour les ancêtres. Pour lui, c’est l’œuvre du Malin : les razana sont des démons, les devins des sorciers. Au catéchisme du dimanche, il montre une image du diable cornu, avec ses ailes de chauve-souris, et dit que c’est lui qu’on honore la nuit.':'Un homme redescendu de l’habitation raconte : là-bas, le prêtre dit que nos ancêtres sont des diables. Il a jeté l’offrande, il a coupé la corde du talisman. Les vieux rient doucement : « Leur diable, c’est leur affaire. Nos razana ne sont pas des diables : ce sont nos morts, et ils nous gardent. »'},
+  v:'✅ Le Code noir (1723) oblige les maîtres à faire baptiser et instruire leurs esclaves dans la religion catholique. ✅ Les prêtres de la Mission (lazaristes) desservent Bourbon à partir de 1714. ✅ L’image du diable cornu et ailé s’est construite dans l’art chrétien du Moyen Âge (parmi les plus anciennes images de Satan : Saint-Apollinaire-le-Neuf, à Ravenne, vers 520). 🎮 La scène est reconstituée.',
+  get o(){return S&&S.voieC?[{n:'Laisser le curé interdire les offrandes',d:'Entente −2, colonie +1',fx:{coh:-2,ami:1}},{n:'Fermer les yeux le dimanche',d:'Entente +1',fx:{coh:1}}]:[{n:'Garder les offrandes cachées',d:'Mystique +2',fx:{myst:2}},{n:'Prendre aussi le saint du curé',d:'Mystique +1, entente +1 : on mêle les prières',fx:{myst:1,coh:1}}]}}})}catch(e){console.warn('p523',e)}
+try{Object.assign(window.TR363=window.TR363||{},{'Le diable des curés':'The priests’ devil'})}catch(e){}

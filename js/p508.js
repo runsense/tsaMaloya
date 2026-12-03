@@ -5,7 +5,7 @@
 try{if(typeof CMD!=='undefined'&&CMD.M&&!CMD.M.stpaul1809){CMD.M.stpaul1809={n:'La batterie de l’Embouchure',lieu:'Saint-Paul, septembre 1809',but:'sabot',
  t:'Les Anglais, débarqués de nuit à la Pointe des Galets, tiennent la batterie de l’Embouchure. Ils vont retourner ses canons contre les navires de la rade. Le Sapeur doit les enclouer (restez sur ✦), puis tout le monde ressort par la plage, à droite.',her:['sapeur','lame','guet'],
  map:['######################','#h....bb.......bb....#','#h.......b...........#','#...bb......####.....#','#..........c#..#..bb.#','#.bb.......c#..=.....#','#.....bb...........c.#','#..##=####=####......#','#..#.......c..#..bb..#','#..#...O...c..#......#','#..#..........#....X.#','#..############......#','#~~~~~~~~~~~~~~~~~~~~#','######################'],
- g:[[[5,8],[12,8],[12,10],[5,10]],[[16,2],[19,2],[19,6],[16,6]],[[2,5],[9,5]],[[17,9]]]}}}catch(e){console.warn('p508',e)}
+ g:[[[5,8],[12,8],[12,10],[5,10]],[[16,2],[19,2],[19,6],[16,6]],[[8,4],[10,4],[10,6],[8,6]],[[17,9]]]}}}catch(e){console.warn('p508',e)}
 try{if(typeof EPC291!=='undefined'&&EPC291.corsaires&&!EPC291.corsaires.ch.some(c=>c.r508)){const L=EPC291.corsaires.ch,i=L.findIndex(c=>/prise de Bourbon/.test(c.t));
  L.splice(i<0?L.length:i,0,{r508:1,t:'Le raid sur Saint-Paul',an:'septembre 1809',jeu:['cmd','stpaul1809'],
   b:'Saint-Paul abrite les corsaires de l’île : l’un d’eux vient de ramener deux prises anglaises dans la baie. Une nuit de septembre, les Anglais débarquent à la Pointe des Galets, guidés par des complices, et tombent sur la ville par surprise. Les batteries du bord de mer — celle de l’Embouchure, celle « De Droite » — doivent protéger le mouillage.',
