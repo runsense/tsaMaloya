@@ -261,7 +261,7 @@ function obs187(X,Z,r){/* v499 : rien de dur sur la chaussée (des obstacles de 
      for(const x of [-(w+3),w+13.5])for(const z of [-3,3]){const c=new THREE.Mesh(new THREE.BoxGeometry(1.2,6.4,1.2),pM);c.position.set(x,3.2,z);g.add(c)}
      g.position.set(p.x,p.y,p.z);g.rotation.y=a;G.add(g);for(const x of [-(w+3),w+13.5])obs187(p.x+n.x*x,p.z+n.z*x,1.4)}}
    if(o==='nrl')return}
-  const urb=o==='sp'||o==='sd',P={sp:.25,sd:.12,voies:.5,sg:.55,plaines:.95,laves:.12,volcan:.35}[o]||.4,lave=o==='laves';
+  const urb=o==='sp'||o==='sd'||o==='sg'||o==='voies'/* v540 : près d'un million d'habitants aujourd'hui, surtout sur la côte et dans les villes */,P={sp:.25,sd:.12,voies:.5,sg:.55,plaines:.95,laves:.12,volcan:.35}[o]||.4,lave=o==='laves';
   // les herbes hautes et les cannes du bord de route
   const herbe=[],arbre=[],tronc=[];
   for(let i=1;i<NP;i+=2)for(const s of [-1,1]){if(o==='volcan'&&i>NP*.45)continue;if(rnd(i*3+s)>P)continue;const off=s*(w+1.1+rnd(i+s*7)*4.5),f=at(i,off);if(!libre(f[0],f[2],.9))continue;
@@ -384,7 +384,7 @@ function obs187(X,Z,r){/* v499 : rien de dur sur la chaussée (des obstacles de 
   // hangars en tôle et immeubles blancs du côté ville
   const tole=(()=>{const c=document.createElement('canvas');c.width=64;c.height=64;const x=c.getContext('2d');for(let k=0;k<64;k+=4){x.fillStyle=k%8?'#c9cbc8':'#aeb1ae';x.fillRect(k,0,4,64)}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(6,1);return t})();
   const fen=(()=>{const c=document.createElement('canvas');c.width=128;c.height=128;const x=c.getContext('2d');x.fillStyle='#ece8de';x.fillRect(0,0,128,128);for(let a=0;a<4;a++)for(let b=0;b<4;b++){x.fillStyle=ET.h==='nuit'&&(a*3+b)%4===0?'#f2c46a':'#5d6a74';x.fillRect(8+a*32,10+b*32,18,16);x.fillStyle='#d8d2c4';x.fillRect(4+a*32,28+b*32,26,3)}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.sRGBEncoding;return t})();
-  for(let i=10,k=0;i<NP-10;i+=9,k++){const s=-mer(i),off=s*(w+26+rnd(i*7)*28),f=at(i,off);if(!libre(f[0],f[2],20)||rnd(i*53)>.7)continue;
+  for(let i=10,k=0;i<NP-10;i+=6,k++){const s=-mer(i),off=s*(w+26+rnd(i*7)*28),f=at(i,off);if(!libre(f[0],f[2],20)||rnd(i*53)>.88)continue;
    if(rnd(i*61)<.25){const b=new THREE.Mesh(new THREE.BoxGeometry(18,6,12),[new THREE.MeshLambertMaterial({map:tole}),new THREE.MeshLambertMaterial({map:tole}),new THREE.MeshLambertMaterial({color:0x3a5a9a}),new THREE.MeshLambertMaterial({color:0x888888}),new THREE.MeshLambertMaterial({map:tole}),new THREE.MeshLambertMaterial({map:tole})]);b.position.set(f[0],f[1]+3,f[2]);b.rotation.y=cap(i);G.add(b);obsBoite187(f[0],f[2],18,12,cap(i));continue}
    const h=9+Math.floor(rnd(i*13)*5)*3,lx=12+rnd(i)*12,lz=10+rnd(i*2)*6,t=fen.clone();t.needsUpdate=true;t.repeat.set(lx/8,h/8);const m=new THREE.MeshLambertMaterial({map:t,color:['#ffffff','#f3ead8','#eadfca','#f6f1e8'][k%4]});
    const b=new THREE.Mesh(new THREE.BoxGeometry(lx,h,lz),[m,m,new THREE.MeshLambertMaterial({color:0xcfc8bb}),m,m,m]);b.position.set(f[0],f[1]+h/2-.3,f[2]);b.rotation.y=cap(i);G.add(b);obsBoite187(f[0],f[2],lx,lz,cap(i))}
@@ -625,7 +625,7 @@ function obs187(X,Z,r){/* v499 : rien de dur sur la chaussée (des obstacles de 
    const k=Math.min(1,(tt-st.ft)/6),e=k*k;const back=P.t.clone().multiplyScalar(-1).applyAxisAngle(new THREE.Vector3(0,1,0),e*1.2);cam.position.set(car.position.x+back.x*(9+e*1500),car.position.y+3+e*1100,car.position.z+back.z*(9+e*1500));cam.lookAt(car.position);if(AC&&mg)mg.gain.value=.25*(1-k);if(k>=1&&!st.fini){st.fini=1;finale187()}}
   try{majPietons187(dt)}catch(e){}try{majTrafic187(dt)}catch(e){}
   try{if(ETG&&ETG.userData.oiseaux){ETG.userData.oiseaux.forEach(m=>{const d2=m.position.distanceTo(car.position),fuit=d2<14;m.position.y=m.userData.y0+(fuit?Math.min(6,(14-d2)*.5):Math.abs(Math.sin(tt*3+m.userData.ph))*.25)});const pp=ETG.userData.pap,c=car.position;pp.position.set(c.x+Math.cos(tt*.3)*40,c.y+30,c.z+Math.sin(tt*.3)*40)}}catch(e){}
-  musique(AC?AC.currentTime:0);R.render(sc,cam)}
+  musique(AC?AC.currentTime:0);/* v540 : les feux d'artifice au-dessus des villes (p521) */try{if(typeof fw521==='function')fw521(sc,cam,ET)}catch(e){}R.render(sc,cam)}
  // la fin : le gramoun se réveille ; l'île vue de haut reste derrière le message
  function finale187(){const b=document.createElement('div');b.style.cssText='position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(5,8,12,.35);z-index:3';
   b.innerHTML='<div style="background:#1a1712;border:1px solid #e8be5a;border-radius:14px;padding:18px;max-width:460px;width:calc(100% - 32px);color:#efe9da;font:14px system-ui;text-align:center"><h3 style="margin:0 0 8px;font:700 22px Alegreya,Georgia,serif;color:#f0c46a">Le gramoun se réveille</h3><p style="opacity:.85;margin:0 0 12px">Sous son tamarin, il a fait le tour de l’île : le front de mer, la 4 voies, la route sur la mer, les laves, le festival, les Plaines et le volcan.</p><p style="opacity:.55;font-size:11px;margin:0 0 10px">Tracés des routes : © les contributeurs OpenStreetMap (ODbL), itinéraires OSRM. Relief et image satellite : Copernicus.</p><button class="bt">Revenir</button></div>';

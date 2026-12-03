@@ -126,7 +126,7 @@ const DUE=(()=>{
    const moi=a===A;d.style.left=moi?'6%':'auto';d.style.right=moi?'auto':'6%';d.style.color=moi?'#ffd75a':'#ff7a5a';d.innerHTML=a.cN369+' <small style="font-size:.45em">coups</small>'+(a.cN369>=4?'<br><small style="font-size:.38em">'+(a.cN369>=6?'Enchaînement de légende !':'Bel enchaînement !')+'</small>':'');
    d.style.opacity=1;d.style.transform='scale(1.25)';setTimeout(()=>d.style.transform='scale(1)',120);clearTimeout(combo369.t);combo369.t=setTimeout(()=>d.style.opacity=0,1200)}
   const coupe=(o,d)=>{o.pv-=d*(1-(o.f.arm||0))*(o.garde?(o.f.st==='anglaise'?.1:.2):1);o.touche=.15;try{const at=o===B?A:B;at.sg372=Math.min(100,(at.sg372||0)+7);o.sg372=Math.min(100,(o.sg372||0)+4);if(!o.garde)combo369(at,o)}catch(e){}};
-  function frappe(a,b,k){const now=performance.now();/* v537 : l'art du combattant (p519) */if(typeof kit519==='function'&&/^[pk][123]$/.test(k)&&!kit519(a,k)){if(a===A)dire('Ce coup n’est pas dans votre art.',700);return}
+  function frappe(a,b,k){const now=performance.now();/* v537 : l'art du combattant (p519) */if(typeof kit519==='function'&&/^([pk][123]|up|bal|ret)$/.test(k)&&!kit519(a,k)){if(a===A)dire('Ce coup n’est pas dans votre art.',700);return}
    // le joueur : une touche frappée pendant un coup n'est plus perdue — elle attend (180 ms), et deux touches presque ensemble (moins de 90 ms) forment un double coup
    if((a===A||G.deux)&&(a.cd>0||a.act)&&a.stun<=0){a.buf={k,t:now,sim:a.act&&a.t0&&now-a.t0<90};return}
    if(a.cd>0||a.stun>0||a.act)return;a.t0=now;a.pvB=b.pv;const t=atk(a,k);a.act=k;a.at=t.dur;a.cd=t.cd;a.hit=false;a.nA=(a.nA||0)+1;try{if(typeof cmb379==='function')cmb379(a,k,now,dire,a===A)}catch(e){}}
