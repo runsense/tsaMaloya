@@ -6,7 +6,7 @@ function viv108Icone(txt){const cv=document.createElement('canvas');cv.width=cv.
 // la taille d'une rivière et de son embouchure : la Rivière des Galets d'abord, puis la Rivière des Pluies, puis les autres
 function RIVF108(n){return {'la Rivière des Galets':1.5,'la Rivière Saint-Étienne':1.35,'la Rivière des Pluies':1.2,'la Rivière du Mât':1.05,'la Rivière des Marsouins':1,'la Rivière de l’Est':1,'la Rivière des Remparts':.9,'la Rivière Langevin':.9,'la Rivière des Roches':.9,'la Rivière Saint-Denis':.85,'la Ravine Saint-Gilles':.45,'la Ravine de l’Ermitage':.4,'la Ravine des Trois-Bassins':.4}[n]||.7}
 function bas108(x,z){let bx=x,bz=z,bh=alt(x,z);for(let i=-4;i<=4;i++)for(let j=-4;j<=4;j++){if(i*i+j*j>16)continue;const X=x+i*.1,Z=z+j*.1,h=alt(X,Z);if(h<bh-.5){bh=h;bx=X;bz=Z}}return [bx,bz]}
-function viv108Bati(){const g=new THREE.Group();VIV108.b=[];VIV108.o=[];const c=tileAt(camT);if(!c)return g;const P=T.filter(t=>Math.hypot(t.x-camT.x,t.z-camT.z)<Math.max(6,dist*1.05)&&seen(t));
+function viv108Bati(){const g=new THREE.Group();VIV108.b=[];VIV108.o=[];const c=tileAt(camT);if(!c)return g;const P=T.filter(t=>Math.hypot(t.x-camT.x,t.z-camT.z)<Math.max(8,dist*1.25)&&seen(t));
  // les rivières : un ruban d'eau qui serpente d'une case de rivière à la suivante, vers l'aval.
  // Gros temps : elle gonfle et déborde ; saison sèche : elle maigrit, et dans l'Ouest elle s'assèche (lit de galets)
  const cyc=S.cyc&&S.cyc.in<=0,pl=pluie(),eauM=viv108Mat(cyc?0x7a6a4a:0x3d8db5,{transparent:true,opacity:.85,side:THREE.DoubleSide}),galM=viv108Mat(0xb8b0a0,{side:THREE.DoubleSide});

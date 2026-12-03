@@ -58,7 +58,7 @@ function pool144(L,n,nom,o){const k=nom;while(L.length+(NB144.att[k]||0)<n){NB14
 const DEC144={G:null,cle:''};
 setInterval(()=>{try{if(!S||typeof scene==='undefined'||K||(typeof VP!=='undefined'&&VP))return;const on=dist<11;if(!DEC144.G){DEC144.G=new THREE.Group();scene.add(DEC144.G)}DEC144.G.visible=on;if(!on)return;
   const cle=Math.round(camT.x/3)+'|'+Math.round(camT.z/3)+'|'+Math.round(dist/3)+'|'+(S.year>=1720?1:0);if(cle===DEC144.cle)return;DEC144.cle=cle;const G=DEC144.G;while(G.children.length)G.remove(G.children[0]);
-  const R=Math.max(5,dist*1.1),P=T.filter(t=>Math.hypot(t.x-camT.x,t.z-camT.z)<R&&S.t[t.i]&&S.t[t.i].s),h=(t,s)=>rndH(t.i*4.3+s),Y=(x,z)=>Math.max(0,alt(x,z))*VX;
+  const R=Math.max(5,dist*1.1),P=T.filter(t=>Math.hypot(t.x-camT.x,t.z-camT.z)<R&&S.t[t.i]&&S.t[t.i].s).sort((a,b)=>Math.hypot(a.x-camT.x,a.z-camT.z)-Math.hypot(b.x-camT.x,b.z-camT.z))/* v567 : les plus proches d'abord — les plafonds (14 cocotiers, 16 rochers…) ne font plus apparaître et disparaître les arbres quand la caméra bouge */,h=(t,s)=>rndH(t.i*4.3+s),Y=(x,z)=>Math.max(0,alt(x,z))*VX;
   const met=(nom,o,x,z,ry,s)=>tpl144(nom,o).then(T0=>{const c=T0.clone(true);c.position.set(x,Y(x,z)-.004,z);c.rotation.y=ry;c.scale.setScalar(s||1);G.add(c)}).catch(()=>{});
   let nC=0,nR=0,nB=0;P.forEach(t=>{const o=S.t[t.i]||{};
    // cocotiers : plantés sur le littoral (on en voit sur les côtes dès le XVIIIᵉ siècle)

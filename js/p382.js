@@ -23,4 +23,4 @@ Object.assign(ACT380,{
  ruse:{n:'Ruser',ic:'🎭',ok:(c)=>heros382(c.I)==='tijean'&&((c.I.CH||[]).length>0||c.gib),cons:(c)=>true,f:(c)=>{c.I.ruse382=performance.now()+8000;return 'Ti Jean fait le simple d’esprit : on ne se méfie pas de lui, pendant un moment.'}}});
 ['prier','roulere','danser','kalciel','ruse'].forEach(k=>{if(!ORD380.includes(k))ORD380.splice(ORD380.length-1,0,k)});
 // à l'ouverture d'une incarnation : Grand-mère Kal marche en vieille femme
-(function veille382(){setTimeout(veille382,1000);try{const I=typeof INC!=='undefined'?INC:null;if(I&&I.h&&!I.h.v382){I.h.v382=1;if(heros382(I)==='kal')I.h.vieux382=1}}catch(e){}})();
+(function veille382(){setTimeout(veille382,1000);try{const I=typeof INC!=='undefined'?INC:null;if(I&&I.h&&!I.h.v382){I.h.v382=1;if(heros382(I)==='kal'&&false)I.h.vieux382=1/* v567 : la nouvelle Grand-mère Kal (prêtresse au corbeau) marche avec son propre pas, pas celui d'un vieil homme */}}catch(e){}})();

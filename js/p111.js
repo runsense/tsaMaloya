@@ -15,7 +15,7 @@ function pig111Obj(esprit){let o;if(P111.mod){o=clone104(P111.mod,.075,true)}els
  if(esprit){o.traverse(m=>{if(m.isMesh){m.material=m.material.clone();m.material.emissive=new THREE.Color(0xff9ec0);m.material.emissiveIntensity=.7;m.material.transparent=true;m.material.opacity=.85}});const h=new THREE.Mesh(new THREE.SphereGeometry(.09,10,8),new THREE.MeshBasicMaterial({color:0xffb6d0,transparent:true,opacity:.22,depthWrite:false}));h.position.y=.04;o.add(h)}
  const w=new THREE.Group();w.add(o);return w}
 // sur la carte : des pigeons roses au sol, nombreux autour des colonies et dans les forêts des bas, de moins en moins
-{const vb=viv108Bati;viv108Bati=function(){const g=vb.apply(this,arguments);try{const f=pig111Fact();const P=T.filter(t=>Math.hypot(t.x-camT.x,t.z-camT.z)<Math.max(4,dist*.7)&&seen(t)&&!t.bare&&t.alt>5&&t.alt<1300);
+{const vb=viv108Bati;viv108Bati=function(){const g=vb.apply(this,arguments);try{const f=pig111Fact();const P=T.filter(t=>Math.hypot(t.x-camT.x,t.z-camT.z)<Math.max(9,dist*1.3)&&seen(t)&&!t.bare&&t.alt>5&&t.alt<1300);
  if(f>0){const VT=VILLES.filter(v=>(S.towns||[]).includes(v[3])).map(v=>near(v[1],v[2])).filter(Boolean);const pres=t=>(VT.some(u=>hd(u,t)<=2)||camps().some(c=>hd(c,t)<=2))?1.6:t.forest?1:.5;let nb=0;
   P.forEach(t=>{const q=Math.round(f*pres(t)*2.4*(((t.i*7)%10)/10+.5));for(let j=0;j<q&&nb<26;j++,nb++){const o=pig111Obj(0),ox=Math.cos(j*2.3+t.i)*.35,oz=Math.sin(j*2.3+t.i)*.35;o.position.set(t.x+ox,Math.max(0,alt(t.x+ox,t.z+oz))*VX,t.z+oz);g.add(o);VIV108.b.push({k:'pigeonR',o,cx:t.x+ox,cz:t.z+oz,cap:Math.random()*6,ph:Math.random()*6})}})}
  // l'esprit du pigeon rose, chez les marrons qui le gardent : il tourne près du camp

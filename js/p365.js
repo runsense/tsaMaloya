@@ -1,7 +1,7 @@
 // ===== p365 : les personnages des contes de Paris (ses modèles 3D animés de Kaboum Péi) dans le jeu — Ti Jean, Grand-mère Kal
 // (et sa forme d'oiseau, Timize), Sitarane, Madame Desbassyns. Une nouvelle épopée de la voie mystique : « Contes et légendes
 // des Hauts ». On distingue toujours ce que disent les archives et ce que dit la tradition orale. =====
-const CONTE365={conte_tijean:1.55,conte_kal:1.55,conte_sitarane:1.72,conte_desbassayns:1.62};
+const CONTE365={conte_tijean:1.55,conte_sitarane:1.72,conte_desbassayns:1.62};/* v567 : conte_kal est maintenant un personnage du jeu (squelette et taille en mètres, 53 gestes) — plus de mise à l'échelle */
 // leurs os « smartrig:Spine1 » prennent les noms Meshy (Spine01, neck, head_end…). Attention à l'ordre : chez Meshy Spine02 est la vertèbre du bas et Spine celle du haut,
 // à l'inverse du smartrig (v379 : la colonne était retournée, d'où les personnages des contes « accroupis » en combat) : les vrais coups Mixamo du duel (p188)
 // se recalent alors sur eux comme sur les combattants Meshy ; on donne aussi aux clips les noms du jeu
@@ -10,8 +10,20 @@ function os365(g){const M={Spine:'Spine02',Spine1:'Spine01',Spine2:'Spine',Neck:
  (g.animations||[]).forEach(a=>a.tracks.forEach(t=>{const i=t.name.lastIndexOf('.');if(i>0)t.name=nn(t.name.slice(0,i))+t.name.slice(i)}));
  const A={repos_debout:'attente',garde:'attente',cacher:'poser',chute_mort:'mort',marche_blesse:'marche',cueillir_sol:'poser',assis:'poser'};const L=g.animations||[];
  for(const k in A){if(!L.find(a=>a.name===k)){const src=L.find(a=>a.name===A[k]);if(src){const c=src.clone();c.name=k;L.push(c)}}}}
+// v567 : « Ti Jean vole » — la peau réellement dessinée (os × matrices de liaison) ne suit pas la boîte du maillage brut : au repos,
+// elle commençait à 0,78 m au-dessus du sol et ne mesurait que 0,93 m. On calcule donc la peau au repos et on règle échelle et hauteur dessus.
+function peau365(g){g.updateMatrixWorld(true);const gi=new THREE.Matrix4().copy(g.matrixWorld).invert();const B=new THREE.Box3();
+ g.traverse(sk=>{if(!sk.isSkinnedMesh)return;const P=sk.geometry.attributes.position,qn=a=>a.normalized?(a.array instanceof Int16Array?1/32767:a.array instanceof Uint16Array?1/65535:a.array instanceof Int8Array?1/127:a.array instanceof Uint8Array?1/255:1):1,q=qn(P);
+  const SI=sk.geometry.attributes.skinIndex,SW=sk.geometry.attributes.skinWeight;if(!SI||!SW)return;const qw=qn(SW);
+  const BM=sk.skeleton.bones.map((b,k)=>new THREE.Matrix4().multiplyMatrices(gi,b.matrixWorld).multiply(sk.skeleton.boneInverses[k]));const v=new THREE.Vector3(),o=new THREE.Vector3(),t=new THREE.Vector3();
+  const pas=Math.max(1,Math.floor(P.count/4000));for(let i=0;i<P.count;i+=pas){v.set(P.getX(i)*q,P.getY(i)*q,P.getZ(i)*q).applyMatrix4(sk.bindMatrix);o.set(0,0,0);const ix=[SI.getX(i),SI.getY(i),SI.getZ(i),SI.getW(i)],w=[SW.getX(i),SW.getY(i),SW.getZ(i),SW.getW(i)];
+   for(let k=0;k<4;k++){if(w[k])o.addScaledVector(t.copy(v).applyMatrix4(BM[ix[k]]),w[k]*qw)}B.expandByPoint(o)}});return B}
+function pose365(g,sc,H){const B=peau365(g);if(B.isEmpty())return;const h0=B.max.y-B.min.y;if(!(h0>.05))return;const f=H/h0;
+ const c=new THREE.Vector3((B.min.x+B.max.x)/2,B.min.y,(B.min.z+B.max.z)/2);sc.scale.multiplyScalar(f);sc.position.sub(c).multiplyScalar(f).add(new THREE.Vector3(0,0,0));
+ // la peau mesurée en (c) se retrouve à l'origine, pieds au sol
+ sc.position.set((sc.position.x),(sc.position.y),(sc.position.z));const B2=peau365(g);sc.position.x-=(B2.min.x+B2.max.x)/2;sc.position.z-=(B2.min.z+B2.max.z)/2;sc.position.y-=B2.min.y;g.userData.peau365=[+(B2.max.y-B2.min.y).toFixed(3),+B2.min.y.toFixed(3)]}
 // les modèles de Kaboum Péi sont centrés (de -1 à 1) : on les pose debout sur le sol, à taille humaine
-{const pi=p3Instance;p3Instance=function(n){const r=pi.apply(this,arguments);if(!CONTE365[n])return r;return r.then(R=>{os365(R.g);const s=CONTE365[n]/2,g=new THREE.Group(),sc=R.g.scene;sc.scale.setScalar(s);sc.position.y=s;g.add(sc);R.g.scene=g;return R})}}
+{const pi=p3Instance;p3Instance=function(n){const r=pi.apply(this,arguments);if(!CONTE365[n])return r;return r.then(R=>{os365(R.g);const s=CONTE365[n]/2,g=new THREE.Group(),sc=R.g.scene;sc.scale.setScalar(s);sc.position.y=s;g.add(sc);try{pose365(g,sc,CONTE365[n])}catch(e){console.warn('pose365',e)}R.g.scene=g;return R})}}
 // leurs clips s'appellent autrement : attente, marche, course, poser, mort, victoire
 {const ic=incClip287,AL={repos_debout:'attente',garde:'attente',assis:'poser',cueillir_sol:'poser',cueillir:'poser',grimper:'marche',marche_blesse:'marche',dormir:'poser'};
  incClip287=function(o,c){try{if(o&&o.anim&&o.anim.length&&!o.anim.find(x=>x.name===c)&&AL[c]&&o.anim.find(x=>x.name===AL[c])){if(o.clip===c)return;const a=o.anim.find(x=>x.name===AL[c]);o.mx.stopAllAction();o.mx.clipAction(a).play();o.clip=c;return}}catch(e){}return ic.apply(this,arguments)}}

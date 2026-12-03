@@ -15,13 +15,13 @@ function oiseau390(k){if(F390.proto[k])return F390.proto[k].clone(true);const g=
   S3(.6,0x6f7478,0,.8,0,1.1,1,1);S3(.27,0x707678,.55,1.25,0);C3(.11,.06,.38,0xb7b25a,.83,1.2,0,0,-1.3);S3(.17,0xd8d6c8,-.62,1.05,0);C3(.06,.06,.4,0xc9b060,.1,.2,.15);C3(.06,.06,.4,0xc9b060,.1,.2,-.15)}
  g.traverse(o=>{if(o.isMesh){o.castShadow=false}});F390.proto[k]=g;return g.clone(true)}
 const vivant390=k=>{try{if(!S)return false;if(k==='sol'){const x=S.disp135x&&S.disp135x.solitaire;if(x!=null)return false;if(!S.disp135x&&S.year>=1715)return false}return fa(k)>0}catch(e){return false}};
-{const vb=viv108Bati;viv108Bati=function(){const g=vb.apply(this,arguments);try{if(!S)return g;const P=T.filter(t=>Math.hypot(t.x-camT.x,t.z-camT.z)<Math.max(4,dist*.7)&&seen(t)&&!t.bare&&t.alt>5&&t.alt<1600);let nb=0;
+{const vb=viv108Bati;viv108Bati=function(){const g=vb.apply(this,arguments);try{if(!S)return g;const P=T.filter(t=>Math.hypot(t.x-camT.x,t.z-camT.z)<Math.max(9,dist*1.3)&&seen(t)&&!t.bare&&t.alt>5&&t.alt<1600);let nb=0;
   const pose=(k,x,z,pc)=>{const o=oiseau390(k);if(!o.userData.m393)o.scale.setScalar(k==='sol'?.055:.06);o.position.set(x,Math.max(0,alt(x,z))*VX,z);o.rotation.y=Math.random()*6.28;g.add(o);VIV108.b.push({k:'f390',o,cx:x,cz:z,ph:Math.random()*6,pc:!!pc});nb++};
   // dans les forêts : les bêtes sauvages, d'autant plus nombreuses qu'il en reste
   [['sol',t=>t.forest||t.alt>300],['dro',t=>zDr(t)],['dodo',t=>zDo(t)]].forEach(([k,ok])=>{if(!vivant390(k))return;const f=Math.min(1,fa(k)/100);
    P.forEach(t=>{if(!ok(t)||camps().some(c=>c.i===t.i))return;const q=Math.round(f*2.2*(((t.i*13)%10)/10+.3));for(let j=0;j<q&&nb<30;j++){const a=j*2.1+t.i,d=.18+.25*((j*7+t.i)%5)/5;pose(k,t.x+Math.cos(a)*d,t.z+Math.sin(a)*d)}})});
   // dans les parcs des camps : ceux qu'on élève
-  camps().forEach((c,ci)=>{const t=T[c.i];if(!t||Math.hypot(t.x-camT.x,t.z-camT.z)>Math.max(4,dist*.7))return;['sol','dro','dodo'].forEach((k,ki)=>{const n=Math.min(5,Math.round(((S.ani||{})[k]||0)/(camps().length||1)));for(let j=0;j<n;j++){const a=ki*2.1+j*.6+ci,d=.55+j*.04;pose(k,t.x+Math.cos(a)*d,t.z+Math.sin(a)*d,1)}})});
+  camps().forEach((c,ci)=>{const t=T[c.i];if(!t||Math.hypot(t.x-camT.x,t.z-camT.z)>Math.max(9,dist*1.3))return;['sol','dro','dodo'].forEach((k,ki)=>{const n=Math.min(5,Math.round(((S.ani||{})[k]||0)/(camps().length||1)));for(let j=0;j<n;j++){const a=ki*2.1+j*.6+ci,d=.55+j*.04;pose(k,t.x+Math.cos(a)*d,t.z+Math.sin(a)*d,1)}})});
  }catch(e){}return g}}
 // ils marchent un peu, picorent, et tournent la tête
 (function b390(){requestAnimationFrame(b390);try{if(!VIV108.g||!VIV108.g.visible)return;const s=performance.now()/1000;VIV108.b.forEach(b=>{if(b.k!=='f390')return;const r=b.pc?.03:.08,a=s*.15+b.ph;b.o.position.x=b.cx+Math.cos(a)*r;b.o.position.z=b.cz+Math.sin(a)*r;b.o.rotation.y=-a;b.o.rotation.z=Math.max(0,Math.sin(s*1.3+b.ph))*.35})}catch(e){}})();

@@ -9,7 +9,7 @@ function figTpl149(){if(FIG149.T||FIG149.att)return;FIG149.att=1;buf144('sk_figu
    const m=new THREE.Mesh(geo,o.material);harmonise144(m);L.push(m)});FIG149.T=L;console.log('figurants',L.length)},()=>{})).catch(()=>{})}
 setInterval(()=>{try{if(!S||typeof scene==='undefined'||(typeof K!=='undefined'&&K))return;const on=S.year>=1950&&dist<9&&!(typeof VP!=='undefined'&&VP);if(!FIG149.G){FIG149.G=new THREE.Group();scene.add(FIG149.G)}FIG149.G.visible=on;if(!on)return;figTpl149();if(!FIG149.T||!FIG149.T.length)return;
   const cle=Math.round(camT.x/2)+'|'+Math.round(camT.z/2);if(cle===FIG149.cle)return;FIG149.cle=cle;const G=FIG149.G;while(G.children.length)G.remove(G.children[0]);
-  const P=T.filter(t=>Math.hypot(t.x-camT.x,t.z-camT.z)<Math.max(4,dist)&&S.t[t.i]&&S.t[t.i].c).slice(0,8);let n=0;
+  const P=T.filter(t=>Math.hypot(t.x-camT.x,t.z-camT.z)<Math.max(7,dist*1.2)&&S.t[t.i]&&S.t[t.i].c).sort((a,b)=>Math.hypot(a.x-camT.x,a.z-camT.z)-Math.hypot(b.x-camT.x,b.z-camT.z)).slice(0,8);/* v567 : les plus proches d'abord */let n=0;
   P.forEach(t=>{const k=2+Math.floor(rndH(t.i*1.7)*3);const cx=t.x+(rndH(t.i*2.3)-.5)*.6,cz=t.z+(rndH(t.i*3.1)-.5)*.6;
    for(let j=0;j<k&&n<18;j++,n++){const tpl=FIG149.T[Math.floor(rndH(t.i*7+j)*FIG149.T.length)],o=tpl.clone();const a=j/k*6.283+rndH(t.i);o.position.set(cx+Math.cos(a)*.07,Math.max(0,alt(cx,cz))*VX,cz+Math.sin(a)*.07);o.scale.setScalar(.075*(.92+rndH(t.i+j)*.16));o.rotation.y=Math.atan2(cx-o.position.x,cz-o.position.z);o.userData.r0=o.rotation.y;o.userData.ph=rndH(t.i*j+3)*6;G.add(o)}})}catch(e){}},800);
 // ils changent d'appui et se tournent un peu, chacun à son rythme

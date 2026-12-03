@@ -97,5 +97,5 @@ function poule122(coq){const g=new THREE.Group(),M=c=>new THREE.MeshLambertMater
  if(coq){[0x1a4a30,0x2a2a2a,0x8a3a1c].forEach((c,i)=>{const q=new THREE.Mesh(new THREE.BoxGeometry(.003,.02,.006),M(c));q.position.set(-.017-i*.002,.03,0);q.rotation.z=.5+i*.15;g.add(q)})}
  else{const q=new THREE.Mesh(new THREE.BoxGeometry(.004,.01,.008),M(plume));q.position.set(-.016,.024,0);q.rotation.z=.4;g.add(q)}
  [-.004,.004].forEach(z=>{const p=new THREE.Mesh(new THREE.CylinderGeometry(.0012,.0012,.01,4),M(0xd8a030));p.position.set(0,.005,z);g.add(p)});g.scale.setScalar(1.3);return g}
-{const vb=viv108Bati;viv108Bati=function(){const g=vb.apply(this,arguments);try{if(!S)return g;(camps()||[]).forEach((c,ci)=>{if(Math.hypot(c.x-camT.x,c.z-camT.z)>dist*.9+3)return;
+{const vb=viv108Bati;viv108Bati=function(){const g=vb.apply(this,arguments);try{if(!S)return g;(camps()||[]).forEach((c,ci)=>{if(Math.hypot(c.x-camT.x,c.z-camT.z)>dist*1.3+7)return;
  const n=S.voieC?5:(S.year>1700?3:0);for(let i=0;i<n;i++){const a=ci*2.1+i*1.37,r=.35+(i%3)*.12,x=c.x+Math.cos(a)*r,z=c.z+Math.sin(a)*r;const o=poule122(i===0);o.position.set(x,Math.max(0,alt(x,z))*VX,z);g.add(o);VIV108.b.push({k:'poule',o,cx:x,cz:z,cap:a,ph:Math.random()*6})}})}catch(e){}return g}}

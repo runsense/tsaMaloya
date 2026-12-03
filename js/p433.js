@@ -10,7 +10,7 @@
   if(!S.voieC){pose('creche_roi_marron',3.4,3.8,1.75)}else if(y>=1700){pose('creche_joseph',3.4,4,1.75);pose('creche_marie',3.7,3.8,1.55)}
   if(y>=1850)pose('creche_roi_indien',4.6,4.4,1.75)}catch(e){console.warn('p433 vp',e)}return r}}
 // sur la carte : le petit monde devant les abris (à l'échelle de la carte : environ 7,8 m par unité)
-{const vb=viv108Bati;viv108Bati=function(){const g=vb.apply(this,arguments);try{if(!S||typeof devant350!=='function'||!g)return g;const proche=t=>Math.hypot(t.x-camT.x,t.z-camT.z)<Math.max(3,dist*.6);
+{const vb=viv108Bati;viv108Bati=function(){const g=vb.apply(this,arguments);try{if(!S||typeof devant350!=='function'||!g)return g;const proche=t=>Math.hypot(t.x-camT.x,t.z-camT.z)<Math.max(9,dist*1.3);/* v567 : la natte et les calebasses restent quand on regarde autour */
   camps().forEach((c,ci)=>{const t=T[c.i];if(!t||!proche(t))return;[0,1].forEach(j=>{const a=ci*1.7+j*2.6+.8,d=.26+j*.06,x=t.x+Math.cos(a)*d,z=t.z+Math.sin(a)*d,ang=Math.atan2(t.x-x,t.z-z);
     const G=new THREE.Group();devant350(G,()=>0,0,0,0,ci*2+j);G.scale.setScalar(1/7.8);G.position.set(x,Math.max(0,alt(x,z))*VX+.003,z);G.rotation.y=ang;g.add(G)})})}catch(e){}return g}}
 try{CADRE.hist.min=1.8;CADRE.jeu.min=1.8}catch(e){}

@@ -16,7 +16,7 @@ const M393={};
 // l'ibis et le dodo : les vrais modèles quand ils sont chargés
 {const o0=oiseau390;oiseau390=function(k){const n=k==='sol'?'sk_ibis':k==='dodo'?'creche_dodo':null;if(n&&M393[n]){{const o=clone104(M393[n],k==='sol'?.07:.06);o.userData.m393=1;return o}}return o0.apply(this,arguments)}}
 // les figurines autour des lieux habités (près de la caméra)
-{const vb=viv108Bati;viv108Bati=function(){const g=vb.apply(this,arguments);try{if(!S)return g;const y=S.year||1663,proche=t=>Math.hypot(t.x-camT.x,t.z-camT.z)<Math.max(4,dist*.7);
+{const vb=viv108Bati;viv108Bati=function(){const g=vb.apply(this,arguments);try{if(!S)return g;const y=S.year||1663,proche=t=>Math.hypot(t.x-camT.x,t.z-camT.z)<Math.max(9,dist*1.3);/* v567 : rayon élargi */
   const pose=(n,t,a,d,h,rot)=>{const T=M393[n];if(!T)return;const o=clone104(T,h);const x=t.x+Math.cos(a)*d,z=t.z+Math.sin(a)*d;o.position.set(x,Math.max(0,alt(x,z))*VX,z);o.rotation.y=rot!=null?rot:Math.atan2(t.x-x,t.z-z);g.add(o)};
   camps().forEach((c,ci)=>{const t=T[c.i];if(!t||!proche(t))return;
    pose('creche_poule_noire',t,ci*1.3+.4,.42,.035);pose('creche_poule_noire',t,ci*1.3+.9,.47,.032);if(y>=1665)pose('creche_cabri',t,ci*1.3+2.2,.5,.05);
