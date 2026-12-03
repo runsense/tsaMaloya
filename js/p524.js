@@ -5,7 +5,7 @@
 // marronnage). ✅ Des marrons sont revenus aux habitations pour emmener une femme, un enfant, un frère. ❓ Aucune archive ne
 // raconte l'attaque d'une ville par une bande : la grande marche vers un bourg, c'est la révolte de Saint-Leu (1811), une révolte
 // d'esclaves, jouable dans les épopées. 🎮 La bande, ses effectifs et la carte des missions sont du jeu. =====
-try{if(typeof CMD!=='undefined'&&CMD.M&&!CMD.M.retour524)CMD.M.retour524={n:'Chercher les siens',lieu:'Une habitation des Bas, la nuit',but:'free',
+try{if(typeof CMD!=='undefined'&&CMD.M&&!CMD.M.retour524)CMD.M.retour524={n:'Chercher les siens',sur:'Les bandes marronnes',lieu:'Une habitation des Bas, la nuit',but:'free',
  t:'Il est redescendu des Hauts pour emmener les siens : sa femme et ses enfants sont restés dans la case du fond. Le commandeur fait sa ronde. Entrez dans la case sans être vus, puis remontez par le sentier en bas à gauche.',her:['guet','lame'],
  map:['######################','#h..bb.......bb......#','#h..bb...........c...#','#.......#####....c...#','#..bb...#.O.#........#','#.......#...#...bb...#','#.......##=##........#','#bb..................#','#bb.....cc.....####..#','#.......cc.....#..#..#','#..bb..........=..#..#','#..bb..........####..#','#X.........bb........#','######################'],
  g:[[[13,6],[19,6],[19,7],[13,7]],[[6,7],[12,7]],[[19,1],[19,4]]]}}catch(e){console.warn('p524 cmd',e)}
@@ -30,3 +30,5 @@ function jouer524(b,k){const M=MIS524[k](b);document.getElementById('ban511')&&d
     bt.closest('div[style*="border-top"]').after(d);d.querySelectorAll('[data-m524]').forEach(m=>m.onclick=()=>jouer524(b,m.dataset.m524))}})}catch(e){console.warn('p524',e)}return r}}
 try{Object.assign(window.TR363=window.TR363||{},{'Chercher les siens':'Bringing their own','La descente':'The raid','Le détachement monte':'The detachment climbs','Vivre avec':'Live with'})}catch(e){}
 try{const b=document.getElementById('ban511b');if(b)b.onclick=()=>panneau511()}catch(e){}
+// l'aide des batailles passe devant le bandeau de déploiement (ils se chevauchaient)
+try{const s=document.createElement('style');s.textContent='#btAide{z-index:20!important}';document.head.appendChild(s)}catch(e){}

@@ -2,7 +2,7 @@
 // mission de commando. ✅ Saint-Paul sert de base aux corsaires ; les Anglais débarquent de nuit à la Pointe des Galets, aidés par des
 // complicités locales, et prennent la ville par surprise (TCO, parcours « Ancres et canons »). ✅ La batterie « De l'Embouchure » est un
 // site fouillé par les archéologues (Ministère de la Culture, Atlas archéologique de l'océan Indien). La mission elle-même est 🎮. =====
-try{if(typeof CMD!=='undefined'&&CMD.M&&!CMD.M.stpaul1809){CMD.M.stpaul1809={n:'La batterie de l’Embouchure',lieu:'Saint-Paul, septembre 1809',but:'sabot',
+try{if(typeof CMD!=='undefined'&&CMD.M&&!CMD.M.stpaul1809){CMD.M.stpaul1809={n:'La batterie de l’Embouchure',sur:'Corsaires et Anglais',lieu:'Saint-Paul, septembre 1809',but:'sabot',
  t:'Les Anglais, débarqués de nuit à la Pointe des Galets, tiennent la batterie de l’Embouchure. Ils vont retourner ses canons contre les navires de la rade. Le Sapeur doit les enclouer (restez sur ✦), puis tout le monde ressort par la plage, à droite.',her:['sapeur','lame','guet'],
  map:['######################','#h....bb.......bb....#','#h.......b...........#','#...bb......####.....#','#..........c#..#..bb.#','#.bb.......c#..=.....#','#.....bb...........c.#','#..##=####=####......#','#..#.......c..#..bb..#','#..#...O...c..#......#','#..#..........#....X.#','#..############......#','#~~~~~~~~~~~~~~~~~~~~#','######################'],
  g:[[[5,8],[12,8],[12,10],[5,10]],[[16,2],[19,2],[19,6],[16,6]],[[8,4],[10,4],[10,6],[8,6]],[[17,9]]]}}}catch(e){console.warn('p508',e)}

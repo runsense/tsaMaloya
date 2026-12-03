@@ -17,8 +17,8 @@ function region515(I){try{const R=typeof region337==='function'&&I.C?region337(I
     const t=new THREE.TextureLoader().load(TEX125[k]);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set((p.width||100)/5,(p.height||100)/5);m.material.map=t;m.material.color.setRGB(1.1,1.12,1.02);m.material.needsUpdate=true})}
   // le lit de ravine qui sert de sentier
   if(G.vert&&I.P&&I.P.length>3){const P=I.P,N=P.length,pos=[],uv=[],idx=[];let acc=0;for(let i=0;i<N;i++){const p=P[i],q=P[Math.min(N-1,i+1)],a=P[Math.max(0,i-1)];let tx=q[0]-a[0],tz=q[1]-a[1];const L=Math.hypot(tx,tz)||1;tx/=L;tz/=L;
-     const w=1.1+.5*Math.sin(i*.37)+.3*Math.sin(i*1.3);if(i)acc+=Math.hypot(p[0]-P[i-1][0],p[1]-P[i-1][1]);for(const sd of [-1,1]){const x=p[0]-tz*w*sd,z=p[1]+tx*w*sd;pos.push(x,I.hAt(x,z)+.05,z);uv.push(sd<0?0:1,acc/2.2)}
-     if(i<N-1){const b=i*2;idx.push(b,b+1,b+2,b+1,b+3,b+2)}}
+     const w=1.1+.5*Math.sin(i*.37)+.3*Math.sin(i*1.3);if(i)acc+=Math.hypot(p[0]-P[i-1][0],p[1]-P[i-1][1]);/* v544 : cinq points en travers, chacun posé sur le sol (avant : deux bords seulement, la bande passait au-dessus du creux et cachait les pieds) */for(const sd of [-1,-.5,0,.5,1]){const x=p[0]-tz*w*sd,z=p[1]+tx*w*sd;pos.push(x,I.hAt(x,z)+.02,z);uv.push((sd+1)/2,acc/2.2)}
+     if(i<N-1){const b=i*5;for(let k=0;k<4;k++)idx.push(b+k,b+k+1,b+k+5,b+k+1,b+k+6,b+k+5)}}
    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();
    const t=new THREE.TextureLoader().load(TEX125.ganges_river_pebbles);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1,1);
    const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({map:t,color:0x9a9488,polygonOffset:true,polygonOffsetFactor:-2,side:THREE.DoubleSide}));m.renderOrder=1;m.userData.lit515=1;I.S3.add(m)}
