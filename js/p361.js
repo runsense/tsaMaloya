@@ -40,7 +40,7 @@ function rue361(I){if(!I||!I.S3||I.rue361)return;I.rue361=1;const P=I.P,N=I.N,h=
  const bloque=(x,z,r)=>{const a={x,z,r};(I.AG[I.ag(x,z)]||(I.AG[I.ag(x,z)]=[])).push(a)};
  // la chaussée de terre battue
  {const pos=[],uv=[],idx=[];let acc=0;for(let i=0;i<N;i++){const p=P[i],q=P[Math.min(N-1,i+1)],r0=P[Math.max(0,i-1)];let dx=q[0]-r0[0],dz=q[1]-r0[1];const L=Math.hypot(dx,dz)||1;dx/=L;dz/=L;if(i)acc+=Math.hypot(p[0]-P[i-1][0],p[1]-P[i-1][1]);
-   for(const s of [-1,1]){const x=p[0]-dz*(an<1700?1.4:3.2)*s,z=p[1]+dx*3.2*s;pos.push(x,h(x,z)+.14,z);uv.push(s<0?0:2.5,acc/2.6)}if(i){const b=(i-1)*2;idx.push(b,b+2,b+1,b+1,b+2,b+3)}}
+   /* v555 : cinq points en travers posés sur le sol — avant, deux bords seulement : la chaussée passait au-dessus du creux et on y enfonçait jusqu'aux genoux */for(const s of [-1,-.5,0,.5,1]){const x=p[0]-dz*(an<1700?1.4:3.2)*s,z=p[1]+dx*3.2*s;pos.push(x,h(x,z)+.03,z);uv.push((s+1)*1.25,acc/2.6)}if(i){const b=(i-1)*5;for(let k=0;k<4;k++)idx.push(b+k,b+k+5,b+k+1,b+k+1,b+k+5,b+k+6)}}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();
   const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({map:tx361('terre'),color:0x9a8670,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2}));S3.add(m)}
  // les maisons en front de rue : on avance le long du chemin, un lot après l'autre, de chaque côté

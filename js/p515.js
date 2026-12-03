@@ -17,7 +17,8 @@ function region515(I){try{const R=typeof region337==='function'&&I.C?region337(I
     const t=new THREE.TextureLoader().load(TEX125[k]);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set((p.width||100)/11,(p.height||100)/11);t.rotation=.37/* v550 : moins répétitif */;m.material.map=t;m.material.color.setRGB(1.1,1.12,1.02);m.material.needsUpdate=true})}
   // le lit de ravine qui sert de sentier
   const route515=I.k==='table427'&&/car courant/i.test((I.C&&I.C.t)||'');/* v550 : pas de lit de galets sous la partie de cartes ; sur la route de Cilaos, une vraie route goudronnée */
-  if(((G.vert&&I.k!=='table427')||route515)&&I.P&&I.P.length>3){const P=I.P,N=P.length,pos=[],uv=[],idx=[];let acc=0;for(let i=0;i<N;i++){const p=P[i],q=P[Math.min(N-1,i+1)],a=P[Math.max(0,i-1)];let tx=q[0]-a[0],tz=q[1]-a[1];const L=Math.hypot(tx,tz)||1;tx/=L;tz/=L;
+  const riv515=!route515&&I.riv&&I.riv.length>2;/* v555 : quand une vraie rivière coule le long du chemin, pas de lit de galets par-dessus l'eau */
+  if(((G.vert&&I.k!=='table427'&&!riv515)||route515)&&I.P&&I.P.length>3){const P=I.P,N=P.length,pos=[],uv=[],idx=[];let acc=0;for(let i=0;i<N;i++){const p=P[i],q=P[Math.min(N-1,i+1)],a=P[Math.max(0,i-1)];let tx=q[0]-a[0],tz=q[1]-a[1];const L=Math.hypot(tx,tz)||1;tx/=L;tz/=L;
      const w=1.1+.5*Math.sin(i*.37)+.3*Math.sin(i*1.3);if(i)acc+=Math.hypot(p[0]-P[i-1][0],p[1]-P[i-1][1]);/* v544 : cinq points en travers, chacun posé sur le sol (avant : deux bords seulement, la bande passait au-dessus du creux et cachait les pieds) */for(const sd of [-1,-.5,0,.5,1]){const x=p[0]-tz*w*sd,z=p[1]+tx*w*sd;pos.push(x,I.hAt(x,z)+.02,z);uv.push((sd+1)/2,acc/2.2)}
      if(i<N-1){const b=i*5;for(let k=0;k<4;k++)idx.push(b+k,b+k+1,b+k+5,b+k+1,b+k+6,b+k+5)}}
    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();

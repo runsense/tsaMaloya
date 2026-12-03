@@ -52,7 +52,7 @@ function mystique300(i){const I=INC;if(!I||I.pause||I.duel)return;const niv=niv3
 // les touches : pavé numérique (ou chiffres du haut), Alt + 1/2/3 pour la mystique
 addEventListener('keydown',e=>{const I=INC;if(!I||I.duel||I.pause)return;let n=null;const m=(e.code||'').match(/^(Numpad|Digit)(\d)$/);if(m)n=+m[2];if(n==null||e.shiftKey)return;
  if(e.altKey){if(n>=1&&n<=3){e.preventDefault();e.stopPropagation();mystique300(n-1)}return}
- e.preventDefault();if(n>=7&&n<=9)talent300(n-7);else geste300(n)},true);
+ e.preventDefault();if(n>=7&&n<=9)talent300(n-7);else if(typeof cle531==='function'&&cle531(n)){}else geste300(n)},true);
 // la barre de boutons
 {const o=incOuvrir287;incOuvrir287=function(){const r=o.apply(this,arguments);try{const I=INC;if(!I)return r;const L=TAL300[typeof cle302==='function'?cle302(I):(/Anchaing/.test(I.C.heros.n)?'anchaing':I.k)]||TAL300.simang,d=document.createElement('div');d.id='incB300';
  d.style.cssText='position:absolute;left:50%;transform:translateX(-50%);bottom:46px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center;max-width:94%;z-index:2';

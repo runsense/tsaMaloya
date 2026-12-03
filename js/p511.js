@@ -27,7 +27,7 @@ function bandes511(){if(BAN511.L)return BAN511.L;const L=[];
 // où sont les nomades cette saison : une case entre 250 et 900 m, hors de la zone des cirques, tirée selon la saison
 function placeNomade511(b){try{if(typeof T==='undefined'||!T.length)return null;const sai=(S&&(S.year||0)*4+(S.ns||0))||0;const C=T.filter(t=>t.alt>250&&t.alt<900);if(!C.length)return null;const t=C[Math.floor(h511(sai*7+b.id.charCodeAt(1)*13)*C.length)];b.place=t.i;b.x=t.x;b.z=t.z;return t}catch(e){return null}}
 function icone511(ty){if(BAN511.tex[ty])return BAN511.tex[ty];const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');
- x.fillStyle={cirque:'rgba(120,70,30,.92)',caverne:'rgba(40,36,34,.92)',guet:'rgba(150,28,20,.92)',nomade:'rgba(70,90,50,.9)'}[ty];x.beginPath();x.arc(32,32,28,0,7);x.fill();x.strokeStyle='rgba(255,235,200,.9)';x.lineWidth=3;x.stroke();
+ x.fillStyle={cirque:'rgba(120,70,30,.92)',caverne:'rgba(40,36,34,.92)',guet:'rgba(54,78,104,.92)'/* v551 : bleu ardoise — le rouge faisait croire à un danger */,nomade:'rgba(70,90,50,.9)'}[ty];x.beginPath();x.arc(32,32,28,0,7);x.fill();x.strokeStyle='rgba(255,235,200,.9)';x.lineWidth=3;x.stroke();
  x.fillStyle='#f3e6c4';x.strokeStyle='#f3e6c4';x.lineWidth=3;
  if(ty==='cirque'){x.beginPath();x.moveTo(14,36);x.lineTo(32,16);x.lineTo(50,36);x.closePath();x.fill();x.fillRect(19,36,26,12)}
  else if(ty==='caverne'){x.beginPath();x.moveTo(12,48);x.quadraticCurveTo(14,14,32,14);x.quadraticCurveTo(50,14,52,48);x.closePath();x.fill();x.fillStyle='#1a1614';x.beginPath();x.moveTo(22,48);x.quadraticCurveTo(24,26,32,26);x.quadraticCurveTo(40,26,42,48);x.closePath();x.fill()}
@@ -40,7 +40,7 @@ setInterval(()=>{try{if(typeof scene==='undefined'||!S||typeof T==='undefined'||
  L.forEach(b=>{if(b.ty==='nomade'){if(b.sai!==(S.year*4+(S.ns||0))){b.sai=S.year*4+(S.ns||0);placeNomade511(b)}}else if(b.x==null){const [x,z]=xz(b.lo,b.la);b.x=x;b.z=z;b.t=tileAt({x,z})}});
  const vis=b=>{if(b.fin&&S.year>b.fin)return false;if(b.detruit)return false;const t=b.ty==='nomade'?T[b.place]:b.t;return !!(t&&S.t[t.i]&&S.t[t.i].s)};
  const cle=L.map(b=>vis(b)?b.id+(b.place||''):'').join(',');if(cle===BAN511.cle)return;BAN511.cle=cle;if(BAN511.G){scene.remove(BAN511.G);BAN511.G=null}const G=new THREE.Group();
- L.forEach(b=>{if(!vis(b))return;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:icone511(b.ty),transparent:true,opacity:b.ty==='caverne'?.6:.85,depthWrite:false}));s.position.set(b.x,Math.max(0,altTri(b.x,b.z))*VX+.1,b.z);s.scale.set(.2,.2,1);s.renderOrder=6;s.userData.b511=b.id;G.add(s)});
+ L.forEach(b=>{if(!vis(b))return;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:icone511(b.ty),transparent:true,opacity:b.ty==='caverne'?.6:.85,depthWrite:false}));s.position.set(b.x,Math.max(0,altTri(b.x,b.z))*VX+.1,b.z);s.scale.set(.2,.2,1);s.renderOrder=6;s.userData.b511=b.id;s.userData.tip457=b.n+' — '+(TYPES511[b.ty]?TYPES511[b.ty].n:'')+' (bande marronne)';G.add(s)});
  scene.add(G);BAN511.G=G}catch(e){}},2500);
 // chaque saison : les nomades bougent ; une bande qui s'entend bien avec nous partage un peu ; côté colon, les bandes descendent parfois
 {const ps=ppSaison;ppSaison=function(){const r=ps.apply(this,arguments);try{if(!S||S.fin||S.year<1700)return r;const L=bandes511();

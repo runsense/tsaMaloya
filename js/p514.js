@@ -3,7 +3,7 @@
 // une table de pierre dehors, le foyer, le séchoir. On en croise le long du sentier dans les incarnations de ces régions, et un peu
 // partout dans les remparts ailleurs. ✅ Abris sous roche et cavernes occupés par les marrons : fouilles du Sud (caverne de Cotte,
 // des Lataniers, Lépinay — Saint-Joseph). 🎮 La disposition de chaque camp est reconstituée. =====
-function caverne514(I,x,z,ang){const g=new THREE.Group(),y=I.hAt(x,z);g.position.set(x,y,z);g.rotation.y=ang;
+function caverne514(I,x,z,ang){const g=new THREE.Group();let y=I.hAt(x,z);/* v556 : posé sur le point le plus bas de son emprise, sinon le devant flottait sur la pente */for(let a=0;a<6.28;a+=.785)y=Math.min(y,I.hAt(x+Math.cos(a)*5,z+Math.sin(a)*5));g.position.set(x,y,z);g.rotation.y=ang;
  let rt=null;try{if(typeof tx125==='function'&&TEX125.rock_ground)rt=tx125('rock_ground',2)}catch(e){}
  const roc=new THREE.MeshLambertMaterial({color:0x6a625a,map:rt}),noir=new THREE.MeshBasicMaterial({color:0x0c0a08}),terre=new THREE.MeshLambertMaterial({color:0x5a3e26}),pierre=new THREE.MeshLambertMaterial({color:0x8a8278,map:rt});
  // le rocher et sa bouche
@@ -30,6 +30,7 @@ function caverne514(I,x,z,ang){const g=new THREE.Group(),y=I.hAt(x,z);g.position
 setInterval(()=>{try{const I=typeof INC!=='undefined'&&INC;if(!I||!I.S3||!I.P||!I.hAt||I.cav514)return;I.cav514=1;
  const R=typeof region337==='function'&&I.C?region337(I.C):{n:'mi'};const r0=(I.C&&I.C.route&&I.C.route[0])||[55.5,-21.1],cilaos=Math.hypot(r0[0]-55.47,r0[1]+21.14)<.07;/* Cilaos : les abris sous roche de la Vallée secrète, de l'Îlet à Cordes */const pluie=R.n==='est'||R.n==='sud'||cilaos||(I.C&&I.C.b1>2.3);
  const colon=/colon|maître|gouverneur|habitant|milicien|Desbassayns|Mussard/i.test(((I.C&&I.C.heros&&I.C.heros.m)||'')+' '+(I.E&&I.E.n||''));
+ /* v556 : pas d'abri de marrons sur une habitation, en ville, ni chez les colons, les pirates ou le député */if(colon||(I.C&&(I.C.ville||/maitresse|depute|gouverneur|chasseur|pirate|colon/.test(I.C.role405||''))))return;
  const n=pluie?3:1,N=I.N;for(let k=0;k<n;k++){const i=Math.floor(N*(.25+k*.25+(pluie?0:.2))),p=I.P[Math.min(N-2,i)],q=I.P[Math.min(N-1,i+2)];const tx=q[0]-p[0],tz=q[1]-p[1],L=Math.hypot(tx,tz)||1;const side=k%2?1:-1,nx=-tz/L*side,nz=tx/L*side;
   const x=p[0]+nx*22,z=p[1]+nz*22;caverne514(I,x,z,Math.atan2(-nx,-nz))}
  if(pluie&&typeof incMsg287==='function'&&!colon)setTimeout(()=>{try{if(INC===I)incMsg287('Ici, la pluie tombe des semaines entières : les camps vivent sous la roche, un petit champ devant.')}catch(e){}},9000)}catch(e){console.warn('p514',e)}},1000);

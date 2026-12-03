@@ -171,9 +171,10 @@ filtre432=function(){const e=$('ecran');if(!e)return;const q=norm432(PJQ432.q),g
 // Après 130 ans d'histoire, on connaît mieux l'île : le couloir de chaque sentier est découvert ; côté colonie, les villes et la côte
 // habitée ; côté marrons, les Hauts autour des camps.
 {const d0=depart1794;depart1794=function(){const r=d0.apply(this,arguments);try{const vu=(t,rr)=>{try{if(t)ouvrir(t,rr)}catch(e){}};
- (S.trail||[]).forEach(i=>vu(T[i],1));
+ (S.trail||[]).forEach(i=>vu(T[i],3));/* v551 : le sentier ne passe plus en chapelet de taches dans la brume — un couloir large, et le pays connu tout autour */
  if(S.voieC){(S.towns||[]).forEach(n=>{const L=(LIEUX||[]).find(l=>l.n===n);if(L)vu(L.t,2)});(LIEUX||[]).filter(l=>l.col).forEach(l=>vu(l.t,2));T.forEach(t=>{if(!t.bare&&t.alt>0&&t.alt<180)vu(t,0)})}
- else camps().forEach(c=>vu(c,4));
+ else{camps().forEach(c=>vu(c,4));const C=camps();T.forEach(t=>{if(!t.bare&&t.alt>300&&C.some(c=>hd(c,t)<=11))vu(t,0)})}
+ if(S.voieC)T.forEach(t=>{if(!t.bare&&t.alt>0&&t.alt<750)vu(t,0)});
  try{peindre()}catch(e){}}catch(e){}return r}}
 // ===== (p457, suite) les symboles de la carte se disent au survol, et un camp pris laisse ses ruines =====
 // Un objet de la carte qui porte userData.tip457 affiche une petite bulle quand la souris passe dessus.

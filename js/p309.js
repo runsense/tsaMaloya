@@ -26,7 +26,7 @@ function habille309(G){let n=0;G.traverse(m=>{if(!m.isMesh||m.userData.tx309)ret
 // ----- le sol des incarnations : la vraie texture de la carte, selon le lieu -----
 {const o=incOuvrir287;incOuvrir287=function(){const r=o.apply(this,arguments);try{const I=INC;if(!I||typeof tx125!=='function')return r;
  I.S3.traverse(m=>{if(!m.isMesh||!m.material||!m.geometry||m.geometry.type!=='PlaneGeometry'||!m.material.vertexColors)return;
-  const p=m.geometry.parameters||{};if((p.width||0)<20)return;const tex=tx125('leaves_forest_ground',1).clone();tex.needsUpdate=true;tex.repeat.set((p.width||100)/3.2,(p.height||100)/3.2);
+  const p=m.geometry.parameters||{};if((p.width||0)<20)return;const tex=tx125('leaves_forest_ground',1).clone();tex.needsUpdate=true;tex.repeat.set((p.width||100)/1.5,(p.height||100)/1.5);tex.rotation=.29;/* v561 : une tuile de 3,2 m faisait des feuilles de 30 cm, plus grosses que les jeunes arbres ; 1,5 m les ramène à la taille d'une feuille */
   m.material.map=tex;m.material.color.setRGB(1.02,1.02,.98);m.material.needsUpdate=true});
  // les cannes, la case de l'habitation, les toits : la même matière que dans la vue du camp
  habille309(I.S3)}catch(e){}return r}}

@@ -2,9 +2,9 @@
 // petite silhouette dessinée, seule la couleur changeait. Maintenant chaque pièce est le personnage 3D du jeu, peint une fois en
 // image — son corps, ses habits, son arme —, en garde au repos, et dans son geste quand il frappe (la sagaie lancée, le fusil épaulé,
 // le bâton, la tisane offerte). Les adversaires se font face. Les chiens et le canon gardent leur dessin. =====
-const SPRM530={guerrier:['p1a_chasseur','baton_coup'],guet:['jeune_pagne','guetteur'],sagaie:['femme_sagaie','sagaie'],gard:['moraingy','garde'],zerbaz:['femme_drapee','soin'],myst:['mystique','offrande'],
- fusilM:['homme_chemise','fusil'],sega:['p1a_chasseur','sagaie'],redcoat:['milicien','fusil',0xb03020],corsaire:['homme_chemise','sabre'],garde:['milicien','fusil'],esprit:['mystique','transe_maloya',null,.55],
- pirate:['homme_chemise','sabre'],roi:['p1a_chasseur','offrande'],maquis:['homme_chemise','fusil'],boutre:['homme_chemise','baton_coup'],milice:['milicien','fusil'],chasseurM:['p7_colon','fusil'],
+const SPRM530={guerrier:['p1a_chasseur','baton_coup'],guet:['jeune_pagne','fusil'],sagaie:['femme_sagaie','sagaie'],gard:['moraingy','garde'],zerbaz:['femme_drapee','soin'],myst:['mystique','offrande'],
+ fusilM:['homme_chemise','fusil'],sega:['p1a_chasseur','sagaie'],redcoat:['milicien','fusil',0xb03020],corsaire:['pirate1720','sabre'],garde:['milicien','fusil'],esprit:['mystique','transe_maloya',null,.55],
+ pirate:['pirate1720','sabre'],roi:['p1a_chasseur','offrande'],maquis:['homme_chemise','fusil'],boutre:['homme_chemise','baton_coup'],milice:['milicien','fusil'],chasseurM:['p7_colon','fusil'],
  soldat:['milicien','fusil'],officier:['p7_colon','sabre'],cipaye:['indien','fusil']};
 const SPR530={};let R530=null,F530=false;
 function peindre530(k){const M=SPRM530[k];if(!M||SPR530[k]||typeof p3Charge!=='function')return;SPR530[k]={att:1};const [n,clip,tint,alpha]=M;try{p3Charge(n)}catch(e){}
@@ -13,8 +13,8 @@ function peindre530(k){const M=SPRM530[k];if(!M||SPR530[k]||typeof p3Charge!=='f
    const sc=new THREE.Scene();sc.add(new THREE.AmbientLight(0xffffff,.75));const dl=new THREE.DirectionalLight(0xfff2dc,.9);dl.position.set(1.5,3,2.5);sc.add(dl);sc.add(I.g.scene);
    I.g.scene.traverse(m=>{if(m.isMesh&&m.material){m.material=m.material.clone();if(tint&&m.material.color)m.material.color.lerp(new THREE.Color(tint),.35);if(alpha){m.material.transparent=true;m.material.opacity=alpha}}});
    const cam=new THREE.PerspectiveCamera(28,120/160,.05,50);cam.position.set(1.1,1.45,3.6);cam.lookAt(0,.88,0);
-   const shot=(cn,f)=>{const a=(I.g.animations||[]).find(c=>c.name===cn)||(I.g.animations||[]).find(c=>c.name==='repos_debout');I.mx.stopAllAction();if(a){const ac=I.mx.clipAction(a);ac.play();I.mx.setTime(a.duration*f)}try{if(typeof p3Range==='function'&&cn==='repos_debout')p3Range(I.g.scene)}catch(e){}R530.render(sc,cam);const c=document.createElement('canvas');c.width=120;c.height=160;c.getContext('2d').drawImage(R530.domElement,0,0);return c};
-   SPR530[k]={i:shot('repos_debout',.3),a:shot(clip,.48)}}catch(e){SPR530[k]=null;console.warn('p530',e)}}).catch(()=>{SPR530[k]=null})};essai(0)}
+   const shot=(cn,f)=>{const a=(I.g.animations||[]).find(c=>c.name===cn)||(I.g.animations||[]).find(c=>c.name==='repos_debout');I.mx.stopAllAction();if(a){const ac=I.mx.clipAction(a);ac.play();I.mx.setTime(a.duration*f)}try{if(typeof p3Range==='function')p3Range(I.g.scene);const L=typeof ARME372!=='undefined'&&ARME372[cn];if(L)I.g.scene.traverse(b=>{if(b.isBone&&L.includes(b.name))b.scale.set(1,1,1)});I.g.scene.updateMatrixWorld(true)}catch(e){}R530.render(sc,cam);const c=document.createElement('canvas');c.width=120;c.height=160;c.getContext('2d').drawImage(R530.domElement,0,0);return c};
+   const arme=/fusil|sabre|sagaie|baton_coup|guetteur|garde/.test(clip);/* v562 : au repos aussi, l'arme en main — avant, le fusil n'apparaissait qu'au tir */SPR530[k]={i:arme?shot(clip,.06):shot('repos_debout',.3),a:shot(clip,.48)}}catch(e){SPR530[k]=null;console.warn('p530',e)}}).catch(()=>{SPR530[k]=null})};essai(0)}
 function spr530(x,u,px,py,cs){const k=u.k;if(!SPRM530[k])return false;const S=SPR530[k];if(S===undefined){peindre530(k);return false}if(!S||!S.i)return false;
  const act=u.cd!=null&&u.vi!=null&&u.cd>u.vi-.38,img=act?S.a:S.i,h=cs*1.28,w=h*.75;x.save();x.translate(px,py+cs*.18);if(u.s===1)x.scale(-1,1);
  x.globalAlpha=u.pv<=0?.3:1;x.fillStyle='rgba(0,0,0,.28)';x.beginPath();x.ellipse(0,0,cs*.26,cs*.08,0,0,7);x.fill();x.drawImage(img,-w/2,-h*.92,w,h);x.restore();
@@ -39,3 +39,22 @@ setInterval(()=>{try{document.querySelectorAll('button.cd[data-s]').forEach(b=>{
 // la fiche d'aide des batailles : son bouton « Au combat » perdait son action quand une autre partie du jeu réécrivait la fiche —
 // on restait bloqué derrière. Le clic est maintenant attrapé au niveau de la page, quel que soit le bouton qui reste.
 addEventListener('click',e=>{try{const b=e.target&&e.target.closest&&e.target.closest('#btAide button');if(!b||!/Au combat/i.test(b.textContent))return;const d=document.getElementById('btAide');if(d)d.remove();if(typeof BT!=='undefined'&&BT&&!BT.dep)BT.pause=0;try{localStorage.setItem('tsa-tuto-bat','1')}catch(x){}}catch(x){}},true);
+// les noms des rivières se posent sur la rivière telle qu'elle est tracée (le nom « Rivière des Pluies » flottait sur une case
+// voisine, la rivière passait plus loin) : on accroche chaque nom au point du tracé le plus proche de sa place prévue
+setInterval(()=>{try{if(!window.RIV126||typeof LIEUX==='undefined')return;LIEUX.forEach(l=>{if(l.k!=='r'||l.p530||!l.t)return;const nom=String(l.n).replace(/^(la|le|les)\s+/i,'').toLowerCase();
+ const R=RIV126.filter(r=>String(r.n).toLowerCase().replace(/^(la|le|les)\s+/,'')===nom);if(!R.length){l.p530=1;return}let b=null,bd=1e9;R.forEach(r=>(r.P||[]).forEach(q=>{const d=(q[0]-l.t.x)**2+(q[1]-l.t.z)**2;if(d<bd){bd=d;b=q}}));if(b)l.p=[b[0],b[1]];l.p530=1})}catch(e){}},1500);
+// en 1794, côté marron, au moins un camp vit sous la roche : le plus escarpé des camps devient un camp de caverne
+{const d0=depart1794;depart1794=function(){const r=d0.apply(this,arguments);try{if(S&&!S.voieC){const C=camps();if(C.length){const tri=C.slice().sort((a,b)=>((b.slope||0)+b.alt/60)-((a.slope||0)+a.alt/60)),nb=C.length>=5?3:C.length>=3?2:1;S.grotteI=S.grotteI||[];tri.slice(0,nb).forEach(c=>{if(!S.grotteI.includes(c.i))S.grotteI.push(c.i)});try{log('🕳 Plusieurs camps vivent sous la roche : des abris au pied des remparts, les cultures devant.')}catch(e){}}}}catch(e){console.warn('p530 caverne',e)}return r}}
+// vue du personnage : personne ne suit le chef sans qu'on le demande (touche 4 « Groupe : me suivre », ou l'ordre « Suivre ») —
+// avant, tout le groupe lui collait aux talons dès l'arrivée
+setInterval(()=>{try{const V=typeof VP!=='undefined'&&VP;if(!V||!V.cp||!V.cp.length||V.att530)return;if(V.fight)return;V.att530=1;V.cp.forEach(o=>{o.ax=o.x;o.az=o.z});V.ordre='attendre'}catch(e){}},400);
+// combat dans la vue du personnage : quand le panneau « Le combat — donnez un rôle à chacun » s'ouvre, la souris est libérée
+// (avant, elle restait captée par la caméra : impossible de cliquer sur Bouclier / Tireur / Combattant sans Échap)
+setInterval(()=>{try{const r=document.getElementById('vpR');if(r&&r.offsetParent&&document.pointerLockElement){document.exitPointerLock()}}catch(e){}},250);
+// incarnations : avancer en tenant les deux boutons de la souris (comme dans beaucoup de jeux), en plus de Z / flèche haut
+{let deux530=0;const maj=e=>{try{const I=typeof INC!=='undefined'&&INC;if(!I||!I.keys)return;const both=(e.buttons&3)===3;if(both&&!deux530){deux530=1;I.keys.z=1}else if(!both&&deux530){deux530=0;I.keys.z=0}}catch(x){}};
+ addEventListener('mousedown',maj,true);addEventListener('mouseup',maj,true);addEventListener('blur',()=>{try{if(deux530&&INC&&INC.keys)INC.keys.z=0}catch(x){}deux530=0})}
+// la carte de l'incarnation montre le chemin à suivre (en jaune) et le but (✦), pas seulement « vous »
+{const c0=incCarteMaj287;incCarteMaj287=function(){const r=c0.apply(this,arguments);try{const I=INC,m=I&&I.minimap;if(!m||!I.P||I.P.length<2)return r;const g=m.g,T=(x,z)=>[m.ox+(I.o0[0]+x/I.sc-m.ax)*m.k,m.oz+(I.o0[1]+z/I.sc-m.az)*m.k];
+  g.save();g.strokeStyle='rgba(255,214,90,.95)';g.lineWidth=2.5;g.setLineDash([4,3]);g.beginPath();I.P.forEach((p,i)=>{const [a,b]=T(p[0],p[1]);i?g.lineTo(a,b):g.moveTo(a,b)});g.stroke();g.setLineDash([]);
+  const f=I.P[I.P.length-1],[fa,fb]=T(f[0],f[1]);g.fillStyle='#ffd65a';g.font='bold 13px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('✦',fa,fb);g.restore()}catch(e){}return r}}

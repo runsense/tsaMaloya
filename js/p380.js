@@ -39,12 +39,12 @@ function barre380(){css380();const I=typeof INC!=='undefined'?INC:null;if(!I||!I
  let d=document.getElementById('incA380');if(!d){const v=document.getElementById('incB300');if(v)v.querySelectorAll('[data-b^="g"]').forEach(b=>b.style.display='none');d=document.createElement('div');d.id='incA380';
   d.style.cssText='position:absolute;left:50%;transform:translateX(-50%);bottom:84px;display:flex;flex-wrap:wrap;gap:5px;justify-content:center;max-width:94%;z-index:3';I.el.appendChild(d);
   d.onclick=e=>{const b=e.target.closest('button');if(b)joue380(b.dataset.a)};UI380.vus={}}
- const c=ctx380(I),L=ORD380.filter(k=>{try{return ACT380[k].ok(c)}catch(e){return false}}).slice(0,9);const cle=L.join(',');
+ const c=ctx380(I),L=ORD380.filter(k=>{try{return ACT380[k].ok(c)}catch(e){return false}}).slice(0,6);const cle=L.join(',');
  L.forEach(k=>{if(!UI380.vus[k])UI380.vus[k]=now});Object.keys(UI380.vus).forEach(k=>{if(!L.includes(k))delete UI380.vus[k]});
  const html=L.map((k,i)=>{const a=ACT380[k];let urg=false,cons=false;try{urg=a.urg&&a.urg(c)}catch(e){}try{cons=a.cons&&a.cons(c)}catch(e){}const neuf=now-UI380.vus[k]<3500;
   const fl=UI380.flash&&UI380.flash.k===k&&now-UI380.flash.t<600;
   const st=urg?'background:#b8562a;border-color:#ffd27a;animation:urg380 .9s infinite':cons?'border-color:#ffd75a;animation:cons380 1.4s infinite':neuf?'box-shadow:0 0 0 2px #ffd75a,0 0 10px #ffd75a':'opacity:.8';
-  return '<button data-a="'+k+'" title="Maj+'+(i+1)+'" style="font:13px Georgia,serif;padding:4px 9px;border-radius:7px;border:1px solid #8a7040;background:rgba(30,24,16,.8);color:#f1e6cc;cursor:pointer;transition:box-shadow .3s;'+st+(fl?';filter:brightness(1.8)':'')+'">'+a.ic+' '+a.n+' <small style="opacity:.6">⇧'+(i+1)+'</small></button>'}).join('');if(d.dataset.h!==html){d.innerHTML=html;d.dataset.h=html}d.dataset.cle=cle}
+  return '<button data-a="'+k+'" title="Touche '+(i+1)+'" style="font:13px Georgia,serif;padding:4px 9px;border-radius:7px;border:1px solid #8a7040;background:rgba(30,24,16,.8);color:#f1e6cc;cursor:pointer;transition:box-shadow .3s;'+st+(fl?';filter:brightness(1.8)':'')+'">'+a.ic+' '+a.n+' <small style="opacity:.6">'+(i+1)+'</small></button>'}).join('');if(d.dataset.h!==html){d.innerHTML=html;d.dataset.h=html}d.dataset.cle=cle}
 function joue380(k){const I=typeof INC!=='undefined'?INC:null;if(!I||!I.st||I.pause||I.duel)return;const a=ACT380[k];if(!a)return;const c=ctx380(I);if(!a.ok(c)){try{incMsg287('Pas possible ici.')}catch(e){}return}
  const m=a.f(c);if(m)try{incMsg287(m)}catch(e){}try{hud290()}catch(e){}UI380.flash={k,t:performance.now()};UI380.t=0;barre380()}
 addEventListener('keydown',e=>{const I=typeof INC!=='undefined'?INC:null;if(!I||!I.st||I.duel||I.pause||!e.shiftKey)return;const m=(e.code||'').match(/^(Digit|Numpad)([1-9])$/);if(!m)return;

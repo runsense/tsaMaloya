@@ -10,8 +10,8 @@
 const ROI525=/Andrianaivo|Le chef élu|roi de tous|Baal/i;
 function corps525(d){if(!d||!d.n)return;const n=d.n;
  if(/François Mussard/.test(n))d.m='p7_colon';
- else if(/Michel Debré/.test(n))d.m='jeune_colon';
- else if(/^La Buse$|^Misson$/.test(n))d.m='p7_colon';
+ else if(/Michel Debré/.test(n))d.m='depute1960';/* v559 : modèle Meshy, costume des années 1960 */
+ else if(/^La Buse$|^Misson$/.test(n))d.m='pirate1720';/* v559 : modèle Meshy, forban du début du XVIIIᵉ */
  else if(/jeune habitant de Saint-Paul/.test(n))d.m='jeune_colon';
  else if(/^Andrianaivo$/.test(n)&&d.m==='jeune_pagne')d.m='homme_chemise'}
 try{Object.values(INC287).forEach(E=>(E.ch||[]).forEach(C=>{corps525(C.heros);(C.comp||[]).forEach(corps525);
@@ -45,7 +45,7 @@ try{Object.assign(window.TR363=window.TR363||{},{'Serrer des mains':'Shake hands
 const COUR525={'le gouverneur':[['un officier de la garnison','milicien'],['le secrétaire du Conseil','jeune_colon'],['un conseiller','p7_colon']],
  'La Bourdonnais':[['un officier de la garnison','milicien'],['son secrétaire','jeune_colon']],
  'Madame Desbassayns':[['un de ses fils','jeune_colon'],['le régisseur','p7_colon'],['une de ses filles','colone'],['une servante de la maison','servante']],
- 'Michel Debré':[['un collaborateur','p7_colon'],['un élu de la majorité','p7_colon'],['un gendarme','milicien']]};
+ 'Michel Debré':[['un collaborateur','depute1960'],['un élu de la majorité','depute1960']]/* v559 : le gendarme de 1963 attend son modèle ; un milicien du XVIIIᵉ n'avait rien à faire là */};
 function cour525(h,comp){const L=COUR525[h&&h.n];if(!L)return comp||[];const c=(comp||[]).slice();L.forEach(([n,m])=>{if(!c.some(x=>x.n===n))c.push({n,m,cour525:1})});return c}
 try{Object.values(INC287).forEach(E=>(E.ch||[]).forEach(C=>{if(C.heros&&COUR525[C.heros.n])C.comp=cour525(C.heros,C.comp)}))}catch(e){console.warn('p525 cour',e)}
 {const m0=marcher327;marcher327=function(k,ci,C,P,suite){const r=m0.apply(this,arguments);try{const E=INC287['epc327_'+k+'_'+ci],c=E&&E.ch[0];if(c&&c.heros&&COUR525[c.heros.n]&&INC&&INC.C===c&&!INC.cour525){/* l'incarnation est déjà ouverte : on ajoute la cour dans la scène */INC.cour525=1;const I=INC;cour525(c.heros,[]).forEach((d,i)=>{const o={d,x:I.h.x-1-i,z:I.h.z-1.5-i,ang:0,root:null,mx:null,clip:''};p3Charge(d.m);const at=()=>{if(INC!==I)return;if(!P3.buf[d.m]){if(P3.ok[d.m]===0)return;setTimeout(at,300);return}p3Instance(d.m).then(Q=>{if(INC!==I)return;o.root=Q.g.scene;o.anim=Q.g.animations;o.mx=Q.mx;I.S3.add(o.root);incClip287(o,'repos_debout')}).catch(()=>{})};setTimeout(at,40);I.cps.push(o)})}}catch(e){console.warn('p525 cour327',e)}return r}}

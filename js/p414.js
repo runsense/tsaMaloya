@@ -1,7 +1,7 @@
 // ===== p414 : dans la vue du personnage (incarner), le camp des colons de 1663–1665 n'a pas de maison : Payen et les siens
 // vivent dans la Grotte des Premiers Français. Les cases, la maison du maître et le grenier ne sont pas posés ; à leur place,
 // l'abri sous roche (même dessin que sur la carte, p413, à l'échelle du personnage), le foyer et le jardin restent. =====
-{const v0=vpCamp152;vpCamp152=function(V){try{const t=V&&V.t;if(!(S&&S.year<1666&&t&&S.t[t.i]&&typeof grotte387==='function'&&grotte387(t,S.t[t.i])))return v0.apply(this,arguments);
+{const v0=vpCamp152;vpCamp152=function(V){try{const t=V&&V.t;if(!(S&&t&&S.t[t.i]&&typeof grotte387==='function'&&grotte387(t,S.t[t.i])))return v0.apply(this,arguments);
   // pas de cases : on retire les boîtes que p152 remplace par des maisons, et on refuse les modèles de bâtiments le temps de l'appel
   V.sc.children.filter(o=>o.isMesh&&o.geometry&&o.geometry.type==='BoxGeometry'&&o.geometry.parameters&&(o.geometry.parameters.width===2.4||o.geometry.parameters.width===7)).forEach(b=>{b.visible=false;V.sc.remove(b)});
   V.sc.children.filter(o=>o.isMesh&&o.geometry&&o.geometry.type==='ConeGeometry'&&o.position.z<-20).forEach(b=>{b.visible=false});

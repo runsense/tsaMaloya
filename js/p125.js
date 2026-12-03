@@ -95,7 +95,7 @@ setInterval(()=>{try{if(typeof lieuM==='undefined'||!lieuM){o0=-1;return}const m
  const ld=k=>{const t=tx125(k,1);t.repeat.set(1,1);return t};m.uniforms.tS={value:ld('coast_sand_01')};m.uniforms.tF={value:ld('leaves_forest_ground')};m.uniforms.tR={value:ld('rock_ground')};m.uniforms.tH={value:ld('mud_forest')};
  let f=fs.replace('uniform sampler2D det;','uniform sampler2D det;uniform sampler2D tS,tF,tR,tH;');
  const i=f.indexOf(cle),j=f.indexOf(';',f.indexOf('wet);',i))+1;
- f=f.slice(0,j)+'{vec2 uv=vP.xz*.9;float jau=clamp((vC.r+vC.g-1.9*vC.b)*2.2-.4,0.,1.)*smoothstep(1.4,.2,vP.y);float pen=clamp((1.-N.y)*2.6-.5,0.,1.);float vert=clamp((vC.g-vC.r)*4.,0.,1.);float hum=vert*clamp(1.-jau,0.,1.)*smoothstep(.0,.6,vP.y);'+
+ f=f.slice(0,j)+'{vec2 uv=vP.xz*3.2;float jau=clamp((vC.r+vC.g-1.9*vC.b)*2.2-.4,0.,1.)*smoothstep(1.4,.2,vP.y);float pen=clamp((1.-N.y)*2.6-.5,0.,1.);float vert=clamp((vC.g-vC.r)*4.,0.,1.);float hum=vert*clamp(1.-jau,0.,1.)*smoothstep(.0,.6,vP.y);'+
   'float lS=dot(texture2D(tS,uv).rgb,vec3(.33)),lF=dot(texture2D(tF,uv).rgb,vec3(.33)),lR=dot(texture2D(tR,uv*.7).rgb,vec3(.33)),lH=dot(texture2D(tH,uv).rgb,vec3(.33));float wS=jau,wR=pen*(1.-jau),wH=hum*(1.-pen)*.6,wF=max(0.,1.-wS-wR-wH);float g=(lS*wS+lF*wF+lR*wR+lH*wH)/(wS+wF+wR+wH+.001);C*=1.+(g-.6)*1.6;}'+f.slice(j);
  m.fragmentShader=f;m.needsUpdate=true}catch(e){}},900)}
 // le sol du lieu ne se distingue plus de la carte : seule la carte (texturée) se voit, le lieu n'ajoute que ses décors
