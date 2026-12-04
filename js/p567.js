@@ -113,3 +113,64 @@ const SAISIE567=[];
   const c0=clip;setTimeout(()=>{try{if(f.clip!==c0||!f.o)return;f.o.updateMatrixWorld(true);let H=null;f.o.traverse(q=>{if(!H&&q.isBone&&q.name==='Hips')H=q});if(!H)return;
    const p=new THREE.Vector3();H.getWorldPosition(p);const sol=new THREE.Vector3();f.o.getWorldPosition(sol);const inv=new THREE.Matrix4().copy(f.o.matrixWorld).invert();const pl=p.clone().applyMatrix4(inv),hy=pl.y;if(!(hy>.005))return;
    const rr=hy*.36;L.scale.set(rr,hy*1.25,rr);L.rotation.set(0,0,Math.PI/2);L.position.set(pl.x,hy-rr-hy*.12,pl.z-hy*.08);L.visible=true}catch(e){}},450)}catch(e){}return r}}
+/* v567 — François Mussard (remarques du 3 décembre : « n'a pas de fusil, ne va pas en traque tout seul ») :
+   · il a son fusil, porté en bandoulière dans le dos (son inventaire en a déjà un) ; au geste « fusil », c'est le fusil du modèle qui sert ;
+   · il part avec un détachement de quatre hommes armés, qui le suivent (✅ Mussard commande des détachements ; leur composition exacte
+     ici est 🎮). */
+try{const C=INC287.vieMussard.ch[0];C.comp=[{n:'un milicien du détachement',m:'milicien',suit:1},{n:'un habitant du détachement',m:'jeune_colon',suit:1},{n:'un homme du détachement',m:'homme_chemise',suit:1},{n:'un vieux chasseur du détachement',m:'commandeur',suit:1}];
+ C.obj='Remonter vers Cilaos avec le détachement, sur les traces d’une bande'}catch(e){}
+{const e0=etat428;etat428=function(I,o,i){const neuf=!o.t428;const s=e0.apply(this,arguments);try{if(neuf&&o.d&&o.d.suit)s.mode='suit'}catch(e){}return s}}
+function fusilDos567(){const g=new THREE.Group(),bois=new THREE.MeshLambertMaterial({color:0x5a3a20}),fer=new THREE.MeshLambertMaterial({color:0x3a3a3c}),cuir=new THREE.MeshLambertMaterial({color:0x4a3222});
+ const canon=new THREE.Mesh(new THREE.CylinderGeometry(.011,.012,.92,6),fer);canon.position.y=.36;g.add(canon);
+ const fut=new THREE.Mesh(new THREE.BoxGeometry(.034,.62,.03),bois);fut.position.set(0,.12,-.012);g.add(fut);
+ const crosse=new THREE.Mesh(new THREE.BoxGeometry(.05,.36,.034),bois);crosse.position.set(0,-.3,-.02);crosse.rotation.x=.12;g.add(crosse);
+ const sangle=new THREE.Mesh(new THREE.BoxGeometry(.012,.9,.006),cuir);sangle.position.set(0,.05,.03);g.add(sangle);return g}
+(function dos567(){requestAnimationFrame(dos567);try{const I=typeof INC!=='undefined'?INC:null;if(!I||!I.h||!I.h.root||!I.S3){return}
+  const arme=(I.C&&(I.C.role405==='chasseur'||(I.C.heros&&/Mussard/.test(I.C.heros.n))))||I.arme464==='fusil';if(!arme){if(I.fd567)I.fd567.visible=false;return}
+  if(!I.fd567){I.fd567=fusilDos567();I.S3.add(I.fd567);if(!I.arme464)I.arme464='fusil'}
+  const h=I.h,F=I.fd567;let sp=null;h.root.traverse(q=>{if(!sp&&q.isBone&&q.name==='Spine')sp=q});if(!sp){F.visible=false;return}
+  F.visible=h.clip!=='fusil'&&!I.duel&&h.root.visible!==false;if(!F.visible)return;
+  h.root.updateMatrixWorld(true);const p=new THREE.Vector3();sp.getWorldPosition(p);const ry=h.root.rotation.y;const k=Math.max(.6,Math.min(1.6,(p.y-I.hAt(h.root.position.x,h.root.position.z))/1.3));
+  F.scale.setScalar(k);F.position.set(p.x-Math.sin(ry)*.13*k,p.y-.12*k,p.z-Math.cos(ry)*.13*k);F.rotation.set(0,ry,0);F.rotateZ(.62);F.rotateX(-.08)}catch(e){}})();
+try{Object.assign(window.TR363=window.TR363||{},{"Cliquer pour agrandir":"Click to enlarge","un milicien du détachement":"a militiaman of the detachment","un habitant du détachement":"a settler of the detachment","un homme du détachement":"a man of the detachment","un vieux chasseur du détachement":"an old hunter of the detachment","Remonter vers Cilaos avec le détachement, sur les traces d’une bande":"Climb towards Cilaos with the detachment, on the trail of a band"})}catch(e){}
+/* v567 — « la musique d'intro ne s'arrête pas avec l'intro » : la musique d'accueil (p203) ne s'arrêtait que quand une PARTIE commence.
+   Une vie incarnée lancée depuis le menu (« Une mère et son bébé », Mussard…), un petit jeu ou la vue du camp n'ont pas de partie :
+   elle tournait sans fin. Elle s'efface maintenant dès qu'on entre dans une incarnation, un petit jeu ou une vue de camp. */
+setInterval(()=>{try{const jeu=(typeof INC!=='undefined'&&INC)||window.BTUON||(typeof VP!=='undefined'&&VP);if(!jeu||typeof ACC203==='undefined')return;
+ if(ACC203.joue){try{ACC203.joue.stop(true)}catch(e){}ACC203.joue=null}ACC203.on=false;
+ const A=window.AUD451;if(A&&!A.paused&&!A.dataset.coupe){A.dataset.coupe=1;const v0=A.volume,t0=performance.now();const f=()=>{const k=(performance.now()-t0)/2000;if(k>=1){A.pause();A.volume=v0;return}A.volume=v0*(1-k);requestAnimationFrame(f)};f()}}catch(e){}},500);
+/* v567 — « Une mère et son bébé » (remarques du 3 décembre, capture des rochers géants et du bébé en forme d'œuf) :
+   · le départ était sur l'arête même des Trois Salazes (2 276 m, pente de 35°) : la mère marchait sur des falaises. Le camp est
+     maintenant sur le replat juste en dessous (1 842 m, pente de 4°), toujours « sous les Trois Salazes » ;
+   · l'enfant dans le dos : une toile rayée nouée en poche (le lamba), d'où sortent sa tête aux cheveux noirs, une main, ses pieds. */
+try{INC287.vieBebe.ch[0].route=[[55.463,-21.101],[55.458,-21.105],[55.4513,-21.1117]]}catch(e){}
+function lambaTex567(){if(lambaTex567.t)return lambaTex567.t;const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');const C=['#b8452c','#d8a040','#2a3a6a','#e8dcc0','#7a2a20'];
+ for(let y=0;y<128;y+=8){g.fillStyle=C[(y/8)%C.length];g.fillRect(0,y,128,8)}g.globalAlpha=.25;g.fillStyle='#000';for(let x=0;x<128;x+=4)g.fillRect(x,0,1,128);
+ const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return lambaTex567.t=t}
+function bebeDos567(){const g=new THREE.Group(),peau=new THREE.MeshLambertMaterial({color:0x6e4630}),chev=new THREE.MeshLambertMaterial({color:0x1d1612}),toile=new THREE.MeshLambertMaterial({map:lambaTex567(),side:THREE.DoubleSide});
+ const poche=new THREE.Mesh(new THREE.SphereGeometry(.13,14,10,0,Math.PI*2,.35,Math.PI-.35),toile);poche.scale.set(1.08,1.3,.62);g.add(poche);
+ const tete=new THREE.Mesh(new THREE.SphereGeometry(.058,12,10),peau);tete.position.set(.012,.19,.01);tete.rotation.z=.35;g.add(tete);
+ const ch=new THREE.Mesh(new THREE.SphereGeometry(.061,12,8,0,Math.PI*2,0,1.25),chev);ch.position.copy(tete.position);ch.rotation.set(-.2,0,.55);g.add(ch);
+ const main=new THREE.Mesh(new THREE.SphereGeometry(.02,8,6),peau);main.position.set(-.07,.15,.06);g.add(main);
+ [[-.09,-.13],[.09,-.14]].forEach(([x,y])=>{const p=new THREE.Mesh(new THREE.SphereGeometry(.022,8,6),peau);p.scale.set(1,.8,1.4);p.position.set(x,y,.02);g.add(p)});
+ // les pans de la toile qui montent vers les épaules de la mère
+ [[-1],[1]].forEach(([s])=>{const b=new THREE.Mesh(new THREE.BoxGeometry(.05,.2,.012),toile);b.position.set(s*.11,.16,.05);b.rotation.z=-s*.5;g.add(b)});
+ return g}
+{const b0=incBoucle287;incBoucle287=function(){try{const I=typeof bebe406==='function'?bebe406():null;if(I&&I.h&&I.h.root&&!I.dos406){let sp=null;I.h.root.traverse(o=>{if(o.isBone&&!sp&&/Spine02|Spine2|spine_02|Spine1/.test(o.name))sp=o});
+   if(sp){const g=bebeDos567();const s0=new THREE.Vector3();sp.getWorldScale(s0);g.scale.setScalar(1/(s0.x||1));g.position.set(0,.05/(s0.x||1),-.17/(s0.x||1));sp.add(g);I.dos406=g}}}catch(e){}return b0.apply(this,arguments)}}
+try{Object.assign(window.TR363=window.TR363||{},{"Il frappe ! Esquivez ou ripostez":"He strikes! Dodge or strike back","Esquivé !":"Dodged!","Le pied du gabier":"The topman’s kick","Le double pied":"The double kick","La drisse tranchée":"The severed halyard","La rage de la cale":"The rage of the hold","Le moulinet du forban":"The pirate’s whirl"})}catch(e){}
+/* v567 (vérification globale) — les dépôts de sable et de galets dans les virages des rivières (p359) se chevauchaient en grandes étoiles
+   jaune vif, trouées par le terrain (élection de 1709, Baal, la mère et son bébé). Moins nombreux (un par tronçon de rivière), plus petits,
+   le sable doré moins vif, les galets plus fins : ils se lisent comme des bancs de gravier. */
+riv359=function(I){if(!I||!I.S3||!I.riv||I.r359)return;I.r359=1;const R=I.riv,N=R.length,h=I.hAt;let sd=97;const rn=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+ const reg=typeof region337==='function'?region337(I.C).n:'est',texS=reg==='ouest'?'sable_dore359':reg==='est'&&rn()<.5?'sable_olivine359':'coast_sand_01';
+ const mS=new THREE.MeshLambertMaterial({map:tx125(texS,10),color:texS==='sable_dore359'?0xa89a84:0xc8c0b4,transparent:true,opacity:.7,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}),mG=new THREE.MeshLambertMaterial({map:tx125('ganges_river_pebbles',18),color:0xc8c4bc,transparent:true,opacity:.75,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});
+ const roc=new THREE.MeshLambertMaterial({color:0x6a6862});const DEP=[];const M=new THREE.Matrix4(),P=new THREE.Vector3(),Q=new THREE.Quaternion(),S=new THREE.Vector3(),C=new THREE.Color();
+ const G=typeof roc329==='function'?roc329(1,7):new THREE.IcosahedronGeometry(1,2);const im=new THREE.InstancedMesh(G,roc,Math.ceil(N*1.6));let n=0;
+ for(let i=2;i<N-2;i++){const a=R[i-2],b=R[i],c=R[i+2],d1=Math.atan2(b[1]-a[1],b[0]-a[0]),d2=Math.atan2(c[1]-b[1],c[0]-b[0]);let tr=d2-d1;while(tr>Math.PI)tr-=6.283;while(tr<-Math.PI)tr+=6.283;const lw=b[2]||2,nx=-Math.sin(d1),nz=Math.cos(d1);
+  // dépôt à l'intérieur du virage
+  if(Math.abs(tr)>.12&&i%2===0&&!DEP.some(q=>Math.hypot(q[0]-b[0],q[1]-b[1])<lw*2.2)){const s=Math.sign(tr),x=b[0]+nx*s*lw*.85,z=b[1]+nz*s*lw*.85,w=lw*(.6+Math.min(Math.abs(tr),.6)*1.1);DEP.push([b[0],b[1]]);const _w=w,geo=new THREE.RingGeometry(0,1,24,6);geo.scale(w,w*.55,1);geo.rotateZ(-d1);geo.rotateX(-Math.PI/2);geo.translate(x,0,z);/* v532 : le dépôt épouse le terrain — à plat, il coupait la pente et cachait les jambes du personnage jusqu'à la taille */{const q=geo.attributes.position;for(let v=0;v<q.count;v++)q.setY(v,h(q.getX(v),q.getZ(v))+.05)}geo.computeVertexNormals();const p=new THREE.Mesh(geo,rn()<.55?mS:mG);I.S3.add(p)}
+  // les roches du lit, de moyennes à grosses
+  const k=rn()<.5?1:rn()<.6?2:0;for(let j=0;j<k&&n<im.count;j++){const off=(rn()*2-1)*lw*1.1,x=b[0]+nx*off+(rn()-.5),z=b[1]+nz*off+(rn()-.5),sz=.35+rn()*rn()*1.4;Q.setFromEuler(new THREE.Euler(rn()*.5,rn()*6.3,rn()*.5));M.compose(P.set(x,h(x,z)-.15+sz*.25,z),Q,S.set(sz*(1+rn()*.4),sz*(.6+rn()*.3),sz));im.setMatrixAt(n,M);C.setHSL(.08+rn()*.06,.05+rn()*.06,.28+rn()*.18);im.setColorAt(n,C);n++;
+   if(sz>.75){const ag=Math.floor(x/4)+','+Math.floor(z/4);(I.AG[ag]||(I.AG[ag]=[])).push({x,z,r:sz*.8})}}}
+ im.count=n;im.instanceMatrix.needsUpdate=true;if(im.instanceColor)im.instanceColor.needsUpdate=true;I.S3.add(im)}

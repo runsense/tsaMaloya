@@ -16,7 +16,7 @@ try{if(typeof MXGESTE188!=='undefined')delete MXGESTE188.course}catch(e){}
 // sur l'os au moment du dessin (le moteur de rendu de cette version de three.js ne se laisse pas envelopper : render est propre à
 // chaque instance). Les maillages d'objets s'appellent « o_<os> » (avant : même nom que l'os, et le chargeur en renommait un, « pilon_p_2 »).
 var VIS538={n:0};
-(function(){const base=s=>String(s||'').replace(/^o_/,'').replace(/_\d+$/,'');
+(function(){const base=s=>String(s||'').replace(/^o_/,'').replace(/_\d+$/,'').replace(/\d{3}$/,'');/* v567 : « lance001 » (doublon de nom renuméroté par Blender) se lie à l'os « lance » */
  VIS538.lie=sc=>{try{sc.traverse(o=>{if(!o.isSkinnedMesh||!o.skeleton||o.__os538)return;const n=base(o.name),m=base(o.parent&&o.parent.name);
   const b=o.skeleton.bones.find(x=>P3OBJ.includes(x.name)&&(x.name===n||x.name===m));if(!b)return;
   // v567 (« cube en l'air ») : au repos, l'os d'objet est à l'échelle 1 ; un geste qui ne le cache pas par une piste (capture Mixamo, geste où l'objet

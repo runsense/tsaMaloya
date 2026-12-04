@@ -37,7 +37,12 @@ function int189(c,o,c2,o2,dt,G){try{if(!o.mx188||!o.g||!o2.g)return;if(o.mx188.t
    if(c.v189&&w>.01){const T=cible189(o2,c2,c.v189.z,c.s);if(T){T.add(c.v189.j);
      // le buste s'engage vers la cible un peu avant le bras (la chaîne : hanche, épaule, bras)
      const sp=b.Spine,hp=b.Hips;if(sp&&hp){const up=wp189(sp).sub(wp189(hp)),vt=T.clone().sub(wp189(hp));aligne189(sp,up,up.clone().normalize().add(vt.normalize().multiplyScalar(.18)),sm((t-pk*.15)/(pk*.6))*(t<pk?1:w))}
-     const ch=CH189[m.eff];if(ch&&b[ch[0]]&&b[ch[1]]&&b[ch[2]])ik189(b[ch[0]],b[ch[1]],b[ch[2]],T,w*.92)}}}}
+     const ch=CH189[m.eff];if(ch&&b[ch[0]]&&b[ch[1]]&&b[ch[2]]){
+      /* v567 (« les coups prennent mal ») : trop loin, le bras tendu s'arrêtait dans le vide. Le combattant s'engage d'un pas vers la cible,
+         juste de quoi toucher (au plus 90 % de la longueur du membre), pendant le coup seulement */
+      const pU=wp189(b[ch[0]]),Lm=pU.distanceTo(wp189(b[ch[1]]))+wp189(b[ch[1]]).distanceTo(wp189(b[ch[2]])),man=T.distanceTo(pU)-Lm*.94;
+      if(man>0&&o.grp){const dx=T.x-pU.x;o.grp.position.x+=Math.sign(dx||c.s)*Math.min(man,Lm*.9)*w;o.grp.updateMatrixWorld(true)}
+      ik189(b[ch[0]],b[ch[1]],b[ch[2]],T,w*.92)}}}}}
  // --- celui qui reçoit : la conséquence, selon l'endroit et la force ---
  if(c.touche>0&&!c.r189p){const z=c2.z189||'tete',d=atkD189(c2);c.r189={z,t0:performance.now(),A:Math.min(1.3,Math.max(.35,d/12))*(c.garde?.35:1)*(c.cr&&z==='tete'?.6:1),s:c2.s}}c.r189p=c.touche>0;
  const r=c.r189;if(r){const t=(performance.now()-r.t0)/1000,tau=z=>z==='ventre'?.16:.12,f=(t/tau(r.z))*Math.exp(1-t/tau(r.z))*r.A;if(t>1.2){c.r189=null}else if(f>.005){
