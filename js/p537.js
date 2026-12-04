@@ -259,7 +259,7 @@ function infil537(src,k,fin){const D=mission537(src,k);if(!D){if(fin)fin({ok:fal
  function quit(silent){if(stop)return;stop=true;window.BTUON=0;removeEventListener('keydown',kd,true);removeEventListener('keyup',ku,true);removeEventListener('resize',taille);removeEventListener('mouseup',mu);
   try{const p=document.getElementById('plan527');if(p)p.remove()}catch(e){}try{R.dispose()}catch(e){}el.remove();stl.remove();window.__cmd441=null;if(fin&&!silent)fin({ok:G.ok,mission:k,alerte:!G.ok})}
  el.querySelector('#cQ441').onclick=()=>quit();ui();requestAnimationFrame(boucle);
- const C={G,D,MP,quit,pas:n=>{for(let i=0;i<n;i++)maj(.05)}/* pour les tests : avancer le jeu pas à pas */};INF537.cur=C;try{CMD441.cur=C}catch(e){}try{ESP430.cur=C}catch(e){}return C}
+ const C={G,D,MP,SC,quit,pas:n=>{for(let i=0;i<n;i++)maj(.05)}/* pour les tests : avancer le jeu pas à pas */};INF537.cur=C;try{CMD441.cur=C}catch(e){}try{ESP430.cur=C}catch(e){}return C}
 // les deux entrées mènent au même jeu (l'écran d'avant-mission et le retour restent ceux de chacun)
 commando3D441=function(k,fin){return infil537('cmd',k,fin)};
 esp3D430=function(k,fin){return infil537('esp',k,fin)};

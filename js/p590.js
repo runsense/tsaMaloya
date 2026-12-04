@@ -1,0 +1,11 @@
+// ===== p590 : l'archéologie de l'Ouest — trois fiches, à leur date =====
+// ✅ D'après la DAC de La Réunion (archeologie.culture.gouv.fr, « Cap Champagne »), l'ADLFI (notice Cap La Houssaye) et l'Inrap.
+{const A=(id,o)=>{if(!EV[id])EV[id]=Object.assign({tag:'Archive',o:[{n:'Continuer',d:'',fx:{},hist:1}]},o)};
+ A('capChampagne1668',{y:1668,an:'1668',t:'Une concession au cap Champagne',b:'Au-dessus des criques de sable clair, au sud du cap La Houssaye, la Compagnie attribue l’une des toutes premières concessions de l’île.',
+  v:'Les archéologues de la DAC de La Réunion en ont retrouvé les vestiges au cap Champagne, et y voient la première concession attribuée dans l’île.',h:'DAC La Réunion, « Cap Champagne » (archeologie.culture.gouv.fr).'});
+ A('vigie1793',{y:1793,an:'1793-1796',t:'La vigie du cap La Houssaye',b:'Sur le cap qui ferme la baie de Saint-Paul au sud, on installe un poste de guet face à la mer : une maison, une cuisine, un mât pour les signaux. De là, on voit venir les navires anglais de loin.',
+  v:'Prospections et sondages en 2015-2016 ont retrouvé le poste ; en 2022, des fondations de murs en pierre ont été signalées dans la savane voisine, rapprochées d’un bâtiment d’une carte de 1865.',h:'DAC La Réunion ; ADLFI, notice « Cap La Houssaye ».'});
+ A('cimetiere2007',{y:2007,an:'2007-2011',t:'Le cimetière des esclaves de Saint-Paul',b:'En 2007, un cyclone arrache le sable noir du rivage de Saint-Paul et découvre des tombes. À partir de 2011, les archéologues fouillent : c’est un cimetière d’esclaves de l’époque coloniale.',
+  v:'Les sépultures mêlent les rites catholiques et des gestes venus d’Afrique et de Madagascar.',h:'Inrap, « L’histoire récente de l’archéologie réunionnaise ».'});
+ A('cap1590',{y:1700,an:'il y a plus de 340 000 ans',t:'Les falaises du cap La Houssaye',b:'Le long de la route du cap, des falaises de blocs et de roches broyées : ce sont les restes d’une avalanche de débris, quand un flanc du Piton des Neiges s’est effondré, bien avant que personne ne vive ici. Au nord du cap, le sable est noir (le basalte charrié par la Rivière des Galets) ; au sud, il devient doré, fait de corail et de coquillages, là où commencent les récifs.',
+  v:'Un même cap sépare deux mondes : la géologie du volcan, et celle du lagon.',h:'Réserve naturelle marine de La Réunion, synthèse sur l’érosion.'})}

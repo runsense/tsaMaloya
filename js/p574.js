@@ -11,8 +11,10 @@ const DIR574={env:'',src:new Set(),aud:new Set(),accFait:0};
 function env574(){try{
  if(typeof INC!=='undefined'&&INC)return 'inc';
  if(window.BTUON||document.getElementById('pjIntro'))return 'pj';
+ // avant la première partie, le prélude (pages et film de la naissance de l'île) fait partie de l'accueil : la musique d'accueil continue
+ if(typeof S==='undefined'||!S||(typeof genese!=='undefined'&&genese.phase))return 'accueil';
  if(typeof CINE!=='undefined'&&CINE)return 'cine';
- if(typeof S!=='undefined'&&S&&$('ecran')&&$('ecran').hidden)return 'partie';
+ if($('ecran')&&$('ecran').hidden)return 'partie';
  return 'accueil'}catch(e){return 'partie'}}
 function pjBuf574(b){try{if(typeof MUS237!=='undefined')for(const k in MUS237.buf)if(MUS237.buf[k]===b)return true}catch(e){}return false}
 function eteint574(s,t0){try{const c=s.context,t=c.currentTime;if(s.__g444){const g=s.__g444.gain;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(0,t+(t0||.6))}s.stop(t+(t0||.6)+.05)}catch(e){}DIR574.src.delete(s)}
@@ -46,3 +48,12 @@ addEventListener('keyup',e=>{TOUCHES574.delete(e.code||e.key)},true);
 function relache574(){try{TOUCHES574.forEach(t=>{try{dispatchEvent(new KeyboardEvent('keyup',{key:t.key,code:t.code,bubbles:true}))}catch(e){}});TOUCHES574.clear();if(typeof INC!=='undefined'&&INC&&INC.keys)for(const k in INC.keys)INC.keys[k]=0}catch(e){}}
 addEventListener('contextmenu',e=>{const t=e.target;if(t&&t.closest&&t.closest('input,textarea,[contenteditable="true"]'))return;e.preventDefault();relache574()},true);
 addEventListener('blur',relache574);document.addEventListener('visibilitychange',()=>{if(document.hidden)relache574()});
+// v574 : le prélude (pages et film) fait partie de l'accueil. p203 coupait la musique d'accueil dès qu'une partie existait derrière
+// le film de la naissance de l'île, puis la boucle de la partie démarrait sous le prélude : la musique d'intro s'arrêtait et repartait.
+{const i0=intro203;intro203=function(){try{if(env574()==='accueil')return true}catch(e){}return i0.apply(this,arguments)}}
+{const mc=momentCourant;momentCourant=function(){try{if(env574()==='accueil'&&!SND.jeu)return 'ambJour'}catch(e){}return mc.apply(this,arguments)}}
+setInterval(()=>{try{if(env574()==='accueil'&&!DIR574.accFait&&!ACC203.joue){ACC203.on=true;accJoue203()}}catch(e){}},1500);
+// le prélude se déroule écran d'accueil caché (le film des pages, p306) : on le suit de prologue() jusqu'à nouvelle()
+{const p0=prologue;prologue=function(k){DIR574.prol=1;return p0.apply(this,arguments)}}
+{const n0=nouvelle;nouvelle=function(){DIR574.prol=0;return n0.apply(this,arguments)}}
+{const e0=env574;env574=function(){const e=e0();if(DIR574.prol&&(e==='partie'||e==='cine'||e==='accueil'))return 'accueil';return e}}
