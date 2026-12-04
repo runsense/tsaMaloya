@@ -1,6 +1,6 @@
 // ===== p495 : les duels à deux sur un seul clavier. Dans la liste des duels, un interrupteur « À deux » (gardé d'une partie à l'autre).
-// Joueur 1 (à gauche) : Q D pour avancer et reculer, Z sauter, S se baisser, E la garde, 1 2 3 poings, 4 5 6 pieds, 7 8 9 pouvoirs, 0 l'arme.
-// Joueur 2 (à droite) : les flèches, Entrée du pavé (ou .) la garde ; au pavé, la place dit le geste : 7 8 9 poings, 1 2 3 pieds, 4 5 6 pouvoirs, 0 l'arme.
+// Joueur 1 (à gauche) : Q D pour avancer et reculer, Z sauter, S se baisser, E la garde, 4 5 6 poings, 1 2 3 pieds, 7 8 9 pouvoirs, 0 l'arme.
+// Joueur 2 (à droite) : les flèches, Entrée du pavé (ou .) la garde ; au pavé, la place dit le geste : 4 5 6 poings, 1 2 3 pieds, 7 8 9 pouvoirs, 0 l'arme.
 // L'adversaire n'est plus joué par l'ordinateur ; l'écran de fin dit lequel des deux a gagné. =====
 try{window.DEUX495=localStorage.getItem('deux495')==='1'}catch(e){window.DEUX495=false}
 {const m0=menuPJ;menuPJ=function(){const r=m0.apply(this,arguments);try{const e=$('ecran'),h=[...e.querySelectorAll('h2')].find(h=>/Duels de légende/.test(h.textContent));if(h&&!e.querySelector('#deux495')){const d=document.createElement('div');d.id='deux495';d.style.cssText='margin:6px 0 8px';

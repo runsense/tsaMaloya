@@ -53,7 +53,7 @@ var ARME372={sabre:['machette'],fusil:['fusil'],baton_coup:['baton'],sagaie:['la
 function arme372(D3,G){[[G.A,D3.f&&D3.f.A],[G.B,D3.f&&D3.f.B]].forEach(([c,o])=>{if(!c||!o||!o.g)return;const L=c.mv372&&c.act&&ARME372[c.mv372.clip];const cle=L?L.join():'';if(o.arme372===cle&&!L)return;
  o.g.scene.traverse(b=>{if(!b.isBone)return;if(L&&L.includes(b.name))b.scale.set(1,1,1);else if(o.arme372&&o.arme372.split(',').includes(b.name))b.scale.set(0,0,0)});o.arme372=cle})}
 try{if(typeof DUE!=='undefined')Object.keys(DUE.F).forEach(k=>{DUE.F[k].k=DUE.F[k].k||k})}catch(e){}
-function chTexte372(s){return (s||'').split(',').map(t=>{const [d,c]=t.includes('+')?t.split('+'):['',t];const n={p1:'poing faible',p2:'poing moyen',p3:'poing fort',k1:'pied faible',k2:'pied moyen',k3:'pied fort'}[c]||c;return (d?({av:'avant',ar:'arrière',b:'↓',h:'↑'}[d]||d)+' + ':'')+n}).join(', ')}
+function chTexte372(s){return (s||'').split(',').map(t=>{const [d,c]=t.includes('+')?t.split('+'):['',t];const n={p1:'poing faible (4)',p2:'poing moyen (5)',p3:'poing fort (6)',k1:'pied faible (1)',k2:'pied moyen (2)',k3:'pied fort (3)'}[c]||c;return (d?({av:'avant',ar:'arrière',b:'↓',h:'↑'}[d]||d)+' + ':'')+n}).join(', ')}
 // les personnages des contes dans les duels libres (tradition orale ; Sitarane et Madame Desbassyns sont des personnes réelles,
 // le duel joue leur légende, pas leur vie) — la brûlure est le pouvoir de l'âme de Madame Desbassyns, celle que la légende met au volcan
 try{if(typeof DUE!=='undefined'){Object.assign(DUE.F,{

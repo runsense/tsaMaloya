@@ -24,7 +24,7 @@ function assoit440(o,sc,hW,m){try{if(!o.root)return;const assis=o.clip==='assis'
   const now=performance.now();if(!o.t440)o.t440=now;if(now-o.t440<(o.clip==='s_asseoir'?7600:350))return;
   if(!o.hips440)o.root.traverse(b=>{if(b.isBone&&b.name==='Hips'&&!o.hips440)o.hips440=b});if(!o.hips440)return;const v=o.hips440.getWorldPosition(new THREE.Vector3()),g0=hW(v.x,v.z),h=v.y-g0-.1;
   if(o.sg440&&Math.hypot(o.sg440.position.x-v.x,o.sg440.position.z-v.z)<.15&&o.sg440.visible)return;if(h<.1){if(o.sg440)o.sg440.visible=false;return}
-  if(o.sg440)sc.remove(o.sg440);const s=siege440(sorte440(m||(o.d&&o.d.m)||o.n||o.m||''),h);s.position.set(v.x,g0,v.z);s.rotation.y=(o.root.rotation.y||0)+Math.PI/2;sc.add(s);o.sg440=s}catch(e){}}
+  if(o.sg440)sc.remove(o.sg440);const s=siege440(sorte440(m||(o.d&&o.d.m)||o.n||o.m||''),h);s.position.set(v.x,g0,v.z);s.rotation.y=(o.root.rotation.y||0);/* v575 : le siège est en travers, sous les cuisses (gauche-droite) ; avant, tourné d'un quart, le tronc passait entre les jambes */sc.add(s);o.sg440=s}catch(e){}}
 // au camp (vue du camp)
 {const vl=vpVilBoucle;vpVilBoucle=function(dt){vl.apply(this,arguments);try{const V=VP;(V.vil||[]).forEach(o=>assoit440(o,V.sc,(x,z)=>V.h(x,z),o.n))}catch(e){}}}
 // en incarnation (compagnons) et à la table de cartes

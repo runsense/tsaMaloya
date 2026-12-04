@@ -30,7 +30,7 @@ addEventListener('keydown',e=>{try{const k=(e.key||'').toUpperCase();if(!k||k.le
  document.querySelectorAll('#vpMoi button,#vpA button,#incB300 button,#incA380 button').forEach(b=>{const t=(b.textContent||'').trim(),ti=(b.title||'').toUpperCase();
   if(ti===k||new RegExp('\\('+k.replace(/[^A-Z0-9]/g,'')+'\\)').test(t)||t.startsWith(k+' ')){b.classList.add('lit432');const p=b.closest('#vpMoi,#vpA,#incB300,#incA380');if(p)p.style.opacity=1;setTimeout(()=>{b.classList.remove('lit432');if(p)p.style.opacity=''},480)}})}catch(_){}},true);
 // ---------- les enchaînements du duel, en touches ----------
-const CAP432={p1:'1',p2:'2',p3:'3',k1:'4',k2:'5',k3:'6',up:'→↓→+1',bal:'balayette',ret:'retourné',j:'0'};
+const CAP432={p1:'4',p2:'5',p3:'6',k1:'1',k2:'2',k3:'3',up:'→↓→+4',bal:'↓3',ret:'←3',j:'0'};
 {const c0=cmb379;cmb379=function(a,k,now,dire,moi){const H0=(a.h379||[]).slice();const r=c0.apply(this,arguments);try{if(!moi)return r;const L=cmbListe379(a.f);
   if(a.cmbK379){const c=L.find(c=>c.seq[c.seq.length-1]===k&&H0.concat([{k}]).slice(-c.seq.length).every((x,i)=>x.k===c.seq[i]));if(c)invite432(c.seq.flatMap((s,i)=>i?['›',CAP432[s]||s]:[CAP432[s]||s]),c.n+' !',1200,{tout:1});return r}
   const H=a.h379||[];let best=null,n=0;for(const c of L){for(let q=Math.min(H.length,c.seq.length-1);q>=1;q--){if(H.slice(-q).every((x,i)=>x.k===c.seq[i])){if(q>n){n=q;best=c}break}}}
