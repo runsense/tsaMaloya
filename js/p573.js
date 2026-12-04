@@ -16,7 +16,7 @@ try{INC287.guet1709={n:'Le poste de guet',sous:'Mafate, 1709 — la nuit d’ava
  Object.assign(window.TR363=window.TR363||{},{'Le poste de guet':'The lookout post','Le guet':'The watch'})}catch(e){}
 {const b0=incBoucle287;incBoucle287=function(){const I=typeof INC!=='undefined'?INC:null;const r=b0.apply(this,arguments);try{if(!I||INC!==I||!I.C||!I.C.guet573||!I.P||!I.h)return r;
   const now=performance.now(),dt=Math.min(.1,(now-(I.tg573||now))/1000);I.tg573=now;const N=I.N,h=I.h;
-  if(!I.g573){I.fini=1;// on ne gagne pas en descendant le sentier : seulement par le signal
+  if(!I.g573){// on ne gagne pas en descendant le sentier : seulement par le signal (voir incFinCh287 plus bas)
    // les postes : trois crêtes au-dessus du sentier, à 25, 45 et 65 % de la descente
    I.g573={post:[],vu:0,sig:0,t0:now};[.25,.45,.65].forEach(f=>{const i=Math.floor(f*(N-1)),p=I.P[i],q=I.P[Math.min(N-1,i+3)];const tx=q[0]-p[0],tz=q[1]-p[1],tl=Math.hypot(tx,tz)||1,nx=-tz/tl,nz=tx/tl;let best=null;
     for(const s of [-1,1])for(let d=12;d<=40;d+=4){const x=p[0]+nx*d*s,z=p[1]+nz*d*s,y=I.hAt(x,z);if(!best||y>best.y)best={x,z,y}}
@@ -52,3 +52,5 @@ function guetT573(e){try{const I=typeof INC!=='undefined'?INC:null;if(!I||!I.C||
 // l'élection : d'abord la nuit du guet, puis le conseil ; après le conseil, plus de marche sans enjeu
 {const e0=election498;election498=function(){if(!EL498.guet573&&typeof incOuvrir287==='function'){EL498.guet573=1;try{incOuvrir287('guet1709',0);if(INC)INC.F=()=>{setTimeout(()=>{try{election498()}catch(e){}},400)};return}catch(e){}}return e0.apply(this,arguments)}}
 {const o0=incOuvrir287;incOuvrir287=function(k,ci){if(k==='election1709'){try{if(typeof fx405==='function')fx405({coh:3},'Le chef élu prend la corne. Les guetteurs restent à leurs postes jusqu’au jour.')}catch(e){}return}return o0.apply(this,arguments)}}
+// arriver au bout du sentier ne termine pas le guet : seul le signal (ou la surprise) le termine. (v573 : I.fini=1 figeait aussi le héros)
+{const f0=incFinCh287;incFinCh287=function(){const I=typeof INC!=='undefined'?INC:null;if(I&&I.C&&I.C.guet573&&I.g573&&!I.g573.sig&&!I.g573.fin){I.fini=0;if(!I.g573.bout){I.g573.bout=1;incMsg287('Le sentier descend vers le détachement : remontez à un poste de guet (✦).')}return}return f0.apply(this,arguments)}}
