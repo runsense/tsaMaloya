@@ -33,6 +33,8 @@ try{[["Ceramic Djembe.wav (CC0, Wikimedia Commons) — coups de djembé et de ro
  ["(Game Ready / PBR) Porsche Cayenne Turbo 2005 (CC BY 4.0, Sketchfab)","CCamo"],
  ["Toyota Hilux Low Poly (CC BY 4.0, Sketchfab)","sebodeweb"],
  ["2018 Audi TT RS (CC BY 4.0, Sketchfab)","SINNIK"],
+ ["Volkswagen Golf GTI 2025, Honda Odyssey 2018, Volkswagen Crafter, Citroën 2CV 1970 (licence Sketchfab Standard)","geyges"],
+ ["Free Concept Car 040 (licence Sketchfab Standard)","Unity Fan"],
  ["Danse maloya : mouvement tiré d’une vidéo de fête de collège (podeduc.apps.education.fr), squelette seul","—"],
  ["Cérémonie et danse : mouvements tirés de vidéos Pexels (licence Pexels), squelette seul","Pexels"],
  ["Moringue : Portail de l’esclavage (Région Réunion) ; Imaz Press, « Rencontres du moringue »","—"]].forEach(c=>CRED144.push(c))}catch(e){}
