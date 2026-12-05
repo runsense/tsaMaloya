@@ -26,12 +26,12 @@ try{CMD.M.tunnels591={n:'Les tunnels de lave',lieu:'Sous le Piton des Neiges, le
  Object.assign(NOMS441,{tunnels591:{myst:['La mystique des Hauts','brume']}});
  Object.assign(window.TR363=window.TR363||{},{'Les tunnels de lave':'The lava tunnels'})}catch(e){console.warn('p591',e)}
 // le décor de grotte : voûte sombre, piliers de basalte (ils cachent), lave qui luit
-{const m0=mission537;mission537=function(src,k){const D=m0.apply(this,arguments);if(D&&k==='tunnels591'){D.decor='grotte';D.nuit=true;D.th='pierre'}return D}}
+{const m0=mission537;mission537=function(src,k){const D=m0.apply(this,arguments);if(D&&k==='tunnels591'){D.decor='grotte';D.nuit=true;D.th='lave';D.garde='indien'}/* v587 : gardiens du chemin d’Hanuman (et non des miliciens colons) ; : parois de roche, plus de murs maçonnés */return D}}
 {const i0=infil537;infil537=function(src,k,fin){const C=i0.apply(this,arguments);try{if(k==='tunnels591'&&C&&C.SC){const SC=C.SC,MP=C.MP,T=INF537.T||2.4,RW=MP[0].length,RH=MP.length,wx=x=>(x-RW/2)*T,wz=y=>(y-RH/2)*T;
   SC.background=new THREE.Color(0x07060a);if(SC.fog){SC.fog.color.setHex(0x07060a);SC.fog.near=14;SC.fog.far=46}
   const basalte=new THREE.MeshLambertMaterial({color:0x2e2a28}),lave=new THREE.MeshBasicMaterial({color:0xff5a10});
   for(let j=0;j<RH;j++)for(let i=0;i<RW;i++){const c=MP[j][i],X=wx(i+.5),Z=wz(j+.5);
-   if(c==='b'){for(let q=0;q<2;q++){const p=new THREE.Mesh(new THREE.DodecahedronGeometry(.6+Math.random()*.3,0),basalte);p.scale.y=1.6+Math.random();p.position.set(X+(Math.random()-.5)*.8,.9,Z+(Math.random()-.5)*.8);SC.add(p)}}
+   if(c==='b'){/* v587 : des éboulis de basalte (plus de colonnes) */for(let q=0;q<3;q++){const p=new THREE.Mesh(new THREE.DodecahedronGeometry(.45+Math.random()*.35,1),basalte);p.material.flatShading=true;p.scale.set(1.2+Math.random()*.4,.6+Math.random()*.35,1+Math.random()*.4);p.position.set(X+(Math.random()-.5)*1.1,.35,Z+(Math.random()-.5)*1.1);p.rotation.y=Math.random()*3;SC.add(p)}}
    if(c==='~'){const l=new THREE.Mesh(new THREE.PlaneGeometry(T,T).rotateX(-Math.PI/2),lave);l.position.set(X,.06,Z);SC.add(l);if((i+j)%3===0){const L=new THREE.PointLight(0xff6a20,1.4,9);L.position.set(X,1.2,Z);SC.add(L)}}}
   // (pas de voûte : la caméra regarde d'en haut) ; un peu de lumière chaude de la lave partout
   SC.add(new THREE.AmbientLight(0x6a4a3a,.55));}}catch(e){console.warn('p591 grotte',e)}return C}}

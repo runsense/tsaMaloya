@@ -471,7 +471,7 @@ function saison(){if(S.evq.length||S.fin)return;prevS=JSON.stringify(S);pile=[];
  if(h){S.arcQ=S.arcQ||[];hs.forEach(k=>{if(EV[k].tag==='Archive'&&!S.bac)S.arcQ.push(k);else S.evq.push(k)})}else if(rnd()<.42*Math.min(1,(S.ts??1)*1.5)){const r=Object.keys(EV).filter(k=>!EV[k].y&&!EV[k].sys&&!S.done[k]&&(!EV[k].si||EV[k].si()));if(r.length)S.evq.push(r[Math.floor(rnd()*r.length)])}
  sauve()}
 const COLOPT=()=>({n:'Répondre en colon : s’en remettre '+(S.year<1767?'à la Compagnie':S.year<1848?'au gouverneur':'aux autorités'),d:'La colonie apprécie (+4), votre île penche vers la colonie.',fx:{ami:4},vo:{c:3}});
-const optsDe=(id,e)=>S&&S.voieC&&typeof COLV!=='undefined'&&COLV[id]?COLV[id].o:S&&S.voieC&&!e.sys&&e.o&&e.o.length&&!/^(bat|ep_|sync|avn|debut|gouv|prefet)/.test(id)?e.o.concat([COLOPT()]):e.o;
+const optsDe=(id,e)=>S&&S.voieC&&typeof COLV!=='undefined'&&COLV[id]?COLV[id].o:S&&S.voieC&&!e.sys&&e.o&&e.o.length&&!e.o.every(x=>x&&x.hist)&&!/^(bat|ep_|sync|avn|debut|gouv|prefet)/.test(id)?e.o.concat([COLOPT()]):e.o;
 function choisir(id,k){if(S.revu&&S.revu[id]){delete S.revu[id];S.evq.shift();S.done[id]=1;return}snap();const e=EV[id],o=optsDe(id,e)[k];if(DEC[id]){S.dec=S.dec||{};if(!S.dec[DEC[id]]){S.dec[DEC[id]]=1;log('Nouvelle destination découverte : '+OUT[DEC[id]].n+'.')}}S.evq.shift();S.done[id]=1;if(o.f)o.f();if(o.vo)pencher(o.vo);if(o.fx)fx(o.fx);if(o.l)log(o.l);if(e.apres)e.apres();sauve();if(id==='e1752'){fin('1752');return}if(S.gens<=0)fin('mort')}
 
 // ===== Personnes : une fiche par personne =====

@@ -27,6 +27,6 @@ function tremble225(){try{const t0=performance.now(),cx=camT.x,cz=camT.z;FJ225.s
    try{dire(p,'Tu as senti ? La terre…')}catch(e){}break}}catch(e){}return r}}
 // le fanjan de pierre se voit dans le lieu : un fanjan qui sort de la roche aux cristaux blancs
 {const rl=remplirLieu;remplirLieu=function(){const r=rl.apply(this,arguments);try{const t=lieu;if(t&&fjType225(t)==='pierre'&&fjVie225(t)>.05&&MOD.fanjan){const n0=MOD.fanjan.userData.n;const x=t.x+.35,z=t.z-.2;hutC.setRGB(.8,.95,.85);poseM(MOD.fanjan,x,alt(x,z)*VX+.02,z,1.3,0,0,1.5,hutC);MOD.fanjan.count=MOD.fanjan.userData.n;MOD.fanjan.instanceMatrix.needsUpdate=true}}catch(e){}return r}}
-EV.fanjans225={y:1663,si:()=>!!(S&&S.done&&S.done.fj225vu),tag:'Mystique',an:'',t:'Les fanjans',
+EV.fanjans225={y:1663,si:()=>!!(S&&S.done&&S.done.fj225vu&&!S.voieC),tag:'Mystique',an:'',t:'Les fanjans',
  get b(){return 'Autour du camp, les fanjans. Le mâle, au tronc net, se tient droit : '+(S.voieC?'les bois semblent plus calmes là où il pousse.':'derrière lui, les chasseurs ne voient plus le sentier.')+' La femelle, plus large, garde l’humidité : là où elle pousse, les plaies se ferment mieux. Il en est un qui pousse de la pierre même, là où affleurent les petits cristaux blancs de la pierre qui clarifie. On dit qu’il ne faut pas les abattre.'},
  v:'On dit qu’il ne faut pas les abattre.',h:'Fanjan mâle : Cyathea borbonica ; fanjans femelles : C. excelsa, C. glauca, fougères arborescentes de l’île. Leurs pouvoirs sont un choix du jeu.',o:[{n:'Les laisser pousser',d:'Mystique +2',fx:{myst:2}}]};

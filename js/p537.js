@@ -52,7 +52,7 @@ function infil537(src,k,fin){const D=mission537(src,k);if(!D){if(fin)fin({ok:fal
  SC.add(new THREE.HemisphereLight(nuit?0x6a7a9a:0xe8f0e8,nuit?0x101418:0x3a3a2a,nuit?.6:.95));const sun=new THREE.DirectionalLight(nuit?0xa8b8e0:0xfff0d0,nuit?.5:.85);sun.position.set(-30,60,20);SC.add(sun);
  const M=c=>new THREE.MeshLambertMaterial({color:c});let sd=13;const rn=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
  {const g=new THREE.PlaneGeometry(RW*T+100,RH*T+100,30,20).rotateX(-Math.PI/2),pa=g.attributes.position,col=new Float32Array(pa.count*3);
-  for(let i=0;i<pa.count;i++){const x=pa.getX(i),z=pa.getZ(i),n=.9+.15*Math.sin(x*.6)*Math.cos(z*.5),de=Math.abs(x)<RW*T/2&&Math.abs(z)<RH*T/2;col.set(de?[.44*n,.36*n,.25*n]:/Yémen|Inde|Madras/i.test(D.lieu)?[.42*n,.36*n,.22*n]:[.18*n,.28*n,.14*n],i*3)}
+  for(let i=0;i<pa.count;i++){const x=pa.getX(i),z=pa.getZ(i),n=.9+.15*Math.sin(x*.6)*Math.cos(z*.5),de=Math.abs(x)<RW*T/2&&Math.abs(z)<RH*T/2;col.set(D.th==='lave'?[.17*n+.02*Math.sin(x*2.3+z*.7),.16*n,.15*n]:de?[.44*n,.36*n,.25*n]:/Yémen|Inde|Madras/i.test(D.lieu)?[.42*n,.36*n,.22*n]:[.18*n,.28*n,.14*n],i*3)}
   g.setAttribute('color',new THREE.BufferAttribute(col,3));SC.add(new THREE.Mesh(g,new THREE.MeshLambertMaterial({vertexColors:true})))}
  const TH=D.th,COTE=/Maurice|Mozambique|Port-Louis|Madras|Inde, 1746|Saint-Paul|Saint-Pierre|Sainte-Suzanne|Saint-André/i.test(D.lieu);
  const MUR={pierre:M(0x5a5650),chaux:M(0xe6dcc6),pieux:M(0x6a4e32)},CHAP={pierre:M(0x4a4640),chaux:M(0xa84a2e),pieux:M(0x5a4028)};
@@ -67,6 +67,12 @@ function infil537(src,k,fin){const D=mission537(src,k);if(!D){if(fin)fin({ok:fal
  const mur=(X,Z,h,ext,i,j)=>{const horiz=j===0||j===RH-1||(!ext&&(tile(i-1,j)==='#'||tile(i+1,j)==='#')),lx=horiz?T:T*.55,lz=horiz?T*.55:T;
   if(TH==='pieux'){const g=new THREE.Group();g.position.set(X,0,Z);const n=7;for(let q=0;q<n;q++){const hh=h+.3+rn()*.5,pi=new THREE.Mesh(new THREE.CylinderGeometry(.15,.17,hh,6),new THREE.MeshLambertMaterial({color:new THREE.Color(0x6a4e32).offsetHSL(0,0,(rn()-.5)*.1)}));const u=(q+.5)/n*T-T/2;pi.position.set(horiz?u:0,hh/2,horiz?0:u);g.add(pi);const po=new THREE.Mesh(new THREE.ConeGeometry(.16,.35,6),pi.material);po.position.set(pi.position.x,hh+.17,pi.position.z);g.add(po)}
    const tr=new THREE.Mesh(new THREE.BoxGeometry(horiz?T:.08,.12,horiz?.08:T),CHAP.pieux);tr.position.set(horiz?0:.18,h*.7,horiz?.18:0);g.add(tr);SC.add(g);return}
+  // v587 : les tunnels de lave — des parois de roche brute (basalte bulleux, bourrelets de coulée), pas des murs maçonnés
+  if(TH==='lave'){const g=new THREE.Group();g.position.set(X,0,Z);if(!horiz)g.rotation.y=Math.PI/2;const n=3;for(let q=0;q<n;q++){const geo=new THREE.IcosahedronGeometry(1,1),pa=geo.attributes.position,v=new THREE.Vector3();
+    for(let k=0;k<pa.count;k++){v.fromBufferAttribute(pa,k);const f=.78+rn()*.38;pa.setXYZ(k,v.x*f,v.y*f,v.z*f)}geo.computeVertexNormals();const hh=h*(1.05+rn()*.45),w=T/n*1.25;
+    const ro=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color:new THREE.Color(0x524a44).offsetHSL(0,0,(rn()-.5)*.08),flatShading:true}));ro.scale.set(w*.62,hh*.55,T*.42);ro.position.set((q+.5)/n*T-T/2,hh*.45,(rn()-.5)*.3);ro.rotation.set(rn()*.4,rn()*3,rn()*.3);g.add(ro);
+    if(rn()<.18){const f=new THREE.Mesh(new THREE.BoxGeometry(w*.5,.05,.06),new THREE.MeshBasicMaterial({color:0xff7a30}));f.position.set(ro.position.x,.2+rn()*hh*.6,T*.2);f.rotation.z=(rn()-.5)*.6;g.add(f)}}
+   const lip=new THREE.Mesh(new THREE.BoxGeometry(T*1.05,.25,T*.5),new THREE.MeshLambertMaterial({color:0x3e3834,flatShading:true}));lip.position.y=h*1.05+.1;lip.rotation.x=(rn()-.5)*.2;g.add(lip);SC.add(g);return}
   if(TH==='pierre'){const g=pierreBloc(h,T,horiz?lz:lx);g.position.set(X,0,Z);if(!horiz)g.rotation.y=Math.PI/2;SC.add(g);return}
   const b=new THREE.Mesh(new THREE.BoxGeometry(lx,h,lz),MUR.chaux);b.position.set(X,h/2,Z);SC.add(b);const cp=new THREE.Mesh(new THREE.BoxGeometry(lx+.2,.18,lz+.2),CHAP.chaux);cp.position.set(X,h+.09,Z);SC.add(cp);
   const so=new THREE.Mesh(new THREE.BoxGeometry(lx+.04,.35,lz+.04),M(0x9a8a74));so.position.set(X,.17,Z);SC.add(so)};
@@ -118,7 +124,7 @@ function infil537(src,k,fin){const D=mission537(src,k);if(!D){if(fin)fin({ok:fal
   else if(c==='X'){const an=new THREE.Mesh(new THREE.RingGeometry(.8,1.1,24).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xf0f0d0,transparent:true,opacity:.6}));an.position.set(X,.05,Z);SC.add(an);try{const sp=txt430('sortie',72,1);sp.position.set(X,1.8,Z);SC.add(sp)}catch(e){}OBJ.X={x:i+.5,y:j+.5}}
   else if(c==='F'){const f=new THREE.Mesh(new THREE.BoxGeometry(.08,.08,1.5),M(0x3a2a1a));f.rotation.x=-1.1;f.position.set(X,.7,Z-.3);SC.add(f);OBJ.F=f}
   else if(c==='V'){const v=new THREE.Mesh(new THREE.BoxGeometry(.7,.25,.5),M(0xd8d0c0));v.position.set(X,.13,Z);SC.add(v);OBJ.V=v}}
- let stop=false;try{dehors441(SC,RW*T,RH*T,TH,COTE,()=>stop)}catch(e){}
+ let stop=false;try{if(TH!=='lave')dehors441(SC,RW*T,RH*T,TH,COTE,()=>stop)}catch(e){}
  // ---------- les gens ----------
  const charge=(o,m)=>{try{p3Charge(m);const at=()=>{if(stop)return;if(!P3.buf[m]){if(P3.ok[m]===0)return;setTimeout(at,250);return}p3Instance(m).then(X=>{if(stop)return;o.root=X.g.scene;o.anim=X.g.animations;o.mx=X.mx;SC.add(o.root)}).catch(()=>{})};at()}catch(e){}};
  const jouer=(o,c,once)=>{if(!o.mx||o.clip===c)return;const a=(o.anim||[]).find(x=>x.name===c)||(o.anim||[]).find(x=>x.name==='repos_debout');if(!a)return;o.mx.stopAllAction();const ac=o.mx.clipAction(a);if(once){ac.setLoop(THREE.LoopOnce);ac.clampWhenFinished=true}ac.reset().play();o.clip=c};
@@ -127,7 +133,7 @@ function infil537(src,k,fin){const D=mission537(src,k);if(!D){if(fin)fin({ok:fal
  const G={h:D.her.map((H,i)=>{const p=hs[i]||hs[0]||[1,1],dup=i>=hs.length&&i>0;const o={k:H.k,n:H.n,sk:H.sk,x:p[0]+.5+(dup?(i%2?.3:-.3):0),y:p[1]+.5+(dup?.25:0),dir:0,path:[],det:0,cd:0,brume:0,ramp:false,mv:0,deg:null,fusil:false,tir:1,ouvre:null};charge(o,H.mod);return o}),sel:0,
   g:D.g.map(p=>({p,i:0,x:p[0][0]+.5,y:p[0][1]+.5,dir:0,att:0,ko:false,bruit:null,mv:0,m:false})),obj:false,t:0,msg:D.t,fini:false,ok:false,cap:[],tObj:0,vet:{},cri:0,alerteG:0,al:0,plan:0};
  if(D.m)G.g.push({p:D.m,i:0,x:D.m[0][0]+.5,y:D.m[0][1]+.5,dir:0,att:0,ko:false,bruit:null,mv:0,m:true});
- G.g.forEach(g=>{charge(g,g.m?'p7_colon':D.ennemi==='anglais'?'soldat_en':'milicien');const n=18,geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(new Float32Array((n+2)*3),3));const idx=[];for(let q=1;q<=n;q++)idx.push(0,q,q+1);geo.setIndex(idx);
+ G.g.forEach(g=>{charge(g,D.garde||(g.m?'p7_colon':D.ennemi==='anglais'?'soldat_en':'milicien'));/* v587 : une mission peut avoir ses propres gardiens (les tunnels : pas des miliciens) */const n=18,geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(new Float32Array((n+2)*3),3));const idx=[];for(let q=1;q<=n;q++)idx.push(0,q,q+1);geo.setIndex(idx);
   g.cone=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:g.m?0xe03c28:0xf0d250,transparent:true,opacity:.28,depthWrite:false,side:THREE.DoubleSide}));g.cone.frustumCulled=false;SC.add(g.cone)});
  window.__cmd441={G,D,MP};/* tout de suite : le plan et le temps d'observation le lisent */
  const selA=new THREE.Mesh(new THREE.RingGeometry(.5,.65,24).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xffd27a}));selA.position.y=.06;SC.add(selA);

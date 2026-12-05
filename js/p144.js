@@ -42,8 +42,8 @@ function pool144(L,n,nom,o){const k=nom;while(L.length+(NB144.att[k]||0)<n){NB14
   const vivant=k=>typeof vivant138==='function'?vivant138(k):true,dens=k=>typeof dens138==='function'?dens138(k):1;
   const erre=(t,sp,rr,o0)=>{const k=now*sp+o0,fk=k-Math.floor(k),u=Math.floor(k)+(fk<.5?0:(fk-.5)*2);return [t.x+rr*(Math.sin(u+o0)+.5*Math.sin(u*1.7)),t.z+rr*.8*(Math.cos(u*.9+o0)+.5*Math.sin(u*1.4))]};
   const pose=(w,x,z,dy)=>{const px=w.position.x,pz=w.position.z;w.position.set(x,Y(x,z)+(dy||0),z);if(Math.hypot(x-px,z-pz)>1e-4)w.rotation.y=Math.atan2(x-px,z-pz)};
-  // pigeons roses : lisière des forêts, au sol
-  let Q=[];if(on&&!nuit&&vivant('pigeonRose'))proche.forEach(t=>{if(Q.length<6&&t.forest&&h(t,1)<.35*dens('pigeonRose'))Q.push(t)});pool144(NB144.pig,Q.length,'sk_pigeon',{h:.05,tint:0xe8b8c0});Q.forEach((t,i)=>{const w=NB144.pig[i];if(w){const [x,z]=erre(t,.12,.18,h(t,2)*6);pose(w,x,z)}});
+  // pigeons roses : lisière des forêts, au sol — v588 : « les pigeons roses étaient partout » (🗣 dit par l'auteur) : jusqu'à 36, par deux ou trois
+  let Q=[];if(on&&!nuit&&vivant('pigeonRose'))proche.forEach(t=>{if(Q.length<36&&t.forest&&h(t,1)<.9*dens('pigeonRose')){Q.push(t);if(Q.length<36&&h(t,5)<.6)Q.push(Object.assign({},t,{x:t.x+.05,z:t.z-.04,i:t.i+.5}));if(Q.length<36&&h(t,6)<.4)Q.push(Object.assign({},t,{x:t.x-.05,z:t.z+.03,i:t.i+.25}))}});pool144(NB144.pig,Q.length,'sk_pigeon',{h:.05,tint:0xe8b8c0});Q.forEach((t,i)=>{const w=NB144.pig[i];if(w){const [x,z]=erre(t,.12,.18,h(t,2)*6);pose(w,x,z)}});
   // pétrels noirs : au crépuscule et la nuit, ils rentrent de la mer vers les falaises des cirques
   Q=[];if(on&&(nuit||ph>.62)&&vivant('petrel')!==false)proche.forEach(t=>{if(Q.length<3&&t.alt>500&&t.slope>30&&h(t,3)<.5)Q.push(t)});pool144(NB144.pet,Q.length,'oi_petrel',{h:.2,long:true,yaw:-Math.PI/2});
   Q.forEach((t,i)=>{const w=NB144.pet[i];if(!w)return;const k=now*.3+i*2.1;const x=t.x+Math.cos(k)*.9,z=t.z+Math.sin(k*1.1)*.7,px=w.position.x,pz=w.position.z;w.position.set(x,Y(t.x,t.z)+1.1+.15*Math.sin(now+i),z);w.rotation.y=Math.atan2(x-px,z-pz);w.rotation.z=.3*Math.sin(now*.7+i)});

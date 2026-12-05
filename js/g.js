@@ -111,11 +111,18 @@ const GAL=(()=>{
  const DK=document.createElement('canvas'),dk=DK.getContext('2d'),PART=[];
  const solide=c=>c==='#'||(c==='S'&&!han)||c==='='||c==='b';
  function lumiere(px,py,r,a){const g=dk.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,'rgba(0,0,0,'+a+')');g.addColorStop(1,'rgba(0,0,0,0)');dk.fillStyle=g;dk.fillRect(px-r,py-r,r*2,r*2)}
+ // le fond lointain : colonnes de basalte, rideaux de stalactites, arches — défilent plus lentement (profondeur)
+ function fond587(lave,sc,VW,VH){const px=camX*.35,py=camY*.2;x.save();x.scale(sc,sc);
+  for(let i=-1;i<Math.ceil(VW/90)+2;i++){const k=Math.floor(px/90)+i,X=k*90-px,sd=((k*9301+49297)%233280)/233280;if(sd<.35)continue;const h=VH*.9,w=10+sd*22;
+   const g=x.createLinearGradient(X,0,X+w,0);g.addColorStop(0,lave?'rgba(70,30,20,.0)':'rgba(40,36,34,.0)');g.addColorStop(.5,lave?'rgba(90,40,24,.55)':'rgba(58,52,48,.55)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;
+   x.beginPath();x.moveTo(X,-py%40-40);x.quadraticCurveTo(X+w*.2,h*.5,X+w*.05,h+40);x.lineTo(X+w*.95,h+40);x.quadraticCurveTo(X+w*.8,h*.5,X+w,-py%40-40);x.fill();
+   if(sd>.7){x.fillStyle=lave?'rgba(90,40,24,.35)':'rgba(60,54,50,.35)';for(let j=0;j<5;j++){const sx=X+w+8+j*7;x.beginPath();x.moveTo(sx-3,0);x.lineTo(sx,18+((k+j)%4)*9);x.lineTo(sx+3,0);x.fill()}}}
+  x.restore()}
  function dessin(){const sc=Math.max(1.2,Math.min(3,H/(CH*TS*1.3))),VW=W/sc,VH=H/sc;camX+=((P.x+P.vx*.35-VW/2)-camX)*.1;camY+=((P.y-VH*.55)-camY)*.1;camX=Math.max(0,Math.min(M[0].length*TS-VW,camX));camY=Math.max(-40,Math.min(M.length*TS-VH+40,camY));
-   const lave=cellDe()[0]>=MW;x.fillStyle=lave?'#1e0f0b':'#110f0d';x.fillRect(0,0,W,H);x.save();x.scale(sc,sc);x.translate(-camX,-camY);
+   const lave=cellDe()[0]>=MW;x.fillStyle=lave?'#1e0f0b':'#110f0d';x.fillRect(0,0,W,H);fond587(lave,sc,VW,VH);x.save();x.scale(sc,sc);x.translate(-camX,-camY);
    const x0=Math.floor(camX/TS)-1,x1=Math.ceil((camX+VW)/TS)+1,y0=Math.floor(camY/TS)-1,y1=Math.ceil((camY+VH)/TS)+1,LUM=[];
    for(let ty=Math.max(0,y0);ty<Math.min(M.length,y1);ty++)for(let tx=Math.max(0,x0);tx<Math.min(M[0].length,x1);tx++){const ch=M[ty][tx],X=tx*TS,Y=ty*TS,lv=tx>=MW*CW,zn=zone(tx,ty);
-    if(!solide(ch)){/* la paroi du fond, assombrie */x.fillStyle=pat(zn);x.fillRect(X,Y,TS,TS);x.fillStyle='rgba(6,5,4,.74)';x.fillRect(X,Y,TS,TS)}
+    if(!solide(ch)){/* la paroi du fond, assombrie, laisse voir les colonnes lointaines */x.globalAlpha=.3;x.fillStyle=pat(zn);x.fillRect(X,Y,TS,TS);x.globalAlpha=1;x.fillStyle='rgba(6,5,4,.42)';x.fillRect(X,Y,TS,TS)}
     if(ch==='#'||(ch==='S'&&!han)){x.fillStyle=pat(zn);x.fillRect(X,Y,TS,TS);x.fillStyle='rgba(255,230,200,.05)';x.fillRect(X,Y,TS,TS);
      const ha=tile(tx,ty-1),ba=tile(tx,ty+1),ga=tile(tx-1,ty),dr=tile(tx+1,ty),sd=(tx*31+ty*17)%7;
      if(!solide(ha)){x.fillStyle='rgba(255,214,160,.16)';x.fillRect(X,Y,TS,3);if(zn==='lac'&&sd<3){x.fillStyle='rgba(90,120,70,.7)';x.fillRect(X+sd*3,Y-1,6,3)}}
@@ -139,6 +146,14 @@ const GAL=(()=>{
     else if(ch==='E'){const gr=x.createLinearGradient(0,Y-TS,0,Y+TS);gr.addColorStop(0,'#fff2c0');gr.addColorStop(1,'#e2bd74');x.fillStyle=gr;x.beginPath();x.moveTo(X+2,Y+TS);x.lineTo(X+2,Y-TS+8);x.quadraticCurveTo(X+TS/2,Y-TS-6,X+TS-2,Y-TS+8);x.lineTo(X+TS-2,Y+TS);x.fill();LUM.push([X+12,Y,150,.95])}
     else if(ch==='A'){x.fillStyle='#8ad0e8';x.fillRect(X+2,Y-TS,TS-4,TS*2);x.fillStyle='#1a3a48';x.fillRect(X+6,Y-TS+6,TS-12,4);x.fillRect(X+6,Y-TS+14,TS-14,3);LUM.push([X+12,Y,90,.7])}
     else if(ch==='P'){const gr=x.createLinearGradient(X,0,X+TS,0);gr.addColorStop(0,'#a86a20');gr.addColorStop(.5,'#ffd080');gr.addColorStop(1,'#a86a20');x.fillStyle=gr;x.fillRect(X+4,Y-TS*4,TS-8,TS*5);x.fillStyle='rgba(255,176,80,.25)';x.fillRect(X-10,Y-TS*4,TS+20,TS*5);LUM.push([X+12,Y-TS*2,190,.95])}}
+   // v587 : les bords de la roche ne sont plus des carrés — bosses, lèvres et arrondis du basalte débordent dans le vide
+   for(let ty=Math.max(1,y0);ty<Math.min(M.length-1,y1);ty++)for(let tx=Math.max(1,x0);tx<Math.min(M[0].length-1,x1);tx++){const ch=M[ty][tx];if(!(ch==='#'||(ch==='S'&&!han)))continue;const X=tx*TS,Y=ty*TS,zn=zone(tx,ty);x.fillStyle=pat(zn);
+    const sd=(tx*73+ty*37)%11;[[0,-1],[0,1],[-1,0],[1,0]].forEach(([dx,dy],k)=>{const v=tile(tx+dx,ty+dy);if(solide(v)||v==='~'||v==='L'||v==='E'||v==='^'||v==='|')return;if((sd+k)%3===0)return;/* un bord sur trois reste droit */const r=6+((sd*7+k*5)%7),u=.25+((sd*3+k)%5)*.12,cx=dx?X+(dx>0?TS:0):X+u*TS,cy=dy?Y+(dy>0?TS:0):Y+u*TS;
+     x.beginPath();x.ellipse(cx,cy,dx?r*.32:r*1.4,dy?r*.32:r*1.4,0,0,7);x.fill();
+     if(dy<0){x.fillStyle='rgba(255,214,160,.10)';x.fillRect(X,Y-2,TS,2);x.fillStyle=pat(zn)}})}
+   // arrondir les coins rentrants (deux murs qui se rejoignent autour du vide)
+   for(let ty=Math.max(1,y0);ty<Math.min(M.length-1,y1);ty++)for(let tx=Math.max(1,x0);tx<Math.min(M[0].length-1,x1);tx++){if(solide(M[ty][tx]))continue;const X=tx*TS,Y=ty*TS;
+    [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([dx,dy])=>{if(solide(tile(tx+dx,ty))&&solide(tile(tx,ty+dy))){const cx=X+(dx>0?TS:0),cy=Y+(dy>0?TS:0);x.fillStyle=pat(zone(tx,ty));x.beginPath();x.moveTo(cx,cy);x.lineTo(cx-dx*8,cy);x.quadraticCurveTo(cx-dx*1.5,cy-dy*1.5,cx,cy-dy*8);x.closePath();x.fill()}})}
    // braises qui montent de la lave, gouttes qui tombent des voûtes, poussière des sauts
    if(G.poussiere){G.poussiere=0;for(let i=0;i<8;i++)PART.push({k:'pous',x:P.x+P.w/2+(Math.random()-.5)*14,y:P.y+P.h-2,vx:(Math.random()-.5)*60,vy:-Math.random()*30,v:.45})}
    for(let i=PART.length-1;i>=0;i--){const q=PART[i];q.v-=1/60;q.x+=(q.vx||0)/60;q.y+=q.vy/60;if(q.k==='goutte'){q.vy+=6;if(dur(tile(Math.floor(q.x/TS),Math.floor(q.y/TS))))q.v=0}
