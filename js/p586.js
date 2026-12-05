@@ -18,8 +18,15 @@ function dom586(I,M){const S3=I.S3,ang=M.rotation.y,c=Math.cos(ang),s=Math.sin(a
  const L=c=>new THREE.MeshLambertMaterial({color:c});const rnd=(a,b)=>a+Math.random()*(b-a);const an=annee532(I.C)||1800;
  // --- le jardin créole : massifs devant et sur les côtés ---
  const fleurs=[0xd8307a,0xe83030,0xf6f0e0,0xf2c040,0xe86ab0,0xff8040],feuil=L(0x2f6a2a),feuil2=L(0x4a8a3a);
- const massif=(lx,lz,n)=>{const g=new THREE.Group();for(let i=0;i<n;i++){const b=new THREE.Mesh(new THREE.DodecahedronGeometry(rnd(.35,.6),0),i%3?feuil:feuil2);b.position.set(rnd(-1.2,1.2),rnd(.3,.7),rnd(-.8,.8));g.add(b);
-   for(let k=0;k<4;k++){const f=new THREE.Mesh(new THREE.SphereGeometry(rnd(.06,.11),5,4),L(fleurs[(i+k)%fleurs.length]));f.position.set(b.position.x+rnd(-.4,.4),b.position.y+rnd(.1,.45),b.position.z+rnd(-.4,.4));g.add(f)}}return pose(g,lx,lz)};
+ // v591 : « c'est quoi ? » — les massifs étaient des dodécaèdres verts piqués de billes. Maintenant : des touffes de feuillage arrondi
+ // (plusieurs boules douces, ombrées, d'un vert varié), des feuilles qui dépassent, et des fleurs à cinq pétales avec leur cœur.
+ const feuilV=[0x2f6a2a,0x3d7a32,0x4a8a3a,0x2a5a26].map(c=>new THREE.MeshLambertMaterial({color:c})),limbe=new THREE.MeshLambertMaterial({color:0x3f7f34,side:THREE.DoubleSide}),coeur=L(0xf2d040);
+ const petG=new THREE.CircleGeometry(.07,6);petG.translate(.075,0,0);const limG=new THREE.CircleGeometry(.16,8);limG.scale(1,.38,1);limG.translate(.17,0,0);
+ const fleur=(col)=>{const f=new THREE.Group(),m=L(col);m.side=THREE.DoubleSide;for(let k=0;k<5;k++){const pe=new THREE.Mesh(petG,m);pe.rotation.z=k*Math.PI*2/5;f.add(pe)}const c=new THREE.Mesh(new THREE.SphereGeometry(.03,5,4),coeur);f.add(c);return f};
+ const massif=(lx,lz,n)=>{const g=new THREE.Group();for(let i=0;i<n;i++){const cx=rnd(-1.2,1.2),cz=rnd(-.8,.8),R=rnd(.3,.5);
+   for(let j=0;j<5;j++){const b=new THREE.Mesh(new THREE.IcosahedronGeometry(R*rnd(.55,.8),1),feuilV[(i+j)%4]);b.position.set(cx+rnd(-.3,.3),R*.7+rnd(0,.35),cz+rnd(-.3,.3));b.scale.y=rnd(.75,.95);g.add(b)}
+   for(let k=0;k<6;k++){const l=new THREE.Mesh(limG,limbe);l.position.set(cx+rnd(-.35,.35),rnd(.2,.8),cz+rnd(-.35,.35));l.rotation.set(rnd(-1,.2),rnd(0,6.3),rnd(-.6,.6));g.add(l)}
+   for(let k=0;k<4;k++){const f=fleur(fleurs[(i+k)%fleurs.length]);f.position.set(cx+rnd(-.45,.45),R*.9+rnd(.15,.5),cz+rnd(-.45,.45));f.rotation.set(-Math.PI/2+rnd(-.5,.5),0,rnd(0,6.3));g.add(f)}}return pose(g,lx,lz)};
  const D=7,G=2.4,F=D/2+G+.6;
  for(const sx of [-1,1]){for(let k=0;k<4;k++)massif(sx*(3+k*2.6),F+3.2,4);for(let k=0;k<3;k++)massif(sx*(8.5+k*.4),-2+k*3.5,3)}
  // les aromatiques et les épices en bordure de l'allée (petites touffes)

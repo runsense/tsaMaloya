@@ -4,12 +4,12 @@
 // sur l'écran « Quelle histoire ? ». Archive, tradition et reconstitution sont dites comme telles dans chaque introduction. =====
 Object.assign(INC287,{
  vieBuse:{n:'La Buse',sous:'Olivier Levasseur, pirate — 1721 et 1730',fin:{f:'libre'},ch:[
-  {t:'La rade de Saint-Denis',an:'avril 1721',role405:'pirate',hr405:5.8,heros:{n:'La Buse',m:'homme_chemise'},comp:[],obj:'Longer la côte pour voir le vaisseau portugais au mouillage',b0:0,b1:0,chas:0,faux:0,
+  {t:'La rade de Saint-Denis',an:'avril 1721',role405:'pirate',hr405:5.8,heros:{n:'La Buse',m:'pirate1720'},comp:[{n:'un matelot de la Victoire',m:'pirate1720'},{n:'un matelot malgache de l’équipage',m:'jeune_pagne'}],obj:'Longer la côte pour voir le vaisseau portugais au mouillage',b0:0,b1:0,chas:0,faux:0,
    route:[[55.441,-20.873],[55.447,-20.876],[55.452,-20.879]],
    intro:'Avril 1721. Avec John Taylor, La Buse entre en rade de Saint-Denis : un vaisseau portugais y est mouillé, démâté par la tempête, avec à son bord le comte d’Ericeira, ancien vice-roi des Indes portugaises. Le navire est pris presque sans combat.',
    finT:'Le butin est immense : diamants, or, objets d’église. C’est de ce jour que naît la légende du trésor.',
    v:'Archive : la prise de la Nossa Senhora do Cabo en rade de Saint-Denis (avril 1721) est attestée. Le détail des richesses varie selon les récits.'},
-  {t:'Les derniers pas',an:'7 juillet 1730',role405:'pirate',hr405:14,heros:{n:'La Buse',m:'homme_chemise'},comp:[],obj:'De la geôle à la place de l’église de Saint-Paul',b0:0,b1:0,chas:0,faux:0,
+  {t:'Les derniers pas',an:'7 juillet 1730',role405:'pirate',hr405:14,heros:{n:'La Buse',m:'pirate1720'},comp:[],obj:'De la geôle à la place de l’église de Saint-Paul',b0:0,b1:0,chas:0,faux:0,
    route:[[55.2690,-21.0070],[55.2702,-21.0088],[55.2715,-21.0105]],
    intro:'Saint-Paul, 7 juillet 1730. Arrêté à Madagascar, jugé par le Conseil supérieur, La Buse va être pendu vers 5 h du soir devant l’église.',
    finT:'La corde. On racontera plus tard qu’il a jeté à la foule un message chiffré — aucune source de 1730 ne le dit.',

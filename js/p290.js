@@ -82,7 +82,7 @@ function tick290(dt){const I=INC;if(!I||!I.st||I.pause||I.duel||I.fini)return;co
   if(Math.hypot(st.feu.x-h.x,st.feu.z-h.z)<2.5&&(sac.viande||sac.camaron)){st.cuis=(st.cuis||0)+dt;const cuisi=/Héva/.test(I.h.d&&I.h.d.n||'');if(st.cuis>(cuisi?2:4)){st.cuis=0;if(sac.viande){sac.viande--;sac.cuit+=cuisi?3:2}else{sac.camaron--;sac.cuit+=cuisi?2:1}incMsg287('C’est cuit.');hud290()}}
   if(now>st.feu.fin){I.S3.remove(st.feu.g);st.feu=null;st.fumee=0}}
  // les bêtes : elles broutent, et fuient si on arrive debout
- I.gib.forEach(g=>{if(g.mort)return;const d=Math.hypot(g.x-h.x,g.z-h.z);if(d<(I.baisse?2.5:7)&&g.fuit<=0)g.fuit=3;let v=.3;if(g.fuit>0){g.fuit-=dt;g.dir=Math.atan2(g.x-h.x,g.z-h.z);v=g.k==='cabri'?6:2.2}else g.dir+=(Math.random()-.5)*dt;const nx=g.x+Math.sin(g.dir)*v*dt,nz=g.z+Math.cos(g.dir)*v*dt;if(!incBloque287(nx,nz)){g.x=nx;g.z=nz}g.m.position.set(g.x,I.hAt(g.x,g.z),g.z);g.m.rotation.y=g.dir+(g.k==='cabri'?-Math.PI/2:0)});
+ I.gib.forEach(g=>{if(g.mort)return;const d=Math.hypot(g.x-h.x,g.z-h.z);if(d<(I.baisse?2.5:7)&&g.fuit<=0)g.fuit=3;let v=0;/*v592 : au repos, le gibier broute sur place au lieu de glisser*/if(g.fuit>0){g.fuit-=dt;g.dir=Math.atan2(g.x-h.x,g.z-h.z);v=g.k==='cabri'?6:2.2}else g.dir+=(Math.random()-.5)*dt;const nx=g.x+Math.sin(g.dir)*v*dt,nz=g.z+Math.cos(g.dir)*v*dt;if(!incBloque287(nx,nz)){g.x=nx;g.z=nz}g.m.position.set(g.x,I.hAt(g.x,g.z),g.z);g.m.rotation.y=g.dir+(g.k==='cabri'?-Math.PI/2:0)});
  if((st.tic+=dt)>.5){st.tic=0;hud290()}}
 // branchements sur le moteur des incarnations
 {const o=incOuvrir287;incOuvrir287=function(){const r=o.apply(this,arguments);try{if(INC&&!INC.st)init290(INC)}catch(e){console.warn(e)}return r}}

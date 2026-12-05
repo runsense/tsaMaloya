@@ -39,7 +39,8 @@ addEventListener('keydown',e=>{try{const I=typeof INC!=='undefined'?INC:null;if(
 // ils avancent à 1,5 m/s quelle que soit la cadence d'images (dt plafonné à 0,25 s)
 {const c0=sc581Clip;sc581Clip=function(o,c){try{const I=typeof INC!=='undefined'?INC:null,M=I&&I.M587;if(M&&M.on&&M.P&&M.P.includes(o))c=M.marche613?'marche':'repos_debout'}catch(e){}return c0.call(this,o,c)}}
 // --- 2. pas de gestes de fuite sur le chemin des maîtres ---
-{const g0=gow467;gow467=function(I){const r=g0.apply(this,arguments);try{if(I&&I.gestes467&&maitre613(I)){I.gestes467.forEach(G=>{try{G.g.parent&&G.g.parent.remove(G.g)}catch(e){}});I.gestes467=[]}}catch(e){}return r}}
+// v592 : seulement pour le fugitif (rôle marron) — le gué et ses pierres étaient aussi posés dans les rues de Saint-Denis en 1963 (Michel Debré)
+{const g0=gow467;gow467=function(I){const r=g0.apply(this,arguments);try{let ro='';try{ro=role405(I)}catch(e){}if(I&&I.gestes467&&(maitre613(I)||ro!=='marron')){I.gestes467.forEach(G=>{try{G.g.parent&&G.g.parent.remove(G.g)}catch(e){}});I.gestes467=[]}}catch(e){}return r}}
 // --- 3. la maison : visible de l'intérieur, meublée ---
 function meubles613(M){const d=M.userData.maison584;if(!d)return;M.traverse(o=>{if(o.material&&!o.userData.meuble613){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(m.side!==THREE.DoubleSide){m.side=THREE.DoubleSide;m.needsUpdate=true}})}});if(M.userData.meu613)return;M.userData.meu613=1;
  const g=new THREE.Group(),bois=new THREE.MeshLambertMaterial({color:0x5a3a24}),clair=new THREE.MeshLambertMaterial({color:0x8a6a44}),drap=new THREE.MeshLambertMaterial({color:0xe8e0cc}),y=d.SB+.02;
