@@ -24,6 +24,23 @@ const VOY452=[['femme_drapee','Une femme du marché',['Avant le train, j’allai
  ['p7_colon','Un fonctionnaire',['✅ La ligne a coûté si cher que la colonie s’est endettée pour des années.','Je vais inspecter les écoles de Saint-Louis.']],
  ['pretre','Un prêtre',['On bénira la gare de Saint-Pierre dimanche.','Dans le tunnel, priez : on n’y voit plus rien.']],
  ['chinois','Un boutiquier',['✅ Les boutiques chinoises s’ouvrent dans tous les bourgs de l’île.','Le train me porte mes caisses de marchandises.']]];
+// v597 : les gares ne se ressemblent plus — « les cars courant d'air ont tous le même décor au départ » : chaque ville a son repère
+// (✅ l'usine sucrière du Gol à Saint-Louis ; ✅ les temples tamouls de Saint-André ; ✅ la Rivière des Marsouins à Saint-Benoît ;
+// ✅ les canons du front de mer de Saint-Paul ; ✅ les fours à chaux de Saint-Leu ; ✅ la cathédrale de Saint-Denis ; ✅ le front de mer et
+// ses cocotiers à Saint-Pierre ; La Possession au pied de la falaise). 🎮 Formes simplifiées.
+let V452=null;
+function proche452(voit,cam){try{if(!V452)V452=new THREE.Vector3();voit.children.forEach(c=>{if(c.userData.pas452===undefined){let sk=false;c.traverse(x=>{if(x.isSkinnedMesh)sk=true});c.userData.pas452=sk}if(!c.userData.pas452)return;c.getWorldPosition(V452);c.visible=Math.hypot(V452.x-cam.position.x,V452.z-cam.position.z)>.55})}catch(e){}}
+function villeDeco452(g,q,ARR,CAR){try{if(!q||q.k!=='gare'||!ARR[q.a])return g;const n=ARR[q.a].n,M=(c)=>new THREE.MeshLambertMaterial({color:c}),B=(w,h,d,c,x,y,z)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M(c));m.position.set(x,y+h/2,z);g.add(m);return m};
+ const z=-22+(Math.random()-.5)*4;const g0=g;g=new THREE.Group();g.position.set(6,0,0);g0.add(g);/* le repère, à gauche du car, devant, visible depuis la banquette */
+ if(/Saint-Louis/.test(n)){const ch=new THREE.Mesh(new THREE.CylinderGeometry(.6,.9,14,10),M(0x8a4a32));ch.position.set(-20,6.5,z);g.add(ch);B(10,4,7,0x9a8a74,-25,-.5,z+2);B(10.4,.4,7.4,0x6a5a4a,-25,3.5,z+2)}
+ else if(/Saint-André/.test(n)){const cs=[0xd8483a,0xf0b030,0x3a8ac8,0x4aa858,0xe8e0d0];for(let i=0;i<5;i++)B(5-i*.8,1.2,3.4-i*.5,cs[i],-18,-.5+i*1.2,z);B(8,2.6,6,0xf2ead8,-23,-.5,z)}
+ else if(/Saint-Benoît/.test(n)){const r=new THREE.Mesh(new THREE.PlaneGeometry(9,40),M(0x4a7a8a));r.rotation.x=-Math.PI/2;r.position.set(-20,-.42,0);g.add(r);for(let i=0;i<6;i++){const k=new THREE.Mesh(new THREE.DodecahedronGeometry(.6+Math.random()*.6,0),M(0x4a4846));k.position.set(-17-Math.random()*6,-.3,(Math.random()-.5)*30);g.add(k)}}
+ else if(/Saint-Paul/.test(n)){for(let i=0;i<5;i++){const c=new THREE.Mesh(new THREE.CylinderGeometry(.18,.26,2.2,8),M(0x2a2a2c));c.rotation.z=Math.PI/2-.12;c.position.set(-12,.1,-8+i*4);g.add(c);B(.8,.35,1,0x6a5a4a,-12,-.5,-8+i*4)}}
+ else if(/Saint-Leu/.test(n)){const f=new THREE.Mesh(new THREE.CylinderGeometry(1.6,2.2,4.5,10),M(0xd8d0c0));f.position.set(-16,1.7,z);g.add(f);const o=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,.4,10),M(0x2a2420));o.position.set(-16,4.1,z);g.add(o)}
+ else if(/Saint-Denis/.test(n)){B(7,6,5,0xf0ead8,-20,-.5,z);B(2.2,10,2.2,0xf0ead8,-20,-.5,z-3.6);const t=new THREE.Mesh(new THREE.ConeGeometry(1.4,2.2,4),M(0x5a5a62));t.position.set(-20,10.6,z-3.6);t.rotation.y=Math.PI/4;g.add(t)}
+ else if(/Saint-Pierre/.test(n)){if(typeof arbGeo153==='function')arbGeo153('plante_palmiste').then(L=>{[-6,-1,4,9].forEach(dz=>{const h=new THREE.Group();L.forEach(o=>h.add(new THREE.Mesh(o.ge,o.mat)));h.position.set(-13-Math.random()*3,-.5,dz);h.scale.setScalar(3.2+Math.random());g.add(h)})}).catch(()=>{});B(1.2,6,1.2,0xf4f0e8,-22,-.5,z);B(1.4,.8,1.4,0xc0302a,-22,5.5,z)}
+ else if(/Possession/.test(n)){B(14,16,20,0x3a3632,-26,-.5,0)}
+ g0.userData.ville452=n;g=g0}catch(e){}return g}
 function train452(fin,cfg){cfg=cfg||VOYAGES453.train;const ARR=cfg.arr,VOY=cfg.voy,CAR=cfg.veh==='car';const d=document.createElement('div');d.id='trn452';d.style.cssText='position:fixed;inset:0;z-index:9000;background:#000';document.body.appendChild(d);window.BTUON=1;
  d.innerHTML='<canvas style="position:absolute;inset:0;width:100%;height:100%"></canvas><div id="th452" style="position:absolute;left:0;right:0;top:0;padding:8px 14px;background:linear-gradient(#000c,#0000);color:#f2ead6;font:600 14px system-ui;display:flex;gap:10px;align-items:center"><span>'+cfg.titre+'</span><span id="tg452" style="opacity:.85"></span><button id="tq452" class="bt sec" style="margin-left:auto">Quitter</button></div><div id="tt452" style="position:absolute;left:50%;bottom:54px;transform:translateX(-50%);max-width:min(720px,92vw);background:#1d1a16dd;border:1px solid #8a7450;border-radius:10px;padding:8px 14px;color:#f2ead6;font:14px/1.45 system-ui;opacity:0;transition:opacity .6s"></div><div style="position:absolute;left:0;right:0;bottom:8px;text-align:center;color:#f2ead6aa;font:12px system-ui">glisser ou ← → : regarder · molette : rapprocher · E : parler au voisin · Espace : se pencher à la fenêtre · Échap : descendre</div>';
  // (cinématique) l'aquarelle : couleurs adoucies, grain de papier, bords assombris
@@ -32,7 +49,7 @@ function train452(fin,cfg){cfg=cfg||VOYAGES453.train;const ARR=cfg.arr,VOY=cfg.v
   const vi=document.createElement('div');vi.style.cssText='position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(90,60,30,.35) 100%);z-index:1';d.appendChild(vi)}
  d.querySelector('canvas').style.filter='saturate(1.12) contrast(.94) brightness(1.06)';
  const noir=document.createElement('div');noir.style.cssText='position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:2;transition:opacity 1.6s';d.appendChild(noir);
- const cv=d.querySelector('canvas'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.outputEncoding=THREE.sRGBEncoding;const sc=new THREE.Scene();sc.background=new THREE.Color(0x9cc4e0);sc.fog=new THREE.Fog(0x9cc4e0,60,260);
+ const cv=d.querySelector('canvas'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.outputEncoding=THREE.sRGBEncoding;const sc=new THREE.Scene();window.SC452=sc;sc.background=new THREE.Color(0x9cc4e0);sc.fog=new THREE.Fog(0x9cc4e0,60,260);
  const cam=new THREE.PerspectiveCamera(60,1,.05,600);sc.add(new THREE.HemisphereLight(0xe8f0ff,0x6a5a40,.9));const so=new THREE.DirectionalLight(0xfff0d8,1.1);so.position.set(40,60,20);sc.add(so);
  const TL=(k,r1,r2)=>{const t=new THREE.TextureLoader().load(TEX125[k]);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(r1,r2);t.encoding=THREE.sRGBEncoding;return t};
  const ctx2=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t};
@@ -140,7 +157,7 @@ function train452(fin,cfg){cfg=cfg||VOYAGES453.train;const ARR=cfg.arr,VOY=cfg.v
  // (cinématique) six plans d'une minute, avant le voyage : falaise et mer, pont, canne, arrivée en gare sous les flamboyants
  const CINE=['gareF','gareF'].map(k=>({a:0,k,nom:null,cine:1}));CINE[0].nom='Saint-Denis';/* v516 : la cinématique d'ouverture est le départ de Saint-Denis, puis elle coule dans le vrai trajet — on ne refait plus la route deux fois */
  const nCine=cfg.cine?CINE.length:0;if(cfg.cine){while(plan.length&&plan[0].a===0)plan.shift();plan.unshift(...CINE)}let cine=cfg.cine?0:-1;
- let ip=0;const devant=6;for(let i=0;i<devant;i++){const p=plan[ip++];tuiles.push({g:tuile(p.k,p.nom,-i*TUI),p})}
+ let ip=0;const devant=6;for(let i=0;i<devant;i++){const p=plan[ip++];tuiles.push({g:villeDeco452(tuile(p.k,p.nom,-i*TUI),p,ARR,CAR),p})}
  // fumée qui passe devant les fenêtres
  const rond=ctx2(64,64,(g)=>{const gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(230,230,230,.9)');gr.addColorStop(1,'rgba(200,200,200,0)');g.fillStyle=gr;g.fillRect(0,0,64,64)});
  const fum=[];for(let i=0;i<26;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:rond,transparent:true,opacity:.5,depthWrite:false}));s.position.set((Math.random()-.5)*6,3+Math.random()*2,-30+Math.random()*60);s.scale.setScalar(2+Math.random()*2);sc.add(s);fum.push(s)}
@@ -187,7 +204,7 @@ function train452(fin,cfg){cfg=cfg||VOYAGES453.train;const ARR=cfg.arr,VOY=cfg.v
   if(cine>=0){cine+=dt;const t=cine;if(!boucle.c0){boucle.c0=1;MUS452=musique452();sifflet452(1.2);tt.style.opacity=0;d.querySelector('#th452').style.opacity=.0;passer.hidden=false}
    vit=Math.min(12,1+t*.8);if(t>47&&!boucle.s2){boucle.s2=1;sifflet452(1.6)}if(t>55&&!boucle.s3){boucle.s3=1;sifflet452(.8)}
    const dz=vit*dt;tuiles.forEach(T=>T.g.position.z+=dz);merTex.offset.y-=dz/800;
-   if(tuiles[0].g.position.z>TUI*1.2){const T=tuiles.shift();monde.remove(T.g);const q=plan[ip++]||plan[plan.length-1];tuiles.push({g:tuile(q.k,q.nom,tuiles[tuiles.length-1].g.position.z-TUI),p:q})}
+   if(tuiles[0].g.position.z>TUI*1.2){const T=tuiles.shift();monde.remove(T.g);const q=plan[ip++]||plan[plan.length-1];tuiles.push({g:villeDeco452(tuile(q.k,q.nom,tuiles[tuiles.length-1].g.position.z-TUI),q,ARR,CAR),p:q})}
    roues.forEach(r=>r.rotation.x-=dz/.55);bielle.position.y=.45+Math.sin(cine*vit/.55)*.18;bielle.position.z=-.2+Math.cos(cine*vit/.55)*.18;
    vap.forEach((v,i)=>{v.t+=dt*.6;if(v.t>1){v.t=0}const lp=new THREE.Vector3(0,3.6,-27.5).add(voit.position);v.s.position.set(lp.x+v.t*2,lp.y+v.t*5,lp.z+v.t*(8+vit*1.2)+i*.1);v.s.scale.setScalar(1+v.t*5);v.s.material.opacity=(1-v.t)*.7});
    const sm=(a,b,u)=>{u=Math.max(0,Math.min(1,u));u=u*u*(3-2*u);return a+(b-a)*u};let P,L;
@@ -197,7 +214,7 @@ function train452(fin,cfg){cfg=cfg||VOYAGES453.train;const ARR=cfg.arr,VOY=cfg.v
    else if(t<38){const u=(t-28)/10;P=[sm(-42,-34,u),sm(-9,-4,u),sm(-34,-6,u)];L=[0,-2,sm(-22,-12,u)]}
    else if(t<48){const u=(t-38)/10;P=[2.4,.35,sm(-24,-33,u)];L=[.9,.6,-29.5]}
    else{const u=(t-48)/12,v=(u-.4)/.6;P=[sm(-2.6,-12,u),sm(1.8,32,v),sm(12,24,u)];L=[sm(-1,-6,u),sm(1.3,60,v),sm(-10,-30,u)];sc.background.copy(new THREE.Color(0x9cc4e0)).lerp(new THREE.Color(0xf2c98a),Math.max(0,Math.min(1,u*1.3)));sc.fog.color.copy(sc.background);/* v516 : pas de noir, on passe en jeu */}
-   try{V493&&V493.maj(dt,vit,(tuiles[1]||tuiles[0]).p.k)}catch(e){}cam.position.set(P[0],P[1],P[2]).add(voit.position);{const tg=new THREE.Vector3(L[0],L[1],L[2]).add(voit.position);anti452(cam,tg);cam.lookAt(tg)}
+   try{V493&&V493.maj(dt,vit,(tuiles[1]||tuiles[0]).p.k)}catch(e){}cam.position.set(P[0],P[1],P[2]).add(voit.position);{const tg=new THREE.Vector3(L[0],L[1],L[2]).add(voit.position);anti452(cam,tg);cam.lookAt(tg);proche452(voit,cam)}
    voit.position.y=Math.sin(performance.now()/170)*.012*(vit/12);MX.forEach(m=>m.update(dt));pous.rotation.y+=dt*.02;
    if(t>=60.5){try{finCine()}catch(e){console.warn('finCine452',e.message,(e.stack||'').slice(0,300));noir.style.opacity=0;passer.hidden=true;cine=-1}}R.render(sc,cam);raf=requestAnimationFrame(boucle);return}
   // la gare : on ralentit, on s'arrête, on repart
@@ -205,7 +222,7 @@ function train452(fin,cfg){cfg=cfg||VOYAGES453.train;const ARR=cfg.arr,VOY=cfg.v
   if(arret===1){vit=Math.max(0,vit-dt*5);if(vit<=0){arret=2;setTimeout(()=>{arret=0},cur===ARR.length-1?99999:3500)}}else if(arret===0)vit=Math.min(vitMax,vit+dt*2.2);
   if(cur===ARR.length-1&&arret===2&&!boucle.fini){boucle.fini=1;dire(ARR[cur].t+'<br><button class="bt" id="tf452" style="margin-top:6px">'+(CAR?'Descendre du car':'Descendre du train')+'</button>');setTimeout(()=>{const b=d.querySelector('#tf452');if(b)b.onclick=()=>quitter(true)},50);msgT=1e15}
   const dz=vit*dt;parcouru+=dz;tuiles.forEach(T=>T.g.position.z+=dz);merTex.offset.y-=dz/800*60/60;
-  if(tuiles[0].g.position.z>TUI*1.2){const T=tuiles.shift();monde.remove(T.g);if(ip<plan.length){const q=plan[ip++];tuiles.push({g:tuile(q.k,q.nom,tuiles[tuiles.length-1].g.position.z-TUI),p:q})}else{const last=tuiles[tuiles.length-1];tuiles.push({g:tuile('gare',null,last.g.position.z-TUI),p:last.p})}}
+  if(tuiles[0].g.position.z>TUI*1.2){const T=tuiles.shift();monde.remove(T.g);if(ip<plan.length){const q=plan[ip++];tuiles.push({g:villeDeco452(tuile(q.k,q.nom,tuiles[tuiles.length-1].g.position.z-TUI),q,ARR,CAR),p:q})}else{const last=tuiles[tuiles.length-1];tuiles.push({g:tuile('gare',null,last.g.position.z-TUI),p:last.p})}}
   // la lumière dans le tunnel
   const sombre=tuiles.slice(0,3).some(T=>T.p.k==='tunnel'&&Math.abs(T.g.position.z)<TUI*.6);lampe.intensity+=((sombre?1.4:0)-lampe.intensity)*Math.min(1,dt*3);so.intensity+=((sombre?.05:1.1)-so.intensity)*Math.min(1,dt*3);sc.background.setHex(sombre?0x0a0806:0x9cc4e0);sc.fog.color.copy(sc.background);
   monde.rotation.y=Math.sin(parcouru/(cfg.lacets?28:90))*(cfg.lacets||.06);if(PL)PL.forEach(q=>{q.position.y-=dt*14;if(q.position.y<-1)q.position.y=8+Math.random()*4});
@@ -215,13 +232,13 @@ function train452(fin,cfg){cfg=cfg||VOYAGES453.train;const ARR=cfg.arr,VOY=cfg.v
   if(K['arrowleft']||K['q'])yaw+=dt*1.4;if(K['arrowright']||K['d'])yaw-=dt*1.4;
   MX.forEach(m=>m.update(dt));try{V493&&V493.maj(dt,vit,(tuiles[1]||tuiles[0]).p.k)}catch(e){}
   // la caméra : derrière l'épaule de son propre personnage assis, ou penchée à la fenêtre
-  const hx=moi.x+.2+pench*.75,hy=1.25+pench*.05,hz=moi.z;const cx=hx+Math.sin(yaw)*dist*(pench?.3:1),cz=hz+Math.cos(yaw)*dist*(pench?.3:1);cam.position.set(cx,hy+(CAR?.25:.38)+pitch*-.4,cz);cam.lookAt(hx-Math.sin(yaw)*3,hy+pitch*3,hz-Math.cos(yaw)*3);try{V493&&V493.cam&&V493.cam(cam,voit,dt,(tuiles[1]||tuiles[0]).p,ip)}catch(e){}
+  const hx=moi.x+.2+pench*.75,hy=1.25+pench*.05,hz=moi.z;const cx=hx+Math.sin(yaw)*dist*(pench?.3:1),cz=hz+Math.cos(yaw)*dist*(pench?.3:1);cam.position.set(cx,hy+(CAR?.25:.38)+pitch*-.4,cz);cam.lookAt(hx-Math.sin(yaw)*3,hy+pitch*3,hz-Math.cos(yaw)*3);proche452(voit,cam);try{V493&&V493.cam&&V493.cam(cam,voit,dt,(tuiles[1]||tuiles[0]).p,ip)}catch(e){}
   if(now>msgT)tt.style.opacity=0;
   R.render(sc,cam);raf=requestAnimationFrame(boucle)}
  function finCine(){if(cine<0)return;cine=-1;passer.hidden=true;try{if(MUS452){MUS452.gain.cancelScheduledValues(SND.ctx.currentTime);MUS452.gain.linearRampToValueAtTime(0,SND.ctx.currentTime+2.5);setTimeout(()=>{try{MUS452.disconnect()}catch(e){}},3000)}}catch(e){}
   vap.forEach(v=>v.s.material.opacity=0);/* v516 : on reste où on est */
   d.querySelector('#th452').style.opacity=1;setTimeout(()=>{noir.style.opacity=0},300)}
- d.cineT=v=>{cine=v;const dist=v<48?12*v:576+Math.min(48,12*(v-48)-.75*(v-48)*(v-48));const i0=Math.floor(dist/TUI),off=dist-i0*TUI;tuiles.forEach(T=>monde.remove(T.g));tuiles.length=0;ip=i0;for(let i=0;i<devant;i++){const q=plan[ip++];tuiles.push({g:tuile(q.k,q.nom,-i*TUI+off),p:q})}};d.cineG=()=>cine;d.saut=n=>{tuiles.forEach(T=>monde.remove(T.g));tuiles.length=0;ip=n;for(let i=0;i<devant;i++){const q=plan[ip++]||plan[plan.length-1];tuiles.push({g:tuile(q.k,q.nom,-i*TUI),p:q})}vit=vitMax;arret=0};
+ d.cineT=v=>{cine=v;const dist=v<48?12*v:576+Math.min(48,12*(v-48)-.75*(v-48)*(v-48));const i0=Math.floor(dist/TUI),off=dist-i0*TUI;tuiles.forEach(T=>monde.remove(T.g));tuiles.length=0;ip=i0;for(let i=0;i<devant;i++){const q=plan[ip++];tuiles.push({g:villeDeco452(tuile(q.k,q.nom,-i*TUI+off),q,ARR,CAR),p:q})}};d.cineG=()=>cine;d.saut=n=>{tuiles.forEach(T=>monde.remove(T.g));tuiles.length=0;ip=n;for(let i=0;i<devant;i++){const q=plan[ip++]||plan[plan.length-1];tuiles.push({g:villeDeco452(tuile(q.k,q.nom,-i*TUI),q,ARR,CAR),p:q})}vit=vitMax;arret=0};
  const passer=document.createElement('button');passer.className='bt sec';passer.textContent='Passer ⏭';passer.hidden=true;passer.style.cssText='position:absolute;right:14px;bottom:40px;z-index:3';d.appendChild(passer);passer.onclick=()=>{if(passer.dataset.p)return;passer.dataset.p=1;noir.style.opacity=1;setTimeout(()=>{try{finCine()}catch(e){console.warn('finCine452',e.message,(e.stack||'').slice(0,300));noir.style.opacity=0;passer.hidden=true;cine=-1}},700);/* v512 : filet de sécurité — jamais d'écran noir bloqué après « Passer » */setTimeout(()=>{if(noir.style.opacity!=='0'){noir.style.opacity=0;passer.hidden=true;cine=-1;try{if(!raf||fin452)return;cancelAnimationFrame(raf);t0=performance.now();raf=requestAnimationFrame(boucle)}catch(e){}}},2600)};
  raf=requestAnimationFrame(boucle);
  function quitter(ok){if(fin452)return;fin452=true;try{V493&&V493.stop()}catch(e){}cancelAnimationFrame(raf);removeEventListener('keydown',kd);removeEventListener('keyup',ku);removeEventListener('resize',fen);try{src&&src.stop()}catch(e){}try{if(MUS452&&MUS452.moteur)MUS452.moteur.slice(0,2).forEach(o=>o.stop())}catch(e){}try{R.dispose()}catch(e){}d.remove();window.BTUON=0;if(fin)fin(!!ok)}}

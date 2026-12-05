@@ -1,0 +1,21 @@
+// ===== p616 : les plages des incarnations — « la côte ouest est très plage : sable noir au cap La Houssaye, doré plus bas ;
+// ça varie énormément » (remarque de l'auteur). La bande de terre au ras de la mer prend la couleur du sable du lieu, et le
+// galet roulé là où la côte est de galets (Saint-Denis, le Barachois). ✅ Galets de basalte sur la côte nord (Saint-Denis) ;
+// sable noir de la baie de Saint-Paul et de l'Étang-Salé ; sable blanc et doré de corail de Boucan Canot, Saint-Gilles et
+// L'Hermitage ; noir mêlé d'olivine verte par endroits dans l'Est. 🗣 Le reste varie : on prend le sable noir, le plus courant.
+const SABLE616=[[/Saint-Denis|Barachois|rade de Saint-Denis|Sainte-Marie|Sainte-Suzanne/i,[.34,.33,.31],'galets'],[/Saint-Paul|cap La Houssaye|Étang-Salé|Etang-Salé/i,[.17,.16,.15],'noir'],
+ [/Saint-Gilles|Boucan|Hermitage|lagon|Saint-Leu|La Saline/i,[.86,.8,.66],'corail'],[/Saint-Pierre|Grande Anse|Grand-Anse|Manapany/i,[.72,.6,.4],'doré'],[/Sainte-Rose|Saint-Philippe|Saint-Benoît|Est/i,[.2,.22,.16],'olivine']];
+function plage616(I){try{if(I.pl616)return;const ter=I.S3.children.find(m=>m.isMesh&&m.material&&m.material.vertexColors&&m.geometry&&m.geometry.attributes.color&&m.geometry.attributes.position.count>2000);if(!ter){return}I.pl616=1;
+ const txt=((I.C&&(I.C.t+' '+(I.C.lieu||'')+' '+(I.C.obj||'')+' '+(I.C.intro||'')))||'');let S=null;for(const s of SABLE616)if(s[0].test(txt)){S=s;break}if(!S)S=[null,[.17,.16,.15],'noir'];
+ const pa=ter.geometry.attributes.position,co=ter.geometry.attributes.color;let n=0;const gal=[];
+ // seulement près de la mer (une case sous le niveau de la mer à moins de 9 m), pas au fond des ravines ni dans le lit des rivières
+ const G={},cs=4,key=(x,z)=>Math.floor(x/cs)+','+Math.floor(z/cs);for(let i=0;i<pa.count;i++)if(pa.getY(i)<-.3){G[key(pa.getX(i),pa.getZ(i))]=1}
+ const pres=(x,z)=>{const cx=Math.floor(x/cs),cz=Math.floor(z/cs);for(let a=-3;a<=3;a++)for(let b=-3;b<=3;b++)if(G[(cx+a)+','+(cz+b)])return true;return false};
+ for(let i=0;i<pa.count;i++){const y=pa.getY(i);if(y>-.6&&y<2.4&&pres(pa.getX(i),pa.getZ(i))){const t=y<1.2?1:1-(y-1.2)/1.2,k=.9+.2*Math.sin(pa.getX(i)*1.7+pa.getZ(i)*1.3);if(!I.pt616)I.pt616=[pa.getX(i),pa.getZ(i)];co.setXYZ(i,co.getX(i)*(1-t)+S[1][0]*k*t,co.getY(i)*(1-t)+S[1][1]*k*t,co.getZ(i)*(1-t)+S[1][2]*k*t);n++;if(S[2]==='galets'&&y<1.8)gal.push([pa.getX(i),y,pa.getZ(i)])}}
+ co.needsUpdate=true;I.plage616={n,type:S[2]};if(n){I.surPlage616=(x,z)=>{const y=I.hAt(x,z);return y>-.6&&y<2.2&&pres(x,z)};if(I.v506)I.v506.cell=null;
+  // les touffes d'herbe et petits arbustes en série posés par les autres passes s'effacent aussi de la plage
+  const net=()=>{try{if(INC!==I)return;const m=new THREE.Matrix4(),v=new THREE.Vector3(),z0=new THREE.Matrix4().makeScale(0,0,0);I.S3.traverse(o=>{if(!o.isInstancedMesh||o.userData.gal616)return;const cle=o.count+'|'+(o.userData.v506&&I.v506?I.v506.cell:'');if(o.userData.pl616===cle)return;const g=o.geometry;if(!(g.type==='ShapeGeometry'||(g.type==='ConeGeometry'&&o.userData.tx309)||(o.userData.v506&&typeof CROIX506!=='undefined'&&g===CROIX506)))return;
+    for(let k=0;k<o.count;k++){o.getMatrixAt(k,m);v.setFromMatrixPosition(m).applyMatrix4(o.matrixWorld);if(I.surPlage616(v.x,v.z)||I.hAt(v.x,v.z)<-.2)o.setMatrixAt(k,z0)}o.instanceMatrix.needsUpdate=true;o.userData.pl616=cle})}catch(e){}};/* v596 : repassé toutes les 2 s (la végétation autour du joueur se repose quand il change de case) */const iv=setInterval(()=>{if(INC!==I){clearInterval(iv);return}net()},2000);net()}
+ if(gal.length){const m=new THREE.InstancedMesh(new THREE.DodecahedronGeometry(.16,0),new THREE.MeshLambertMaterial({color:0x6a6662,flatShading:true}),Math.min(6000,gal.length*6)),o=new THREE.Object3D();let k=0;
+  gal.forEach(([x,y,z])=>{for(let j=0;j<6&&k<m.count;j++){o.position.set(x+(Math.random()-.5)*1.4,y+.03,z+(Math.random()-.5)*1.4);o.rotation.set(Math.random()*3,Math.random()*3,0);o.scale.set(.6+Math.random()*.9,.4+Math.random()*.4,.6+Math.random()*.9);o.updateMatrix();m.setMatrixAt(k++,o.matrix)}});m.count=k;m.userData.gal616=1;I.S3.add(m)}}catch(e){console.warn('p616',e)}}
+{const b0=incBoucle287;incBoucle287=function(){const r=b0.apply(this,arguments);try{const I=typeof INC!=='undefined'?INC:null;if(I&&I.S3&&!I.pl616)plage616(I)}catch(e){}return r}}

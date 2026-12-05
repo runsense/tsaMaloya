@@ -23,7 +23,7 @@ manchy587=function(I){const an=annee532(I.C)||1800,g=new THREE.Group(),bois=new 
 const MV613=new Set(['z','w','s','q','d','a']);
 addEventListener('keydown',e=>{try{const I=typeof INC!=='undefined'?INC:null;if(!I||!I.M587||!I.M587.on||I.pause)return;const k=(e.key||'').toLowerCase();
  if(k==='o'&&!e.repeat){const M=I.M587;M.go=!M.go;incMsg287(M.go?'« Allez ! » Les porteurs se mettent en marche, le long du sentier.':'« Halte ! » Les porteurs s’arrêtent.');e.preventDefault();e.stopImmediatePropagation();return}
- if(MV613.has(k)){e.preventDefault();e.stopImmediatePropagation();const t=performance.now();if(t-(I.M587.tip613||0)>5000){I.M587.tip613=t;incMsg287('Sur le manchy, on ne marche pas : O pour ordonner aux porteurs d’avancer ou de s’arrêter, M pour descendre.')}}}catch(x){}},true);
+ if(MV613.has(k)){e.preventDefault();e.stopImmediatePropagation();if(I.M587.go){I.M587.go=false;incMsg287('« Halte ! » Les porteurs s’arrêtent.');return}/* v596 : Z/Q/S/D arrêtent les porteurs (ce gestionnaire passait avant celui de p614, qui ne recevait jamais la touche) */const t=performance.now();if(t-(I.M587.tip613||0)>5000){I.M587.tip613=t;incMsg287('Sur le manchy, on ne marche pas : O pour ordonner aux porteurs d’avancer ou de s’arrêter, M pour descendre.')}}}catch(x){}},true);
 {const b0=incBoucle287;incBoucle287=function(){const I=typeof INC!=='undefined'?INC:null;
   // avant l'image : le manchy avance seul sur l'ordre donné ; sinon il ne bouge pas, même quand la souris tourne la vue
   try{const M=I&&I.M587;if(M&&M.on&&I.h&&!I.pause&&!I.fini){const h=I.h;['z','w','s','q','d','a'].forEach(k=>{if(I.keys)I.keys[k]=0});if(M.ang613==null)M.ang613=h.ang||0;

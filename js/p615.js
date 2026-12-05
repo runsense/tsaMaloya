@@ -18,8 +18,8 @@ function fuite615(I){try{const C=I&&I.C;if(!C)return false;if(I.k==='vieFuyard')
 {const c0=courante405;courante405=function(I){if(fuite615(I))return [null,-1,0];return c0.apply(this,arguments)}}
 // v592 : « peut même pas chasser alors qu'on voit » — le héros porte sa sagaie au dos (visible sur le modèle), l'action « Lancer la
 // sagaie » est proposée, mais l'inventaire disait « il faudrait une sagaie ». Ce qu'on voit sur lui est dans son sac.
-setInterval(()=>{try{const I=typeof INC!=='undefined'?INC:null;if(!I||!I.st||!I.st.sac||!I.h||!I.h.root||I.st.sac.sagaie)return;let vu=false;
-  I.h.root.traverse(o=>{if(/sagaie|lance/i.test(o.name||'')&&o.visible!==false){let p=o,v=true;while(p){if(p.visible===false)v=false;p=p.parent}if(v)vu=true}});
+setInterval(()=>{try{const I=typeof INC!=='undefined'?INC:null;if(!I||!I.st||!I.st.sac||!I.h||!I.h.root||I.st.sac.sagaie)return;if(typeof role405==='function'&&role405(I)!=='marron')return;let vu=false;
+  I.h.root.traverse(o=>{if(/sagaie|(^|[^a-z])lance/i.test(o.name||'')&&o.visible!==false){let p=o,v=true;while(p){if(p.visible===false)v=false;p=p.parent}if(v)vu=true}});
   if(vu||I.arme464==='sagaie'){I.st.sac.sagaie=1;try{if(typeof hud290==='function')hud290()}catch(e){}}}catch(e){}},700);
 // v592 : « se baisser fait juste pencher » — à l'arrêt, baissé, le héros s'accroupit vraiment (pose « se cacher ») au lieu d'être
 // seulement incliné ; en marchant baissé, il garde la marche courbée.

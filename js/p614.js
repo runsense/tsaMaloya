@@ -12,7 +12,7 @@
 // 6. La musique d'accueil : une fois commencée puis arrêtée, elle ne se relance plus jamais dans la même visite de la page.
 // --- 1. le message au-dessus des commandes ---
 setInterval(()=>{try{const t=document.getElementById('incT');if(!t||!t.offsetParent)return;const H=innerHeight;let top=H-150;
-  document.querySelectorAll('button,.bt').forEach(b=>{if(!b.offsetParent||b.id==='incQ')return;const r=b.getBoundingClientRect();if(r.height>0&&r.top>H*.55&&r.bottom>H-320&&r.top<top+40)top=Math.min(top,r.top)});
+  document.querySelectorAll('button,.bt').forEach(b=>{if(!b.offsetParent||b.id==='incQ')return;const r=b.getBoundingClientRect();const tr=t.getBoundingClientRect();if(r.height>0&&r.top>H*.42&&r.bottom>H-360&&r.top<top+40&&r.right>tr.left&&r.left<tr.right&&!(b.closest&&b.closest('#incT')))top=Math.min(top,r.top)});top=Math.max(top,90);/* v597 : sur un petit écran (560 px), la barre d'actions commence plus haut que 55 % : le texte la recouvrait */
   t.style.bottom=Math.round(H-top+14)+'px';if(!t.dataset.b614){t.dataset.b614=1;t.style.background='rgba(10,12,10,.55)';t.style.padding='6px 14px';t.style.borderRadius='8px'}}catch(e){}},250);
 // --- 2. les bancs ---
 function banc614(I,o){try{const r=o.root;if(!r||!I||!I.S3)return;if(!o.b614){const b=new THREE.Mesh(new THREE.BoxGeometry(.55,.4,.45),new THREE.MeshLambertMaterial({color:0x6a4a2c}));I.S3.add(b);o.b614=b}

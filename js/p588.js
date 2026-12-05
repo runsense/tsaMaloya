@@ -17,9 +17,9 @@ function rev588(an,sd){if(an>=1950)return [.24,.24,.25,.06];if(an>=1850)return [
   const r=(I.C&&I.C.route)||[];let ville=-1;r.forEach(([lo,la])=>VILLES588.forEach(([vl,va,rk],i)=>{if(Math.hypot((lo-vl)*104,(la-va)*111)<rk)ville=i}));if(ville<0)return b0.apply(this,arguments);
   const col=rev588(an,ville===0);if(!col)return b0.apply(this,arguments);
   let T=null,n=0;I.S3.traverse(o=>{if(o.isMesh&&o.geometry&&o.geometry.attributes.color&&o.geometry.attributes.position.count>n){n=o.geometry.attributes.position.count;T=o}});if(!T)return b0.apply(this,arguments);
-  const P=T.geometry.attributes.position,C=T.geometry.attributes.color,v=new THREE.Vector3();T.updateMatrixWorld(true);
+  /* v595 : la chaussée (ruban de p361) porte le revêtement ; le sol de la grille (mailles de 2,6 m), lui, devient un bas-côté de terre poussiéreuse — avant, il prenait la couleur du goudron et dessinait des pointes grises en dents de scie hors de la rue */const vg=an>=1950?[.34,.32,.27]:an>=1850?[.44,.39,.31]:[.40,.34,.27];const P=T.geometry.attributes.position,C=T.geometry.attributes.color,v=new THREE.Vector3();T.updateMatrixWorld(true);
   for(let i=0;i<P.count;i++){v.set(P.getX(i),P.getY(i),P.getZ(i)).applyMatrix4(T.matrixWorld);const d=I.dPiste(v.x,v.z),r0=C.getX(i),g0=C.getY(i),b0_=C.getZ(i),ocre=g0>0&&b0_>0&&Math.abs(r0/g0-1.243)<.06&&Math.abs(g0/b0_-1.423)<.08;if(d<2.6||ocre){const k=ocre||d<1.7?1:(2.6-d)/.9,bruit=(Math.random()-.5)*col[3];
-    C.setXYZ(i,C.getX(i)*(1-k)+(col[0]+bruit)*k,C.getY(i)*(1-k)+(col[1]+bruit)*k,C.getZ(i)*(1-k)+(col[2]+bruit)*k)}}
+    C.setXYZ(i,C.getX(i)*(1-k)+(vg[0]+bruit)*k,C.getY(i)*(1-k)+(vg[1]+bruit)*k,C.getZ(i)*(1-k)+(vg[2]+bruit)*k)}}
   C.needsUpdate=true;
   // les sols de terre posés à part (cours, sentes des villages) : même revêtement, s'ils sont plats et ocre
   const B=new THREE.Box3(),hsl={};I.S3.traverse(o=>{if(!o.isMesh||o===T||!o.material||!o.material.color||o.isSkinnedMesh)return;o.material.color.getHSL(hsl);if(hsl.h<.04||hsl.h>.13||hsl.s<.25||hsl.l<.2||hsl.l>.7)return;B.setFromObject(o);if(B.max.y-B.min.y>.35)return;o.material=o.material.clone();o.material.color.setRGB(col[0],col[1],col[2]);if(o.material.map)o.material.map=null;o.material.needsUpdate=true});
