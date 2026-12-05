@@ -207,9 +207,9 @@ function incBoucle287(){const I=INC;if(!I)return;const now=performance.now(),dt=
   // les chasseurs : ils vont et viennent sur la piste ; ils voient loin, moins quand on est baissé dans la forêt
   I.CH.forEach(o=>{if(o.hs)return;o.i+=o.dir*dt*2.2;if(Math.abs(o.i-o.i0)>14)o.dir*=-1;const i=Math.max(0,Math.min(I.N-1,Math.floor(o.i))),p=I.P[i],q=I.P[Math.min(I.N-1,i+1)];o.x=p[0]+(q[0]-p[0])*(o.i-i);o.z=p[1]+(q[1]-p[1])*(o.i-i);o.ang=Math.atan2((q[0]-p[0])*o.dir,(q[1]-p[1])*o.dir);
    if(o.chien){o.chien.position.set(o.x+Math.sin(o.ang)*1.6,I.hAt(o.x,o.z),o.z+Math.cos(o.ang)*1.6);o.chien.rotation.y=o.ang-Math.PI/2}
-   const d=Math.hypot(h.x-o.x,h.z-o.z),portee=(I.baisse?(I.dPiste(h.x,h.z)>2?3.5:6):(I.dPiste(h.x,h.z)>2?9:15))*(I.st&&I.st.fumee?1.6:1),vf=Math.cos(Math.atan2(h.x-o.x,h.z-o.z)-o.ang)>.2||d<3;
+   const d=Math.hypot(h.x-o.x,h.z-o.z),portee=(I.baisse?(I.dPiste(h.x,h.z)>2?2:6):(I.dPiste(h.x,h.z)>2?9:15))/*v593 : baissé hors de la piste, on n'est senti qu'à moins de 2 m*/*(I.st&&I.st.fumee?1.6:1),vf=Math.cos(Math.atan2(h.x-o.x,h.z-o.z)-o.ang)>.2||d<3;
    if(!o.hs&&d<portee&&vf){o.al+=dt;if(o.al>1.1){o.al=0;if(o.seul)incDefi287(o);else incPris287(o)}}else o.al=Math.max(0,o.al-dt*.5)});
-  const al=Math.max(0,...I.CH.map(o=>o.al));if(al>.2&&!I.alT){I.alT=1;incMsg287('Un chien grogne… baissez-vous (C), quittez la piste.')}if(al<.05)I.alT=0;
+  const al=Math.max(0,...I.CH.map(o=>o.al));if(al>.2&&!I.alT){I.alT=1;incMsg287(I.baisse?(I.dPiste(h.x,h.z)>2?'Le chien vous flaire, tout près : ne bougez plus.':'Vous êtes sur la piste : quittez-la, à plus de deux pas, toujours baissé.'):'Un chien grogne… baissez-vous (C) et quittez la piste.')}if(al<.05)I.alT=0;
   if(bi>=I.N-3&&dd<7){I.fini=1;incFinCh287()}
   incHud287();}
  // poser les personnages
