@@ -189,6 +189,7 @@ let rouge187=()=>0;function rallye187(fin){window.BTUON=1;window.FILM=1;
   try{trafic187()}catch(e){console.warn('trafic187',e)}
   if(ET.clubs||ET.festival)pietons187();
   if(ET.volcan)volcan187();
+  try{(window.ETH187||[]).forEach(f=>f({k,ET,ETG,RP,RT,RN,NP,HS,larg:larg(),car}))}catch(e){console.warn('ETH187',e)}
   placer(0);st.o=0;st.v=Math.min(st.v,ET.vmax/3.6*.5);st.dir=0}
  // ---- les passants du front de mer : des promeneurs sur la promenade côté mer, des groupes devant chaque boîte (ils dansent devant le kabaré)
  function pietons187(){const G=ETG,L=G.userData.pie=[];if(typeof p3Charge!=='function'||typeof p3Instance!=='function')return;const mer=G.userData.mer||1,w=larg()/2,MODS=['homme_chemise','femme_drapee','indienne','indien','chinois','jeune_colon','femme_travail','vieille','vieux','servante'];
@@ -544,7 +545,8 @@ function obs187(X,Z,r){/* v499 : rien de dur sur la chaussée (des obstacles de 
  // pas de choix : la voiture change avec la route — la R5 en ville, la Porsche sur les grandes routes (la 911 Turbo sur la 4 voies et la route du Littoral,
  // le Cayenne sur la route des laves), la Subaru dans ce qui monte (Saint-Gilles, les Plaines), et la Toyota pour finir, au volcan
  const VPE={sp:'r5',sd:'r5',voies:'cay',nrl:'cay',laves:'cay',sg:'subaru',plaines:'subaru',volcan:'hilux'};let vET=null;
- const NOMV={r5:['Renault 5 Turbo','Renault 5 Turbo – Low-Poly PS1 Style Car, par Valtiel (Sketchfab), CC BY 4.0'],p911:['Porsche 911 Turbo (1975)',''],cay:['Porsche Cayenne Turbo (2005)','Porsche Cayenne Turbo 2005, par CCamo (Sketchfab), CC BY 4.0'],subaru:['Subaru Impreza',''],hilux:['Toyota Hilux','Toyota Hilux Low Poly, par sebodeweb (Sketchfab), CC BY 4.0']};
+ /* v603 : des noms inventés à l'écran — les noms et les dessins des voitures appartiennent à leurs marques ; les crédits des modèles (titres des auteurs) restent dans la page des crédits */
+ const NOMV={r5:['La petite turbo','Renault 5 Turbo – Low-Poly PS1 Style Car, par Valtiel (Sketchfab), CC BY 4.0'],p911:['La sportive',''],cay:['Le gros 4×4 rapide','Porsche Cayenne Turbo 2005, par CCamo (Sketchfab), CC BY 4.0'],subaru:['La berline à quatre roues motrices',''],hilux:['Le pick-up','Toyota Hilux Low Poly, par sebodeweb (Sketchfab), CC BY 4.0']};
  function glb187(b64,Lm,FW,grp){try{const bs=atob(b64),u=new Uint8Array(bs.length);for(let k=0;k<bs.length;k++)u[k]=bs.charCodeAt(k);new THREE.GLTFLoader().parse(u.buffer,'',g=>{const o=g.scene;o.traverse(x=>{if(x.isMesh)x.frustumCulled=false});
    const w=new THREE.Group();w.add(o);w.updateMatrixWorld(true);let bb=new THREE.Box3().setFromObject(w);const dx=bb.max.x-bb.min.x,dz=bb.max.z-bb.min.z;if(dx>dz)o.rotation.y=Math.PI/2;if(FW<0)o.rotation.y+=Math.PI;w.updateMatrixWorld(true);bb=new THREE.Box3().setFromObject(w);
    const S=Lm/(bb.max.z-bb.min.z);w.scale.setScalar(S);const c=bb.getCenter(new THREE.Vector3());w.position.set(-c.x*S,-bb.min.y*S,-c.z*S);grp.add(w);car.add(grp);vET=null},e=>{})}catch(e){}}
