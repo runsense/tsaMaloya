@@ -182,3 +182,14 @@ try{CM627.aristocrates=1;H627.aristocrates=1.73}catch(e){}
   mod104('cm_pont').then(M=>{if(!C.SC)return;const bb=new THREE.Box3().setFromObject(M),sz=bb.getSize(new THREE.Vector3()),longX=sz.x>=sz.z,Ll=longX?sz.x:sz.z,Lw=longX?sz.z:sz.x;
    const x=W2*.55,zr=H2+9+3*Math.sin(x*.05+.7),span=10,y=Math.max(I.h0(x,zr-span/2),I.h0(x,zr+span/2))-.15;
    const o=M.clone(true);o.scale.set(longX?span/Ll:2.4/Lw,1.15/sz.y,longX?2.4/Lw:span/Ll);const g=new THREE.Group();g.add(o);g.position.set(x,y,zr);g.rotation.y=longX?Math.PI/2:0;g.name='pont629';C.SC.add(g)}).catch(()=>{})}catch(e){console.warn('p629 pont',e)}return r}}
+
+// ---- « si a une caverne, pas besoin de bois » : une caverne sûre (explorée, p160) à deux cases au plus d'un camp loge ses gens
+// sous la roche — +12 places, sans case de bois ni paille. La case dit alors qu'elle n'est plus utile là.
+// ✅ Des bandes marronnes ont vécu sous la roche (caverne de Cotte, des Lataniers, à Saint-Joseph). 🎮 Le nombre de places est un réglage.
+function cav629(){try{if(typeof S==='undefined'||!S||typeof cavOk160!=='function')return 0;const C=Object.keys(cavOk160()).map(Number);if(!C.length)return 0;
+  return camps().filter(c=>C.some(i=>T[i]&&hd(c,T[i])<=2)).length*12}catch(e){return 0}}
+try{const d0=BAT.case.d;Object.defineProperty(BAT.case,'d',{configurable:true,get(){return cav629()>0?d0+' Le camp près de la caverne n’en a pas besoin : on y vit sous la roche (+12 places, sans bois).':d0}})}catch(e){}
+try{Object.assign(TR363,{'+3 places. Le camp près de la caverne n’en a pas besoin : on y vit sous la roche (+12 places, sans bois).':'+3 places. The camp near the cave does not need one: people live under the rock (+12 places, no wood).'})}catch(e){}
+// le jour où la caverne devient sûre près d'un camp, on le dit
+setInterval(()=>{try{if(typeof S==='undefined'||!S||S.fin)return;const v=cav629();if(v>(S.cav629||0)){S.cav629=v;if(typeof toast==='function')toast('⛰ La caverne est sûre : le camp vit sous la roche, plus besoin de cases de bois (+12 places).');else if(typeof log==='function')log('⛰ La caverne est sûre : le camp vit sous la roche, plus besoin de cases de bois (+12 places).')}else if(v<(S.cav629||0))S.cav629=v}catch(e){}},2000);
+try{Object.assign(TR363,{'⛰ La caverne est sûre : le camp vit sous la roche, plus besoin de cases de bois (+12 places).':'⛰ The cave is safe: the camp lives under the rock, no more need for wooden huts (+12 places).'})}catch(e){}

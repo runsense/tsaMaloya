@@ -224,7 +224,7 @@ const camps=()=>T.filter(t=>S.t[t.i]&&S.t[t.i].b==='camp');
 const count=b=>T.filter(t=>S.t[t.i]&&S.t[t.i].b===b).length;
 const inCamp=t=>camps().some(c=>hd(c,t)<=2);
 const colTiles=()=>T.filter(t=>S.t[t.i]&&S.t[t.i].c);
-const cap=()=>4+camps().length*8+(S.sv.royaume?6:0)+nBat('case')*3;
+const cap=()=>4+camps().length*8+(S.sv.royaume?6:0)+nBat('case')*3+(typeof cav629==='function'?cav629():0);/* v629 : une caverne sûre près du camp loge les gens sans case */
 // Rotation du camp par quarts de 8 h : repos, feu et garde, travail dehors
 const ROT={equilibre:{n:'Quarts équilibrés',d:'Un tiers dort, un tiers tient le feu et la garde, un tiers part travailler.'},travail:{n:'Tout le monde dehors',d:'Plus de bras pour chasser et explorer, mais le camp est mal gardé, on mange mal et on dort peu.'},garde:{n:'Camp bien gardé',d:'Moins de bras dehors, mais le camp est surveillé, les repas sont faits et chacun se repose.'}};
 const rot=()=>S.rot||'equilibre',EXP=()=>(S.dif||'normal')==='expert';
