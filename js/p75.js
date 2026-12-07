@@ -11,13 +11,14 @@ const MARCHE75=[];
 {const ag=agir;agir=function(t,id,libre){try{if(libre||typeof modeHist!=='function'||!modeHist()||!LOIN75.includes(id)||!S||S.fin)return ag.apply(this,arguments);
   const a=actions(t).find(x=>x.id===id);if(!a)return ag.apply(this,arguments);if(camps().some(c=>c.i===t.i))return ag.apply(this,arguments);
   const P=chemin75(t);if(!P){toast('Aucun chemin connu jusque-là : il faut d’abord découvrir les cases entre le camp et ce lieu.');return false}
-  const L=P.length-1,n=Math.max(1,a.c||1);if(L>n*CASES_PAR_BRAS){const il=Math.ceil(L/CASES_PAR_BRAS);toast('Trop loin : '+L+' cases par les chemins connus. Un bras porte à '+CASES_PAR_BRAS+' cases : il en faudrait '+il+'.');return false}
+  const L=P.length-1,n=Math.max(1,a.c||1);let nb=a.c||1;/* v629 : « j'envoie un bras examiner le lieu, rien ne se fait » — trop loin pour un bras, l'action était refusée sans moyen d'en envoyer plus. Maintenant, s'il y a assez de bras libres, ils partent ensemble */if(L>n*CASES_PAR_BRAS){const il=Math.ceil(L/CASES_PAR_BRAS);if(S.bras<il){toast('Trop loin pour '+(n>1?n+' personnes':'une personne')+' : '+L+' cases par les chemins connus (un bras porte à '+CASES_PAR_BRAS+' cases). Il faut '+il+' bras libres pour y aller ensemble ; vous en avez '+S.bras+'.');return false}nb=il}
   if(L<=1)return ag.apply(this,arguments);
-  if(S.bras<a.c||(a.r&&!peut(a.r))||(id==='camp'&&S.vivres<campV()))return false;
-  snap();S.bras-=a.c;if(a.r)paye(a.r);
+  if(MARCHE75.some(m=>m.ti===t.i&&m.id===id)){toast('Des envoyés sont déjà en route pour cela.');return false}
+  if(S.bras<nb||(a.r&&!peut(a.r))||(id==='camp'&&S.vivres<campV()))return false;
+  snap();S.bras-=nb;if(a.r)paye(a.r);
   const nm=S.voieC?['homme_chemise','femme_travail','jeune_pagne']:['p1a_chasseur','femme_sagaie','jeune_pagne'],k='hv'+Date.now()%100000+'_'+Math.floor(Math.random()*999);
-  const dur=Math.min(22,L*1.9)*1000;MARCHE75.push({k,P,n:Math.min(3,a.c||1),nm,t0:performance.now(),dur,fin:()=>{let ok=false;try{ok=ag.call(null,t,id,true)}catch(e){}if(!ok){S.bras+=a.c;log('Les envoyés reviennent sans avoir rien pu faire.')}try{sauve();panneau();rafraichir()}catch(e){}}});
-  log((a.c>1?a.c+' personnes partent':'Une personne part')+' vers '+(lieuDe(t)||lieuProche(t)||'un lieu des Hauts')+' : '+L+' cases par les chemins connus.');try{panneau();rafraichir()}catch(e){}return true}catch(e){return ag.apply(this,arguments)}}}
+  const dur=Math.min(22,L*1.9)*1000;MARCHE75.push({k,P,ti:t.i,id,n:Math.min(3,nb),nm,t0:performance.now(),dur,fin:()=>{let ok=false;try{ok=ag.call(null,t,id,true)}catch(e){}if(!ok){S.bras+=nb;log('Les envoyés reviennent sans avoir rien pu faire.')}try{sauve();panneau();rafraichir()}catch(e){}}});
+  log((nb>1?nb+' personnes partent':'Une personne part')+' vers '+(lieuDe(t)||lieuProche(t)||'un lieu des Hauts')+' : '+L+' cases par les chemins connus.');try{panneau();rafraichir()}catch(e){}return true}catch(e){return ag.apply(this,arguments)}}}
 // les envoyés marchent sur la carte, case après case ; à l'arrivée, l'action se fait
 {const b0=bat;bat=function(k){b0.apply(this,arguments);try{if(!MARCHE75.length||typeof mfPoser!=='function')return;const now=performance.now();
  for(let m=MARCHE75.length-1;m>=0;m--){const w=MARCHE75[m],u=Math.min(1,(now-w.t0)/w.dur),f=u*(w.P.length-1),i=Math.min(w.P.length-2,Math.floor(f)),r=f-i,A=T[w.P[i]],B=T[w.P[i+1]];

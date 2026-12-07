@@ -193,3 +193,67 @@ try{Object.assign(TR363,{'+3 places. Le camp près de la caverne n’en a pas be
 // le jour où la caverne devient sûre près d'un camp, on le dit
 setInterval(()=>{try{if(typeof S==='undefined'||!S||S.fin)return;const v=cav629();if(v>(S.cav629||0)){S.cav629=v;if(typeof toast==='function')toast('⛰ La caverne est sûre : le camp vit sous la roche, plus besoin de cases de bois (+12 places).');else if(typeof log==='function')log('⛰ La caverne est sûre : le camp vit sous la roche, plus besoin de cases de bois (+12 places).')}else if(v<(S.cav629||0))S.cav629=v}catch(e){}},2000);
 try{Object.assign(TR363,{'⛰ La caverne est sûre : le camp vit sous la roche, plus besoin de cases de bois (+12 places).':'⛰ The cave is safe: the camp lives under the rock, no more need for wooden huts (+12 places).'})}catch(e){}
+
+// ===== v630 : « des incarnations sont vides parfois, la tour de guet n'a pas de fougères, de buissons… » =====
+// Deux causes trouvées :
+//  1) la région se lisait sur la fiche (b0 = 0 « au bord de mer ») et non sur le vrai relief : la tour de guet de 1709 est sur les
+//     remparts de Mafate à 1 180 – 1 360 m (altitude réelle sous la route), mais elle recevait la savane sèche de l'Ouest (herbes
+//     sèches, buissons secs). Pareil pour l'élection de 1709, Dimitile, Mafate… Maintenant la bande vient de l'altitude réelle du départ.
+//  2) la nature de la communauté n'était posée qu'une fois, à 70 m autour du départ : plus loin sur le sentier, plus rien. Elle se pose
+//     maintenant par lots, à mesure qu'on avance, avec la région du lieu où l'on est (l'altitude réelle sous ce point du parcours).
+//  (et si l'incarnation changeait juste au moment de poser, rien ne se posait : on rattrape.)
+const BANDE630=a=>a>=1300?3:a>=500?2:a>=250?1:0;
+{const r0=region337;region337=function(C){try{if(C&&C.route&&C.route[0]&&typeof alt==='function'&&typeof xz==='function'&&!C.r630){const a=alt(...xz(C.route[0][0],C.route[0][1])),b=BANDE630(a);if(b>(C.b0||0))return r0.call(this,Object.assign({},C,{b0:b,r630:1}))}}catch(e){}return r0.apply(this,arguments)}}
+function regionIci630(I,x,z){try{let bi=0,bd=1e18;for(let i=0;i<I.P.length;i++){const p=I.P[i],d=(p[0]-x)*(p[0]-x)+(p[1]-z)*(p[1]-z);if(d<bd){bd=d;bi=i}}const q=I.P[bi];if(q[2]==null)return null;const a=alt(q[2],q[3]);
+  return region337({route:[[q[2]/DEM.kx+DEM.lo0,DEM.la1-q[3]/DEM.ky]],b0:BANDE630(a),r630:1})}catch(e){return null}}
+function natLot630(I,cx,cz){const V=I.v506,C6=I.c627;if(!V||!C6||!C6.G)return 0;const R=regionIci630(I,cx,cz)||(typeof region337==='function'&&I.C?region337(I.C):{n:'mi'}),an=typeof an405==='function'?an405(I):1750;
+ const libre=(x,z,m)=>{try{if(I.hAt(x,z)<-.3)return false;if(I.dPiste&&I.dPiste(x,z)<2+(m||0)+(I.rue617?2.5:0))return false;if(I.surPlage616&&I.surPlage616(x,z))return false}catch(e){}for(const o of V.obs)if(Math.hypot(x-o[0],z-o[1])<o[2]+(m||0))return false;if(I.riv)for(const r of I.riv)if(Math.hypot(r[0]-x,r[1]-z)<(r[2]||3)+1.5)return false;return true};
+ const liste=(I.rue617?[['touffe',1],['feuillages',1],['fleurs',.4],['bananier',.3],['songe',.3]]:(NAT627[R.n]||NAT627.mi)).filter(e=>an>=1850||!/agave|raquette/.test(e[0]));let tot=0;liste.forEach(e=>tot+=e[1]);
+ const lot=(C6.lots630=C6.lots630||[]).length+1,s0=Math.floor(cx*13+cz*7)+lot*101,P={},ctr=C6.ctr630;let n=0;
+ for(let q=0,NQ=I.rue617?110:420;q<NQ;q++){const a=h506(s0+q*1.37)*6.283,d=6+Math.sqrt(h506(s0+q*2.91))*64,x=cx+Math.cos(a)*d,z=cz+Math.sin(a)*d;if(ctr.some(c=>c!==ctr[ctr.length-1]&&Math.hypot(x-c[0],z-c[1])<64))continue;/* déjà garni par un lot précédent */
+  let u=h506(s0+q*5.3)*tot,ch=liste[0][0];for(const e of liste){u-=e[1];if(u<=0){ch=e[0];break}}const big=/bambou|bananier|monolithe|palmiste|arete/.test(ch);if(!libre(x,z,big?2:.8))continue;
+  const t=(H627[ch].L||H627[ch])*(.75+h506(s0+q*7.7)*.5);(P[ch]=P[ch]||[]).push([x,I.hAt(x,z)-.05,z,h506(s0+q*9.1)*6.283,t]);n++}
+ const L=[];C6.lots630.push({cx,cz,reg:R.n,n,G:L});Object.entries(P).forEach(([k,Lp])=>{C6.n+=Lp.length;pose627(k,Lp,C6.G).then(g=>{if(!g)return;g.userData.lot630=lot;L.push(g);if(INC!==I||!C6.lots630.some(o=>o.G===L))C6.G.remove(g)}).catch(()=>{})});
+ // au plus 7 lots à la fois : le plus ancien s'en va (le chemin parcouru est loin derrière)
+ while(C6.lots630.length>7){const o=C6.lots630.shift();o.G.forEach(g=>C6.G.remove(g));const i=ctr.findIndex(c=>c[0]===o.cx&&c[1]===o.cz);if(i>=0)ctr.splice(i,1)}
+ return n}
+{const i0=inc627;inc627=function(I){const dej=!!(I&&I.c627);const r=i0.apply(this,arguments);try{if(!dej&&I&&I.c627&&I.h&&!I.c627.ctr630)I.c627.ctr630=[[I.h.x,I.h.z]]}catch(e){}return r}}
+function verif630(){try{if(typeof INC==='undefined'||!INC||!INC.S3||!INC.v506||INC.fini)return;const I=INC;if(!I.c627){inc627(I);return}if(!I.h||!I.P)return;const C6=I.c627;
+  if(!C6.ctr630){C6.ctr630=[[I.h.x,I.h.z]];return}
+  if(C6.ctr630.every(c=>Math.hypot(I.h.x-c[0],I.h.z-c[1])>42)){C6.ctr630.push([I.h.x,I.h.z]);natLot630(I,I.h.x,I.h.z)}}catch(e){console.warn('v630',e)}}
+setInterval(verif630,1500);
+
+// ===== v630 : « les personnages changent d'un état à un autre sans transitions, marchent sur place parfois » =====
+// 1) un fondu enchaîné de 0,3 s entre deux gestes (au camp, dans les incarnations) : l'ancien geste s'efface pendant que le nouveau
+//    monte, au lieu de sauter d'une pose à l'autre (les coups de combat, plus vifs : 0,12 s) ;
+// 2) quelqu'un qui « marche » sans avancer (bloqué contre une case, un rocher, la foule) s'arrête : après trois images sur place, il
+//    se tient debout ; il repart dès qu'il avance de nouveau.
+function fondu630(o,c,run){const mx=o&&o.mx;if(!mx||!mx._actions||o.clip===c)return run();
+ const avant=mx._actions.filter(x=>x.isRunning()&&x.getEffectiveWeight()>.001).map(x=>[x,x.time,x.getEffectiveWeight()]);const r=run();
+ try{if(o.root&&!o.root.visible)return r;const apres=mx._actions.filter(x=>x.isRunning());if(!apres.length||!avant.length)return r;const d=/sagaie|sabre|baton|coup|chute/.test(c||'')?.12:.3;
+  apres.forEach(n=>{if(avant.some(e=>e[0]===n))return;n.fadeIn(d)});
+  avant.forEach(([x,t,w])=>{if(apres.includes(x))return;x.reset();x.time=t;x.setEffectiveWeight(w);x.play();x.fadeOut(d);x.f630=1});
+  const k=o.k630=(o.k630||0)+1;setTimeout(()=>{try{if(o.k630!==k)return;mx._actions.forEach(x=>{if(x.f630&&x.getEffectiveWeight()<=.02){x.f630=0;x.stop()}})}catch(e){}},d*1000+400)}catch(e){}return r}
+function surPlace630(o,c){if(!/^(marche|course)$/.test(c||''))return c;const x=o.x!=null?o.x:o.root&&o.root.position.x,z=o.z!=null?o.z:o.root&&o.root.position.z;if(x==null)return c;
+ const l=o.l630;o.l630=[x,z];if(l&&Math.abs(l[0]-x)<1e-4&&Math.abs(l[1]-z)<1e-4){o.n630=(o.n630||0)+1;if(o.n630>=3)return 'repos_debout'}else o.n630=0;return c}
+{const i0=incClip287;incClip287=function(o,c){try{c=surPlace630(o,c)}catch(e){}const a=arguments;a[1]=c;return fondu630(o,c,()=>i0.apply(this,a))}}
+{const v0=vpClip;vpClip=function(o,c){try{c=surPlace630(o,c)}catch(e){}const a=arguments;a[1]=c;return fondu630(o,c,()=>v0.apply(this,a))}}
+
+// ===== v630 : « il reste des vannes qui flottent dans les airs » (camp du mode Histoire, sur la carte) =====
+// Les nattes posées devant les abris (p433/p478) et le saisie (p567) sont à l'échelle de la carte : une natte y couvre ~100 m de
+// relief. Elle restait plate : d'un côté elle flottait (jusqu'à ~20 m au-dessus du sol), de l'autre elle s'enfonçait — d'où ces
+// « disques » beiges en l'air, découpés par la pente. Maintenant chaque natte épouse le sol, sommet par sommet (drape440), et les
+// objets posés autour (calebasses, bols, bûches) se posent sur le sol sous eux.
+function sol630(G){if(!G||G.userData.sol630)return;G.userData.sol630=1;const H=(x,z)=>Math.max(0,alt(x,z))*VX,wp=new THREE.Vector3();
+ if(G.userData.sous413)return;/* sous l'auvent de la grotte : le plancher de l'abri, déjà plat */
+ G.updateMatrixWorld(true);const k=G.scale.y||1;
+ if(G.userData.saisie567){const y0=H(G.position.x,G.position.z)+.0004;const d=y0-G.position.y;G.position.y=y0;G.updateMatrixWorld(true);
+  G.children.forEach(c=>{if(c.isMesh&&c.userData.drape440)return;c.getWorldPosition(wp);c.position.y+=(H(wp.x,wp.z)-H(G.position.x,G.position.z))/k});G.updateMatrixWorld(true)}
+ G.traverse(m=>{if(m.isMesh&&(m.userData.drape440||(m.geometry&&m.geometry.type==='PlaneGeometry'&&m.geometry.attributes.position.count>=60))){try{drape440(m,H,.0004)}catch(e){}}})}
+{const vb=viv108Bati;viv108Bati=function(){const g=vb.apply(this,arguments);try{if(g&&typeof alt==='function')g.children.forEach(G=>{if(G.isGroup&&Math.abs(G.scale.x-1/7.8)<1e-3)sol630(G)})}catch(e){console.warn('v630 sol',e)}return g}}
+// … et les personnages de la carte (le camp vu de près en mode Histoire) : fondu entre deux gestes ; qui « marche » sans bouger
+// pendant plus de 0,4 s se tient debout (les pas sur la carte sont minuscules : on compare la position toutes les 0,2 s)
+{const m0=mfJouer;mfJouer=function(f,clip){try{if(f&&f.o&&/^(marche|course)$/.test(clip||'')){const p=f.o.position,t=performance.now(),l=f.l630;
+   if(!l){f.l630=[p.x,p.z,t];f.n630=0}else if(t-l[2]>=200){if(p.x===l[0]&&p.z===l[1])f.n630=(f.n630||0)+1;else f.n630=0;f.l630=[p.x,p.z,t]}
+   if(f.n630>=2&&(f.o.userData.anim||[]).some(a=>a.name==='repos_debout'))clip='repos_debout'}}catch(e){}
+  const a=arguments;a[1]=clip;const o=f&&{mx:f.mx,clip:f.clip,root:f.o};if(!o||!o.mx)return m0.apply(this,a);return fondu630(o,clip,()=>m0.apply(this,a))}}

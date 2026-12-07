@@ -66,7 +66,7 @@ function champ567(g,cx,cz,ax,az,nr,nk,k,h){// un champ en rangs, centré (cx,cz)
  const im=new THREE.InstancedMesh(G,mat,nr*nk),M=new THREE.Matrix4(),Q=new THREE.Quaternion(),P=new THREE.Vector3(),Sc=new THREE.Vector3();let n=0;
  // la terre labourée dessous
  const sol=new THREE.Mesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),new THREE.MeshLambertMaterial({map:typeof tex350==='function'?tex350('terre'):null,color:0x9a7a58,transparent:true,opacity:.9,depthWrite:false}));
- const L=nk*.065+.04,W=nr*.07+.04;sol.scale.set(1,1,1);sol.geometry=new THREE.PlaneGeometry(W,L).rotateX(-Math.PI/2);sol.rotation.y=Math.atan2(ax,az);sol.position.set(cx,Math.max(0,alt(cx,cz))*VX+.004,cz);sol.renderOrder=1;g.add(sol);
+ const L=nk*.065+.04,W=nr*.07+.04;sol.scale.set(1,1,1);sol.geometry=new THREE.PlaneGeometry(W,L,Math.max(6,nr*3),Math.max(6,nk*3)).rotateX(-Math.PI/2);sol.rotation.y=Math.atan2(ax,az);const y0=Math.max(0,alt(cx,cz))*VX;sol.position.set(cx,y0,cz);/* v629 : la terre épouse le relief. Plate, sur une pente, elle passait au-dessus des plants du bas, qu'on voyait à travers comme des fantômes */{const ps=sol.geometry.attributes.position,ry=sol.rotation.y,cr=Math.cos(ry),sr=Math.sin(ry);for(let i=0;i<ps.count;i++){const lx=ps.getX(i),lz=ps.getZ(i),wx=cx+lx*cr+lz*sr,wz=cz-lx*sr+lz*cr;ps.setY(i,Math.max(0,alt(wx,wz))*VX-y0+.006)}ps.needsUpdate=true;sol.geometry.computeVertexNormals()}sol.renderOrder=1;g.add(sol);
  for(let r=0;r<nr;r++)for(let q=0;q<nk;q++){const o1=(r-(nr-1)/2)*.07,o2=(q-(nk-1)/2)*.065,x=cx+px*o1+ax*o2,z=cz+pz*o1+az*o2;if(alt(x,z)<3)continue;const hh=h*(.8+rndH(r*7.3+q*1.9+cx)*.4);
   M.compose(P.set(x,Math.max(0,alt(x,z))*VX,z),Q.setFromAxisAngle(new THREE.Vector3(0,1,0),rndH(q*3.1+r)*3),Sc.set(hh*.7,hh,hh*.7));im.setMatrixAt(n++,M)}
  im.count=n;im.instanceMatrix.needsUpdate=true;im.frustumCulled=false;g.add(im)}
@@ -85,7 +85,7 @@ function petitFeu567(){const F=new THREE.Group(),pm=new THREE.MeshLambertMateria
    // le saisie sous l'abri (le modèle de la grotte est centré en t + u·0,5, ouvert vers -u)
    // l'abri : la Grotte des Premiers Français dessinée par p413 (auvent bas, avancé de 0,1 vers la pente), sinon le modèle de crèche (p393, à 0,5)
    const g413=typeof scene!=='undefined'&&scene.getObjectByName('g413_'+t.i),sous413=!!(g413&&g413.visible);
-   const k0=sous413?.055:.5,kf=sous413?-.045:.33,gx=t.x+ux*k0,gz=t.z+uz*k0,N=new THREE.Group();N.scale.setScalar(1/7.8);N.rotation.y=Math.atan2(mx,mz);N.userData.saisie567=1;
+   const k0=sous413?.055:.5,kf=sous413?-.045:.33,gx=t.x+ux*k0,gz=t.z+uz*k0,N=new THREE.Group();N.scale.setScalar(1/7.8);N.rotation.y=Math.atan2(mx,mz);N.userData.saisie567=1;N.userData.sous413=sous413;
    let y0=-1e9;for(const [a,b] of [[0,0],[.1,.07],[-.1,.07],[.1,-.07],[-.1,-.07]]){const x=gx+sx*a+mx*b,z=gz+sz*a+mz*b;y0=Math.max(y0,Math.max(0,alt(x,z))*VX)}if(sous413)y0=g413.position.y+.004;N.position.set(gx,y0+.002,gz);
    if(typeof natte350==='function'){const n=natte350(sous413?1.5:1.7,sous413?.8:1.05);n.position.y=.03;N.add(n)}
    [[-.46,.18,'c',.24],[.08,.05,'b',.42],[.46,.16,'c',.28],[.26,.28,'b',.5],[-.18,.3,'b',.38]].forEach(([x,z,k,s])=>{const o=k==='c'?calebasse350(s):bol350(s);o.position.set(x,(o.position.y||0)+.045,z);o.rotation.y=x*7;N.add(o)});
