@@ -9,7 +9,7 @@ const FIG263=[
  ['Dimitile','Dimitile','archives','Chef dont l’influence s’étend en 1743 des Hauts de Saint-Paul à ceux de Saint-Pierre ; la tradition dit qu’il ne fut jamais pris.',0],
  ['Mafate (Mafack)','le camp de Mafate','archives','Guérisseur malgache, surpris par Mussard vers 1751 ; le cirque porte son nom.',1751],
  ['Raharianne','le camp de Mafate','archives','Compagne de Mafate, tuée avec lui à la Rivière des Galets en 1751.',1751],
- ['Cimendef','Cimandef','tradition','« Celui qui ne se soumet pas » ; le pic entre Mafate et Salazie porte son nom.',0],
+ ['Cimendef','Cimandef','tradition','« Pas esclave » (malgache tsy andevo) ; le pic entre Mafate et Salazie porte son nom.',0],
  ['Anchaing et Héva','Salazie','tradition','Le couple du piton de Salazie, fondateur d’une dynastie ; trois fins selon les conteurs.',0],
  ['Matouté et Simangalove','Îlet des Salazes','tradition','La bande de la caverne des Trois Salazes ; Simangalove, guerrière et conseillère, partie de l’Est.',0],
  ['Fatie','Piton des Neiges','tradition','Le « roi des Nuages » du Piton des Neiges, messager (Eugène Dayot).',0],

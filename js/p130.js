@@ -27,7 +27,7 @@ const NOMS130={
  'Mafate':{a:1751,s:'Récit',o:'Du nom d’un chef marron, Mafate ; on rattache son nom à un mot malgache.',u:{roy:'Mahafaty',anc:'Mahafaty'}},
  'Cilaos':{a:1750,s:'Récit',o:'Rattaché à un mot malgache souvent traduit « lieu qu’on ne quitte pas » ; le refuge des fuyards.',u:{roy:'Tsilaosa',anc:'Tsilaosa'}},
  'Salazie':{a:1750,s:'Récit',o:'Rattaché à un mot malgache ; le sens exact reste discuté.',u:{roy:'Salaozy',anc:'Salaozy'}},
- 'Cimendef':{a:1750,s:'Récit',o:'Du nom d’un chef marron, Cimendef ; on rattache son nom au malgache « qui ne se soumet pas ».'},
+ 'Cimendef':{a:1750,s:'Récit',o:'Du nom d’un chef marron, Cimendef ; on rattache son nom au malgache tsy andevo, « pas esclave ».'},
  'Le Dimitile':{a:1750,s:'Récit',o:'Du nom du chef marron Dimitile, sur les hauteurs de l’Entre-Deux.'},
  'Piton d’Anchaing':{a:1750,s:'Récit',o:'Anchaing y vivait libre avec Héva, au-dessus de Salazie.'},
  'Plaine des Cafres':{a:1750,s:'Récit',o:'« Cafres » : le nom que donnaient les colons aux esclaves venus d’Afrique de l’Est, qui s’y réfugiaient.',u:{roy:'Plaine des Libres',abol:'Plaine des Libres',lib:'Plaine des Libres'}},

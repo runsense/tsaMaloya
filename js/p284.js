@@ -60,13 +60,13 @@ const EPO284={
    [1752,'La mort de Laverdure','C’est lui qui porte la nouvelle à tous les camps.',[['La porter vite, pour que tous fuient','messager',{gens:2,traque:-3}],['La porter avec un chant, pour que tous se souviennent','veilleur',{anciens:3}]]]],
   fin:{messager:'On dit que Fatie courait encore sur les crêtes à cent ans, et que les nuages du Piton des Neiges sont ses messages.',veilleur:'La tradition dit qu’il veille toujours au sommet : quand le Piton des Neiges est dans les nuages, c’est que Fatie regarde.',duelOk:'Dans votre partie, personne n’a jamais rattrapé Fatie.'},
   v:'Fatie, « roi des Nuages » du Piton des Neiges, vient de la tradition rapportée par Eugène Dayot.'},
- cimendef:{n:'Cimendef, qui ne se soumet pas',y0:1738,lieu:['le camp de Mafate',55.4092,-21.0552],a:['fier','allié'],
-  intro:'Cimendef, chef de la Grande Terre, refuse de partager ses pics. Son nom, dit-on, veut dire en malgache « qui ne se soumet pas ».',
+ cimendef:{n:'Cimendef, « pas esclave »',y0:1738,lieu:['le camp de Mafate',55.4092,-21.0552],a:['fier','allié'],
+  intro:'Cimendef, chef de la Grande Terre, refuse de partager ses pics. Son nom vient du malgache tsy andevo, « pas esclave ».',
   ch:[[1740,'Les pics','D’autres chefs veulent s’installer sur ses crêtes.',[['Les chasser','fier',{coh:2,traque:2}],['Partager, contre des guetteurs','allié',{traque:-3}]]],
    [1744,'Marianne','Marianne, une fille d’Anchaing, descend du piton pour s’unir à lui.',[['Faire alliance avec le piton d’Anchaing','allié',{coh:4}],['Garder sa liberté','fier',{myst:2}]]],
    [1748,'Le commandeur','Un commandeur monte jusqu’à ses pics.',[['Le combattre (duel)','fier',{},'duel:cimendef:commandeur'],['Le laisser tomber dans un piège','allié',{traque:-2}]]]],
   fin:{fier:'Cimendef n’a jamais rendu ses pics. Le Piton Cimendef, au-dessus de Mafate, porte encore son nom.',allié:'Cimendef a lié ses pics aux autres camps ; la tradition dit qu’il mourut libre, et le piton garde son nom.',duelOk:'Dans votre partie, Cimendef a chassé le commandeur de ses pics.'},
-  v:'Le nom de Cimendef figure sur la carte de Selhausen en 1812 et reste attaché à un piton de Mafate ; on le rattache au malgache « qui ne se soumet pas ».'}};
+  v:'Le nom de Cimendef figure sur la carte de Selhausen en 1812 et reste attaché à un piton de Mafate ; on le rattache au malgache tsy andevo, « pas esclave ».'}};
 // le départ
 function departEpo284(k){const E=EPO284[k];if(!E)return;VOIEC='m';DEBUT=1663;nouvelle();try{const y=E.y0;S.year=y;S.yf=y;S.ns=Math.round((y-1663)/1.5);Object.keys(EV).forEach(q=>{const e=EV[q];if(e&&e.y&&e.y<y)S.done[q]=1});
  const [x,z]=xz(E.lieu[1],E.lieu[2]);const T1=T.filter(t=>!t.bare&&t.alt>300).sort((a,b)=>Math.hypot(a.x-x,a.z-z)-Math.hypot(b.x-x,b.z-z))[0];const T0=T.find(t=>S.t[t.i]&&S.t[t.i].b==='camp');

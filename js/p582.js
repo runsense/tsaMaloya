@@ -99,7 +99,7 @@ sc581Def('cimendef:0',{part:.35,obj:'Gagner les pics entre Mafate et Salazie',
   {n:'Une marronne des pics',m:'femme_sagaie',f:.68,cote:-1,ecoute:1,lignes:[
    ['La marronne','Tsy-andevo, « pas esclave »… Les colons n’arrivent pas à le dire : ils écriront « Cimendef ».'],
    ['La marronne','Un nom, c’est la première chose qu’on reprend. Après, on reprend sa vie.']],
-   choix:[{t:'« Et le cœur contraire, c’est de dire non. »',suite:[['La marronne','Les gens d’ici diront de toi : « le cœur contraire ». 🗣']],fx:{coh:1},log:'Tsy-andevo, le cœur contraire.'}]}],
+   choix:[{t:'« Et le cœur contraire, c’est de dire non. »',suite:[['La marronne','Les gens d’ici diront de toi : « le cœur contraire ». 🎮']],fx:{coh:1},log:'Tsy-andevo, le cœur contraire.'}]}],
  groupes:[{f:.5,cote:1,m:['jeune_pagne','vieux'],phrases:['Il a dit son nom au commandeur, en face !','Les pics, là-haut, porteront son nom.']}],
  quete:Q582('Le bois de fer',.45,-1,null,[['Tsy-andevo','Un bois de fer, si dur que la hache rebondit. On en fera un gourdin.']],[{t:'« Je le taille. »',suite:[['Tsy-andevo','Le bois de fer, très dense, servait aux manches et aux armes.']]}],{coh:1},'Tsy-andevo taille son gourdin de bois de fer.')});
 // ---------- Baal ----------

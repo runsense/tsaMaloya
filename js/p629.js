@@ -26,26 +26,33 @@ const CADRE629={exclu:/^(ecran|modal|drawer|top|side|bas|tuto|q629)$/,quit:/^\s*
  'background:rgba(29,43,40,.92)!important;color:#f3e9d0!important;border:1px solid #e2bd74!important;border-radius:999px!important;padding:6px 16px!important;min-height:34px!important;width:auto!important;height:auto!important;'+
  'font:700 15px \'Alegreya\',Georgia,serif!important;letter-spacing:.02em!important;text-transform:none!important;box-shadow:0 2px 8px #0006!important;cursor:pointer!important;opacity:1!important}'+
  '.q629:hover{background:#e2bd74!important;color:#1a1a12!important}';document.head.appendChild(st)})();
-const STQ629={position:'fixed',top:'max(10px, env(safe-area-inset-top, 0px))',right:'max(12px, env(safe-area-inset-right, 0px))',left:'auto',bottom:'auto',margin:'0','z-index':'2147483000',background:'rgba(29,43,40,.92)',color:'#f3e9d0',border:'1px solid #e2bd74','border-radius':'999px',padding:'6px 16px','min-height':'34px',width:'auto',height:'auto',font:"700 15px 'Alegreya', Georgia, serif",'letter-spacing':'.02em','text-transform':'none','box-shadow':'0 2px 8px #0006',opacity:'1',transform:'none',display:'inline-block',visibility:'visible'};
+const STQ629={position:'fixed',top:'max(10px, env(safe-area-inset-top, 0px))',right:'max(12px, env(safe-area-inset-right, 0px))',left:'auto',bottom:'auto',margin:'0','z-index':'2147483647',background:'rgba(29,43,40,.92)',color:'#f3e9d0',border:'1px solid #e2bd74','border-radius':'999px',padding:'6px 16px','min-height':'34px',width:'auto',height:'auto',font:"700 15px 'Alegreya', Georgia, serif",'letter-spacing':'.02em','text-transform':'none','box-shadow':'0 2px 8px #0006',opacity:'1',transform:'none',display:'inline-block',visibility:'visible'};
 function styleQ629(b){for(const k in STQ629)b.style.setProperty(k,STQ629[k],'important')}
 function fond629(){const L=[...document.querySelectorAll('body > div')].filter(d=>{if(CADRE629.exclu.test(d.id||''))return false;const s=getComputedStyle(d);return s.position==='fixed'&&s.display!=='none'&&s.visibility!=='hidden'&&s.pointerEvents!=='none'&&+s.opacity>.05&&d.offsetWidth>innerWidth*.6&&d.offsetHeight>innerHeight*.6&&!!d.querySelector('canvas,button')});
  return L.sort((a,b)=>(+getComputedStyle(b).zIndex||0)-(+getComputedStyle(a).zIndex||0))[0]||null}
 function echap629(){const o={key:'Escape',code:'Escape',keyCode:27,which:27,bubbles:true,cancelable:true};try{(document.activeElement||document.body).dispatchEvent(new KeyboardEvent('keydown',o));(document.activeElement||document.body).dispatchEvent(new KeyboardEvent('keyup',o))}catch(e){}}
-function cadre629(){try{let inj=document.getElementById('q629');
- // partie rapide lancée du menu des petits jeux : son « Retour au menu » est la sortie, à la place commune
- const rm=document.getElementById('retM');if(rm&&!rm.hidden&&rm.getClientRects().length){if(inj)inj.remove();if(rm.style.getPropertyValue('position')!=='fixed'||rm.style.getPropertyValue('right')===''){styleQ629(rm);rm.classList.add('q629')}if(!/^✕/.test(rm.textContent))rm.textContent='✕ '+tr363('Retour au menu');
-  const F2=fond629();if(F2){const r=rm.getBoundingClientRect();F2.querySelectorAll('button').forEach(b=>{if(b!==rm&&CADRE629.quit.test(b.textContent||'')&&b.getClientRects().length){b.style.setProperty('display','none','important');b.dataset.cache629='1'}});
-   [...F2.querySelectorAll(':scope > *, :scope > * > *')].forEach(b=>{if(b===rm||b.contains(rm)||b.offsetWidth>innerWidth*.4||b.offsetHeight>innerHeight*.5)return;const o=b.getBoundingClientRect();if(o.right>r.left&&o.left<r.right&&o.bottom>r.top&&o.top<r.bottom){const c=getComputedStyle(b);if(c.position==='absolute'||c.position==='fixed')b.style.setProperty('top',Math.round(r.bottom+8)+'px','important')}})}
-  return}
- const F=fond629();
- if(!F){if(inj)inj.remove();return}
- const vis=b=>{if(!b.getClientRects().length)return false;const c=getComputedStyle(b);return c.display!=='none'&&c.visibility!=='hidden'};const B=[...F.querySelectorAll('button,[data-b="q"]')].filter(vis);
+// v605+ : le bouton commun est un « relais » posé tout en haut de la page (dernier enfant du body, z-index maximal) ; il clique le
+// bouton de sortie du jeu, qui reste à sa place mais invisible. Avant, on déplaçait le vrai bouton : dans les galeries et le Ti-Train,
+// un calque du jeu passait par-dessus et le bouton, présent, n'était plus visible.
+function relais629(lab,cible){let Q=document.getElementById('q629');if(!Q){Q=document.createElement('button');Q.id='q629';Q.className='q629';styleQ629(Q);
+  Q.onclick=e=>{e.stopPropagation();const c=Q._cible;if(c&&document.body.contains(c))c.click();else echap629();setTimeout(cadre629,300)}}
+ Q._cible=cible||null;if(Q.textContent!==lab)Q.textContent=lab;Q.title=tr363('Quitter (Échap)');if(document.body.lastElementChild!==Q)document.body.appendChild(Q);
+ if(Q.style.getPropertyValue('z-index')!=='2147483647'){styleQ629(Q);Q.style.setProperty('z-index','2147483647','important')}
+ if(cible&&cible.style.getPropertyValue('visibility')!=='hidden'){cible.style.setProperty('visibility','hidden','important');cible.dataset.q629h='1'}return Q}
+function degage629(Q,F){if(!Q||!F)return;const r=Q.getBoundingClientRect();[...F.querySelectorAll(':scope > *, :scope > * > *, button')].forEach(b=>{if(b===Q||b.contains(Q)||b.dataset.q629h||b.offsetWidth>innerWidth*.4||b.offsetHeight>innerHeight*.5)return;const o=b.getBoundingClientRect();if(o.right>r.left&&o.left<r.right&&o.bottom>r.top&&o.top<r.bottom){const c=getComputedStyle(b);if(c.position==='absolute'||c.position==='fixed')b.style.setProperty('top',Math.round(r.bottom+8)+'px','important')}})}
+function cadre629(){try{const Q0=document.getElementById('q629');const ote=()=>{if(Q0)Q0.remove()};
+ const vis=b=>{if(!b.getClientRects().length)return false;const c=getComputedStyle(b);return c.display!=='none'&&(c.visibility!=='hidden'||b.dataset.q629h)};
+ // partie rapide lancée du menu des petits jeux : son « Retour au menu » est la sortie ; les autres boutons Quitter du jeu s'effacent
+ const rm=document.getElementById('retM');if(rm&&!rm.hidden&&rm.getClientRects().length){const Q=relais629('✕ '+tr363('Retour au menu'),rm);const F2=fond629();
+  if(F2){F2.querySelectorAll('button').forEach(b=>{if(b!==rm&&CADRE629.quit.test(b.textContent||'')&&b.getClientRects().length){b.style.setProperty('display','none','important');b.dataset.cache629='1'}});degage629(Q,F2)}return}
+ const F=fond629();if(!F){ote();return}
+ const B=[...F.querySelectorAll('button,[data-b="q"]')].filter(vis);
  const q=B.find(b=>CADRE629.quit.test(b.textContent||''))||B.find(b=>/^\s*(Retour|Back)\s*$/i.test(b.textContent||'')&&b.getBoundingClientRect().top<100);
- if(q){if(inj)inj.remove();if(!q.classList.contains('q629')||q.style.getPropertyValue('position')!=='fixed'){if(!q.classList.contains('q629')){const c=getComputedStyle(q);if(c.position==='static'||c.position==='relative'){const r=q.getBoundingClientRect(),sp=document.createElement('span');sp.className='qp629';sp.style.cssText='display:inline-block;flex:none;width:'+Math.round(r.width)+'px;height:'+Math.round(r.height)+'px;margin:'+c.margin;q.parentNode.insertBefore(sp,q)}}q.classList.add('q629');styleQ629(q);if(/^\s*(Quitter|Fermer|Sortir)\s*$/i.test(q.textContent))q.textContent='✕ '+tr363('Quitter')}}
- else if(F.querySelector('canvas')&&!B.some(b=>CADRE629.sortie.test(b.textContent||''))){if(!inj){inj=document.createElement('button');inj.id='q629';inj.className='q629';inj.textContent='✕ '+tr363('Quitter');inj.title=tr363('Quitter (Échap)');inj.onclick=e=>{e.stopPropagation();echap629();setTimeout(cadre629,300)};document.body.appendChild(inj);styleQ629(inj)}}
- else if(inj)inj.remove();
- // ce que le bouton commun recouvrirait descend d'un cran (ex. « Passer ⏭ » du songe du curé)
- {const Q=document.querySelector('.q629');if(Q){const r=Q.getBoundingClientRect();[...new Set([...B,...F.querySelectorAll(':scope > *, :scope > * > *')])].forEach(b=>{if(b===Q||b.classList.contains('q629')||b.contains(Q)||b.offsetWidth>innerWidth*.4||b.offsetHeight>innerHeight*.5)return;const o=b.getBoundingClientRect();if(o.right>r.left&&o.left<r.right&&o.bottom>r.top&&o.top<r.bottom){const c=getComputedStyle(b);if(c.position==='absolute'||c.position==='fixed'){b.style.setProperty('top',Math.round(r.bottom+8)+'px','important')}}})}}
+ let Q=null;
+ if(q){const t=(q.textContent||'').replace(/^[\s✕×]+/,'').trim();Q=relais629('✕ '+(/^(Quitter|Fermer|Sortir|Quit|Close|Leave)/i.test(t)?tr363('Quitter'):t.slice(0,24)),q)}
+ else if(F.querySelector('canvas')&&!B.some(b=>CADRE629.sortie.test(b.textContent||'')))Q=relais629('✕ '+tr363('Quitter'),null);
+ else ote();
+ degage629(Q,F);
  // la police et la taille du texte
  F.querySelectorAll('div,span,p,small,b,li,label,td,th,button').forEach(e=>{if(CADRE629.vu.has(e))return;CADRE629.vu.add(e);const s=getComputedStyle(e);
   if(/system-ui|sans-serif|Montserrat|Arial|Helvetica|Segoe|Roboto/i.test(s.fontFamily.split(',')[0])&&!/mono/i.test(s.fontFamily))e.style.fontFamily="'Alegreya Sans','Trebuchet MS',sans-serif";
@@ -79,3 +86,99 @@ addEventListener('keydown',e=>{if(e.code!=='KeyV'||typeof F==='undefined'||!F||!
 try{Object.assign(TR363,{'· ZQSD ou ↑↓ pour marcher, ←→ ou souris pour tourner, V vue derrière, clic pour lancer, E bâton, C se baisser, Maj courir':'· WASD or ↑↓ to walk, ←→ or mouse to turn, V view from behind, click to throw, E staff, C crouch, Shift run',
  'Vue derrière le chasseur — V : par ses yeux':'View from behind the hunter — V: through his eyes','Par ses yeux — V : vue derrière':'Through his eyes — V: view from behind'})}catch(e){}
 try{Object.assign(TR363,{'↑ / Z : avancer · ↓ / S : reculer · ← → : tourner · V : par ses yeux · Échap : se réveiller':'↑ / W: forward · ↓ / S: back · ← →: turn · V: through his eyes · Esc: wake up'})}catch(e){}
+// ---- Cimendef : un seul sens du nom, celui de la source (Portail de l'esclavage : « Tsi-Mandevi », « non-esclave »).
+// « Qui ne se soumet pas » et « cœur contraire » n'avaient pas de source ; « cœur contraire » reste un surnom de dialogue, étiqueté 🎮.
+try{Object.assign(TR363,{'Cimendef, « pas esclave »':'Cimendef, « not a slave »',
+ 'Du nom d’un chef marron, Cimendef ; on rattache son nom au malgache tsy andevo, « pas esclave ».':'From the name of a maroon chief, Cimendef; his name is linked to the Malagasy tsy andevo, « not a slave ».',
+ '« Pas esclave » (malgache tsy andevo) ; le pic entre Mafate et Salazie porte son nom.':'« Not a slave » (Malagasy tsy andevo); the peak between Mafate and Salazie bears his name.',
+ 'Cimendef, chef de la Grande Terre, refuse de partager ses pics. Son nom vient du malgache tsy andevo, « pas esclave ».':'Cimendef, chief of the Grande Terre, refuses to share his peaks. His name comes from the Malagasy tsy andevo, « not a slave ».',
+ 'Le nom de Cimendef figure sur la carte de Selhausen en 1812 et reste attaché à un piton de Mafate ; on le rattache au malgache tsy andevo, « pas esclave ».':'The name Cimendef appears on Selhausen’s map in 1812 and remains attached to a peak in Mafate; it is linked to the Malagasy tsy andevo, « not a slave ».',
+ 'Le marron du rempart, « pas esclave ». Lourd et solide, un gourdin de bois de fer.':'The maroon of the rampart, « not a slave ». Heavy and sturdy, an ironwood club.',
+ 'Les gens d’ici diront de toi : « le cœur contraire ». 🎮':'People here will say of you: « the contrary heart ». 🎮'})}catch(e){}
+// ---- deux présentations de suite (le roi cafre : la carte de l'aventure, puis celle du commando qui l'ouvre) : si une présentation
+// vient d'être acceptée il y a moins de 4 s, la suivante se lance directement. Les étapes plus tardives de la chaîne gardent la leur.
+{const i0=introJeu;let ok629=0;introJeu=function(o,go){if(performance.now()-ok629<4000){ok629=0;window.BTUON=1;setTimeout(()=>go(true),0);return}
+ const r=i0.apply(this,arguments);try{const b=document.querySelector('#pjIntro #pjGo');if(b){const c=b.onclick;b.onclick=function(){ok629=performance.now();return c.apply(this,arguments)}}}catch(e){}return r}}
+// ---- le plan du commando (M) passe à l'aquarelle : avant, des aplats de couleur sur fond noir, seul écran du jeu hors du style.
+// Le fond (sol, murs, eau, cannes, buissons) devient des lavis sur papier, bords irréguliers, pigment plus sombre aux limites, grain ;
+// les rondes, les regards des gardes, les héros numérotés et les icônes restent nets par-dessus, pour rester lisibles.
+{const p0=plan527;plan527=function(on){const P=CanvasRenderingContext2D.prototype,f0=P.fillRect,rec=[];let cv0=null;
+ P.fillRect=function(x,y,w,h){if(w>3&&Math.abs(w-h)<.5&&this.canvas&&this.canvas.width>=w*6){cv0=this.canvas;rec.push([x,y,w,this.fillStyle]);return}return f0.apply(this,arguments)};
+ let r;try{r=p0.apply(this,arguments)}finally{P.fillRect=f0}
+ try{const d=document.getElementById('plan527');const cv=d&&d.querySelector('canvas');if(cv&&cv===cv0&&rec.length)lavis629(cv,rec)}catch(e){console.warn('p629 plan',e)}return r}}
+function lavis629(cv,rec){const W=cv.width,H=cv.height,cs=rec[0][2];let s=1234567;const rnd=()=>((s=(s*1103515245+12345)&0x7fffffff)/0x7fffffff);
+ const hx=c=>{c=String(c);if(c[0]!=='#')return [138,122,90];const n=parseInt(c.slice(1,7),16);return [n>>16&255,n>>8&255,n&255]};const PAP=[239,229,204];
+ const ton=c=>{const [r,g,b]=hx(c),k=(r+g+b)/3<70?.06:.22;return [r+(PAP[0]-r)*k,g+(PAP[1]-g)*k,b+(PAP[2]-b)*k].map(Math.round)};
+ const base=document.createElement('canvas');base.width=W;base.height=H;const x=base.getContext('2d');
+ x.fillStyle='rgb('+PAP+')';x.fillRect(0,0,W,H);
+ const M=new Map();rec.forEach(([X,Y,w,c])=>M.set(Math.round(X/cs)+','+Math.round(Y/cs),String(c)));
+ // deux lavis superposés, bords qui débordent un peu
+ for(let pass=0;pass<2;pass++){rec.forEach(([X,Y,w,c])=>{const [r,g,b]=ton(c);x.fillStyle='rgba('+r+','+g+','+b+','+(pass?.5:.82)+')';x.beginPath();const j=()=>(rnd()-.5)*cs*.22;
+  x.moveTo(X+j(),Y+j());x.lineTo(X+w+j(),Y+j());x.lineTo(X+w+j(),Y+w+j());x.lineTo(X+j(),Y+w+j());x.closePath();x.fill()})}
+ // le lavis se fond
+ try{const t=document.createElement('canvas');t.width=W;t.height=H;const tx=t.getContext('2d');tx.filter='blur('+Math.max(1,cs*.09).toFixed(1)+'px)';tx.drawImage(base,0,0);x.drawImage(t,0,0)}catch(e){}
+ // le pigment s'accumule au bord des taches
+ rec.forEach(([X,Y,w,c])=>{const i=Math.round(X/cs),j=Math.round(Y/cs);const [r,g,b]=hx(c);x.strokeStyle='rgba('+Math.round(r*.7)+','+Math.round(g*.7)+','+Math.round(b*.7)+',.35)';x.lineWidth=Math.max(1,cs*.05);
+  [[1,0,X+w,Y,X+w,Y+w],[0,1,X,Y+w,X+w,Y+w],[-1,0,X,Y,X,Y+w],[0,-1,X,Y,X+w,Y]].forEach(([di,dj,a,b2,c2,d2])=>{if(M.get((i+di)+','+(j+dj))===String(c))return;x.beginPath();x.moveTo(a+(rnd()-.5)*2,b2+(rnd()-.5)*2);x.lineTo(c2+(rnd()-.5)*2,d2+(rnd()-.5)*2);x.stroke()})});
+ // grain du papier
+ const n=Math.round(W*H/26);for(let k=0;k<n;k++){x.fillStyle=rnd()<.5?'rgba(80,60,30,.05)':'rgba(255,255,255,.07)';x.fillRect(rnd()*W,rnd()*H,1+rnd()*1.5,1+rnd()*1.5)}
+ // les traits du plan par-dessus
+ x.drawImage(cv,0,0);const c=cv.getContext('2d');c.clearRect(0,0,W,H);c.drawImage(base,0,0);cv.dataset.lavis629='1';cv.style.boxShadow='0 6px 30px rgba(0,0,0,.55)';cv.style.borderColor='#c8a050'}
+// le rappel des touches (p466) ne reste pas sur le plan : s'il était déjà là quand le plan s'ouvre, il part et reviendra à la fermeture
+{const p1=plan527;plan527=function(on){const r=p1.apply(this,arguments);try{if(document.getElementById('plan527')){let vu=false;[...document.body.children].forEach(e=>{if(/^Touches — /.test(e.textContent||'')){e.remove();vu=true}});if(vu&&typeof VU466!=='undefined')delete VU466.cmd441}}catch(e){}return r}}
+// ===== v629 : les quatre modèles qui manquaient en ligne trouvent leur place =====
+// ---- la lune (cm_lune) dans les scènes de nuit : les incarnations la nuit (19 h – 5 h 30), le songe du curé, les missions de nuit
+// de l'infiltration, les étapes de nuit du songe du gramoun. Elle suit la caméra (toujours au même endroit du ciel, à l'est,
+// à 30° de hauteur), sans brouillard et sans ombre ; 🎮 sa taille est grossie (≈ 4,5°, la vraie fait ½°) pour qu'on la voie.
+function lune629(sc,nuit){if(!sc||sc.userData.lune629)return;sc.userData.lune629=1;mod104('cm_lune').then(T=>{let src=null;T.traverse(o=>{if(!src&&o.isMesh)src=o});if(!src)return;
+ const m0=Array.isArray(src.material)?src.material[0]:src.material;const mat=new THREE.MeshStandardMaterial({color:0x000000,emissive:0xfffcf0,emissiveMap:m0&&m0.map||null,emissiveIntensity:2.2,roughness:1,metalness:0,fog:false});/* sa propre lumière, sans dépendre de celle (sombre) de la nuit */const g=src.geometry.clone();g.computeBoundingSphere();const r0=g.boundingSphere.radius||1,c0=g.boundingSphere.center.clone();
+ const me=new THREE.Mesh(g,mat);me.frustumCulled=false;me.renderOrder=-1;me.name='lune629';const dir=new THREE.Vector3(.75,.5,-.43).normalize(),P=new THREE.Vector3(),Q=new THREE.Quaternion().setFromEuler(new THREE.Euler(.3,2.2,0)),S=new THREE.Vector3();
+ me.onBeforeRender=(R,scene,cam)=>{let on=false;try{on=!!nuit()}catch(e){}const D=Math.min(cam.far*.36,150),k=on?D*.04/r0:1e-6;P.setFromMatrixPosition(cam.matrixWorld).addScaledVector(dir,D).addScaledVector(c0,-k);S.set(k,k,k);me.matrixWorld.compose(P,Q,S);me.modelViewMatrix.multiplyMatrices(cam.matrixWorldInverse,me.matrixWorld);me.normalMatrix.getNormalMatrix(me.modelViewMatrix)};
+ sc.add(me)}).catch(()=>{})}
+{const b1=incBoucle287;incBoucle287=function(){try{const I=INC;if(I&&I.S3&&!I.S3.userData.lune629)lune629(I.S3,()=>{const h=I.hr405;return h!=null&&(h<5.5||h>=19)})}catch(e){}return b1.apply(this,arguments)}}
+setInterval(()=>{try{if(window.SCN629&&!SCN629.userData.lune629)lune629(SCN629,()=>true);const C=typeof INF537!=='undefined'&&INF537.cur;if(C&&C.SC&&C.D&&C.D.nuit&&!C.SC.userData.lune629)lune629(C.SC,()=>true)}catch(e){}},1000);
+try{(window.ETH187=window.ETH187||[]).push(o=>{window.ET629=o.ET;const sc=o.ETG&&o.ETG.parent;if(sc&&!sc.userData.lune629)lune629(sc,()=>window.ET629&&(ET629.h==='nuit'||ET629.h==='bleu'))})}catch(e){}
+
+// ---- l'officier à la longue-vue (cm_amiral) sur la dunette de la frégate ennemie, au combat naval. ✅ En 1810, l'escadre anglaise
+// qui prend Bourbon est menée par le commodore Josias Rowley, sur la frégate Boadicea : un officier de ce rang, pas un amiral.
+// Le modèle est donc présenté comme « le commandant », et seulement sur une frégate (marine de guerre).
+(window.NAVH629=window.NAVH629||[]).push(({S3,E,v,T})=>{window.NAV629={S3,E,v};if(!v||v.type!=='fregate')return;mod104('cm_amiral').then(M=>{setTimeout(()=>{try{const piv=E.o.children[0];if(!piv)return;E.o.updateMatrixWorld(true);
+ const ray=new THREE.Raycaster(),L=T.l,meil={y:-1e9,z:0};for(const zq of [-L*.36,L*.36]){const o=piv.localToWorld(new THREE.Vector3(0,40,zq));ray.set(o,new THREE.Vector3(0,-1,0));const h=ray.intersectObject(piv,true).find(x=>x.face&&x.face.normal&&x.face.normal.clone().transformDirection(x.object.matrixWorld).y>.7);
+  if(h){const p=piv.worldToLocal(h.point.clone());if(p.y>meil.y){meil.y=p.y;meil.z=zq}}}
+ if(meil.y<-1e8){meil.y=L*.12;meil.z=-L*.36}const a=clone104(M,L*.13);a.position.set(0,meil.y,meil.z*.92);a.rotation.y=meil.z<0?0:Math.PI;a.name='commandant629';piv.add(a);E.cmd629=1}catch(e){console.warn('p629 commandant',e)}},1200)}).catch(()=>{})});
+
+// ---- les aristocrates (cm_aristocrates) dans les rues de Saint-Denis. Leurs habits (tricornes, robes à paniers) sont ceux du
+// XVIIIᵉ siècle : on ne les montre que de 1730 à 1795 (✅ la robe à paniers et le tricorne disparaissent avec la Révolution),
+// pas jusqu'en 1850. Une rue de ville, sur le trottoir ; jamais dans une scène de travail aux champs.
+try{CM627.aristocrates=1;H627.aristocrates=1.73}catch(e){}
+{const i1=inc627;inc627=function(I){const r=i1.apply(this,arguments);try{if(!I||!I.c627||!I.c627.G||!(I.rue617||I.ville627)||!I.dPiste)return r;const an=typeof an405==='function'?an405(I):0;if(an<1730||an>1795)return r;
+  const C=I.C,rt=(C&&C.route&&C.route[0])||null;if(!rt||rt[1]<-20.95||rt[0]<55.38||rt[0]>55.56)return r;/* Saint-Denis */
+  const cx=(I.h&&I.h.x)||0,cz=(I.h&&I.h.z)||0,obs=(I.v506&&I.v506.obs)||[],L=[];
+  for(let q=0;q<1500&&L.length<2;q++){const a=h506(cx*3+q*1.91)*6.283,d=6+h506(cz*5+q*2.7)*60,x=cx+Math.cos(a)*d,z=cz+Math.sin(a)*d,dp=I.dPiste(x,z);if(dp<2.8||dp>6)continue;if(I.hAt(x,z)<-.2)continue;if(obs.some(o=>Math.hypot(x-o[0],z-o[1])<o[2]*.8+.7))continue;if(L.some(p=>Math.hypot(p[0]-x,p[2]-z)<12))continue;
+   const gx=I.dPiste(x+.5,z)-I.dPiste(x-.5,z),gz=I.dPiste(x,z+.5)-I.dPiste(x,z-.5);L.push([x,I.hAt(x,z),z,Math.atan2(-gx,-gz),1.73])}/* tournés vers la rue */
+  if(L.length){I.c627.n+=L.length;I.c627.arist=L.length;pose627('aristocrates',L,I.c627.G).catch(()=>{})}}catch(e){console.warn('p629 aristocrates',e)}return r}}
+
+// ---- baissé (C) dans les incarnations : « il est baissé, ça le fait trembler et raccourcit sa taille ». Avant, en marchant baissé,
+// le modèle était écrasé à 86 % de sa hauteur et penché de 18°, et redressé dès que le clip « se cacher » reprenait : à chaque pas
+// la taille et la pente changeaient. Maintenant c'est l'animation qui le baisse : « traque » (la marche courbée du chasseur)
+// quand il avance, « se cacher » à l'arrêt ; ni écrasement ni bascule.
+{const c1=incClip287;incClip287=function(o,c){try{const I=typeof INC!=='undefined'?INC:null;if(I&&o===I.h&&I.baisse&&!(I.M587&&I.M587.on)){if(/^(marche|marche_blesse|marche_blesse_bras|course)$/.test(c||''))c='chasse_traque';else if(/^repos/.test(c||''))c='cacher'}}catch(e){}return c1.call(this,o,c)}}
+// ---- la caverne des marrons (p514) se voyait comme « deux boules grises » : la bouche noire était derrière la face du rocher
+// (le rocher avançait jusqu'à z = 1,5, la bouche était à 1,38). On recule la masse, on dégage la bouche et on lui met un seuil :
+// deux piliers de roche et un linteau en surplomb, la nuit de l'abri derrière ; un second rocher épaule le tout sur le côté.
+{const k0=caverne514;caverne514=function(I,x,z,ang){const g=k0.apply(this,arguments);try{const ms=g.children.filter(o=>o.isMesh);const R=ms[0],R2=ms[1],bouche=ms[2],b2=ms[3];
+  if(R&&R.geometry.type==='DodecahedronGeometry'){R.position.set(0,2.6,-6.6);R.scale.set(9.5,6.4,6)}
+  if(R2&&R2.geometry.type==='DodecahedronGeometry'){R2.position.set(6.2,1.6,-3.6)}
+  if(bouche&&bouche.geometry.type==='CircleGeometry'){bouche.scale.set(1.35,1.4,1);bouche.position.set(0,.02,-.3);bouche.renderOrder=2}
+  if(b2&&b2.geometry.type==='BoxGeometry'){b2.position.set(0,1.2,-2.2);b2.scale.set(1.05,1.3,1)}
+  const roc=R&&R.material,pr=(sx,sy,sz,px,py,pz,ry)=>{const m=new THREE.Mesh(new THREE.DodecahedronGeometry(1,1),roc);m.scale.set(sx,sy,sz);m.position.set(px,py,pz);m.rotation.y=ry||0;g.add(m);return m};
+  if(roc){pr(1.5,2.6,1.6,-3.4,1.3,-.6,.4);pr(1.4,2.4,1.5,3.4,1.2,-.7,-.3);pr(4.3,1.1,2.1,0,3.4,-.7,.1)/* le linteau, en surplomb */;pr(2.2,1.4,1.8,-5.2,.8,-1.6,.8)}
+  g.userData.cav629=1}catch(e){console.warn('p629 caverne',e)}return g}}
+
+// ---- la passerelle de bois (cm_pont). Le songe du gramoun n'a pas de rivière dessinée, et dans les incarnations les sentiers ne
+// traversent jamais une rivière (mesuré sur 14 chapitres : une seule intersection, en longeant la Rivière des Galets). La seule eau
+// à enjamber est la ravine devant le terrain des épopées des Hauts (p622) : une passerelle la traverse, côté droit. 🎮 décor.
+{const d1=deco622;deco622=function(C){const r=d1.apply(this,arguments);try{const I=C.deco622;if(!I||!I.h0||C.pont629)return r;C.pont629=1;const MP=C.MP,T=(typeof INF537!=='undefined'&&INF537.T)||2.4,W2=MP[0].length*T/2,H2=MP.length*T/2;
+  mod104('cm_pont').then(M=>{if(!C.SC)return;const bb=new THREE.Box3().setFromObject(M),sz=bb.getSize(new THREE.Vector3()),longX=sz.x>=sz.z,Ll=longX?sz.x:sz.z,Lw=longX?sz.z:sz.x;
+   const x=W2*.55,zr=H2+9+3*Math.sin(x*.05+.7),span=10,y=Math.max(I.h0(x,zr-span/2),I.h0(x,zr+span/2))-.15;
+   const o=M.clone(true);o.scale.set(longX?span/Ll:2.4/Lw,1.15/sz.y,longX?2.4/Lw:span/Ll);const g=new THREE.Group();g.add(o);g.position.set(x,y,zr);g.rotation.y=longX?Math.PI/2:0;g.name='pont629';C.SC.add(g)}).catch(()=>{})}catch(e){console.warn('p629 pont',e)}return r}}

@@ -39,6 +39,7 @@ function naval603(){const J=window.__jeu;if(!J||!J.N||NAV603.on||typeof THREE===
  const P=mk('ship_small',7,0,0,0,N.p,{vm:5.6,tr:.95,joueur:1}),E=mk('ship_med',T.l,(Math.random()-.5)*20,46+Math.random()*10,Math.PI+(Math.random()-.5),N.e,{vm:T.vm,tr:T.tr,ia:T.ia,voile:2});
  // drapeaux : noir pour le sloop, le pavillon du navire ennemi
  try{if(typeof drap403==='function'){const dP=drap403('#111');dP.scale.setScalar(5);dP.position.set(0,9,0);P.o.add(dP);const nat={francais:'#1c3a8a',anglais:'#c8102e',hollandais:'#f60',portugais:'#0a5'}[v.nat]||'#c8102e',dE=drap403(nat);dE.scale.setScalar(6);dE.position.set(0,13,0);E.o.add(dE)}}catch(e){}
+ try{(window.NAVH629||[]).forEach(f=>f({S3,P,E,v,T}))}catch(e){console.warn('NAVH629',e)}
  let W=Math.random()*Math.PI*2,Wf=1,tW=35,t=0,vue=0,camH=0,fini=null,msgT=0,stop=false,grap=0,charme=0;
  // on part vent de travers, l'ennemi au vent à 50 brasses environ, qui croise devant
  P.h=W+Math.PI/2*(Math.random()<.5?1:-1);camH=P.h;{const a0=P.h+(Math.random()-.5)*.8;E.x=P.x+Math.sin(a0)*48;E.z=P.z+Math.cos(a0)*48;E.h=P.h+Math.PI*(.6+Math.random()*.3)}
