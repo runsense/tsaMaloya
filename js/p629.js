@@ -257,3 +257,22 @@ function sol630(G){if(!G||G.userData.sol630)return;G.userData.sol630=1;const H=(
    if(!l){f.l630=[p.x,p.z,t];f.n630=0}else if(t-l[2]>=200){if(p.x===l[0]&&p.z===l[1])f.n630=(f.n630||0)+1;else f.n630=0;f.l630=[p.x,p.z,t]}
    if(f.n630>=2&&(f.o.userData.anim||[]).some(a=>a.name==='repos_debout'))clip='repos_debout'}}catch(e){}
   const a=arguments;a[1]=clip;const o=f&&{mx:f.mx,clip:f.clip,root:f.o};if(!o||!o.mx)return m0.apply(this,a);return fondu630(o,clip,()=>m0.apply(this,a))}}
+
+// ===== v630 : le wai kru des boxeurs thaïs se joue vraiment (à genoux, mains jointes, il s'incline) — le mouvement capté « Praying »
+// est ajouté aux combattants dont un pouvoir s'appelle « wai kru » (v.js le joue à la place des bras levés de l'offrande)
+{const m0=mx188Ajoute;mx188Ajoute=function(o,f){try{if(f&&[f.spn,f.sp2n,f.sp3n].some(n=>/wai k/i.test(n||''))&&!(f.moves||[]).some(m=>m&&m.clip==='mx:Praying'))f.moves=(f.moves||[]).concat([{clip:'mx:Praying'}])}catch(e){}return m0.apply(this,arguments)}}
+
+// ===== v630 : « et pour les autres personnages, tous leurs coups sont bons ? » — non : tous les pouvoirs sans arme jouaient le même
+// geste d'offrande (les bras levés), qu'ils soignent, effraient, aveuglent ou soufflent ; les bonds jouaient le coup de bâton (poignets
+// tordus). Chaque pouvoir prend maintenant un geste capté qui lui ressemble, selon sa famille et son nom (les variantes de p395).
+const GESTE630={
+ soin:{rhum:'Warming_Up',lent:'Kneeling',lave:'Praying',draine:'Ceremonie_Mystique',force:'Chest_Thump','':'Warming_Up'},
+ peur:{cri:'Standing_Taunt_Battlecry',regard:'Standing_Taunt_Battlecry',loi:'Salut',maudit:'Ceremonie_Mystique',seisme:'Stomping',pose:'Chest_Thump','':'Standing_Taunt_Battlecry'},
+ aveugle:{nuit:'Ceremonie_Mystique',eclair:'Ceremonie_Mystique',cendre:'Picking_Up','':'Picking_Up'},
+ vent:{volcan:'Ceremonie_Mystique',pare:'Dodging',chant:'Ceremonie_Mystique',souffle:'Ceremonie_Mystique','':'Ceremonie_Mystique'},
+ bond:{fuite:'Dodging_Back',pardessus:'Ginga_Sideways_To_Au'},
+ brulure:{'':'Ceremonie_Mystique'},plante:{'':'Picking_Up'},chien:{'':'Standing_Taunt_Battlecry'},chienM:{'':'Standing_Taunt_Battlecry'}};
+function geste630(sp,nom){try{if(/wai k/i.test(nom||''))return 'mx:Praying';const N=nom||'';if(/boule de feu/i.test(N))return 'mx:Ceremonie_Mystique';if(sp==='tir'||sp==='sagaie'||sp==='coup')return null;
+ if(/psaume|prière|prier/i.test(N))return 'mx:Praying';if(/éventail/i.test(N))return 'mx:Blow_A_Kiss';if(/brume|fumée|brouillard/i.test(N))return 'mx:Ceremonie_Mystique';const T=GESTE630[sp];if(!T)return null;const v=(typeof var395==='function'&&var395(sp,nom))||'';const n=T[v]||T[''];return n?'mx:'+n:null}catch(e){return null}}
+// les gestes des pouvoirs du combattant sont ajoutés à ses mouvements captés (une fois)
+{const m0=mx188Ajoute;mx188Ajoute=function(o,f){try{if(f){const L=[[f.sp,f.spn],[f.sp2,f.sp2n],[f.sp3,f.sp3n]].map(([s,n])=>s&&geste630(s,n)).filter(Boolean);f.moves=(f.moves||[]).slice();L.forEach(c=>{if(!f.moves.some(m=>m&&m.clip===c))f.moves.push({clip:c})})}}catch(e){}return m0.apply(this,arguments)}}

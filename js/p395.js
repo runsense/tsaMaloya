@@ -130,7 +130,7 @@ function var395(sp,nom){const L=VAR395[sp];if(!L)return null;const n=(nom||'').t
   case 'bond:pardessus':a.x=Math.max(30,Math.min(W-30,b.x+a.s*90));b.stun=Math.max(b.stun||0,.5);dire(nom+' : '+a.f.n+' passe par-dessus.',1100);return true;
   case 'coup:recul':mv({recul:130});a.lourd=1;frappe395(a,b,'p3');return true;
   case 'coup:chute':mv({chute:1});a.lourd=1;frappe395(a,b,'p3');return true;
-  case 'coup:sonne':mv({etourdi:.7});a.lourd=1;frappe395(a,b,'p3');return true;
+  case 'coup:sonne':mv({etourdi:.7});a.lourd=1;frappe395(a,b,/fouett|low-kick|chass|pied|genou/i.test(nom||'')?'k2':'p3');/* v630 : un coup de pied spécial se fait au pied */return true;
   case 'tir:salve':for(let i=0;i<3;i++)G.proj.push({x:a.x+a.s*40,y:SOL()-a.y-60-i*16,v:a.s*(560+i*60),o:a,d:8,k:'balle'});a.cds.tir=6;dire(nom+' : trois coups !',1100);return true;
   case 'tir:feu':G.proj.push({x:a.x+a.s*40,y:SOL()-a.y-70,v:a.s*400,o:a,d:12,k:'feu',fx:{brule:3}});return true;
   case 'tir:lourd':G.proj.push({x:a.x+a.s*40,y:SOL()-a.y-60,v:a.s*560,o:a,d:17,k:'balle'});a.cds.tir=4.2;return true;
