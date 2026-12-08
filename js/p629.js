@@ -276,3 +276,12 @@ function geste630(sp,nom){try{if(/wai k/i.test(nom||''))return 'mx:Praying';cons
  if(/psaume|prière|prier/i.test(N))return 'mx:Praying';if(/éventail/i.test(N))return 'mx:Blow_A_Kiss';if(/brume|fumée|brouillard/i.test(N))return 'mx:Ceremonie_Mystique';const T=GESTE630[sp];if(!T)return null;const v=(typeof var395==='function'&&var395(sp,nom))||'';const n=T[v]||T[''];return n?'mx:'+n:null}catch(e){return null}}
 // les gestes des pouvoirs du combattant sont ajoutés à ses mouvements captés (une fois)
 {const m0=mx188Ajoute;mx188Ajoute=function(o,f){try{if(f){const L=[[f.sp,f.spn],[f.sp2,f.sp2n],[f.sp3,f.sp3n]].map(([s,n])=>s&&geste630(s,n)).filter(Boolean);f.moves=(f.moves||[]).slice();L.forEach(c=>{if(!f.moves.some(m=>m&&m.clip===c))f.moves.push({clip:c})})}}catch(e){}return m0.apply(this,arguments)}}
+
+// ===== v630 : « la musique d'intro bugue quand tu la mets en prélude — juste au début de l'histoire, comme au départ » =====
+// Plus de voile ni de musique au chargement (la musique lancée au voile continuait dans les petits jeux en se coupant). L'ouverture
+// « Hymnes des montagnes » démarre quand on lance l'Histoire (le prologue, avec la naissance de l'île) ; elle s'éteint d'elle-même
+// quand la partie s'affiche (p477). Le menu reste silencieux : rien ne la relance par un clic.
+function ouverture630(){try{if(ACC203.joue)return;const c=typeof sndCtx==='function'&&sndCtx();if(!c)return;if(c.state!=='running')c.resume();const B=sons193(c);if(!B.boucle_intro_jeu){setTimeout(ouverture630,600);return}
+ ACC203.joue=boucle194(c,SND.out,'intro_jeu',.75,1);try{DEJA477=1}catch(e){}ACC203.deja614=1;try{DIR574.accFait=1}catch(e){}}catch(e){console.warn('v630 ouverture',e)}}
+accJoue203=function(){};/* le menu ne la lance plus */
+{const p0=prologue;prologue=function(k){const r=p0.apply(this,arguments);try{if(k===0&&typeof DIFC!=='undefined'&&DIFC==='histoire')ouverture630()}catch(e){}return r}}
