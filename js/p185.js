@@ -14,7 +14,7 @@ function spr185Cuire(m,clip,vue){const k=m+'|'+clip+'|'+vue;if(SPR185.cache[k])r
   S.S.add(o.grp);o.mx.stopAllAction();const ac=o.mx.clipAction(cl);ac.reset();ac.setLoop(THREE.LoopRepeat,Infinity);ac.play();
   const h=o.h,C=S.C;o.grp.position.set(0,-o.y0,0);
   if(vue==='dessus'){const e=h*.32;o.grp.rotation.set(0,Math.PI/2,0);C.left=-e;C.right=e;C.top=e;C.bottom=-e;C.position.set(0,h*3,0);C.up.set(0,0,-1);C.lookAt(0,0,0)}
-  else{o.grp.rotation.set(0,Math.PI/2,0);C.left=-h*.6;C.right=h*.6;C.top=h*1.15;C.bottom=-h*.05;C.position.set(0,0,h*3);C.up.set(0,1,0);C.lookAt(0,0,0)}
+  else{const Z=vue==='dos'?1.17:1;o.grp.rotation.set(0,vue==='dos'?Math.PI:Math.PI/2,0);C.left=-h*.6*Z;C.right=h*.6*Z;C.top=h*(1.15*Z+.05*(Z-1));C.bottom=-h*.05;C.position.set(0,0,h*3);C.up.set(0,1,0);C.lookAt(0,0,0)}
   C.updateProjectionMatrix();const F=[];
   for(let f=0;f<S.N;f++){ac.time=cl.duration*f/S.N;o.mx.update(0);S.R.render(S.S,C);const c=document.createElement('canvas');c.width=c.height=S.SZ;c.getContext('2d').drawImage(S.cv,0,0);F.push(c)}
   S.S.remove(o.grp);o.mx.stopAllAction();S.cache[k]={pret:1,F,dur:cl.duration}}).catch(()=>{SPR185.cache[k].rate=1}))}
@@ -24,7 +24,7 @@ function spr185Cuire(m,clip,vue){const k=m+'|'+clip+'|'+vue;if(SPR185.cache[k])r
 function spr185(x,m,clip,vue,phase,X,Y,taille,ang){const k=m+'|'+clip+'|'+vue,c=SPR185.cache[k];if(!c){spr185Cuire(m,clip,vue);return false}if(!c.pret)return false;
  const F=c.F[Math.floor(((phase%1)+1)%1*c.F.length)%c.F.length];x.save();
  if(vue==='dessus'){x.translate(X,Y);x.rotate(ang||0);x.drawImage(F,-taille/2,-taille/2,taille,taille)}
- else{const w=taille*1.2;x.translate(X,Y);if(ang<0)x.scale(-1,1);x.drawImage(F,-w/2,-taille*1.15,w,w)}
+ else{const Z=vue==='dos'?1.17:1,w=taille*1.2*Z;x.translate(X,Y);if(ang<0)x.scale(-1,1);x.drawImage(F,-w/2,-taille*(1.15*Z+.05*(Z-1)),w,w)}
  x.restore();return true}
 // quel modèle pour quel personnage des petits jeux
 function mod185(b,s,id){const nm=((b&&b.n)||'').toLowerCase();

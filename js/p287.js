@@ -123,7 +123,8 @@ function incOuvrir287(k,ci){const E=INC287[k];if(!E)return;ci=ci||0;const C=E.ch
  const cam=new THREE.PerspectiveCamera(62,W/H,.05,400);S3.add(new THREE.HemisphereLight(0xe6f0e8,0x2a3522,.95));const sun=new THREE.DirectionalLight(0xfff0d0,.8);sun.position.set(-40,80,30);S3.add(sun);
  const gg=new THREE.PlaneGeometry(X1-X0,Z1-Z0,nGX,nGZ).rotateX(-Math.PI/2).translate((X0+X1)/2,0,(Z0+Z1)/2),pa=gg.attributes.position,col=new Float32Array(pa.count*3);
  for(let i=0;i<pa.count;i++){const x=pa.getX(i),z=pa.getZ(i);pa.setY(i,hAt(x,z));const bi=proche(x,z)[0],B=incBiome287(bAt(bi)),dp=dPiste(x,z),c=dp<1.6?[.46,.37,.26]:B.sol,k2=.9+.2*Math.sin(x*.5)*Math.cos(z*.4);col.set([c[0]*k2,c[1]*k2,c[2]*k2],i*3)}
- gg.setAttribute('color',new THREE.BufferAttribute(col,3));gg.computeVertexNormals();S3.add(new THREE.Mesh(gg,new THREE.MeshLambertMaterial({vertexColors:true})));
+ const map632=(typeof solInc632==='function')?solInc632(C,X1-X0,Z1-Z0):null;if(map632)for(let i=0;i<col.length;i+=3){const M=Math.max(col[i],col[i+1],col[i+2],.01);for(let q=0;q<3;q++)col[i+q]=.62+.55*col[i+q]/M}
+ gg.setAttribute('color',new THREE.BufferAttribute(col,3));gg.computeVertexNormals();S3.add(new THREE.Mesh(gg,new THREE.MeshLambertMaterial({vertexColors:true,map:map632})));
  // la rivière, à côté du vrai chemin
  const RIVP=[];{const pos=[],idx=[];for(let i=0;i<N;i++){const p=P0[i],q=P0[Math.min(N-1,i+2)],r=P0[Math.max(0,i-2)];let dx=q[0]-r[0],dz=q[1]-r[1];const L=Math.hypot(dx,dz)||1;const nx=-dz/L,nz=dx/L,cx=p[0]+nx*13,cz=p[1]+nz*13,y=RYC[i]-.28,lw=1.5+1.3*(1-i/N);pos.push(cx-nx*lw,y,cz-nz*lw,cx+nx*lw,y,cz+nz*lw);RIVP.push([cx,cz,lw]);if(i<N-1)idx.push(i*2,i*2+1,i*2+2,i*2+1,i*2+3,i*2+2)}
   const rg=new THREE.BufferGeometry();rg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));rg.setIndex(idx);rg.computeVertexNormals();S3.add(new THREE.Mesh(rg,new THREE.MeshLambertMaterial({color:0x3f6a72,transparent:true,opacity:.8,side:THREE.DoubleSide})))}

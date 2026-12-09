@@ -13,7 +13,7 @@ function herbe515(){if(TEX125.herbe515)return 'herbe515';const c=document.create
 function region515(I){try{const R=typeof region337==='function'&&I.C?region337(I.C):{n:'mi'};const r0=(I.C&&I.C.route&&I.C.route[0])||[55.5,-21.1],cil=Math.hypot(r0[0]-55.47,r0[1]+21.14)<.07;return {n:R.n,vert:R.n!=='ouest',lux:R.n==='est'||R.n==='sud'||cil}}catch(e){return {n:'mi',vert:true,lux:false}}}
 {const o=incOuvrir287;incOuvrir287=function(){const r=o.apply(this,arguments);try{const I=INC;if(!I||!I.S3||typeof tx125!=='function')return r;const G=region515(I);
   I.dens506=G.lux?2:G.vert?1.5:1;
-  if(G.vert){const k=herbe515();I.S3.traverse(m=>{if(!m.isMesh||!m.material||!m.geometry||m.geometry.type!=='PlaneGeometry'||!m.material.vertexColors)return;const p=m.geometry.parameters||{};if((p.width||0)<20)return;
+  if(G.vert){const k=herbe515();I.S3.traverse(m=>{if(!m.isMesh||!m.material||!m.geometry||m.geometry.type!=='PlaneGeometry'||!m.material.vertexColors)return;if(m.material.map&&m.material.map.userData&&m.material.map.userData.k)return;/* v632 : le sol vrai (litière, mousse, fougères) a déjà sa texture : plus d'herbe peinte */const p=m.geometry.parameters||{};if((p.width||0)<20)return;
     const t=new THREE.TextureLoader().load(TEX125[k]);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set((p.width||100)/11,(p.height||100)/11);t.rotation=.37/* v550 : moins répétitif */;m.material.map=t;m.material.color.setRGB(1.1,1.12,1.02);m.material.needsUpdate=true})}
   // le lit de ravine qui sert de sentier
   const route515=I.k==='table427'&&/car courant/i.test((I.C&&I.C.t)||'');/* v550 : pas de lit de galets sous la partie de cartes ; sur la route de Cilaos, une vraie route goudronnée */
