@@ -55,7 +55,7 @@ addEventListener('mousedown',e=>{const C=C468;if(!C||!e.target||e.target.tagName
 addEventListener('contextmenu',e=>{if(C468)e.preventDefault()},true);
 // brancher : le chasseur seul (p287) et le chasseur avec son chien quand on a l'arme (p464)
 function legende468(I,o,chien,perdu){const adv=(parseInt(((I.C&&I.C.an)||'').match(/\d{4}/)||[0],10)||0)>=1742?'mussard':(I.ci===0&&I.cp<.2?'commandeur':'milicien');const k=typeof incCombattant287==='function'&&incCombattant287();
- if(!k||typeof ouvrirDuel!=='function'){I.pause=0;perdu();return}if(chien){try{const f=DUE.F[k];f.pv=Math.round(f.pv*.8)}catch(e){}}I.duel=1;
+ if(!k||typeof ouvrirDuel!=='function'){I.pause=0;perdu();return}if(chien){try{const f=DUE.F[k];f.pv=Math.round(f.pv*.8)}catch(e){}}I.duel=1;if(chien)window.CHIEN630=1;/* v630 : le chasseur vient avec son chien : le chien est aussi dans le duel */
  ouvrirDuel(k,adv,r=>{setTimeout(()=>{if(!INC)return;I.duel=0;window.BTUON=1;I.last=performance.now();if(r&&r.ok){o.hs=1;if(o.root)o.root.visible=false;if(o.chien)o.chien.visible=false;I.pause=0;incMsg287('Le chasseur est à terre. Le chemin est libre.')}else{I.pause=0;perdu()}},200)})}
 {const d0=incDefi287;incDefi287=function(o){const I=INC;if(!I)return d0.apply(this,arguments);
   choix468(I,o,false,()=>legende468(I,o,false,()=>incPris287(o)),()=>{incPris287(o)})}}
