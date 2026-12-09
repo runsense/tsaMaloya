@@ -554,7 +554,7 @@ function etatMonde(y){const lim=150+(y-1663)*3.5,tw=VILLES.filter(v=>v[0]<=y);
  tw.forEach(v=>{const t=near(v[1],v[2]),o=tl(t.i);if(!S.towns.includes(v[3])&&!o.b){S.towns.push(v[3]);o.c=1;o.clr=1;o.s=1}
   T.forEach(u=>{const d=hd(u,t);if(u.bare)return;const q=tl(u.i);if(d<=(S.voieC?6:2)&&u.alt<lim){if(!q.s){q.s=1;q.p=1}}if(d<=2&&u.alt<lim*.6&&!q.b&&q!==o)q.clr=1})});
  const y0=S.year;for(let a=1670;a<=y;a+=6){S.year=a;voiesSaison(true)}S.year=y0;
- GRANDS.filter(g=>g[3]==='route'&&g[0]<=y&&g[6]).forEach(g=>g[6].forEach(p=>{const t=near(p[0],p[1]);passer(t.i,6,1,true)}))}
+ GRANDS.filter(g=>g[3]==='route'&&g[0]<=y&&g[6]).forEach(g=>{let t0=null;g[6].forEach(p=>{const t=near(p[0],p[1]);/* v632 : tout le tracé, pas seulement ses points — avant, des îlots verts enfilés sur le pointillé */(t0&&t0!==t&&typeof hexPath==='function'?hexPath(t0,t):[t]).forEach(u=>passer(u.i,6,1,true));t0=t})})}
 // Temps de trajet réel (en mois) : sans sentier, par le centre, traverser l'île prend au moins 8 mois
 function moisPas(u){const o=S.t[u.i]||{};let m=o.vo===2?.12:o.vo===1?.3:o.s?.55:.85;m+=u.slope/45+(u.alt>1200?.35:0)+(u.forest&&!o.vo?.15:0)+(u.riv&&!o.pont?.15:0);return m*KM}
 let KM=.37*HS/1.45;function moisTrajet(a,b){return hexPath(a,b).slice(1).reduce((s,u)=>s+moisPas(u),0)}
