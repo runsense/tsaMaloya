@@ -281,7 +281,132 @@ function geste630(sp,nom){try{if(/wai k/i.test(nom||''))return 'mx:Praying';cons
 // Plus de voile ni de musique au chargement (la musique lancée au voile continuait dans les petits jeux en se coupant). L'ouverture
 // « Hymnes des montagnes » démarre quand on lance l'Histoire (le prologue, avec la naissance de l'île) ; elle s'éteint d'elle-même
 // quand la partie s'affiche (p477). Le menu reste silencieux : rien ne la relance par un clic.
-function ouverture630(){try{if(ACC203.joue)return;const c=typeof sndCtx==='function'&&sndCtx();if(!c)return;if(c.state!=='running')c.resume();const B=sons193(c);if(!B.boucle_intro_jeu){setTimeout(ouverture630,600);return}
+function ouverture630(n){try{if(ACC203.joue)return;n=n||0;/* v630b : « la musique d'intro essaie de se jouer en incarnation » — si les sons n'étaient pas encore prêts, elle réessayait toutes les 0,6 s et partait trop tard, en pleine partie ou en incarnation (puis se faisait couper). Elle ne part plus que tant que le prologue ou la naissance de l'île sont à l'écran, et renonce après 20 s */
+ if(n>33)return;const e=$('ecran'),dansProl=(typeof genese!=='undefined'&&genese.phase===1)||(e&&!e.hidden);if(!dansProl||(typeof INC!=='undefined'&&INC)||(typeof VP!=='undefined'&&VP)||(typeof jeuOuvert477==='function'&&jeuOuvert477()))return;const c=typeof sndCtx==='function'&&sndCtx();if(!c)return;if(c.state!=='running')c.resume();const B=sons193(c);if(!B.boucle_intro_jeu){setTimeout(()=>ouverture630(n+1),600);return}
  ACC203.joue=boucle194(c,SND.out,'intro_jeu',.75,1);try{DEJA477=1}catch(e){}ACC203.deja614=1;try{DIR574.accFait=1}catch(e){}}catch(e){console.warn('v630 ouverture',e)}}
 accJoue203=function(){};/* le menu ne la lance plus */
 {const p0=prologue;prologue=function(k){const r=p0.apply(this,arguments);try{if(k===0&&typeof DIFC!=='undefined'&&DIFC==='histoire')ouverture630()}catch(e){}return r}}
+
+// ===== v630 : « le chasseur et le chien, rencontre !! » — rattrapé par un chasseur et son chien, le duel se fait contre les deux :
+// le chien de l'adversaire est lâché dès le début du combat (la morsure d'avant le duel reste comptée dans vos forces).
+setInterval(()=>{try{if(!window.CHIEN630)return;const D=window.DUEL_EN;if(!D||!D.G||D.G.st381||!D.A||!D.B)return;window.CHIEN630=0;
+ D.G.chiens=D.G.chiens||[];if(!D.G.chiens.some(c=>c.o===D.B))D.G.chiens.push({o:D.B,x:D.B.x,pv:22,cd:0,t:9,dir:D.B.s})}catch(e){}},300);
+
+// ===== v630 : « la caverne elle-même n'est pas assez enfoncée » — l'entrée était un disque sombre plaqué sur la face du rocher. On creuse :
+// la bouche recule de 1,6 m, deux parois de roche bordent le couloir jusqu'à elle, et la caverne s'adosse au versant : la roche
+// s'enfonce vers l'amont, l'entrée ouvre vers l'aval, au niveau du sol (sur une pente, elle était tournée vers le sentier et la terre
+// montait devant, cachant la bouche).
+{const k1=caverne514;caverne514=function(I,x,z,ang){const g=k1.apply(this,arguments);try{if(!g||g.userData.cav630)return g;g.userData.cav630=1;const ms=g.children.filter(o=>o.isMesh);const R=ms[0],bouche=ms[2],b2=ms[3];
+  if(bouche&&bouche.geometry.type==='CircleGeometry')bouche.position.z=-1.9;
+  if(b2&&b2.geometry.type==='BoxGeometry'){b2.position.z=-3.6;b2.scale.z=2.2}
+  const roc=R&&R.material;if(roc){const pr=(sx,sy,sz,px,py,pz,ry)=>{const m=new THREE.Mesh(new THREE.DodecahedronGeometry(1,1),roc);m.scale.set(sx,sy,sz);m.position.set(px,py,pz);m.rotation.y=ry||0;g.add(m);return m};
+   pr(1.1,2.5,2.4,-2.6,1.2,-1.4,.15);pr(1.1,2.4,2.4,2.6,1.1,-1.4,-.15)/* les parois du couloir */}
+  /* adossée à la pente : le dos de la roche s'enfonce dans le versant (vers l'amont), l'entrée ouvre vers l'aval, de plain-pied */
+  const H=(a,b)=>I.hAt(a,b),gx=H(x+1.5,z)-H(x-1.5,z),gz=H(x,z+1.5)-H(x,z-1.5);if(Math.hypot(gx,gz)>.12){const th=Math.atan2(-gx,-gz);g.rotation.y=th;g.position.y=H(x+Math.sin(th)*1.6,z+Math.cos(th)*1.6)-.3}else g.position.y-=.35}catch(e){console.warn('v630 caverne',e)}return g}}
+
+// ===== v630 : « en incarnation c'est plus dense que sur la carte autour du sentier ; sur la carte, bien vide d'arbres » =====
+// Le lieu vu de près ne posait qu'une essence (tamarins dans les Hauts, « arbre » ailleurs), et un tri par bruit en retirait plus de
+// la moitié (159 arbres posés sur 300 tirés autour du camp). Une seconde passe plante le sous-bois : bois de couleurs, benjoins et
+// bois de chandelle en mi-pente, palmistes dans l'Est humide, arbres feuillus sous les tamarins des Hauts — sauf en savane, au bord
+// de mer et sur le camp lui-même.
+{const r1=remplirLieu;remplirLieu=function(){const r=r1.apply(this,arguments);try{const t=lieu;if(!t||t.bare||/Savane/.test(t.biome||''))return r;const o=S.t[t.i]||{},ra=o.b==='camp'?1.3:0;if(o.clr||o.c)return r;
+ const hau=t.alt>1100,est=/humide|Est|pluie/i.test(t.biome||''),L=hau?['arbre','bois_chandelle']:est?['palmiste','arbre','benjoin']:['benjoin','bois_chandelle','arbre'];const C=new THREE.Color();
+ for(let k=0;k<420;k++){const a=rndH(k*5.7+t.i*1.3)*6.283,d=Math.sqrt(rndH(k*5.7+11))*3.15,x=t.x+Math.cos(a)*d,z=t.z+Math.sin(a)*d;if(alt(x,z)<8||Math.hypot(x-t.x,z-t.z)<ra)continue;if(bruit(x,z)<.3)continue;
+  const m=MOD[L[k%L.length]];if(!m||m.userData.n>=m.userData.max)continue;const v=.72+rndH(k+9)*.5;C.setRGB(v,.82+rndH(k+4)*.3,v);poseM(m,x,alt(x,z)*VX+.03,z,a,0,0,.6+rndH(k+6)*.8,C)}
+ L.forEach(k=>{const m=MOD[k];if(m){m.count=m.userData.n;m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true}})}catch(e){console.warn('v630 arbres',e)}return r}}
+
+// ===== v631 : « dans les camps, les personnages changent d'action au hasard, aucun rapport avec leur place ni leur fonction » =====
+// Sur la carte (camp du mode Histoire), p429 + p569 tiraient une tâche au hasard toutes les 5 à 9 s, à l'endroit où l'on se
+// trouvait : porter une charge sur place, jouer du kayamb au milieu du champ. Maintenant chaque tâche a sa place, et l'on y
+// marche avant d'agir : la houe, l'arrachage et la cueillette dans les champs ; le pilon et la cuisine près des cases et du
+// feu ; le bois et les pierres à la lisière ; l'eau et le linge au point bas (là où l'eau descend) ; le guet sur le point
+// haut ; l'offrande devant l'abri. Les charges se portent en marchant, des champs (ou de la lisière) vers l'abri, la case ou le
+// feu, où on les pose. De temps en temps, le jour, on se réunit autour du feu ; le soir, c'est la veillée : on s'assoit en
+// rond, les anciens et quelques hommes jouent (kayamb, ravane, jembe) — la musique, seulement là. 🎮 Disposition reconstituée.
+const P631={L:{},lieux:{},reu:{}};
+const MARCHE631=/^(porter_tete|chasse_traque|milicien|captifs|course|marche|marche_blesse|marche_blesse_bras)$/;
+function genre631(n){n=n||'';return /commandeur|milicien|soldat/.test(n)?'garde':/colon|gouverneur|pretre/.test(n)?'colon':/servante/.test(n)?'servante':/enfant/.test(n)?'enfant':/vieux|vieille|conte_kal/.test(n)?'vieux':/femme|indienne|simangavole|raharianne/.test(n)?'femme':'homme'}
+function lieux631(t,pts){let X=P631.lieux[t.i];if(X&&X.n===pts.length)return X;const ok=(x,z)=>solOk429(x,z);
+ X=P631.lieux[t.i]={n:pts.length,maisons:pts.map(b=>[b[0],b[1]]),champs:[],feu:null,abri:null,abriV:null,eau:null,guet:null,lisiere:[]};
+ try{if(typeof grottes567==='function'&&grottes567().some(g=>g.i===t.i)){const [ux,uz]=grotteU567(t),mx=-ux,mz=-uz,sx=-uz,sz=ux;const g4=typeof scene!=='undefined'&&scene.getObjectByName('g413_'+t.i),s4=!!(g4&&g4.visible);
+   const k0=s4?.055:.5,kf=s4?-.045:.33;X.abriV=[t.x+ux*k0,t.z+uz*k0];X.abri=[X.abriV[0]+mx*.18,X.abriV[1]+mz*.18];X.feu=[t.x+ux*kf+sx*.12,t.z+uz*kf+sz*.12];
+   X.champs=[[t.x+sx*.46-ux*.08,t.z+sz*.46-uz*.08,mx,mz],[t.x-sx*.46-ux*.08,t.z-sz*.46-uz*.08,mx,mz],[t.x-ux*.62,t.z-uz*.62,sx,sz]];X.grotte=1}}catch(e){}
+ if(!X.feu&&typeof FEU135!=='undefined'&&FEU135.L){let b=null,bd=.8;FEU135.L.forEach(f=>{const d=Math.hypot(f.position.x-t.x,f.position.z-t.z);if(d<bd){bd=d;b=f}});if(b)X.feu=[b.position.x,b.position.z]}
+ if(!X.feu)X.feu=[t.x+.16,t.z+.1];if(!X.abri){X.abri=X.maisons[0];X.abriV=X.maisons[0]}
+ if(!X.champs.length){X.maisons.forEach(m=>{const dx=m[0]-t.x,dz=m[1]-t.z,d=Math.hypot(dx,dz);if(d<.1)return;const x=m[0]+dx/d*.28,z=m[1]+dz/d*.28;if(ok(x,z))X.champs.push([x,z,-dz/d,dx/d])});
+  for(let a=.3;a<6.28&&X.champs.length<2;a+=.9){const x=t.x+Math.cos(a)*.45,z=t.z+Math.sin(a)*.45;if(ok(x,z))X.champs.push([x,z,Math.cos(a),Math.sin(a)])}}
+ let lo=null,hi=null;for(let a=0;a<6.28;a+=.26)for(const r of [.62,.76,.9]){const x=t.x+Math.cos(a)*r,z=t.z+Math.sin(a)*r;if(!ok(x,z))continue;const h=alt(x,z);if(!(h>0))continue;
+  if(!lo||h<lo[2])lo=[x,z,h];if(!hi||h>hi[2])hi=[x,z,h];if(r>.7&&X.lisiere.length<14&&!X.champs.some(c=>Math.hypot(c[0]-x,c[1]-z)<.3))X.lisiere.push([x,z])}
+ X.eau=lo;X.guet=hi;X.c=[t.x,t.z];return X}
+function spot631(X,lieu,sx,sz){const ok=(x,z)=>solOk429(x,z)&&cheminOk429(sx,sz,x,z),R=Math.random,out=(p)=>[p[0]+(p[0]-X.c[0])*3,p[1]+(p[1]-X.c[1])*3];
+ for(let k=0;k<14;k++){let x,z,v;const lax=k>9;
+  if(lieu==='champ'&&X.champs.length){const c=X.champs[Math.floor(R()*X.champs.length)];const a=(R()-.5)*.34,b=(R()-.5)*.2;x=c[0]+c[2]*a-c[3]*b;z=c[1]+c[3]*a+c[2]*b;v=[x+c[2],z+c[3]]}
+  else if(lieu==='feu'){const a=R()*6.28,r=.11+R()*.06;x=X.feu[0]+Math.cos(a)*r;z=X.feu[1]+Math.sin(a)*r;v=X.feu}
+  else if(lieu==='abri'){x=X.abri[0]+(R()-.5)*.08;z=X.abri[1]+(R()-.5)*.08;v=X.abriV}
+  else if((lieu==='eau'&&X.eau)||(lieu==='guet'&&X.guet)){const p=X[lieu];x=p[0]+(R()-.5)*.08;z=p[1]+(R()-.5)*.08;v=out(p)}
+  else if(lieu==='lisiere'&&X.lisiere.length){const p=X.lisiere[Math.floor(R()*X.lisiere.length)];x=p[0]+(R()-.5)*.08;z=p[1]+(R()-.5)*.08;v=out(p)}
+  else{const m=X.maisons[Math.floor(R()*X.maisons.length)],a=R()*6.28,r=.13+R()*.08;x=m[0]+Math.cos(a)*r;z=m[1]+Math.sin(a)*r;v=m}
+  if(lax?solOk429(x,z):ok(x,z))return [x,z,v]}
+ return null}
+const TACHES631={femme:[['champ','cueillir'],['champ','arracher'],['champ','houe'],['maison','pilon'],['feu','cuisine'],['eau','eau'],['eau','lavandiere'],['porte','champ'],['porte','champ']],
+ servante:[['maison','pilon'],['feu','cuisine'],['eau','eau'],['eau','lavandiere'],['maison','cueillir_sol']],
+ homme:[['lisiere','bois'],['lisiere','bois_tronc'],['lisiere','pierre'],['champ','houe'],['champ','arracher'],['guet','guetteur'],['porte','lisiere'],['porte','champ'],['chasse','lisiere']],
+ enfant:[['champ','cueillir_sol'],['eau','eau'],['maison','assis'],['champ','paille'],['porte','champ']],
+ vieux:[['maison','assis'],['feu','pilon'],['abri','offrande'],['maison','soin'],['feu','cuisine'],['feu','assis']],
+ colon:[['maison','colon_inspecte'],['maison','assis'],['maison','repos_debout'],['guet','garde']],
+ garde:[['guet','garde'],['guet','guetteur'],['maison','garde'],['lisiere','guetteur']]};
+function dur631(s){return 1000*(s.tp==='paisible'?18+Math.random()*12:s.tp==='actif'?11+Math.random()*7:14+Math.random()*9)}
+function planifier631(s,t,X,nu,now){const gr=genre631(s.n),R=P631.reu[t.i],P=[];let x0=s.x,z0=s.z;
+ const va=(lieu,clip,dur,porte)=>{const sp=spot631(X,lieu,x0,z0);if(!sp)return false;P.push({x:sp[0],z:sp[1],vers:sp[2],clip,dur:dur==null?dur631(s):dur,porte:porte||null,lieu});x0=sp[0];z0=sp[1];return true};
+ if(nu){// la veillée : en rond autour du feu, chacun à sa place ; la musique, les anciens et un homme sur trois
+  if(gr==='colon'||gr==='garde'){va(gr==='garde'?'guet':'maison',gr==='garde'?'garde':'assis',60000)}
+  else if(gr==='enfant'&&s.i%2){va('abri','dormir',60000)}
+  else{const N=Math.max(4,(LG.L||[]).length),a=s.i/N*6.283,r=.14+(s.i%2)*.05;let x=X.feu[0]+Math.cos(a)*r,z=X.feu[1]+Math.sin(a)*r;if(!solOk429(x,z)){const sp=spot631(X,'feu',x0,z0);if(sp){x=sp[0];z=sp[1]}}
+   const clip=gr==='vieux'?['kayamb','ravane'][s.i%2]:gr==='homme'&&s.i%3===0?['jembe','ravane','kayamb'][s.i%3===0?(s.i/3|0)%3:0]:'assis';P.push({x,z,vers:X.feu,clip,dur:60000,lieu:'veillee'})}}
+ else if(R&&now>R.pro&&now<R.pro+22000&&gr!=='colon'&&gr!=='garde'){// réunion du jour autour du feu
+  const N=Math.max(4,(LG.L||[]).length),a=s.i/N*6.283+R.a0,r=.17;let x=X.feu[0]+Math.cos(a)*r,z=X.feu[1]+Math.sin(a)*r;if(!solOk429(x,z)){const sp=spot631(X,'feu',x0,z0);if(sp){x=sp[0];z=sp[1]}}
+  P.push({x,z,vers:X.feu,clip:gr==='vieux'?'assis':'repos_debout',dur:Math.max(3000,R.pro+22000-now),lieu:'reunion'});s.reu=R.pro}
+ else{let L=TACHES631[gr]||TACHES631.homme;if(L.length>1)L=L.filter(q=>q.join()!==s.der);const q=L[Math.floor(Math.random()*L.length)];s.der=q.join();
+  if(q[0]==='porte'){// cueillir (ou couper du bois), porter la charge en marchant, la poser à l'abri, à la case ou au feu
+   const dest=q[1]==='lisiere'?'feu':(X.grotte&&Math.random()<.6?'abri':'maison');if(va(q[1],q[1]==='lisiere'?'bois':'cueillir',7000+Math.random()*3000)&&va(dest,'cueillir_sol',2600,'porter_tete'))P[P.length-1].pose=1}
+  else if(q[0]==='chasse'){va('lisiere','guetteur',8000,'chasse_traque');va('feu','cueillir_sol',3000)}
+  else va(q[0],q[1])}
+ if(!P.length)P.push({x:s.x,z:s.z,clip:'repos_debout',dur:2500,lieu:'ici'});s.plan=P}
+function pose631(cle,n,x0,z0){const now=performance.now(),m=/^L(\d+)_(\d+)$/.exec(cle),t=T[+m[1]];if(!t||typeof LG==='undefined')return null;
+ let s=P631.L[cle];if(!s||s.n!==n)s=P631.L[cle]={n,i:+m[2],x:x0,z:z0,ry:0,tp:['actif','paisible','curieux'][Math.floor(Math.random()*3)],plan:[],fin:0,t:now,nuit:null};
+ const dt=window.PAUSEJ?0:Math.min(.1,(now-s.t)/1000);s.t=now;const g=(LG.L||[]).find(q=>q.cle===cle),X=lieux631(t,g&&g.pts||[[t.x,t.z]]),nu=nuit429();
+ let R=P631.reu[t.i];if(!R)R=P631.reu[t.i]={pro:now+35000+Math.random()*45000,a0:Math.random()*6.28};if(now>R.pro+22000){R.pro=now+70000+Math.random()*60000;R.a0=Math.random()*6.28}
+ if(s.nuit!==nu){s.nuit=nu;s.plan=[];s.fin=0}
+ // la réunion commence : qui n'a pas de charge sur la tête la rejoint
+ if(!nu&&now>R.pro&&s.reu!==R.pro&&!/colon|garde/.test(genre631(n))&&!(s.plan[0]&&s.plan[0].porte)){s.reu=R.pro;s.plan=[];s.fin=0}
+ if(!s.plan.length&&now>=s.fin)planifier631(s,t,X,nu,now);
+ const C=clips429(cle),a=c=>!C||C.includes(c);let st=s.plan[0],clip='repos_debout';
+ if(st){const dx=st.x-s.x,dz=st.z-s.z,d=Math.hypot(dx,dz);
+  if(!st.arr&&d>.012){const k=Math.min((st.porte==='porter_tete'?.21:.25)*dt,d),nx=s.x+dx/d*k,nz=s.z+dz/d*k;
+   if(solOk429(nx,nz)||!solOk429(s.x,s.z)){s.x=nx;s.z=nz;s.ry=Math.atan2(dx,dz);clip=st.porte&&a(st.porte)?st.porte:'marche'}else if(d<.07&&!st.porte){st.x=s.x;st.z=s.z;st.arr=1;st.fin=now+st.dur}
+    // un obstacle (le saisie, une case) : on le contourne par un détour, au lieu de piétiner sur place
+    else{let w=null;s.bloc=(s.bloc||0)+1;const th=Math.atan2(dx,dz);for(const da of [.6,-.6,1.1,-1.1,1.6,-1.6]){const A=th+da,X2=s.x+Math.sin(A)*.07,Z2=s.z+Math.cos(A)*.07;if(solOk429(X2,Z2)&&cheminOk429(s.x,s.z,X2,Z2)){w=[X2,Z2];break}}
+     if(w&&s.bloc<6)s.plan.unshift({x:w[0],z:w[1],clip:'repos_debout',dur:0,porte:st.porte,lieu:st.lieu,detour:1});else if(!st.porte){st.x=s.x;st.z=s.z;st.arr=1;st.fin=now+st.dur;s.bloc=0}else{s.plan=[];s.fin=now+700;s.bloc=0}}}
+  else if(st.detour){s.plan.shift();clip=st.porte&&a(st.porte)?st.porte:'marche'}
+  else{if(!st.arr){st.arr=1;st.fin=now+st.dur;s.bloc=0}clip=a(st.clip)&&!MARCHE631.test(st.clip)?st.clip:'repos_debout';if(st.vers)s.ry=Math.atan2(st.vers[0]-s.x,st.vers[1]-s.z);
+   if(now>st.fin){s.plan.shift();if(!s.plan.length)s.fin=now+400+Math.random()*900}}}
+ s.clip=clip;s.lieu=st&&st.lieu;return [s.x,Math.max(0,alt(s.x,s.z))*VX+.02,s.z,s.ry,clip]}
+{const mp=mfPoser;mfPoser=function(cle,n,x,y,z,ry,clip){try{if(typeof cle==='string'&&/^L\d+_\d+$/.test(cle)){const r=pose631(cle,n,x,z);
+   // une clé objet : p429 (qui tirait la tâche au hasard) la laisse passer, les autres couches la lisent comme le texte
+   // p97 devinait le geste à la vitesse (tout geste devenait « marche » tant que la vitesse lissée n'était pas retombée) : ici on sait
+   // qui marche et qui travaille ; la charge sur la tête et la traque se gardent en marchant
+   if(r){const w=MF.w97;MF.w97=1;try{return mp.call(this,new String(cle),n,r[0],r[1],r[2],r[3],r[4])}finally{MF.w97=w}}}}catch(e){console.warn('v631',e)}return mp.apply(this,arguments)}}
+{const lg=typeof lgLibere==='function'?lgLibere:null;if(lg){lgLibere=function(){Object.keys(P631.L).forEach(k=>delete P631.L[k]);Object.keys(P631.lieux).forEach(k=>delete P631.lieux[k]);return lg.apply(this,arguments)}}}
+// en incarnation, autour de vous (p428/p569) : même règle. On marche jusqu'à l'ouvrage avant de s'y mettre ; la charge se porte
+// en marchant, puis se pose ; la traque se fait en marchant ; la musique attend la veillée ; un ouvrage dure 12 à 25 s.
+{const c0=choix428;choix428=function(I,o,force){const r=c0.apply(this,arguments);try{const s=o.t428;if(!s||force)return r;const nu=typeof nuit429==='function'&&nuit429();
+  if(!nu&&/^(kayamb|ravane|jembe|triangle)$/.test(s.tache)){const L=role428(o.d&&o.d.m).filter(c=>clipOK428(o,c)&&!/^(kayamb|ravane|jembe|triangle)$/.test(c));s.tache=L.length?L[Math.floor(Math.random()*L.length)]:'repos_debout'}
+  s.porte=null;let R=2.5+Math.random()*2.5;if(MARCHE631.test(s.tache)&&s.tache!=='marche'){s.porte=s.tache;s.tache=s.tache==='porter_tete'?'cueillir_sol':'guetteur';R=6+Math.random()*3}
+  // vers où : un peu au hasard, mais sans s'éloigner de plus de 12 m de vous
+  let best=null;for(let k=0;k<8;k++){let a=Math.random()*6.283;const hx=I.h.x-s.x,hz=I.h.z-s.z;if(Math.hypot(hx,hz)>9)a=Math.atan2(hz,hx)+(Math.random()-.5)*1.2;const x=s.x+Math.cos(a)*R,z=s.z+Math.sin(a)*R;
+   if(Math.hypot(x-I.h.x,z-I.h.z)>12)continue;try{if(incBloque287(x,z))continue}catch(e){}best=[x,z];break}
+  if(best){s.tx=best[0];s.tz=best[1]}else s.porte=null;
+  s.fin=performance.now()+(s.tp==='paisible'?18+Math.random()*7:12+Math.random()*8)*1000}catch(e){}return r}}
+{const i0=incClip287;incClip287=function(o,c){try{const s=o&&o.t428;if(s&&s.porte&&c==='marche'&&clipOK428(o,s.porte))c=s.porte;
+  // un geste de marche (charge, traque) ne se joue jamais sur place
+  else if(s&&c!=='marche'&&MARCHE631.test(c||''))c='repos_debout'}catch(e){}const a=arguments;a[1]=c;return i0.apply(this,a)}}
