@@ -433,12 +433,12 @@ function clair632(k){const t=new THREE.Texture();const im=new Image();im.onload=
 // les textures sont éclaircies comme les anciennes (clarté ≈ 158, contraste ≈ 35) : la carte, le lieu et la vue du camp les teintent
 // le sol des incarnations : la texture de la forêt traversée, teintée par le biome (avant : une couleur unie par sommet)
 function solInc632(C,w,h){try{const m=(C.b0+C.b1)/2,G=(typeof region515==='function')?region515({C}):{n:'mi',vert:1,lux:0},k=G.lux?(m>=.6?'tapis_fougeres':'boue_mouillee'):G.vert?(m>=1.2?'tapis_fougeres':'sol_fougeres_secs'):(m<.6?'chiendent':'sol_fougeres_secs');
- const t=new THREE.TextureLoader().load(TEX125[k+'_v']);/* en incarnation : la texture vraie, sombre et contrastée ; ailleurs la version éclaircie que la carte teinte */t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(w/3.2,h/3.2);try{t.anisotropy=8}catch(e){}t.userData={k};return t}catch(e){return null}}
+ const t=new THREE.TextureLoader().load(TEX125[k+'_v']);/* en incarnation : la texture vraie, sombre et contrastée ; ailleurs la version éclaircie que la carte teinte */t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(w/2.2,h/2.2)/* v632 : une image ≈ 2,2 m (frondes ≈ 55 cm) — les frondes peintes à la taille des vraies fougères (avant 3,2 m : plus grosses que les fougères 3D) */;try{t.anisotropy=8}catch(e){}t.userData={k};return t}catch(e){return null}}
 {const o=incOuvrir287;incOuvrir287=function(){const r=o.apply(this,arguments);try{const I=INC;if(!I||!I.S3||typeof solInc632!=='function')return r;
  I.S3.traverse(m=>{if(!m.isMesh||!m.material||!m.geometry||m.geometry.type!=='PlaneGeometry'||!m.material.vertexColors)return;const pr=m.geometry.parameters||{};if((pr.width||0)<20)return;
   if(m.material.map&&m.material.map.userData&&m.material.map.userData.k)return;const t=solInc632(I.C,pr.width,pr.height||pr.width);if(!t)return;
   const g=m.geometry,c=g.attributes.color;if(c&&!g.userData.n632){g.userData.n632=1;const a=c.array;for(let i=0;i<a.length;i+=3){const M=Math.max(a[i],a[i+1],a[i+2],.01);for(let q=0;q<3;q++)a[i+q]=.62+.55*a[i+q]/M}c.needsUpdate=true}
-  m.material.map=t;m.material.color.setRGB(1,1,1);m.material.needsUpdate=true})}catch(e){}return r}}
+  m.material.map=t;m.material.color.setRGB(1,1,1);m.material.needsUpdate=true})}catch(e){}try{INC.S3.traverse(m=>{if(m.isMesh&&m.material&&m.material.map&&m.material.map.userData&&m.material.map.userData.k&&!m.material.userData.t632)varie632(m.material,m.material.map.userData.k)})}catch(e){}return r}}
 // (v632 : les sols vrais ont la clarté des anciennes photos : la vue du camp garde ses teintes)
 // v632 : « on voit peu de fougères » — en forêt, le sous-bois est d'abord fait de fougères (hors de l'Ouest sous le vent)
 try{const F=(L,a)=>{a.forEach(([k,w])=>{const e=L.find(x=>x[0]===k);if(e)e[1]=Math.max(e[1],w);else L.push([k,w])})};
@@ -446,3 +446,49 @@ try{const F=(L,a)=>{a.forEach(([k,w])=>{const e=L.find(x=>x[0]===k);if(e)e[1]=Ma
  F(NAT627.mi,[['fougere1',2],['fougere2',1.2],['fougeres',1.2],['fougerecrosse',.6]]);
  F(NAT627.est,[['fougere1',2.2],['fougere2',1.6],['fougeres',1.4],['fougerecrosse',.8]]);
  F(NAT627.sud,[['fougere1',1.2],['fougeres',.9],['fougere2',.6]])}catch(e){}
+// ===== v632 : les fougères de La Réunion dans les incarnations (9 décembre, d'après l'auteur) =====
+// ✅ plus de 230 fougères indigènes ; ✅ au pied des fanjans, des touffes de fougères basses (l'Amauropelta salazica, rare et endémique,
+// pousse dans ces sous-bois humides — on ne la nomme pas sur chaque touffe : ce sont « des fougères ») ;
+// ✅ la langue de bœuf (Asplenium nidus), grande rosette en entonnoir accrochée aux troncs, dans les forêts humides de l'Est et du Sud ;
+// ✅ les capillaires (Adiantum), petites fougères des bords d'eau et des parois mouillées.
+function langueBoeuf632(){if(langueBoeuf632.g)return langueBoeuf632.g;const s=new THREE.Shape();s.moveTo(0,0);s.quadraticCurveTo(.09,.25,.06,.62);s.quadraticCurveTo(.03,.8,0,.86);s.quadraticCurveTo(-.03,.8,-.06,.62);s.quadraticCurveTo(-.09,.25,0,0);
+ const g=new THREE.ShapeGeometry(s,6);g.rotateX(-Math.PI/2*0);return langueBoeuf632.g=g}
+function fougeres632(I){try{if(!I||!I.S3||I.f632||typeof pose627!=='function')return;I.f632={fj:0,ad:0,lb:0};const R=typeof region337==='function'&&I.C?region337(I.C).n:'mi';if(R==='ouest'||I.rue617)return;
+ const h=(s)=>{const x=Math.sin(s*12.9898)*43758.5453;return x-Math.floor(x)},ok=(x,z)=>{try{if(I.hAt(x,z)<-.3)return false;if(I.dPiste&&I.dPiste(x,z)<1.6)return false;if(I.surPlage616&&I.surPlage616(x,z))return false}catch(e){}return true};
+ const G=new THREE.Group();G.name='f632';G.userData.v506=1;I.S3.add(G);const P={};const put=(k,x,z,t,s)=>{(P[k]=P[k]||[]).push([x,I.hAt(x,z)-.04,z,h(s)*6.283,t])};
+ // 1) au pied des fanjans
+ const FJ=(I.TT||[]).filter(a=>a.k==='fanjan').slice(0,70),K=['fougere2','fougeres','fougere3','fougerecrosse','fougere2'];
+ FJ.forEach((a,i)=>{const n=3+Math.floor(h(i*3.1+.5)*3);for(let q=0;q<n;q++){const an=h(i*7.3+q*1.7)*6.283,d=.9+h(i*5.1+q*2.3)*1.8,x=a.x+Math.cos(an)*d,z=a.z+Math.sin(an)*d;if(!ok(x,z))continue;const k=K[(i+q)%K.length];put(k,x,z,(H627[k].L||H627[k])*(.7+h(i+q*3.3)*.6),i*11+q);I.f632.fj++}});
+ // 2) les capillaires au bord de l'eau
+ (I.riv||[]).filter((r,i)=>i%3===0).slice(0,45).forEach((r,i)=>{const an=h(i*4.4)*6.283,d=(r[2]||3)+.6+h(i*2.2)*.8,x=r[0]+Math.cos(an)*d,z=r[1]+Math.sin(an)*d;if(!ok(x,z))return;put('fougere1',x,z,(H627.fougere1)*(.45+h(i*9.9)*.2),i*5+3);I.f632.ad++});
+ Object.keys(P).forEach(k=>pose627(k,P[k],G,'cm627_f632_'+k));
+ // 3) la langue de bœuf sur les troncs (forêts humides : Est, Sud, mi-pentes)
+ if(R==='est'||R==='sud'||R==='mi'){const cx=(I.h&&I.h.x)||0,cz=(I.h&&I.h.z)||0,A=(I.TT||[]).filter(a=>a.k==='arbre'&&Math.hypot(a.x-cx,a.z-cz)<75).slice(0,140).filter((a,i)=>h(i*3.7+.2)<(R==='mi'?.18:.32)).slice(0,34);
+  if(A.length){const geo=langueBoeuf632(),mat=new THREE.MeshLambertMaterial({color:0x6e9c2c,side:THREE.DoubleSide}),N=A.length*10,im=new THREE.InstancedMesh(geo,mat,N),M=new THREE.Matrix4(),Q=new THREE.Quaternion(),E=new THREE.Euler(),V=new THREE.Vector3(),S=new THREE.Vector3();let n=0;
+   A.forEach((a,i)=>{const an=h(i*6.6)*6.283,r=.22*(a.s||1),y0=a.y+1.4+h(i*2.9)*1.8,ox=a.x+Math.cos(an)*r,oz=a.z+Math.sin(an)*r;
+    for(let q=0;q<10;q++){const ya=q/10*6.283+h(i+q)*.3,inc=.55+h(i*3+q)*.35,L=.75+h(i*5+q*1.3)*.5;E.set(0,0,0);Q.setFromEuler(new THREE.Euler(-Math.PI/2+inc,ya,0,'YXZ'));
+     // la feuille sort du cœur de la rosette et s'ouvre en entonnoir
+     M.compose(V.set(ox,y0,oz),Q,S.set(L,L,L));im.setMatrixAt(n++,M)}});im.count=n;im.instanceMatrix.needsUpdate=true;im.frustumCulled=false;im.userData.v506=1;G.add(im);I.f632.lb=A.length}}
+}catch(e){}}
+{const o=incOuvrir287;incOuvrir287=function(){const r=o.apply(this,arguments);try{const I=INC;setTimeout(()=>{if(INC===I)fougeres632(I)},1200)}catch(e){}return r}}
+
+// v632 : « la texture est pas mal, mais plus variée, fougère sous fougère » — le sol des incarnations mêle maintenant deux sols
+// (le principal et un second, en larges plaques) et casse la répétition : la même image lue à deux échelles, tournée.
+function varie632(mat,k){try{const k2={tapis_fougeres:'sol_fougeres_secs',sol_fougeres_secs:'tapis_fougeres',boue_mouillee:'tapis_fougeres',chiendent:'trainasse',trainasse:'chiendent',gazon_zoysia:'chiendent'}[k];if(!k2||!TEX125[k2+'_v'])return;
+ const t2=new THREE.TextureLoader().load(TEX125[k2+'_v']);t2.wrapS=t2.wrapT=THREE.RepeatWrapping;mat.userData.t632=t2;
+ mat.onBeforeCompile=sh=>{sh.uniforms.map632={value:t2};sh.fragmentShader=sh.fragmentShader.replace('#include <map_pars_fragment>','#include <map_pars_fragment>\nuniform sampler2D map632;\nfloat h632(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nfloat n632(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h632(i),h632(i+vec2(1,0)),f.x),mix(h632(i+vec2(0,1)),h632(i+vec2(1,1)),f.x),f.y);}')
+  .replace('#include <map_fragment>','#ifdef USE_MAP\n vec2 u=vUv;mat2 R=mat2(.8,-.6,.6,.8);\n vec4 a=texture2D(map,u),a2=texture2D(map,R*u*1.13+vec2(.37,.11)),b=texture2D(map632,R*u*.97+vec2(.5,.27));\n float n=n632(u*.045)*.65+n632(u*.15)*.35;\n vec4 c=mix(a,a2,smoothstep(.35,.65,n632(u*.085+3.1)));\n c=mix(c,b,smoothstep(.52,.72,n));\n diffuseColor*=mapTexelToLinear(c);\n#endif')};mat.needsUpdate=true}catch(e){}}
+// v632 : « il traverse les arbres… la charrette » — les objets posés par la nature des incarnations (p627) bloquent maintenant
+// le passage quand ils sont durs : arbres, bananiers, bambous, rochers, charrettes, barques, cabanes, bêtes. Les fougères, herbes,
+// fleurs et jardins restent traversables (on les enjambe). La charrette ne se prend pas : sur ces pentes, sous la pluie, même vide,
+// un homme seul ne la tire pas — elle reste un obstacle.
+const DUR632={bananier:.35,bambou:.45,palmiste:.3,cocotier:.35,cocotiers2:.4,cocotierpenche:.35,washingtonia:.45,palmier2:.35,monolithe:.9,arete:.8,rochersjungle:.9,tasrochers:.8,rocherplat:.7,rochers:.6,rochersmousse:.7,rocherrouge:.6,charrette:1.25,caleche:1.4,diligence:1.6,cabane:2.2,barque:1.5,vache:.75,mulet:.6,banc:.6,brouette:.5,agave:.4,raquette:.35};
+{const p0=pose627;pose627=function(k,P,parent,nom){try{const I=typeof INC!=='undefined'?INC:null,r0=DUR632[k];if(I&&I.AG&&r0&&P&&P.length&&parent){let o=parent;while(o&&o!==I.S3)o=o.parent;if(o===I.S3){const H=(H627[k]&&(H627[k].L||H627[k]))||1;
+   P.forEach(([x,y,z,rot,t])=>{const a={x,z,r:r0*Math.min(1.6,Math.max(.5,t/H)),k632:k};const g=Math.floor(x/4)+','+Math.floor(z/4);(I.AG[g]||(I.AG[g]=[])).push(a)})}}}catch(e){}return p0.apply(this,arguments)}}
+// v632 : « je suis sorti, il m'a ramené, mais je ne peux plus bouger » — deux garde-fous :
+// 1) si le héros se trouve déjà dans un obstacle (ramené sur un arbre, une roche, une charrette), il peut en sortir : on ne le bloque pas ;
+// 2) s'il reste figé 2 s alors qu'on le fait marcher (cuvette trop raide de tous côtés), il reprend pied sur le sentier le plus proche.
+{const k0=incBloque287;incBloque287=function(x,z){const r=k0.apply(this,arguments);if(!r)return false;try{const I=INC,h=I&&I.h;if(h&&Math.hypot(h.x-x,h.z-z)<3&&k0.call(this,h.x,h.z))return false}catch(e){}return r}}
+{const b0=incBoucle287;incBoucle287=function(){const I=typeof INC!=='undefined'?INC:null,x0=I&&I.h?I.h.x:0,z0=I&&I.h?I.h.z:0;const r=b0.apply(this,arguments);
+ try{if(!I||INC!==I||!I.h||I.pause||I.duel)return r;const k=I.keys||{},veut=['z','w','s','q','a','d','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].some(c=>k[c]),n=performance.now();
+  if(veut&&Math.hypot(I.h.x-x0,I.h.z-z0)<1e-4){if(!I.fige632)I.fige632=n;else if(n-I.fige632>2000){I.fige632=0;let b=0,bd=1e9;for(let i=0;i<I.N;i++){const p=I.P[i],d=Math.hypot(p[0]-I.h.x,p[1]-I.h.z);if(d<bd&&d>1.5&&!incBloque287(p[0],p[1])){bd=d;b=i}}const p=I.P[b];I.h.x=p[0];I.h.z=p[1];I.h.yo=0;I.h.vy=0;I.grimpe=0;try{incMsg287('Vous retrouvez le sentier.')}catch(e){}}}else I.fige632=0}catch(e){}return r}}
