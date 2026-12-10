@@ -11,6 +11,15 @@
 <body>
 <title>TsaMaloya</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<!-- v634 : « quand le jeu n'est pas encore chargé, on peut toujours cliquer, et le rond qui tourne n'est que sur l'icône de l'onglet » :
+     un voile couvre l'écran tant que le jeu n'est pas prêt (tous les scripts exécutés, page chargée) ; il bloque clics et touches, montre un rouet et l'avancement. -->
+<div id="charge634" role="status" aria-live="polite" style="position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(11,29,38,.86);color:#efe6d2;font:17px Georgia,serif;cursor:progress;text-align:center;padding:0 16px"><i></i><b id="charge634t">Chargement du jeu…</b><small id="charge634p" style="opacity:.75;font-variant-numeric:tabular-nums"></small></div>
+<style>#charge634 i{width:48px;height:48px;border:4px solid rgba(239,230,210,.22);border-top-color:#e2bd74;border-radius:50%;animation:c634 .9s linear infinite}@keyframes c634{to{transform:rotate(360deg)}}</style>
+<script>(function(){var t0=Date.now(),el=document.getElementById('charge634');try{if(!/^fr/i.test(navigator.language||'fr'))document.getElementById('charge634t').textContent='Loading the game…'}catch(e){}
+ var bloque=function(e){if(document.getElementById('charge634')){e.stopPropagation();e.preventDefault()}};['keydown','keyup','click','pointerdown','mousedown','touchstart','wheel'].forEach(function(k){addEventListener(k,bloque,true)});
+ var fin=function(){['keydown','keyup','click','pointerdown','mousedown','touchstart','wheel'].forEach(function(k){removeEventListener(k,bloque,true)});if(el){el.style.transition='opacity .4s';el.style.opacity=0;el.style.pointerEvents='none';setTimeout(function(){try{el.remove()}catch(e){}},450)}};
+ var iv=setInterval(function(){try{var n=0,S=document.scripts;for(var i=0;i<S.length;i++)if(S[i].src)n++;var R=performance.getEntriesByType('resource').filter(function(r){return r.initiatorType==='script'}).length;var p=document.getElementById('charge634p');if(p)p.textContent=n?Math.min(99,Math.round(R/n*100))+' %':''}catch(e){}
+  if((typeof nouvelle==='function'&&document.readyState==='complete')||Date.now()-t0>240000){clearInterval(iv);fin()}},200)})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,800;1,500&family=Alegreya+Sans:wght@400;500;700;800&display=swap">
 <style>
@@ -789,6 +798,7 @@ button:focus-visible{outline:2px solid var(--vacoa);outline-offset:2px}
 <script src="js/p626.js"></script>
 <script src="js/p627.js"></script>
 <script src="js/p629.js"></script>
+<script src="js/p635.js"></script>
 <script src="js/p293.js"></script>
 <script src="js/p294.js"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
