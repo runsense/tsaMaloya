@@ -817,3 +817,52 @@ function parure634(scene,L){try{const os={};scene.traverse(b=>{if(b.isBone&&!os[
   (L||[]).forEach(fait)}catch(e){console.warn('parure634',e)}}
 function look634(scene,k){const L=LOOK634[k];if(!L||!scene||scene.userData.look634)return;scene.userData.look634=1;if(L.tein)reteinte634(scene,L.tein);if(L.par)parure634(scene,L.par)}
 if(typeof mx188Ajoute==='function'){const a0=mx188Ajoute;mx188Ajoute=function(o,f){const r=a0.apply(this,arguments);try{if(o&&o.g&&f&&f.k)look634(o.g.scene,f.k)}catch(e){}return r}}
+
+// v636 : « pour tout ça, il faut une entrée aussi, comme : combats de l'histoire » (l'auteur, capture de la liste des duels) —
+// les 18 duels de légende s'étalaient en longue liste dans « Combat ». Ils tiennent maintenant dans une seule entrée,
+// « Combats de l'histoire », qui ouvre la même grille plein écran que le choix des combattants : une carte par duel,
+// les deux portraits face à face, flèche ▶ pour la page suivante, Échap ou Retour pour revenir. La recherche les trouve
+// toujours (les noms des combattants sont dans l'entrée). Au sortir d'un duel, on revient sur la grille.
+// Le bouton s'écrit « ↩ Retour » : p16 épingle en bas de l'écran le dernier bouton qui commence par « Retour ».
+const DU636={L:[]};
+function duels636(){try{const e=$('ecran');if(!e||!DU636.L.length)return;const v=e.querySelector('.d636');if(v)v.remove();e.hidden=false;
+ const L=DU636.L,F=DUE.F,nom=k=>(F[k]&&F[k].n||k).replace(/^(Le |La |L’)/,'');
+ const g=document.createElement('div');g.className='d636';g.innerHTML='<style>.d636{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:linear-gradient(rgba(14,10,7,.97),rgba(20,14,9,.95) 30%,rgba(10,8,6,.98));color:#f3e7cf;font:15px Georgia,serif;box-sizing:border-box;overflow:hidden}'+
+  '.d636 h1{margin:0!important;font:bold clamp(20px,3vw,34px)/1.1 Georgia,serif!important;letter-spacing:.04em;color:#f0c860;text-shadow:0 2px 0 #000}.d636 .n{margin:2px 0 8px;opacity:.85;font-size:13px;max-width:900px}'+
+  '.d636 .gr{flex:1;display:grid;gap:10px;align-content:start;justify-content:center;min-height:0}.d636 .cd{all:unset;cursor:pointer;position:relative;display:flex;background:#1c140e;border:3px solid #6a5232;border-radius:6px;overflow:hidden;box-shadow:0 3px 8px #0008;transition:transform .1s}'+
+  '.d636 .cd .p{position:relative;flex:1;overflow:hidden;background:linear-gradient(#5a4632,#2a1e14)}.d636 .cd .p+.p{border-left:2px solid #000}.d636 .cd img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}.d636 .cd img:not([src]){opacity:0}'+
+  '.d636 .cd .ini{position:absolute;inset:0 0 30% 0;display:flex;align-items:center;justify-content:center;font:bold 40px Georgia,serif;color:#f0c86033}'+
+  '.d636 .cd .vs{position:absolute;left:50%;top:6px;transform:translateX(-50%);font:bold 15px Georgia,serif;color:#f0c860;background:#000c;border:2px solid #f0c860;border-radius:999px;padding:3px 7px;z-index:2}'+
+  '.d636 .cd .nm{position:absolute;left:0;right:0;bottom:0;padding:18px 6px 5px;background:linear-gradient(transparent,#000e);font:bold 12px/1.2 Georgia,serif;text-align:center;text-shadow:0 1px 0 #000;z-index:2}.d636 .cd .nm small{display:block;font-weight:normal;font-size:10px;opacity:.85;color:#e8be5a}'+
+  '.d636 .cd.on,.d636 .cd:hover,.d636 .cd:focus-visible{transform:scale(1.05);border-color:#f0c860;box-shadow:0 0 0 3px #f0c86088,0 6px 16px #000c;z-index:3}'+
+  '.d636 .bas{display:flex;align-items:center;gap:12px;min-height:44px}.d636 .inf{flex:1 1 40%;font-size:13px;opacity:.9;min-width:0;max-height:40px;overflow:hidden}.d636 .pg{all:unset;cursor:pointer;font-size:22px;padding:4px 12px;border:2px solid #f0c860;border-radius:999px;color:#f0c860}.d636 .pg[disabled]{opacity:.25;cursor:default}.d636 .ret{all:unset;flex:none;cursor:pointer;padding:7px 18px;border:2px solid #f0c860;border-radius:6px;background:#2a1e14;color:#f3e7cf;font:bold 14px Georgia,serif}.d636 .ret:hover,.d636 .ret:focus-visible{background:#4a3420}</style>'+
+  '<h1>Combats de l’histoire</h1><div class="n">Les duels du marronnage, des contes et des engagés venus de l’océan Indien. Choisissez un affrontement : vous jouez le premier.</div><div class="gr"></div>'+
+  '<div class="bas"><span class="inf"></span><button class="ret" aria-label="Retour">↩ Retour</button><button class="pg" data-d="-1" aria-label="Page précédente">◀</button><span class="np" style="font-size:12px;opacity:.7"></span><button class="pg" data-d="1" aria-label="Page suivante">▶</button></div>';
+ e.appendChild(g);const gr=g.querySelector('.gr'),inf=g.querySelector('.inf'),np=g.querySelector('.np');let page=0,par=1,sel=0,cols=1;
+ const fermer=()=>{g.remove()};g.querySelector('.ret').onclick=fermer;
+ const lance=i=>{const d=L[i];if(!d)return;const [a,b]=d.du.split(',');g.remove();e.hidden=true;ouvrirDuel(a,b,()=>{menuPJ();duels636()})};
+ const carte=(d,i)=>{const [a,b]=d.du.split(','),c=document.createElement('button');c.className='cd';c.dataset.du=d.du;
+   c.innerHTML='<span class="p"><span class="ini"></span><img alt=""></span><span class="p"><span class="ini"></span><img alt=""></span><span class="vs">contre</span><span class="nm"></span>';
+   [a,b].forEach((k,j)=>{const p=c.querySelectorAll('.p')[j];p.querySelector('.ini').textContent=nom(k).charAt(0).toUpperCase();const im=p.querySelector('img');try{if(typeof portrait619==='function')portrait619(k,u=>{if(u)im.src=u})}catch(x){}});
+   const nm=c.querySelector('.nm');nm.textContent=nom(a)+' — '+nom(b);if(d.sous){const s=document.createElement('small');s.textContent=d.sous;nm.appendChild(s)}
+   c.onmouseenter=c.onfocus=()=>{sel=page*par+i;marque()};c.onclick=ev=>{ev.stopPropagation();lance(page*par+i)};return c};
+ const marque=()=>{[...gr.children].forEach((c,j)=>c.classList.toggle('on',page*par+j===sel));const d=L[sel];if(d){const [a,b]=d.du.split(',');inf.textContent=(F[a]&&F[a].n||a)+' contre '+(F[b]&&F[b].n||b)+(F[a]&&F[a].d?' — '+F[a].d:'')}};
+ const mise=()=>{if(!g.isConnected)return;const W=g.clientWidth-32,H=gr.clientHeight||(g.clientHeight-140),N=L.length;let h=Math.max(90,Math.min(180,Math.floor(Math.sqrt(W*H/(N*1.6)))-10)),w=Math.round(h*1.6);
+   cols=Math.max(1,Math.floor((W+10)/(w+10)));const rows=Math.max(1,Math.floor((H+10)/(h+10)));par=cols*rows;
+   gr.style.gridTemplateColumns='repeat('+cols+','+w+'px)';gr.style.gridAutoRows=h+'px';const pages=Math.ceil(N/par);page=Math.max(0,Math.min(page,pages-1));gr.innerHTML='';L.slice(page*par,page*par+par).forEach((d,i)=>gr.appendChild(carte(d,i)));
+   g.querySelectorAll('.pg').forEach(p=>{const d=+p.dataset.d;p.hidden=pages<2;p.disabled=d<0?page===0:page>=pages-1});np.textContent=pages>1?(page+1)+' / '+pages:'';if(sel<page*par||sel>=page*par+par)sel=page*par;marque()};
+ g.querySelectorAll('.pg').forEach(p=>p.onclick=()=>{page+=+p.dataset.d;sel=page*par;mise()});
+ const kd=ev=>{if(!g.isConnected){removeEventListener('keydown',kd,true);removeEventListener('resize',mise);return}const K=ev.key;let d=0;
+   if(K==='Escape'){ev.preventDefault();ev.stopPropagation();fermer();return}if(K==='ArrowRight')d=1;else if(K==='ArrowLeft')d=-1;else if(K==='ArrowDown')d=cols;else if(K==='ArrowUp')d=-cols;
+   else if(K==='Enter'){ev.preventDefault();ev.stopPropagation();lance(sel);return}else if(K==='PageDown'||K==='PageUp')d=(K==='PageDown'?1:-1)*par;else return;
+   ev.preventDefault();ev.stopPropagation();sel=Math.max(0,Math.min(L.length-1,sel+d));const p2=Math.floor(sel/par);if(p2!==page){page=p2;mise()}else marque()};
+ addEventListener('keydown',kd,true);addEventListener('resize',mise);requestAnimationFrame(mise)}catch(x){console.warn('duels636',x)}}
+{const mp=menuPJ;menuPJ=function(){const r=mp.apply(this,arguments);try{const e=$('ecran');if(!e||typeof DUE==='undefined')return r;const D=[...e.querySelectorAll('.bloc [data-du]')];if(D.length<2)return r;
+  DU636.L=D.map(b=>{const s=b.querySelector('small[style*="e8be5a"]');return {du:b.dataset.du,sous:s?s.textContent.replace(/^\s*·\s*/,''):''}});
+  const noms=[...new Set(DU636.L.flatMap(d=>d.du.split(',')).map(k=>DUE.F[k]&&DUE.F[k].n||k))];
+  const n=document.createElement('button');n.className=D[0].className||'bt sec';n.style.cssText=D[0].style.cssText;n.dataset.du636='1';if(D[0].dataset.gen576)n.dataset.gen576=D[0].dataset.gen576;n.dataset.mots636=noms.join(' ')+' duel duels légende';
+  n.innerHTML='<b>⚔️ Combats de l’histoire</b> <small style="color:#e8be5a">· '+DU636.L.length+' duels</small><br><small style="opacity:.8">'+noms.slice(0,6).join(', ')+'… face à face, chacun son art.</small>';
+  D[0].parentElement.insertBefore(n,D[0]);D.forEach(b=>b.remove());n.onclick=()=>duels636();
+  const c=e.querySelector('[data-gg="combat"] small');if(c)c.textContent=e.querySelectorAll('[data-sec576="combat"] button').length;
+  if(typeof filtre576==='function')filtre576()}catch(x){console.warn('v636',x)}return r}}
+try{Object.assign(window.TR363=window.TR363||{},{'Combats de l’histoire':'Fights from history','Les duels du marronnage, des contes et des engagés venus de l’océan Indien. Choisissez un affrontement : vous jouez le premier.':'Duels from the maroon era, the folk tales and the indentured workers from across the Indian Ocean. Pick a fight: you play the first fighter.','contre':'vs','duels':'duels'})}catch(e){}
