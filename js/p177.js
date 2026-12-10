@@ -28,8 +28,10 @@ const KC177={L:[],mx:[],t:performance.now()};
  if(typeof K==='undefined'||!K||!d||d.hidden||K.vue!=='ville'||typeof KV3==='undefined'||!KV3.S||typeof CABA==='undefined')return;
  if(!CABA.buf){if(CABA.buf!==false&&typeof cabCharger==='function')cabCharger();return}
  const an=typeof kAn139==='function'?kAn139():1663,c=KV3.tg,R=Math.max(2.5,KV3.dist*.9),T2=an<1755?[]:T.filter(t=>Math.hypot(t.x-c.x,t.z-c.z)<R&&!(K.b[t.i]||[]).length&&(t.forest||t.alt>700)&&!t.bare&&rndH(t.i*4.1)<.35).slice(0,4);
- while(KC177.L.length<T2.length){const o={g:new THREE.Group(),ok:0};KV3.S.add(o.g);KC177.L.push(o);new THREE.GLTFLoader().parse(CABA.buf.slice(0),'',g=>{const r=g.scene,b=new THREE.Box3().setFromObject(r),h=(b.max.y-b.min.y)||1;r.position.y=-b.min.y;r.rotation.y=Math.PI/2;o.g.add(r);o.g.scale.setScalar(.12/h);
-   const f=new THREE.Color(.82,.56,.34);r.traverse(m=>{if(m.isMesh){m.frustumCulled=false;if(m.material){m.material=m.material.clone();if(m.material.color)m.material.color.multiply(f)}}});
+ // v638 : le vrai cerf (ani_cerf) quand il est chargé ; sinon le cabri teinté comme avant
+ if(typeof CERA!=='undefined'&&CERA.buf===null){cerfCharger();return}
+ while(KC177.L.length<T2.length){const o={g:new THREE.Group(),ok:0};KV3.S.add(o.g);KC177.L.push(o);const vrai=typeof CERA!=='undefined'&&!!CERA.buf;new THREE.GLTFLoader().parse((vrai?CERA.buf:CABA.buf).slice(0),'',g=>{const r=g.scene,b=new THREE.Box3().setFromObject(r),h=(b.max.y-b.min.y)||1;r.position.y=-b.min.y;r.rotation.y=Math.PI/2;o.g.add(r);o.g.scale.setScalar((vrai?.26:.12)/h);
+   const f=new THREE.Color(.82,.56,.34);r.traverse(m=>{if(m.isMesh){m.frustumCulled=false;if(!vrai&&m.material){m.material=m.material.clone();if(m.material.color)m.material.color.multiply(f)}}});
    if(g.animations&&g.animations.length){const mx=new THREE.AnimationMixer(r);const cl=g.animations.find(a=>/marche|walk|brout|graze|idle/i.test(a.name))||g.animations[0];mx.clipAction(cl).play();KC177.mx.push(mx)}o.ok=1})}
  const tps=now/1000;KC177.L.forEach((o,i)=>{const t=T2[i];o.g.visible=!!t&&o.ok;if(!t)return;const k=tps*.05+i*1.7,x=t.x+Math.cos(k)*.3,z=t.z+Math.sin(k*1.2)*.25;o.g.position.set(x,typeof k3Y==='function'?k3Y(x,z):0,z);o.g.rotation.y=-k+Math.PI/2})}catch(e){}})();
 // ===== le conte ne reste plus coincé : s'il n'arrive pas à employer ses bras, il finit la saison ; et une partie reprise ne garde pas plus de bras que le camp n'en a =====
