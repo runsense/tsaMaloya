@@ -166,7 +166,7 @@ function train452(fin,cfg){cfg=cfg||VOYAGES453.train;const ARR=cfg.arr,VOY=cfg.v
  const plan=[];ARR.forEach((a,i)=>{const n=a.k==='gare'?3:a.k==='tunnel'?6:5;for(let j=0;j<n;j++)plan.push({a:i,k:a.k,nom:a.k==='gare'&&j===1?a.n:null,deb:j===0,fin:j===n-1})});
  // (cinématique) six plans d'une minute, avant le voyage : falaise et mer, pont, canne, arrivée en gare sous les flamboyants
  const CINE=['gareF','gareF'].map(k=>({a:0,k,nom:null,cine:1}));CINE[0].nom='Saint-Denis';/* v516 : la cinématique d'ouverture est le départ de Saint-Denis, puis elle coule dans le vrai trajet — on ne refait plus la route deux fois */
- const nCine=cfg.cine?CINE.length:0;if(cfg.cine){while(plan.length&&plan[0].a===0)plan.shift();plan.unshift(...CINE)}let cine=cfg.cine?0:-1;
+ const nCine=cfg.cine?CINE.length:0;if(cfg.cine){while(plan.length&&plan[0].a===0)plan.shift();plan.unshift(...CINE);/* v622 : « la cinématique traverse la roche » — les derniers plans (au ras des roues, puis la grue qui s'élève) tombaient dans le grand tunnel de la Grande Chaloupe : la caméra, repoussée par la paroi, s'écrasait contre la roche. La falaise dure maintenant jusqu'après la fin de la cinématique (≈ 650 m parcourus) ; le tunnel vient ensuite, dans le voyage. */const iF=plan.findIndex(q=>q.k==='falaise');if(iF>=0){const L=[];for(let j=0;j<5;j++)L.push(Object.assign({},plan[iF],{deb:false,fin:false,nom:null}));plan.splice(iF+1,0,...L)}}let cine=cfg.cine?0:-1;
  let ip=0;const devant=6;for(let i=0;i<devant;i++){const p=plan[ip++];tuiles.push({g:villeDeco452(tuile(p.k,p.nom,-i*TUI),p,ARR,CAR),p})}
  // fumée qui passe devant les fenêtres
  const rond=ctx2(64,64,(g)=>{const gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(230,230,230,.9)');gr.addColorStop(1,'rgba(200,200,200,0)');g.fillStyle=gr;g.fillRect(0,0,64,64)});
@@ -178,6 +178,20 @@ function train452(fin,cfg){cfg=cfg||VOYAGES453.train;const ARR=cfg.arr,VOY=cfg.v
  {const t=new THREE.Mesh(new THREE.BoxGeometry(WV+.2,.12,LV+.2),toit);t.position.set(0,2.42,0);voit.add(t)}
  const LOC=new THREE.Group();LOC.position.set(0,-.1,-29.5);voit.add(LOC);try{mod104('veh_vapeur').then(T=>{const o=clone104(T,8,true);o.rotation.y=-Math.PI/2;LOC.add(o)}).catch(()=>{})}catch(e){}
  const roues=[...RO516];const bielle=new THREE.Object3D();
+ /* v622 : « les roues de la locomotive ne tournent pas » — le modèle de la locomotive est d'un seul bloc (roues comprises) : on pose
+    par-dessus ses trois roues motrices rouges, de chaque côté, des roues à rayons qui tournent avec la vitesse du train, et la bielle
+    d'accouplement qui les relie (elle tourne avec les manetons, à 22 cm du moyeu, et reste horizontale). Mesuré sur le modèle :
+    centres à z = 1,09 / −0,22 / −1,51, hauteur 0,58 m, rayon 0,49 m, face externe à x ≈ ±1,15. */
+ const LOCR=[],BIEL=[];{const mR=new THREE.MeshLambertMaterial({color:0x8e1c18}),mN=new THREE.MeshLambertMaterial({color:0x17120f}),mA=new THREE.MeshLambertMaterial({color:0x8a8a86});
+  for(const sx of [-1,1]){for(const zc of [1.09,-.22,-1.51]){const w=new THREE.Group();w.position.set(sx*1.19,.58,zc);
+    const fond=new THREE.Mesh(new THREE.CylinderGeometry(.47,.47,.03,24),mN);fond.rotation.z=Math.PI/2;w.add(fond);
+    const jante=new THREE.Mesh(new THREE.TorusGeometry(.45,.04,6,28),mR);jante.rotation.y=Math.PI/2;jante.position.x=sx*.02;w.add(jante);
+    for(let k=0;k<10;k++){const r=new THREE.Mesh(new THREE.BoxGeometry(.03,.42,.045),mR);const a=k*Math.PI/5;r.position.set(sx*.02,Math.cos(a)*.22,Math.sin(a)*.22);r.rotation.x=a;w.add(r)}
+    const moy=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.08,12),mR);moy.rotation.z=Math.PI/2;moy.position.x=sx*.03;w.add(moy);
+    const man=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.12,8),mA);man.rotation.z=Math.PI/2;man.position.set(sx*.06,.22,0);w.add(man);
+    LOC.add(w);LOCR.push(w)}
+   const bi=new THREE.Mesh(new THREE.BoxGeometry(.05,.08,2.78),mA);bi.position.set(sx*1.27,.8,-.21);LOC.add(bi);BIEL.push(bi)}}
+ let ang452=0;const tourne452=dt=>{const a=vit*dt;ang452-=a/.49;LOCR.forEach(w=>w.rotation.x=ang452);roues.forEach(w=>w.rotation.x-=a/.42);BIEL.forEach(b=>{b.position.y=.58+.22*Math.cos(ang452);b.position.z=-.21+.22*Math.sin(ang452)})};
  const vap=[];for(let i=0;i<16;i++){const s2=new THREE.Sprite(new THREE.SpriteMaterial({map:rond,transparent:true,opacity:0,depthWrite:false}));sc.add(s2);vap.push({s:s2,t:Math.random()})}
  // le billet de carton, posé sur le rebord de la fenêtre
  const billet=new THREE.Mesh(new THREE.PlaneGeometry(.3,.135),new THREE.MeshLambertMaterial({map:ctx2(512,230,(g,w,h)=>{g.fillStyle='#e8d6a8';g.fillRect(0,0,w,h);for(let i=0;i<900;i++){g.fillStyle='rgba(120,90,40,'+Math.random()*.12+')';g.fillRect(Math.random()*w,Math.random()*h,2,2)}g.strokeStyle='#6a4a2a';g.lineWidth=4;g.strokeRect(12,12,w-24,h-24);
@@ -210,7 +224,7 @@ function train452(fin,cfg){cfg=cfg||VOYAGES453.train;const ARR=cfg.arr,VOY=cfg.v
  // ---------- la boucle ----------
  let t0=performance.now(),raf=0,vit=0,vitMax=cfg.vit||14,arret=0,cur=-1,parcouru=0;
  function boucle(now){try{return boucle0(now)}catch(e){console.warn('boucle452',e&&e.message);if(!fin452)raf=requestAnimationFrame(boucle)}}
- function boucle0(now){if(fin452)return;const dt=Math.max(0,Math.min(.05,(now-t0)/1000));t0=now;/* v512 : le premier pas de temps pouvait être négatif (horloge de l'image en retard) : la cinématique du train passait en négatif et restait noire */
+ function boucle0(now){if(fin452)return;const dt=Math.max(0,Math.min(.05,(now-t0)/1000));t0=now;try{tourne452(dt)}catch(e){}/* v512 : le premier pas de temps pouvait être négatif (horloge de l'image en retard) : la cinématique du train passait en négatif et restait noire */
   if(cine>=0){cine+=dt;const t=cine;if(!boucle.c0){boucle.c0=1;MUS452=musique452();sifflet452(1.2);tt.style.opacity=0;d.querySelector('#th452').style.opacity=.0;passer.hidden=false}
    vit=Math.min(12,1+t*.8);if(t>47&&!boucle.s2){boucle.s2=1;sifflet452(1.6)}if(t>55&&!boucle.s3){boucle.s3=1;sifflet452(.8)}
    const dz=vit*dt;tuiles.forEach(T=>T.g.position.z+=dz);merTex.offset.y-=dz/800;
@@ -223,7 +237,7 @@ function train452(fin,cfg){cfg=cfg||VOYAGES453.train;const ARR=cfg.arr,VOY=cfg.v
    else if(t<28){/* v600 : le voyageur regarde la mer par la fenêtre (avant : il regardait le fond de la voiture) */const u=(t-18)/10;P=[-.3+Math.sin(t*9)*.01,1.55+Math.sin(t*13)*.008,sm(-4,-3.6,u)];L=[4,sm(1.3,.9,u),sm(-1.5,-3,u)]}
    else if(t<38){/* v600 : sur les galets, côté mer, le train passe devant la falaise (avant : une caméra sous le sol, côté montagne, qui voyait l'envers du décor) */const u=(t-28)/10;P=[sm(9,7.5,u),sm(1.1,1.8,u),sm(-4,-30,u)];L=[-1,sm(1.6,3,u),sm(-16,-36,u)]}
    else if(t<48){const u=(t-38)/10;P=[2.4,.35,sm(-24,-33,u)];L=[.9,.6,-29.5]}
-   else{const u=(t-48)/12,v=(u-.4)/.6;P=[sm(-2.6,-12,u),sm(1.8,32,v),sm(12,24,u)];L=[sm(-1,-6,u),sm(1.3,60,v),sm(-10,-30,u)];sc.background.copy(new THREE.Color(0x9cc4e0)).lerp(new THREE.Color(0xf2c98a),Math.max(0,Math.min(1,u*1.3)));sc.fog.color.copy(sc.background);/* v516 : pas de noir, on passe en jeu */}
+   else{/* v632 : « la cinématique du train a des défauts » — la grue finale montait côté montagne en regardant le ciel : on ne voyait plus que la falaise et le ciel orangé. Elle monte maintenant côté mer, en regardant le train filer le long de la côte. */const u=(t-48)/12,v=Math.max(0,(u-.25)/.75);P=[sm(2.6,20,u),sm(1.8,22,v),sm(12,26,u)];L=[sm(-1,0,u),sm(1.3,1.2,v),sm(-10,-38,u)];sc.background.copy(new THREE.Color(0x9cc4e0)).lerp(new THREE.Color(0xf2c98a),Math.max(0,Math.min(1,u*1.3)));sc.fog.color.copy(sc.background);/* v516 : pas de noir, on passe en jeu */}
    try{V493&&V493.maj(dt,vit,(tuiles[1]||tuiles[0]).p.k)}catch(e){}cam.position.set(P[0],P[1],P[2]).add(voit.position);{const tg=new THREE.Vector3(L[0],L[1],L[2]).add(voit.position);anti452(cam,tg);cam.lookAt(tg);proche452(voit,cam)}
    voit.position.y=Math.sin(performance.now()/170)*.012*(vit/12);MX.forEach(m=>m.update(dt));pous.rotation.y+=dt*.02;
    if(t>=60.5){try{finCine()}catch(e){console.warn('finCine452',e.message,(e.stack||'').slice(0,300));noir.style.opacity=0;passer.hidden=true;cine=-1}}/* v600 : « des parties visibles, d'autres non » — les objets en série (arbres, blocs, traverses) étaient éliminés hors champ d'après leur premier exemplaire */if(((boucle.fc=(boucle.fc||0)+1)%20)===1)monde.traverse(o=>{if(o.isInstancedMesh)o.frustumCulled=false});R.render(sc,cam);raf=requestAnimationFrame(boucle);return}
