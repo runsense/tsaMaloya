@@ -7,7 +7,7 @@
 // Et l'on peut s'approcher davantage : en incarnation (molette jusqu'à 1,2 m) et dans la vue du camp depuis la carte. =====
 {const RC431=new THREE.Raycaster(),V431=new THREE.Vector3(),D431=new THREE.Vector3(),M431=new THREE.Matrix4(),Z431=new THREE.Matrix4().makeScale(0,0,0);
  const sol431=o=>!o.isInstancedMesh&&o.geometry&&o.geometry.boundingSphere&&o.geometry.boundingSphere.radius*Math.max(o.scale.x,o.scale.z)>60;
- function obst431(I,now){if(I.obs431&&now-I.obs431.t<700)return I.obs431.L;const L=[],hx=I.h.x,hz=I.h.z,roots=new Set([I.h.root,...(I.cps||[]).map(o=>o.root)].filter(Boolean));
+ function obst431(I,now){if(I.obs431&&now-I.obs431.t<700)return I.obs431.L;const L=[],hx=I.h.x,hz=I.h.z,tab=(typeof T427!=='undefined'&&T427.I===I&&T427.tous)?T427.tous:[],roots=new Set([I.h.root,...(I.cps||[]).map(o=>o.root),...tab.map(o=>o.root),...tab.map(o=>o.sg440)].filter(Boolean));/* v647 : « Ti Paul est translucide quand je le regarde » (l'auteur) — les joueurs de cartes et leurs sièges ne s'effacent jamais */
   I.S3.traverse(o=>{if(!o.isMesh||o.isSkinnedMesh||!o.visible)return;let p=o,perso=false;while(p){if(p.isBone||roots.has(p)){perso=true;break}p=p.parent}if(perso)return;
    if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();const bs=o.geometry.boundingSphere;if(!bs)return;
    if(!o.isInstancedMesh&&!sol431(o)){o.getWorldPosition(V431);const r=bs.radius*Math.max(o.scale.x,o.scale.y,o.scale.z);if(Math.hypot(V431.x-hx,V431.z-hz)-r>26)return}L.push(o)});

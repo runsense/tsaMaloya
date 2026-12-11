@@ -5,7 +5,7 @@
 // ou engagés, payés, jusqu'aux routes et aux voitures du début du XXᵉ siècle.
 // En incarnation d'un colon, d'une maîtresse d'habitation ou d'un gouverneur (de 1715 à 1910), hors de la maison et du jardin,
 // le personnage est porté en manchy par deux porteurs ; il descend à pied près de la maison. M : descendre / remonter.
-function porte587(I){if(!I||!I.C||!I.h)return false;const an=annee532(I.C)||0;if(an<1715||an>1910)return false;let r='';try{r=role405(I)}catch(e){}
+function porte587(I){if(!I||!I.C||!I.h)return false;if(I.man397||I.ch397)return false;/* v645 : le manchy du gouverneur (p397) a déjà ses porteurs et ses touches */const an=annee532(I.C)||0;if(an<1715||an>1910)return false;let r='';try{r=role405(I)}catch(e){}
  const n=((I.C.heros&&I.C.heros.n)||'')+' '+((I.C.heros&&I.C.heros.m)||'');if(/habitant|avant La Bourdonnais/i.test(n))return false;return r==='gouverneur'||/Desbassayns|maîtresse|gouverneur|La Bourdonnais|colone/i.test(n)}// v583 : plus le simple habitant (un petit colon de 1721 ne se fait pas porter)
 function manchy587(I){const an=annee532(I.C)||1800,g=new THREE.Group(),bois=new THREE.MeshLambertMaterial({color:0x5a3a22}),toile=new THREE.MeshLambertMaterial({color:0xe8dcc0,side:THREE.DoubleSide});
  const perche=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,4.2,6),bois);perche.rotation.x=Math.PI/2;perche.position.y=1.55;g.add(perche);
