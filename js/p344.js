@@ -3,7 +3,7 @@
 // Marins, corsaires, Misson : pêcher, faire le point, un coup de rhum. Les boutons d'incarnation prennent le style unifié. =====
 function camp344(I){if(!I||!I.C||!I.C.heros)return null;const h=I.C.heros,m=h.m||'',n=h.n||'';
  if(/gouverneur|p7_colon|colone|milicien/.test(m))return 'colon344';if(/Misson|corsaire|marin/i.test(n))return 'marin344';return null}
-TAL300.colon344=[['carte','Consulter la carte'],['porter','Faire porter ses malles'],['prier','Prier un moment']];
+TAL300.colon344=[['carte','Consulter la carte'],['porter','Faire porter ses malles']];/* v644 : « Dire une prière » (2) suffit : « Prier un moment » (9) faisait doublon */
 TAL300.marin344=[['peche','Pêcher les camarons'],['point','Faire le point'],['rhum','Un coup de rhum']];
 {const o=cle302;cle302=function(I){return camp344(I)||o.apply(this,arguments)}}
 {const o=talent300;talent300=function(i){const I=INC,c=camp344(I);if(!c||!I||!I.st||I.pause||I.duel)return o.apply(this,arguments);

@@ -121,6 +121,7 @@ const DUE=(()=>{
    if(/^p/.test(k)&&/av,b,av$/.test(q))sp='up';
    else if(/^p/.test(k)&&/b,av$/.test(q))sp='feu';else if(!sp&&/^k/.test(k)&&/b,ar$/.test(q))sp='tour';if(!sp)return false;
    if((A.cds['m'+sp]||0)>0)return false;G.mot369=[];const P395=typeof proj395==='function'?proj395(A.f):{k:'sagaie',n:'Coup de feu',v:460,d:13};const nom=sp==='feu'?P395.n:sp==='up'?'Uppercut du ciel':'Pied tournoyant';
+   /* v642 : « le doublé, c'est qu'il peut tirer par l'enchaînement et par le super pouvoir » (l'auteur) — qui a déjà le tir (ou la sagaie) en pouvoir ne tire plus aussi par ↓→ + poing : ce geste devient une charge à l'épaule (un coup de hampe pour la sagaie), qui avance et fait reculer */if(sp==='feu'&&['sp','sp2','sp3'].some(q=>A.f[q]==='tir'||A.f[q]==='sagaie')){if(A.act||A.cd>0)return false;const hampe=['sp','sp2','sp3'].some(q=>A.f[q]==='sagaie');A.cds.mfeu=1.8;A.lourd=1;A.x+=A.s*45;frappe(A,B,'p3');dire((hampe?'Coup de hampe':'Charge à l’épaule')+' !',800);return true}
    if(sp==='feu'){A.cds.mfeu=P395.k==='balle'?3:2.2;A.pw=.5;A.pwc=P395.k==='balle'?'fusil':'baton_coup';G.proj.push({x:A.x+A.s*40,y:SOL()-A.y-70,y0:SOL()-A.y-70,t:0,v:A.s*P395.v,o:A,d:P395.d,k:P395.k});dire(nom+' !',800);return true}
    if(A.act||A.cd>0)return false;A.cds['m'+sp]=sp==='up'?1.6:1.8;A.lourd=1;frappe(A,B,sp==='up'?'up':'ret');dire(nom+' !',800);return true}
   function combo369(a,o){const now=performance.now();if(now-(a.cT369||0)<1100)a.cN369=(a.cN369||1)+1;else a.cN369=1;a.cT369=now;if(a.cN369<2)return;

@@ -20,7 +20,7 @@ try{Object.values(INC287).forEach(E=>(E.ch||[]).forEach(C=>{corps525(C.heros);(C
 try{Object.values(PAS327).forEach(D=>{corps525(D.h);Object.values(D.c||{}).forEach(c=>corps525(c.h))})}catch(e){console.warn('p525 pas',e)}
 // les gestes selon le rôle
 try{Object.assign(TAL300,{depute525:[['carte','Consulter la carte'],['mains','Serrer des mains'],['discours','Relire son discours']],
- chasseur525:[['pister','Relever les traces'],['carte','Consulter la carte'],['prier','Prier un moment']]})}catch(e){}
+ chasseur525:[['pister','Relever les traces'],['carte','Consulter la carte']]})}catch(e){}
 {const c0=camp344;camp344=function(I){try{const C=I&&I.C;if(C){if(C.role405==='depute')return 'depute525';if(C.role405==='chasseur'||(C.heros&&/Mussard/.test(C.heros.n)))return 'chasseur525';if(C.role405==='pirate'||(C.heros&&/^La Buse$|^Misson$/.test(C.heros.n)))return 'marin344';if(C.heros&&/^(p7_colon|jeune_colon)$/.test(C.heros.m))return 'colon344'}}catch(e){}return c0.apply(this,arguments)}}
 {const t0=talent300;talent300=function(i){try{const I=INC,c=camp344(I);if(I&&I.st&&!I.pause&&(c==='depute525'||c==='chasseur525')){const t=TAL300[c][i];if(!t)return;const now=performance.now();I.cd525=I.cd525||{};
   const cd=(k,s)=>{if(I.cd525[k]&&now<I.cd525[k]){incMsg287('Pas encore ('+Math.ceil((I.cd525[k]-now)/1000)+' s).');return true}I.cd525[k]=now+s*1000;return false};const E=d=>{I.endu=Math.max(0,Math.min(100,(I.endu==null?100:I.endu)+d))};

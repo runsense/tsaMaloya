@@ -42,7 +42,7 @@ poule122=function(coq){const g=new THREE.Group(),M=c=>new THREE.MeshLambertMater
  P(new THREE.SphereGeometry(.0009,5,4),0x111111,.0205,.036,.0042);P(new THREE.SphereGeometry(.0009,5,4),0x111111,.0205,.036,-.0042);
  const nq=coq?6:4;for(let i=0;i<nq;i++){const q=P(new THREE.BoxGeometry(.0028,coq?.024:.014,.0075),i%2&&coq?0x2a3a2a:queue,-.016,.026,(i-(nq-1)/2)*.0022);q.rotation.z=.55+(i%3)*.12;q.rotation.x=(i-(nq-1)/2)*.12}
  [-.0035,.0035].forEach(z=>{const p=P(new THREE.CylinderGeometry(.0009,.0009,.011,4),0xd8a030,.001,.0055,z);const d=P(new THREE.BoxGeometry(.006,.0007,.004),0xd8a030,.003,.0004,z)});
- g.scale.setScalar(1.3);return g};
+ g.scale.setScalar(.9)/* v643 : « un gros oiseau au milieu de la carte » (l'auteur) — la poule de la carte faisait le tiers d'un habitant : un quart, comme une vraie poule (la vue du camp la remet à sa taille) */;return g};
 /* v567 — Grand-mère Kal : la figurine de Paris (prêtresse au corbeau), tête réduite, riggée sur le squelette des personnages (53 gestes à elle).
    Elle ne reçoit plus les gestes empruntés au gramoun (p436) : elle a les siens. */
 try{if(typeof DON436!=='undefined')DON436.cibles=DON436.cibles.filter(n=>n!=='conte_kal')}catch(e){}
@@ -109,9 +109,11 @@ const SAISIE567=[];
 // « des personnes assises dans le vide » : sur la carte, qui s'assoit (la nuit et à l'aube surtout, p429) a maintenant un rondin sous lui
 {const mj=mfJouer;mfJouer=function(f,clip){const r=mj.apply(this,arguments);try{if(!f||!f.o)return r;const assis=/^(assis|s_asseoir|kayamb|ravane|triangle|jembe)$/.test(clip||'');let L=f.o.userData.siege567;
   if(!assis){if(L)L.visible=false;return r}
-  if(!L){L=new THREE.Mesh(new THREE.CylinderGeometry(1,1.08,1,8),new THREE.MeshLambertMaterial({color:0x5a3e24}));L.visible=false;f.o.add(L);f.o.userData.siege567=L}
+  /* v644 : « au moins une chaise » (l'auteur) — un colon, une dame, un prêtre ne s'assoient pas sur un rondin : une chaise de bois, dossier derrière lui */const chaise=/colon|colone|gouverneur|pretre|desbass|depute|milicien|commandeur/.test(f.n||'');
+  if(!L){if(chaise){L=new THREE.Group();L.userData.chaise644=1;const B=new THREE.MeshLambertMaterial({color:0x6a4426}),bx=(w,h,d,x,y,z)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),B);m.position.set(x,y,z);L.add(m)};bx(.5,.06,.46,0,.45,0);bx(.5,.5,.05,0,.72,-.22);for(const x of[-.22,.22])for(const z of[-.2,.2])bx(.05,.45,.05,x,.225,z)}else L=new THREE.Mesh(new THREE.CylinderGeometry(1,1.08,1,8),new THREE.MeshLambertMaterial({color:0x5a3e24}));L.visible=false;f.o.add(L);f.o.userData.siege567=L}
   const c0=clip;setTimeout(()=>{try{if(f.clip!==c0||!f.o)return;f.o.updateMatrixWorld(true);let H=null;f.o.traverse(q=>{if(!H&&q.isBone&&q.name==='Hips')H=q});if(!H)return;
    const p=new THREE.Vector3();H.getWorldPosition(p);const sol=new THREE.Vector3();f.o.getWorldPosition(sol);const inv=new THREE.Matrix4().copy(f.o.matrixWorld).invert();const pl=p.clone().applyMatrix4(inv),hy=pl.y;if(!(hy>.005))return;
+   if(L.userData.chaise644){const k=hy*.9/.48;L.scale.setScalar(k);L.rotation.set(0,0,0);L.position.set(pl.x,0,pl.z-hy*.05);L.visible=true;return}
    const rr=hy*.36;L.scale.set(rr,hy*1.25,rr);L.rotation.set(0,0,Math.PI/2);L.position.set(pl.x,hy-rr-hy*.12,pl.z-hy*.08);L.visible=true}catch(e){}},450)}catch(e){}return r}}
 /* v567 — François Mussard (remarques du 3 décembre : « n'a pas de fusil, ne va pas en traque tout seul ») :
    · il a son fusil, porté en bandoulière dans le dos (son inventaire en a déjà un) ; au geste « fusil », c'est le fusil du modèle qui sert ;

@@ -500,7 +500,7 @@ function peindre(){if(!R)return;/* v567 : un état sans cases (petit jeu lancé 
   if(o.b==='camp'){const nb=Math.min(12,Math.max(2,Math.round(2+S.gens/camps().length/2.2))),h=S.sante/100,et=Math.max(o.et||0,etape(o)),m=S.voieC?[MOD.hCol0,MOD.hCol1,MOD.hCol2][et]:[MOD.ajoupa,MOD.case,MOD.bois][et];
    for(let k=1;k<=nb;k++){const a=k*2.4+t.i,d=(.28+.15*Math.sqrt(k)*(et===2?1.75:et?1.5:1.1)),x=t.x+Math.cos(a)*d,z=t.z+Math.sin(a)*d,al=rndH(t.i*31+k),ruine=al>h+.12,dg=ruine?.5:(1-h)*.25;
     const ty=Math.atan2(t.x-x,t.z-z);hutC.setRGB(.5+.5*h,.45+.55*h,.42+.58*h);if(ruine)hutC.multiplyScalar(.7);poseM(m,x,alt(x,z)*VX+(ruine?-.03:0),z,ty,(al-.5)*dg*2,(.5-rndH(k*7+t.i))*dg*2,(ruine?.6:1)*[1,.8,.68][et],hutC);if(k===1&&et>=1){}}
-   feux.push(t);
+   if(!S.voieC)feux.push(t);/* v643 : une ville coloniale n'a pas de feu au centre (l'auteur, Saint-Paul 1669) */
    (o.vl||[]).forEach(v=>{const x=t.x+v.dx,z=t.z+v.dz;hutC.setRGB(.5+.5*h,.45+.55*h,.42+.58*h);poseM(MOD[v.k]||MOD.enclos,x,alt(x,z)*VX,z,rndH(x*9)*6.28,0,0,1,hutC)})}
   if(o.c&&o.s&&S.year<1666&&VILLES[0]&&VILLES[0][3]==='Saint-Paul'&&near(VILLES[0][1],VILLES[0][2])===t&&typeof grotteDessin387==='function'){try{grotteDessin387(t)}catch(e){}return}/* v488 : Saint-Paul de 1663-1665 = la grotte des Premiers Français, pas des maisons */
   if(o.c&&o.s){const est=VILLES.some(v=>near(v[1],v[2])===t);hutC.setRGB(1,1,1);for(let k=0;k<(est?5:2);k++){const a=t.i*2.4+k*1.25,d=est?.65:.75,x=t.x+Math.cos(a)*d,z=t.z+Math.sin(a)*d;poseM(MOD.colon,x,alt(x,z)*VX,z,a,0,0,1,hutC)}if(est&&S.year>=1700)poseM(MOD.eglise,t.x,alt(t.x,t.z)*VX,t.z,.4,0,0,1,hutC)}});

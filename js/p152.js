@@ -10,16 +10,17 @@ function vpCamp152(V){const sc=V.sc,h=V.h,cx=0,cz=-30,Y=(x,z)=>h(x,z);
  const boites=sc.children.filter(o=>o.isMesh&&o.geometry&&o.geometry.type==='BoxGeometry'&&o.geometry.parameters&&(o.geometry.parameters.width===2.4||o.geometry.parameters.width===7));
  boites.forEach(b=>{const maitre=b.geometry.parameters.width===7,nom=maitre?'bat_habitation':'bat_case_paille',p=b.position.clone(),q=b.quaternion.clone();
   if(typeof mod104!=='function')return;mod104(nom).then(T0=>{const o=clone104(T0,maitre?4.6:2.7);o.position.set(p.x,Y(p.x,p.z),p.z);o.lookAt(cx,o.position.y,cz);o.rotateY(Math.PI);harmonise144&&harmonise144(o);sc.add(o);b.visible=false}).catch(()=>{})});
+ /* v642 : « un village colonial n'a pas de feu au centre » (l'auteur) — la maison du maître (la grande case) dit que c'est une habitation : pas de foyer, ni de veillée autour */const colonie=boites.some(b=>b.geometry.parameters.width===7);V.colonie152=colonie;
  const G=new THREE.Group();sc.add(G);
  // 2) le sol de terre battue
  try{const tex=typeof tx125==='function'?tx125('mud_forest',4):null;const gs=new THREE.RingGeometry(.01,9.5,48,14).rotateX(-Math.PI/2),ps=gs.attributes.position;for(let i=0;i<ps.count;i++){const x=ps.getX(i)+cx,z=ps.getZ(i)+cz;ps.setY(i,Y(x,z)+.06)}gs.computeVertexNormals();const sol=new THREE.Mesh(gs,new THREE.MeshLambertMaterial({color:0x9a7a58,map:tex||null,transparent:true,opacity:.92,polygonOffset:true,polygonOffsetFactor:-2}));sol.position.set(cx,0,cz);sol.renderOrder=1;G.add(sol)}catch(e){}
  // 3) le foyer : pierres, bûches, flamme, marmite, fumée
  const pierre=new THREE.MeshLambertMaterial({color:0x5c5852}),bois=new THREE.MeshLambertMaterial({color:0x4a3220}),fer=new THREE.MeshLambertMaterial({color:0x26221e});
- for(let k=0;k<9;k++){const a=k/9*6.283,s=new THREE.Mesh(new THREE.DodecahedronGeometry(.22,0),pierre);s.position.set(cx+Math.cos(a)*.75,Y(cx,cz)+.12,cz+Math.sin(a)*.75);s.rotation.set(k,k*2,0);G.add(s)}
- if(typeof feuNouveau135==='function'){const f=feuNouveau135();if(f.parent)f.parent.remove(f);f.scale.setScalar(4);f.position.set(cx,Y(cx,cz),cz);G.add(f);CAMP152.feu=f}
- [0,2.1,4.2].forEach(a=>{const p=new THREE.Mesh(new THREE.CylinderGeometry(.06,.07,1.6,5),bois);p.position.set(cx+Math.cos(a)*.55,Y(cx,cz)+.7,cz+Math.sin(a)*.55);p.lookAt(cx,Y(cx,cz)+1.5,cz);p.rotateX(Math.PI/2);G.add(p)});
- const mar=new THREE.Mesh(new THREE.SphereGeometry(.38,12,8,0,6.283,Math.PI*.35,Math.PI*.65),fer);mar.position.set(cx,Y(cx,cz)+1.05,cz);G.add(mar);
- const fum=[];for(let k=0;k<10;k++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:typeof brumeTex147==='function'?brumeTex147():null,color:0x9a9690,transparent:true,opacity:.35,depthWrite:false}));s.userData.ph=k/10;G.add(s);fum.push(s)}CAMP152.fum=fum;CAMP152.c=[cx,Y(cx,cz),cz];
+ if(!colonie)for(let k=0;k<9;k++){const a=k/9*6.283,s=new THREE.Mesh(new THREE.DodecahedronGeometry(.22,0),pierre);s.position.set(cx+Math.cos(a)*.75,Y(cx,cz)+.12,cz+Math.sin(a)*.75);s.rotation.set(k,k*2,0);G.add(s)}
+ if(!colonie)if(typeof feuNouveau135==='function'){const f=feuNouveau135();if(f.parent)f.parent.remove(f);f.scale.setScalar(4);f.position.set(cx,Y(cx,cz),cz);G.add(f);CAMP152.feu=f}
+ if(!colonie)[0,2.1,4.2].forEach(a=>{const p=new THREE.Mesh(new THREE.CylinderGeometry(.06,.07,1.6,5),bois);p.position.set(cx+Math.cos(a)*.55,Y(cx,cz)+.7,cz+Math.sin(a)*.55);p.lookAt(cx,Y(cx,cz)+1.5,cz);p.rotateX(Math.PI/2);G.add(p)});
+ const mar=new THREE.Mesh(new THREE.SphereGeometry(.38,12,8,0,6.283,Math.PI*.35,Math.PI*.65),fer);mar.position.set(cx,Y(cx,cz)+1.05,cz);if(!colonie)G.add(mar);
+ const fum=[];for(let k=0;k<(colonie?0:10);k++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:typeof brumeTex147==='function'?brumeTex147():null,color:0x9a9690,transparent:true,opacity:.35,depthWrite:false}));s.userData.ph=k/10;G.add(s);fum.push(s)}CAMP152.fum=fum;CAMP152.c=[cx,Y(cx,cz),cz];
  // 4) le grenier, le boucan, les bancs, les sagaies, le jardin
  if(typeof mod104==='function')mod104('bat_grenier').then(T0=>{const o=clone104(T0,2.4);const x=cx-8,z=cz-3;o.position.set(x,Y(x,z),z);o.lookAt(cx,o.position.y,cz);sc.add(o);V.arb.push({x,z,r:1.3,bat:1})}).catch(()=>{});
  {const x=cx+3.2,z=cz+2.2;[[-.8,-.5],[.8,-.5],[-.8,.5],[.8,.5]].forEach(([a,b])=>{const p=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,1.6,5),bois);p.position.set(x+a,Y(x,z)+.8,z+b);G.add(p)});

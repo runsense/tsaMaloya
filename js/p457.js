@@ -98,7 +98,7 @@ try{Object.assign(window.TR363=window.TR363||{},{"Un marquis protestant, Henri D
 // ✅ Le kayamb est l'un des instruments du maloya.
 {const A=new THREE.Vector3(),B=new THREE.Vector3();let kay=null;
  const mains=o=>{let m=o.mains454;if(!m){m={};o.root.traverse(b=>{if(b.isBone){if(/LeftHand$/.test(b.name))m.g=b;if(/RightHand$/.test(b.name))m.d=b}});o.mains454=m}return m};
- try{poste454({k:'kayamb',clip:'kayamb_mx',T:[0,-30],S:[2.4,-32.4],pour:(r,p)=>tacheDe(p)==='repos',
+ try{poste454({k:'kayamb',clip:'kayamb_mx',bas:'assis',T:[0,-30],S:[2.4,-32.4],pour:(r,p)=>tacheDe(p)==='repos'&&!(typeof VP!=='undefined'&&VP&&VP.colonie152)/* v642 : pas de veillée au kayamb dans une habitation coloniale */,
   decor:(g,V)=>{// le siège est celui que le jeu glisse sous qui s'assoit (p440)
    const cv=document.createElement('canvas');cv.width=64;cv.height=48;const x=cv.getContext('2d');x.fillStyle='#d8c08a';x.fillRect(0,0,64,48);x.strokeStyle='#a8884a';for(let i=0;i<64;i+=4){x.beginPath();x.moveTo(i,0);x.lineTo(i,48);x.stroke()}x.fillStyle='#8a6a3a';x.fillRect(0,0,64,4);x.fillRect(0,44,64,4);
    kay=new THREE.Mesh(new THREE.BoxGeometry(.36,.26,.035),new THREE.MeshLambertMaterial({map:new THREE.CanvasTexture(cv)}));kay.visible=false;V.sc.add(kay)},

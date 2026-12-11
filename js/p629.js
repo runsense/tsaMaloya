@@ -332,7 +332,7 @@ function lieux631(t,pts){let X=P631.lieux[t.i];if(X&&X.n===pts.length)return X;c
    const k0=s4?.055:.5,kf=s4?-.045:.33;X.abriV=[t.x+ux*k0,t.z+uz*k0];X.abri=[X.abriV[0]+mx*.18,X.abriV[1]+mz*.18];X.feu=[t.x+ux*kf+sx*.12,t.z+uz*kf+sz*.12];
    X.champs=[[t.x+sx*.46-ux*.08,t.z+sz*.46-uz*.08,mx,mz],[t.x-sx*.46-ux*.08,t.z-sz*.46-uz*.08,mx,mz],[t.x-ux*.62,t.z-uz*.62,sx,sz]];X.grotte=1}}catch(e){}
  if(!X.feu&&typeof FEU135!=='undefined'&&FEU135.L){let b=null,bd=.8;FEU135.L.forEach(f=>{const d=Math.hypot(f.position.x-t.x,f.position.z-t.z);if(d<bd){bd=d;b=f}});if(b)X.feu=[b.position.x,b.position.z]}
- if(!X.feu)X.feu=[t.x+.16,t.z+.1];if(!X.abri){X.abri=X.maisons[0];X.abriV=X.maisons[0]}
+ if(!X.feu)X.feu=[t.x+.16,t.z+.1];if(!X.abri){X.abri=X.maisons[0];X.abriV=X.maisons[0]}/* v643 : en colonie, pas de foyer au milieu de la ville : la cuisine et le pilon se font aux cases des serviteurs */if(S&&S.voieC&&X.abri)X.feu=[X.abri[0],X.abri[1]];
  if(!X.champs.length){X.maisons.forEach(m=>{const dx=m[0]-t.x,dz=m[1]-t.z,d=Math.hypot(dx,dz);if(d<.1)return;const x=m[0]+dx/d*.28,z=m[1]+dz/d*.28;if(ok(x,z))X.champs.push([x,z,-dz/d,dx/d])});
   for(let a=.3;a<6.28&&X.champs.length<2;a+=.9){const x=t.x+Math.cos(a)*.45,z=t.z+Math.sin(a)*.45;if(ok(x,z))X.champs.push([x,z,Math.cos(a),Math.sin(a)])}}
  let lo=null,hi=null;for(let a=0;a<6.28;a+=.26)for(const r of [.62,.76,.9]){const x=t.x+Math.cos(a)*r,z=t.z+Math.sin(a)*r;if(!ok(x,z))continue;const h=alt(x,z);if(!(h>0))continue;
@@ -358,12 +358,13 @@ const TACHES631={femme:[['champ','cueillir'],['champ','arracher'],['champ','houe
 function dur631(s){return 1000*(s.tp==='paisible'?18+Math.random()*12:s.tp==='actif'?11+Math.random()*7:14+Math.random()*9)}
 function planifier631(s,t,X,nu,now){const gr=genre631(s.n),R=P631.reu[t.i],P=[];let x0=s.x,z0=s.z;
  const va=(lieu,clip,dur,porte)=>{const sp=spot631(X,lieu,x0,z0);if(!sp)return false;P.push({x:sp[0],z:sp[1],vers:sp[2],clip,dur:dur==null?dur631(s):dur,porte:porte||null,lieu});x0=sp[0];z0=sp[1];return true};
- if(nu){// la veillée : en rond autour du feu, chacun à sa place ; la musique, les anciens et un homme sur trois
+ if(nu&&S&&S.voieC){/* v643 : « les esclaves au centre de la ville autour d'un feu ? » (l'auteur) — la nuit, en colonie, chacun rentre : les maîtres à la maison, les serviteurs à leurs cases */if(gr==='garde')va('guet','garde',60000);else if(gr==='colon')va('maison','assis',60000);else va('abri','dormir',60000)}
+ else if(nu){// la veillée : en rond autour du feu, chacun à sa place ; la musique, les anciens et un homme sur trois
   if(gr==='colon'||gr==='garde'){va(gr==='garde'?'guet':'maison',gr==='garde'?'garde':'assis',60000)}
   else if(gr==='enfant'&&s.i%2){va('abri','dormir',60000)}
   else{const N=Math.max(4,(LG.L||[]).length),a=s.i/N*6.283,r=.14+(s.i%2)*.05;let x=X.feu[0]+Math.cos(a)*r,z=X.feu[1]+Math.sin(a)*r;if(!solOk429(x,z)){const sp=spot631(X,'feu',x0,z0);if(sp){x=sp[0];z=sp[1]}}
    const clip=gr==='vieux'?['kayamb','ravane'][s.i%2]:gr==='homme'&&s.i%3===0?['jembe','ravane','kayamb'][s.i%3===0?(s.i/3|0)%3:0]:'assis';P.push({x,z,vers:X.feu,clip,dur:60000,lieu:'veillee'})}}
- else if(R&&now>R.pro&&now<R.pro+22000&&gr!=='colon'&&gr!=='garde'){// réunion du jour autour du feu
+ else if(R&&now>R.pro&&now<R.pro+22000&&gr!=='colon'&&gr!=='garde'&&!(S&&S.voieC)){// réunion du jour autour du feu
   const N=Math.max(4,(LG.L||[]).length),a=s.i/N*6.283+R.a0,r=.17;let x=X.feu[0]+Math.cos(a)*r,z=X.feu[1]+Math.sin(a)*r;if(!solOk429(x,z)){const sp=spot631(X,'feu',x0,z0);if(sp){x=sp[0];z=sp[1]}}
   P.push({x,z,vers:X.feu,clip:gr==='vieux'?'assis':'repos_debout',dur:Math.max(3000,R.pro+22000-now),lieu:'reunion'});s.reu=R.pro}
  else{let L=TACHES631[gr]||TACHES631.homme;if(L.length>1)L=L.filter(q=>q.join()!==s.der);const q=L[Math.floor(Math.random()*L.length)];s.der=q.join();
@@ -886,7 +887,7 @@ function tournoiHist636(z,fin){T636.z=z;T636.fin=fin;T636.gagne=null;try{tournoi
 {const mp=menuPJ;menuPJ=function(){if(T636.z){const f=T636.fin,g=T636.gagne;T636.z=T636.fin=null;T636.gagne=null;const e=$('ecran');if(e){e.innerHTML='';e.hidden=true}try{f&&f(g)}catch(x){console.warn('t636 fin',x)}return}
  const r=mp.apply(this,arguments);try{const e=$('ecran');if(e&&e.querySelector('[data-tch277]'))e.querySelectorAll('[data-tz186="champ"]').forEach(b=>b.remove());if(e&&e.querySelector('[data-tb278]'))e.querySelectorAll('[data-tz186="boss"]').forEach(b=>b.remove());
   const c=e&&e.querySelector('[data-gg="combat"] small');if(c)c.textContent=e.querySelectorAll('[data-sec576="combat"] button').length}catch(x){}return r}}
-(function(){const go=()=>{const e=document.getElementById('ecran');if(!e){setTimeout(go,500);return}new MutationObserver(()=>{if(!T636.z)return;['t186Q','t186R'].forEach(id=>{const b=document.getElementById(id);if(b&&!/histoire/.test(b.textContent)&&/Retour/.test(b.textContent))b.textContent='Revenir à l’histoire'})}).observe(e,{childList:true,subtree:true})};go()})();
+(function(){const go=()=>{const e=document.getElementById('ecran');if(!e){setTimeout(go,500);return}new MutationObserver(()=>{if(!T636.z)return;/* v644 : « tournoi de l’océan Indien : je gagne un match, puis ça bugue » (l'auteur) — après un duel, l'écran du tournoi se réécrivait (« Au suivant ») mais restait caché : on retombait sur la carte. Il se remontre dès qu'il change, hors duel */if(document.getElementById('t186Q')&&e.hidden&&!(window.DUEL_EN&&DUEL_EN.B))e.hidden=false;['t186Q','t186R'].forEach(id=>{const b=document.getElementById(id);if(b&&!/histoire/.test(b.textContent)&&/Retour/.test(b.textContent))b.textContent='Revenir à l’histoire'})}).observe(e,{childList:true,subtree:true})};go()})();
 function suite636(z,nom){return g=>{try{if(g){fx({coh:3,myst:1});log('🏆 '+(DUE.F[g]?DUE.F[g].n:'Votre combattant')+' remporte '+nom+'. On en parlera longtemps : cohésion +3.')}else{fx({coh:1});log(nom.charAt(0).toUpperCase()+nom.slice(1)+' : vous n’avez pas gagné, mais tout le monde a vu les autres se battre. Cohésion +1.')}}catch(e){}}}
 function ev636(k,y,o){try{EV[k]={y,si:()=>!!S&&!S.fin,get tag(){return o.ut()?'Utopie':'Songe'},get an(){return o.ut()?'vers '+y:'une nuit, vers '+y},get t(){return o.t()},get b(){return o.b()},v:o.v,
   o:[{n:'Entrer dans le tournoi (choisir son combattant)',d:'Trois duels de suite. Gagné : cohésion +3, mystère +1. Perdu : cohésion +1.',fx:{},f:()=>{setTimeout(()=>tournoiHist636(o.z,suite636(o.z,o.nom)),60)}},
@@ -976,3 +977,30 @@ function sable639(I){try{if(!I||I.s639||!I.plage616||!I.plage616.n||!I.surPlage6
   sh.fragmentShader='varying float v639;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\ndiffuseColor.a*=smoothstep(0.0,0.6,v639);')};mt.customProgramCacheKey=()=>'s639';
  const m=new THREE.Mesh(G,mt);m.renderOrder=1;m.userData.s639=1;m.name='plage639';I.S3.add(m);I.sab639={k,tri:P.length/9}}catch(e){console.warn('v639',e)}}
 {const b0=incBoucle287;incBoucle287=function(){const r=b0.apply(this,arguments);try{const I=typeof INC!=='undefined'?INC:null;if(I&&I.S3&&I.pl616&&!I.s639)sable639(I)}catch(e){}return r}}
+
+// v641 : « fait les masques » (l'auteur). La teinte seule confondait l'étoffe et la peau (mains bleues du milicien, robe et cheveux
+// de Madame Desbassayns). Le masque est pris au squelette : chaque sommet sait à quels os il appartient. « habit » = le tronc, les
+// bras jusqu'au poignet, les hanches et les jambes ; « tete » = la tête et le cou. Les mains, les doigts et les pieds n'en sont jamais.
+// Une règle ne recolore une teinte que dans sa zone : l'habit rouge devient bleu sans toucher les mains ; dans la tête, seule la
+// chevelure (plus saturée que la peau) change, le visage reste.
+const ZONES641={habit:/(Hips|Spine\d*|Shoulder|Arm|ForeArm|UpLeg|(Left|Right)Leg)$/,tete:/(Head|neck|Neck|HeadTop_End|head_end|headfront)$/};
+function masque641(o){const g=o.geometry;if(!g||!g.attributes.skinIndex||g.attributes.z641)return;const si=g.attributes.skinIndex,sw=g.attributes.skinWeight,B=o.skeleton.bones.map(b=>(b.name||'').replace(/^.*:/,''));
+ const zh=B.map(n=>ZONES641.habit.test(n)&&!/Hand|Thumb|Index|Middle|Ring|Pinky|Foot|Toe/.test(n)?1:0),zt=B.map(n=>ZONES641.tete.test(n)?1:0);const N=si.count,z=new Float32Array(N*2);
+ const G4=(A,i,c)=>c===0?A.getX(i):c===1?A.getY(i):c===2?A.getZ(i):A.getW(i);const nw=sw.normalized?({1:255,2:65535}[sw.array.BYTES_PER_ELEMENT]||1):1;
+ for(let i=0;i<N;i++){let h=0,t=0;for(let c=0;c<4;c++){const j=G4(si,i,c),w=G4(sw,i,c)/nw;h+=w*(zh[j]||0);t+=w*(zt[j]||0)}z[i*2]=h;z[i*2+1]=t}
+ /* la tête : on ne garde que la chevelure — le visage (devant, sous le haut du crâne) est retiré du masque */
+ const pa=g.attributes.position;let cx=0,cy=0,cz=0,n=0;for(let i=0;i<N;i++)if(z[i*2+1]>.5){cx+=pa.getX(i);cy+=pa.getY(i);cz+=pa.getZ(i);n++}
+ if(n>20){cx/=n;cy/=n;cz/=n;const D=[];for(let i=0;i<N;i++)if(z[i*2+1]>.5)D.push(Math.hypot(pa.getX(i)-cx,pa.getZ(i)-cz));D.sort((a,b)=>a-b);const R=D[Math.floor(D.length*.5)]||.1;
+  for(let i=0;i<N;i++){if(z[i*2+1]<=0)continue;const dx=pa.getX(i)-cx,dy=pa.getY(i)-cy,dz=pa.getZ(i)-cz;if(dz>R*.15&&Math.abs(dx)<R*.75&&dy<R*.45)z[i*2+1]=0}}
+ g.setAttribute('z641',new THREE.BufferAttribute(z,2))}
+function reteinteMasque641(scene,R){try{scene.traverse(o=>{if(!o.isSkinnedMesh||!o.material)return;masque641(o);const L=Array.isArray(o.material)?o.material:[o.material];
+  const N=L.map(m=>{const c=m.clone();const n=R.length;c.onBeforeCompile=sh=>{sh.uniforms.mS641={value:R.map(r=>new THREE.Vector3(...r[0]))};sh.uniforms.mD641={value:R.map(r=>new THREE.Vector3(...r[1]))};sh.uniforms.mT641={value:R.map(r=>r[2])};sh.uniforms.mZ641={value:R.map(r=>r[3]==='tete'?1:r[3]==='habit'?0:r[3]==='peau'?3:2)};sh.uniforms.mQ641={value:R.map(r=>r[4]||0)};sh.uniforms.mX641={value:R.map(r=>r[5]==null?9:r[5])};
+   sh.vertexShader='attribute vec2 z641;\nvarying vec2 vZ641;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvZ641=z641;');
+   sh.fragmentShader='varying vec2 vZ641;uniform vec3 mS641['+n+'];uniform vec3 mD641['+n+'];uniform float mT641['+n+'];uniform float mZ641['+n+'];uniform float mQ641['+n+'];uniform float mX641['+n+'];\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n{vec3 c=diffuseColor.rgb;float l=dot(c,vec3(.299,.587,.114));vec3 ch=c-l;float sat=length(ch)/max(l,.04);for(int i=0;i<'+n+';i++){float zone=mZ641[i]<.5?vZ641.x:mZ641[i]<1.5?vZ641.y:mZ641[i]<2.5?1.:(1.-vZ641.x)*(1.-vZ641.y);vec3 s=mS641[i];float ls=dot(s,vec3(.299,.587,.114));vec3 cs=s-ls;float a=dot(normalize(ch+1e-5),normalize(cs+1e-5));float w=smoothstep(1.-mT641[i],1.-mT641[i]*.4,a)*smoothstep(mQ641[i]+.15,mQ641[i]+.3,sat)*smoothstep(.45,.8,zone)*(1.-smoothstep(mX641[i]-.08,mX641[i],sat));vec3 d=mD641[i];c=mix(c,d*clamp(l/max(ls,.02),.5,1.5),w);}diffuseColor.rgb=c;}')};c.customProgramCacheKey=()=>'m641'+JSON.stringify(R);return c});
+  o.material=Array.isArray(o.material)?N:N[0]})}catch(e){console.warn('masque641',e)}}
+// les deux personnages : [couleur du modèle, couleur du portrait, tolérance de teinte, zone, saturation minimale]
+LOOK634.milicienFr=Object.assign(LOOK634.milicienFr||{},{masq:[[[.62,.1,.1],[.17,.25,.45],.35,'habit']]});
+LOOK634.desbassyns=Object.assign(LOOK634.desbassyns||{},{masq:[[[.85,.68,.88],[.025,.022,.03],.85,'habit',-.14],[[.75,.38,.22],[.62,.6,.58],.25,'tete',.6]]});
+{const l0=look634;look634=function(scene,k){const L=LOOK634[k];const r=l0.apply(this,arguments);try{if(L&&L.masq&&scene&&!scene.userData.m641){scene.userData.m641=1;reteinteMasque641(scene,L.masq)}}catch(e){}return r}}
+// v644 : « Desbassayns est habillée comme sa servante, et plus foncée qu'elle » (l'auteur) — sur le modèle de la colone : robe sombre de veuve riche, teint clair (créole d'ascendance européenne)
+LOOK634.desbInc644={masq:[[[.85,.8,.7],[.09,.08,.09],5,'habit',-1,.45],[[.55,.36,.25],[.86,.72,.62],.3,'peau',.25],[[.55,.36,.25],[.86,.72,.62],.3,'habit',.4]]};/* la robe d'abord (toute teinte pâle peu saturée de l'habit), puis le teint (sur la peau d'origine, saturée) */

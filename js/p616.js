@@ -9,7 +9,7 @@ function plage616(I){try{if(I.pl616)return;const ter=I.S3.children.find(m=>m.isM
  const txt=((I.C&&(I.C.t+' '+(I.C.lieu||'')+' '+(I.C.obj||'')+' '+(I.C.intro||'')))||'');let S=null;for(const s of SABLE616)if(s[0].test(txt)){S=s;break}if(!S)S=[null,[.17,.16,.15],'noir'];
  const pa=ter.geometry.attributes.position,co=ter.geometry.attributes.color;let n=0;const gal=[];
  // seulement près de la mer (une case sous le niveau de la mer à moins de 9 m), pas au fond des ravines ni dans le lit des rivières
- const G={},cs=4,key=(x,z)=>Math.floor(x/cs)+','+Math.floor(z/cs);for(let i=0;i<pa.count;i++)if(pa.getY(i)<-.3){G[key(pa.getX(i),pa.getZ(i))]=1}
+ const G={},cs=4,key=(x,z)=>Math.floor(x/cs)+','+Math.floor(z/cs);for(let i=0;i<pa.count;i++)if(I.mer287?(pa.getY(i)<-.3&&I.mer287(pa.getX(i),pa.getZ(i))):pa.getY(i)<-.3){G[key(pa.getX(i),pa.getZ(i))]=1}/* v643 : « des galets en pleine ville, du noir dans les Hauts » (l'auteur) — un creux du relief (rue, ravine) n'est pas la mer : seule la vraie mer compte */
  const pres=(x,z)=>{const cx=Math.floor(x/cs),cz=Math.floor(z/cs);for(let a=-3;a<=3;a++)for(let b=-3;b<=3;b++)if(G[(cx+a)+','+(cz+b)])return true;return false};
  for(let i=0;i<pa.count;i++){const y=pa.getY(i);if(y>-.6&&y<2.4&&pres(pa.getX(i),pa.getZ(i))){const t=y<1.2?1:1-(y-1.2)/1.2,k=.9+.2*Math.sin(pa.getX(i)*1.7+pa.getZ(i)*1.3);if(!I.pt616)I.pt616=[pa.getX(i),pa.getZ(i)];co.setXYZ(i,co.getX(i)*(1-t)+S[1][0]*k*t,co.getY(i)*(1-t)+S[1][1]*k*t,co.getZ(i)*(1-t)+S[1][2]*k*t);n++;if(S[2]==='galets'&&y<1.8)gal.push([pa.getX(i),y,pa.getZ(i)])}}
  co.needsUpdate=true;I.plage616={n,type:S[2]};if(n){I.surPlage616=(x,z)=>{const y=I.hAt(x,z);return y>-.6&&y<2.2&&pres(x,z)};if(I.v506)I.v506.cell=null;

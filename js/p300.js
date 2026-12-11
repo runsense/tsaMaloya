@@ -1,3 +1,5 @@
+/* v644 : qui est du côté des colons en incarnation (maîtres, colons, chasseurs de marrons, élus) : pas de prière aux ancêtres ni de pouvoirs des razana pour eux */
+function colon644(I){try{if(!I||!I.C||!I.C.heros)return false;const h=I.C.heros,m=String(h.m||''),n=String(h.n||'');return /gouverneur|p7_colon|colone|milicien|jeune_colon|pretre|commandeur|depute|desbass|enfant_colon|soldat/.test(m)||/Mussard|Debré|Desbassayns|gouverneur|Villèle|Lafosse|régisseur|habitant|colon/i.test(n)}catch(e){return false}}
 // ===== p300 : dans les incarnations, le pavé numérique donne les gestes de survie, et 7-8-9 les talents propres au personnage ;
 // Alt + 1, 2, 3 : ses pouvoirs mystiques, selon où il en est de son chemin (un au début, deux en chemin, trois au bout).
 // 1 boire · 2 manger · 3 se reposer / s'abriter · 4 puiser et garder l'eau · 5 faire du feu, cuire · 6 ramasser du bois · 0 jeter un bois.
@@ -51,11 +53,11 @@ function mystique300(i){const I=INC;if(!I||I.pause||I.duel)return;const niv=niv3
  return r}}
 // les touches : pavé numérique (ou chiffres du haut), Alt + 1/2/3 pour la mystique
 addEventListener('keydown',e=>{const I=INC;if(!I||I.duel||I.pause)return;let n=null;const m=(e.code||'').match(/^(Numpad|Digit)(\d)$/);if(m)n=+m[2];if(n==null||e.shiftKey)return;
- if(e.altKey){if(n>=1&&n<=3){e.preventDefault();e.stopPropagation();mystique300(n-1)}return}
+ if(e.altKey){if(n>=1&&n<=3&&!colon644(INC)){e.preventDefault();e.stopPropagation();mystique300(n-1)}return}
  e.preventDefault();if(n>=7&&n<=9)talent300(n-7);else if(typeof cle531==='function'&&cle531(n)){}else geste300(n)},true);
 // la barre de boutons
 {const o=incOuvrir287;incOuvrir287=function(){const r=o.apply(this,arguments);try{const I=INC;if(!I)return r;const L=TAL300[typeof cle302==='function'?cle302(I):(/Anchaing/.test(I.C.heros.n)?'anchaing':I.k)]||TAL300.simang,d=document.createElement('div');d.id='incB300';
  d.style.cssText='position:absolute;left:50%;transform:translateX(-50%);bottom:46px;display:flex;flex-wrap:wrap;gap:4px;justify-content:center;max-width:94%;z-index:2';
- const B=[[1,'Boire'],[2,'Manger'],[3,'Repos / abri'],[4,'Puiser l’eau'],[5,'Feu, cuire'],[6,'Ramasser bois'],[0,'Jeter un bois']].map(([n,t])=>['g'+n,n+' '+t]).concat(L.map((t,i)=>['t'+i,(7+i)+' '+t[1]])).concat(MYS300.map((m,i)=>['m'+i,'Alt+'+(i+1)+' '+m[1].split(' :')[0]]));
+ const B=[[1,'Boire'],[2,'Manger'],[3,'Repos / abri'],[4,'Puiser l’eau'],[5,'Feu, cuire'],[6,'Ramasser bois'],[0,'Jeter un bois']].map(([n,t])=>['g'+n,n+' '+t]).concat(L.map((t,i)=>['t'+i,(7+i)+' '+t[1]])).concat(colon644(I)?[]:MYS300.map((m,i)=>['m'+i,'Alt+'+(i+1)+' '+m[1].split(' :')[0]]));
  d.innerHTML=B.map(([k,t])=>'<button data-b="'+k+'" style="font:12px Georgia,serif;padding:3px 7px;border-radius:6px;border:1px solid #8a7040;background:rgba(30,24,16,.75);color:#f1e6cc;cursor:pointer">'+t+'</button>').join('');I.el.appendChild(d);
  d.querySelectorAll('[data-b]').forEach(x=>x.onclick=ev=>{ev.stopPropagation();const k=x.dataset.b,n=+k.slice(1);if(k[0]==='g')geste300(n);else if(k[0]==='t')talent300(n);else mystique300(n)})}catch(e){}return r}}
