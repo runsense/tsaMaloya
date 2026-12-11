@@ -11,7 +11,7 @@
 //   (0,8 g/L) ; dans le jeu, sur certains trajets, le chauffeur boit un coup de rhum en route (🎮) et le car louvoie. =====
 const ROUTE497={};
 {const i0=init493;init493=function(o){const R=i0.apply(this,arguments);try{if(o&&o.CAR&&o.monde)route497(o,R)}catch(e){console.warn('p497',e)}return R}}
-function route497(o,R){const {sc,voit,cfg,monde}=o;const T=THREE,M=c=>new T.MeshLambertMaterial({color:c});
+function route497(o,R){const {sc,voit,cfg,monde}=o;/* v639 : « test final » — le relief du voyage précédent restait en mémoire (ROUTE497.HG) : au deuxième voyage en car de la partie, les talus et la canne du départ se calaient sur l'ancienne route et le car partait au fond d'une tranchée (vu à Saint-André après Cilaos). On repart de zéro à chaque voyage. */ROUTE497.HG=null;ROUTE497.P=null;const T=THREE,M=c=>new T.MeshLambertMaterial({color:c});
  // le plan des tronçons, comme p452 (60 m chacun ; une gare = 3 tronçons, le reste 5)
  const plan=[];(cfg.arr||[]).forEach((a,i)=>{const n=a.k==='gare'?3:5;for(let j=0;j<n;j++)plan.push({a:i,k:a.k,j,n})});const TU=60;
  const sal=cfg.cle493==='salazie',ivre=Math.random()<.45;R.ivre497=ivre;
@@ -62,7 +62,7 @@ function route497(o,R){const {sc,voit,cfg,monde}=o;const T=THREE,M=c=>new T.Mesh
  // la hauteur du sol à côté de la route — la même pour le talus, la canne, les touffes et les arbres (avant, chacun la calculait à sa façon : des plantes flottaient)
  const solH=(p,i,o)=>{if(ROUTE497.HG){const nx=Math.cos(p.th),nz=Math.sin(p.th),hh=ROUTE497.HG(p.x+nx*o,p.z+nz*o);if(hh!=null)return hh-p.y}const w=larg(p)/2,side=Math.sign(o)||1,haut=p.lac||(p.casc?-1:1),mont=side===haut,ao=Math.max(0,Math.abs(o)-w);let h=mont?(p.casc?Math.pow(Math.min(ao,40),1.25)*1.4+Math.max(0,ao-40)*.6:.55*Math.pow(Math.min(ao,40),1.1)+Math.max(0,ao-40)*.35):Math.max(ymin-40-p.y,-(p.k==='gare'||p.k==='canne'||p.k==='plaine'||p.k==='geranium'?.04:.5)*ao*(p.rad?.3:1));if(p.rad&&ao<16)h=ao*.9;if(p.k==='gare')h=ao>14?(ao-14)*.08:0;if(p.ep&&ao<5)h*=ao/5;
   h+=Math.sin(p.x*.13+o*.21)*Math.min(1,ao/8)*1.2;if(ao<.2)h=-.06;{const nx=Math.cos(p.th),nz=Math.sin(p.th),r2=autreRoute(p.x+nx*o,p.z+nz*o,i);if(r2&&r2.d<r2.w+4){const lim=r2.y-p.y-.15+Math.max(0,r2.d-r2.w)*.6;if(h>lim)h=lim}}return h};
- const ymin=Math.min(...P.map(p=>p.y));
+ const ymin=Math.min(...P.map(p=>p.y));const SOL640=((typeof DEP640!=='undefined'&&DEP640[cfg.cle493])||{}).sol||[1,1,1];
  const HB={},hb=(x,z)=>Math.floor(x/6)+','+Math.floor(z/6);P.forEach((p,i)=>{const k=hb(p.x,p.z);(HB[k]=HB[k]||[]).push(i)});
  const autreRoute=(X,Z,i0)=>{let best=null,bd=1e9;const bx=Math.floor(X/6),bz=Math.floor(Z/6);for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const L=HB[(bx+a)+','+(bz+b)];if(L)L.forEach(j=>{if(Math.abs(j-i0)<30)return;const d=Math.hypot(P[j].x-X,P[j].z-Z);if(d<bd){bd=d;best=j}})}return best==null?null:{d:bd,y:P[best].y,w:larg(P[best])/2}};
  // v515 : le relief est une seule nappe en grille autour de la route (pas de 5 m). Sa hauteur est la moyenne pondérée des hauteurs
@@ -76,11 +76,12 @@ function route497(o,R){const {sc,voit,cfg,monde}=o;const T=THREE,M=c=>new T.Mesh
    if(!sw)continue;OK[a*NZg+b]=1;let h=sy/sw;const e=Math.max(0,dm-wm);h+=(Math.sin(X*.07)*Math.cos(Z*.06)*3+Math.sin(X*.19+Z*.13))*Math.min(1,e/14);if(e<1.5)h=Math.min(h,ym-.08);else h=Math.min(h,ym-.08+e*.9);if(e>30)h-=(e-30)*.35;HG[a*NZg+b]=h}
   ROUTE497.HG=(X,Z)=>{const fa=(X-x0)/CS,fb=(Z-z0)/CS,a=Math.floor(fa),b=Math.floor(fb);if(a<0||b<0||a>=NXg-1||b>=NZg-1)return null;const u=fa-a,v=fb-b,q=(i,j)=>HG[i*NZg+j];return q(a,b)*(1-u)*(1-v)+q(a+1,b)*u*(1-v)+q(a,b+1)*(1-u)*v+q(a+1,b+1)*u*v};
   const pos=new Float32Array(NXg*NZg*3),uvb=new Float32Array(NXg*NZg*2),col=new Float32Array(NXg*NZg*3),idx=[];
-  for(let a=0;a<NXg;a++)for(let b=0;b<NZg;b++){const k=a*NZg+b,X=x0+a*CS,Z=z0+b*CS;pos.set([X,HG[k],Z],k*3);uvb.set([X/2.6,Z/2.6],k*2);const v=.85+.15*Math.sin(X*.05+Z*.04);col.set([.8*v,.92*v,.66*v],k*3);
+  for(let a=0;a<NXg;a++)for(let b=0;b<NZg;b++){const k=a*NZg+b,X=x0+a*CS,Z=z0+b*CS;pos.set([X,HG[k],Z],k*3);uvb.set([X/2.6,Z/2.6],k*2);const v=.85+.15*Math.sin(X*.05+Z*.04);col.set([.8*v*SOL640[0],.92*v*SOL640[1],.66*v*SOL640[2]],k*3);
    if(a<NXg-1&&b<NZg-1&&OK[k]&&OK[k+1]&&OK[k+NZg]&&OK[k+NZg+1])idx.push(k,k+1,k+NZg,k+1,k+NZg+1,k+NZg)}
   // la pente forte prend la couleur de la roche
   for(let a=1;a<NXg-1;a++)for(let b=1;b<NZg-1;b++){const k=a*NZg+b,gx=(HG[k+NZg]-HG[k-NZg])/(2*CS),gz=(HG[k+1]-HG[k-1])/(2*CS),sl=Math.hypot(gx,gz);if(sl>.7){const f=Math.min(1,(sl-.7)*2);col[k*3]=col[k*3]*(1-f)+.62*f;col[k*3+1]=col[k*3+1]*(1-f)+.6*f;col[k*3+2]=col[k*3+2]*(1-f)+.56*f}}
   const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3));g.setAttribute('uv',new T.BufferAttribute(uvb,2));g.setAttribute('color',new T.BufferAttribute(col,3));g.setIndex(idx);g.computeVertexNormals();G.add(new T.Mesh(g,new T.MeshLambertMaterial({map:herbeR,color:0xffffff,vertexColors:true,side:T.DoubleSide})))}
+ try{depart640(T,G,P,cfg,sc,R)}catch(e){console.warn('v640',e)}
  // ---------- 3. ce qu'il y a le long de la route ----------
  const blanc=M(0xece6d6),bois=M(0x6a5038);
  const CAN=[];P.forEach((p,i)=>{const nx=Math.cos(p.th),nz=Math.sin(p.th),w=larg(p)/2,haut=p.lac||1,vide=-haut;
@@ -104,12 +105,13 @@ function route497(o,R){const {sc,voit,cfg,monde}=o;const T=THREE,M=c=>new T.Mesh
   G.add(im)}
  // les cases et la gare, aux arrêts
  const BATS=['case_kreol','bat_case_paille','case_kreol','bat_magasin','bat_chapelle'];
+ /* v639 : « que le car ne commence pas pareil » — toutes les gares de départ montraient les mêmes bâtiments aux mêmes places (la chapelle à la grande porte à droite) : chaque route décale la série */const DEC639=({montagne:3,cilaos:0,salazie:1,plaines:2})[cfg.cle493]||0;
  // v516 : les Plaines et le Tampon sont habités tout le long de la route (pas le col de Bellevue, entre les deux plaines, ni la forêt)
  P.forEach((p,i)=>{if(!['plaine','geranium','canne'].includes(p.k)||i%34!==0||Math.random()<.35||typeof mod104!=='function')return;const nx=Math.cos(p.th),nz=Math.sin(p.th),sd=Math.random()<.5?-1:1,o=sd*(larg(p)/2+7+Math.random()*5),X=p.x+nx*o,Z=p.z+nz*o,hh=ROUTE497.HG?ROUTE497.HG(X,Z):null,Y=hh!=null?hh:p.y,ry=-p.th+(sd>0?-Math.PI/2:Math.PI/2),nm=['case_kreol','bat_case_paille','case_kreol','bat_grenier'][i%4];
   {const r3=autreRoute(X,Z,-1e6);if(r3&&r3.d<r3.w+5)return}mod104(nm).then(T0=>{const ob=clone104(T0,6.5,true);ob.position.set(X,Y,Z);ob.rotation.y=ry;G.add(ob)}).catch(()=>{});
   // la barrière et le jardin devant la case
   for(let q=-3;q<=3;q++){const b=new T.Mesh(new T.BoxGeometry(.08,.9,.08),blanc);b.position.set(p.x+nx*(o-sd*4)+Math.cos(p.th+Math.PI/2)*q*.9,Y+.45,p.z+nz*(o-sd*4)+Math.sin(p.th+Math.PI/2)*q*.9);G.add(b)}});
- P.forEach((p,i)=>{if(p.k!=='gare'||i%22!==0)return;if(typeof mod104==='function'){const nx=Math.cos(p.th),nz=Math.sin(p.th);for(const sd of [-1,1]){if(Math.random()<.3)continue;const nm=BATS[(i/22+(sd>0?1:0))%BATS.length|0],X=p.x+nx*sd*10,Z=p.z+nz*sd*10,Y=p.y,ry=-p.th+(sd>0?-Math.PI/2:Math.PI/2);mod104(nm).then(T0=>{const o=clone104(T0,nm==='bat_chapelle'?9:7,true);o.position.set(X,Y,Z);o.rotation.y=ry;G.add(o)}).catch(()=>{})}return}const nx=Math.cos(p.th),nz=Math.sin(p.th);for(const sd of [-1,1]){if(Math.random()<.35)continue;const o=sd*9,g=new T.Group();g.position.set(p.x+nx*o,p.y,p.z+nz*o);g.rotation.y=-p.th+(sd>0?-Math.PI/2:Math.PI/2);G.add(g);
+ P.forEach((p,i)=>{if(p.k!=='gare'||i%22!==0)return;if(typeof mod104==='function'){const nx=Math.cos(p.th),nz=Math.sin(p.th);for(const sd of [-1,1]){if(Math.random()<.3)continue;const nm=BATS[(i/22+(sd>0?1:0)+DEC639)%BATS.length|0],X=p.x+nx*sd*10,Z=p.z+nz*sd*10,Y=p.y,ry=-p.th+(sd>0?-Math.PI/2:Math.PI/2);mod104(nm).then(T0=>{const o=clone104(T0,nm==='bat_chapelle'?9:7,true);o.position.set(X,Y,Z);o.rotation.y=ry;G.add(o)}).catch(()=>{})}return}const nx=Math.cos(p.th),nz=Math.sin(p.th);for(const sd of [-1,1]){if(Math.random()<.35)continue;const o=sd*9,g=new T.Group();g.position.set(p.x+nx*o,p.y,p.z+nz*o);g.rotation.y=-p.th+(sd>0?-Math.PI/2:Math.PI/2);G.add(g);
    const m=new T.Mesh(new T.BoxGeometry(5,2.6,3.4),M([0xe8dcc0,0xd8e4d0,0xf0d8a8][i%3]));m.position.y=1.3;g.add(m);const t=new T.Mesh(new T.ConeGeometry(4,1.6,4),M(i%2?0xa03a2a:0x6a7078));t.rotation.y=Math.PI/4;t.scale.set(1.05,1,.75);t.position.y=3.4;g.add(t);
    const va=new T.Mesh(new T.BoxGeometry(5,.12,1.6),bois);va.position.set(0,2.5,2.4);g.add(va);for(const dx of [-2.3,2.3]){const pp=new T.Mesh(new T.BoxGeometry(.12,2.5,.12),blanc);pp.position.set(dx,1.25,3.15);g.add(pp)}}});
  // ✅ les oratoires de saint Expédit, peints en rouge, au bord des routes de l'île ; une croix au virage où quelqu'un est mort
@@ -138,7 +140,7 @@ function route497(o,R){const {sc,voit,cfg,monde}=o;const T=THREE,M=c=>new T.Mesh
  // la mer, tout en bas, sur la route de la Montagne
  if(cfg.vueMer){const m=new T.Mesh(new T.PlaneGeometry(4000,4000),M(0x2f6f9a));m.rotation.x=-Math.PI/2;m.position.set(0,-120,0);G.add(m)}
  // les montagnes au loin
- {const mr=new T.MeshLambertMaterial({map:rocheT,color:0x8a9a80});for(let k=0;k<14;k++){const a=k/14*Math.PI*2,r=380+Math.random()*120,h=160+Math.random()*220,m=new T.Mesh(new T.ConeGeometry(120+Math.random()*80,h,7),mr);const c=P[Math.floor(P.length/2)];m.position.set(c.x+Math.cos(a)*r,c.y+h/2-60,c.z+Math.sin(a)*r);G.add(m)}}
+ {/* v640 : la roche des montagnes prend la teinte de la région (vert de Salazie, brun de Cilaos…) */const mr=new T.MeshLambertMaterial({map:rocheT,color:((typeof DEP640!=='undefined'&&DEP640[cfg.cle493])||{}).cone||0x8a9a80});for(let k=0;k<14;k++){const a=k/14*Math.PI*2,r=380+Math.random()*120,h=160+Math.random()*220,rb=120+Math.random()*80,c=P[Math.floor(P.length/2)],X=c.x+Math.cos(a)*r,Z=c.z+Math.sin(a)*r;/* v640 : « test final » — une montagne pouvait tomber sur la route (au départ de la Montagne et de Cilaos, le car partait contre une paroi) : on n'en pose plus à moins de 40 m de la route */let pres=false;for(let i=0;i<P.length;i+=4){if(Math.hypot(P[i].x-X,P[i].z-Z)<rb+40){pres=true;break}}if(pres)continue;const m=new T.Mesh(new T.ConeGeometry(rb,h,7),mr);m.position.set(X,c.y+h/2-60,Z);G.add(m)}}
  // ---------- 4. le car suit la route ----------
  let s=0,ivT=0,boit=0;const Mb=new T.Matrix4(),Qb=new T.Quaternion(),E=new T.Euler(0,0,0,'YXZ');
  const at=u=>{u=Math.max(0,Math.min(P.length-2,u));const i=Math.floor(u),f=u-i,a=P[i],b=P[i+1];return {x:a.x+(b.x-a.x)*f,y:a.y+(b.y-a.y)*f,z:a.z+(b.z-a.z)*f,th:a.th+(b.th-a.th)*f,g:a.g,p:a}};
@@ -166,3 +168,48 @@ function route497(o,R){const {sc,voit,cfg,monde}=o;const T=THREE,M=c=>new T.Mesh
  // p493 n'ajoute plus ses décors aux tronçons cachés
  R.deco=()=>{}}
 try{Object.assign(window.TR363=window.TR363||{},{"RADIER":"FORD","VOIE UNIQUE":"SINGLE LANE"})}catch(e){}
+
+// v640 : « tu as juste changé l'ordre… pas les couleurs, le paysage autour, ou même les montagnes au loin ? » (l'auteur) — chaque
+// route du car part maintenant d'un lieu qui se reconnaît : la couleur du sol, un repère de la ville de départ, et au loin les
+// montagnes (et la mer) qu'on voit vraiment de là. Les montagnes sont un horizon qui suit le car (elles ne se rapprochent pas).
+// ✅ Saint-Denis : la Montagne se dresse à l'ouest, la mer au nord ; la cathédrale (1832) et son clocher.
+// ✅ Saint-Louis : l'usine sucrière du Gol et sa cheminée ; au nord, les remparts de Cilaos et le Piton des Neiges ; savane sèche.
+// ✅ Saint-André : les temples tamouls aux tours peintes de toutes les couleurs ; vers l'ouest, les montagnes vertes de Salazie.
+// ✅ Saint-Benoît : la Rivière des Marsouins à l'embouchure ; au sud-ouest les pentes du volcan, la pluie, la forêt de l'Est.
+const DEP640={
+ montagne:{cone:0x7c8a74,sol:[1.04,1,.9],haze:.3,mer:[1.1,3.3],L:[{a0:-2.6,a1:1.2,R:420,h:[70,40],c:0x55685a,dent:.35},{a0:-1.2,a1:.6,R:520,h:[105,30],c:0x667a74,dent:.5}],rep:'eglise'},
+ cilaos:{cone:0x9a8a72,sol:[1.16,1.02,.62],haze:.28,mer:[2.5,3.9],L:[{a0:-1.9,a1:1.7,R:470,h:[60,30],c:0x6a6a52,dent:.3},{a0:-1.1,a1:1.2,R:560,h:[125,55],c:0x76726a,dent:.9}],rep:'cheminee'},
+ salazie:{cone:0x5f8f5c,sol:[.84,1.08,.78],haze:.34,L:[{a0:-2.1,a1:2.0,R:430,h:[55,25],c:0x3f6a46,dent:.2},{a0:-1.4,a1:1.5,R:540,h:[95,45],c:0x4c7458,dent:.45}],rep:'temple'},
+ plaines:{cone:0x6a8474,sol:[.8,1.0,.86],haze:.45,L:[{a0:-2.2,a1:-.1,R:520,h:[62,18],c:0x4e6254,dent:.08},{a0:.1,a1:1.8,R:500,h:[85,40],c:0x52685a,dent:.5},{a0:-1,a1:1,R:420,h:[34,16],c:0x3e5a40,dent:.25}],rep:'riviere'}};
+function depart640(T,G,P,cfg,sc,R){const D=DEP640[cfg.cle493];if(!D)return;const fond=(sc.fog&&sc.fog.color)||new T.Color(0x9cc4e0);
+ // 1) l'horizon : les montagnes au loin, et la mer
+ const H=new T.Group();H.name='horizon640';sc.add(H);let sd=(cfg.cle493||'x').split('').reduce((a,c)=>a*31+c.charCodeAt(0),7)%9973+1;const rn=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+ D.L.forEach(L=>{const pos=[],col=[],idx=[];const C=new T.Color(L.c).lerp(fond,D.haze),Cb=fond.clone();const n=Math.max(8,Math.round((L.a1-L.a0)/.035));let ph=rn()*10;
+  /* la ligne de crête : plusieurs sommets (crêtes aiguës si « dent » est fort, croupes arrondies sinon), plus sombre au sommet qu'au pied, où elle se fond dans la brume */
+  const f1=2+rn()*2,f2=5+rn()*4,f3=13+rn()*7,o1=rn()*6,o2=rn()*6,o3=rn()*6,crete=x=>L.dent>.4?1-Math.abs(Math.sin(x)):(Math.sin(x)*.5+.5);const Cs=new T.Color(L.c).lerp(fond,D.haze*.55),Cp=new T.Color(L.c).lerp(fond,Math.min(.9,D.haze+.3));
+  for(let i=0;i<=n;i++){const a=L.a0+(L.a1-L.a0)*i/n,u=i/n,env=Math.pow(Math.sin(Math.PI*u),.45);const v=.55*crete(a*f1+o1)+.3*crete(a*f2+o2)+.15*(Math.sin(a*f3+o3)*.5+.5);const h=L.h[1]*.6+(L.h[0]-L.h[1]*.6)*env*v;
+   const x=Math.sin(a)*L.R,z=-Math.cos(a)*L.R,x2=Math.sin(a)*L.R*.995,z2=-Math.cos(a)*L.R*.995,hm=h*.55;pos.push(x,-30,z,x2,hm,z2,x,h,z);const k=.85+.3*v;col.push(Cb.r,Cb.g,Cb.b,Cp.r,Cp.g,Cp.b,Cs.r*k,Cs.g*k,Cs.b*k);
+   if(i<n){const q=i*3;idx.push(q,q+1,q+3,q+1,q+4,q+3,q+1,q+2,q+4,q+2,q+5,q+4)}}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.setIndex(idx);
+  const m=new T.Mesh(g,new T.MeshBasicMaterial({vertexColors:true,fog:false,side:T.DoubleSide,depthWrite:false}));m.renderOrder=-2;H.add(m)});
+ if(D.mer){const [a0,a1]=D.mer,pos=[],idx=[],n=24;for(let i=0;i<=n;i++){const a=a0+(a1-a0)*i/n;for(const r of [140,640])pos.push(Math.sin(a)*r,-2.5,-Math.cos(a)*r);if(i<n){const k=i*2;idx.push(k,k+1,k+2,k+1,k+3,k+2)}}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setIndex(idx);const mer=new T.Mesh(g,new T.MeshBasicMaterial({color:new T.Color(0x2f6f96).lerp(fond,.35),fog:false,side:T.DoubleSide,depthWrite:false}));mer.renderOrder=-1;H.add(mer)}
+ // l'horizon suit le car : il tourne avec le monde, et reste au niveau de la ville de départ
+ const Q=new T.Quaternion(),Pp=new T.Vector3(),Sc=new T.Vector3(),E=new T.Euler();const m0=R.maj;R.maj=(dt,vit,k)=>{m0&&m0(dt,vit,k);try{G.matrix.decompose(Pp,Q,Sc);E.setFromQuaternion(Q,'YXZ');H.rotation.set(0,E.y,0);H.position.set(0,Pp.y,0)}catch(e){}};
+ // 2) le repère de la ville de départ, à gauche de la route, au milieu de la gare
+ const M=c=>new T.MeshLambertMaterial({color:c}),hg=(x,z)=>{const h=ROUTE497.HG?ROUTE497.HG(x,z):null;return h==null?0:h};
+ const pose=(i,o,g)=>{const p=P[Math.min(P.length-1,i)],nx=Math.cos(p.th),nz=Math.sin(p.th),x=p.x+nx*o,z=p.z+nz*o;g.position.set(x,hg(x,z)-.2,z);g.rotation.y=-p.th;G.add(g);return g};
+ const B=(g,w,h,d,c,x,y,z)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),M(c));m.position.set(x,y+h/2,z);g.add(m);return m};
+ const g=new T.Group();
+ if(D.rep==='eglise'){B(g,9,8,14,0xf0ead8,0,0,0);B(g,9.4,.5,14.4,0x5a5a62,0,8,0);B(g,3.2,15,3.2,0xf0ead8,0,0,-8.4);const t=new T.Mesh(new T.ConeGeometry(2.4,4,4),M(0x5a5a62));t.position.set(0,17,-8.4);t.rotation.y=Math.PI/4;g.add(t);
+  for(const z of [-4,0,4]){const f=new T.Mesh(new T.BoxGeometry(.2,3,1.4),M(0x3a4a5a));f.position.set(4.6,3.2,z);g.add(f)}pose(88,-18,g)}
+ else if(D.rep==='cheminee'){const ch=new T.Mesh(new T.CylinderGeometry(.9,1.4,22,12),M(0x8a4a32));ch.position.set(0,11,0);g.add(ch);const bo=new T.Mesh(new T.CylinderGeometry(1.05,1.05,.7,12),M(0x3a2a22));bo.position.set(0,22.2,0);g.add(bo);
+  B(g,16,7,11,0x9a8a74,-9,0,3);B(g,16.6,.6,11.6,0x6a4a3a,-9,7,3);B(g,8,5,8,0xb8a888,-20,0,-4);pose(100,-30,g);
+  /* la fumée de la cheminée, pendant la coupe */const fu=[];for(let i=0;i<6;i++){const s=new T.Mesh(new T.SphereGeometry(1.4+i*.5,8,6),new T.MeshLambertMaterial({color:0xe8e4dc,transparent:true,opacity:.35-i*.04,depthWrite:false}));s.position.set(i*.8,23.5+i*2.2,0);g.add(s);fu.push(s)}
+  const m1=R.maj;R.maj=(dt,vit,k)=>{m1(dt,vit,k);fu.forEach((s,i)=>{s.position.y=23.5+((performance.now()/900+i)%6)*2.2;s.position.x=((performance.now()/900+i)%6)*.9})}}
+ else if(D.rep==='temple'){const cs=[0xd8483a,0xf0b030,0x3a8ac8,0x4aa858,0xe86aa8,0xf2ead8];for(let i=0;i<6;i++)B(g,6.4-i*.9,1.5,4.2-i*.55,cs[i],0,i*1.5,0);B(g,.6,1,.6,0xf0c040,0,9,0);
+  B(g,10,3.2,9,0xf2ead8,0,0,7);B(g,10.4,.3,9.4,0xd8483a,0,3.2,7);for(const x of [-3.5,3.5]){const c=new T.Mesh(new T.CylinderGeometry(.25,.25,3,8),M(0xf0b030));c.position.set(x,1.5,2.4);g.add(c)}pose(100,-20,g)}
+ else if(D.rep==='riviere'){/* la Rivière des Marsouins, large et caillouteuse, longe la route à la sortie de la gare */const pos=[],idx=[],O=-17,W=11;let n=0;
+  for(let i=62;i<=230;i+=2){const p=P[i];if(!p)break;const nx=Math.cos(p.th),nz=Math.sin(p.th);for(const o of [O-W/2,O+W/2]){const x=p.x+nx*o,z=p.z+nz*o;pos.push(x,hg(x,z)+.08,z)}if(n){const k=(n-1)*2;idx.push(k,k+1,k+2,k+1,k+3,k+2)}n++}
+  const ge=new T.BufferGeometry();ge.setAttribute('position',new T.Float32BufferAttribute(pos,3));ge.setIndex(idx);ge.computeVertexNormals();G.add(new T.Mesh(ge,new T.MeshLambertMaterial({color:0x4f8796,transparent:true,opacity:.9,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2})));
+  for(let i=0;i<40;i++){const q=P[62+Math.floor(Math.random()*168)];if(!q)continue;const nx=Math.cos(q.th),nz=Math.sin(q.th),o=O+(Math.random()-.5)*(W+3),x=q.x+nx*o,z=q.z+nz*o;const r=new T.Mesh(new T.DodecahedronGeometry(.4+Math.random()*1,0),M(0x4a4846));r.position.set(x,hg(x,z)+.1,z);r.scale.y=.6;G.add(r)}}}

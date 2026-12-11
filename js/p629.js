@@ -860,7 +860,7 @@ function duels636(){try{const e=$('ecran');if(!e||!DU636.L.length)return;const v
 {const mp=menuPJ;menuPJ=function(){const r=mp.apply(this,arguments);try{const e=$('ecran');if(!e||typeof DUE==='undefined')return r;const D=[...e.querySelectorAll('.bloc [data-du]')];if(D.length<2)return r;
   DU636.L=D.map(b=>{const s=b.querySelector('small[style*="e8be5a"]');return {du:b.dataset.du,sous:s?s.textContent.replace(/^\s*·\s*/,''):''}});
   const noms=[...new Set(DU636.L.flatMap(d=>d.du.split(',')).map(k=>DUE.F[k]&&DUE.F[k].n||k))];
-  const n=document.createElement('button');n.className=D[0].className||'bt sec';n.style.cssText=D[0].style.cssText;n.dataset.du636='1';if(D[0].dataset.gen576)n.dataset.gen576=D[0].dataset.gen576;n.dataset.mots636=noms.join(' ')+' duel duels légende';
+  const n=document.createElement('button');n.className=D[0].className||'bt sec';n.style.cssText=D[0].style.cssText;n.dataset.du636='1';if(D[0].dataset.gen576)n.dataset.gen576=D[0].dataset.gen576;n.dataset.mots636=noms.join(' ')+' '+[...new Set(DU636.L.flatMap(d=>d.du.split(',')).flatMap(k=>[k,DUE.F[k]&&DUE.F[k].st,DUE.F[k]&&DUE.F[k].st&&DUE.STY&&DUE.STY[DUE.F[k].st]]).filter(Boolean))].join(' ')+' duel duels légende';
   n.innerHTML='<b>⚔️ Combats de l’histoire</b> <small style="color:#e8be5a">· '+DU636.L.length+' duels</small><br><small style="opacity:.8">'+noms.slice(0,6).join(', ')+'… face à face, chacun son art.</small>';
   D[0].parentElement.insertBefore(n,D[0]);D.forEach(b=>b.remove());n.onclick=()=>duels636();
   const c=e.querySelector('[data-gg="combat"] small');if(c)c.textContent=e.querySelectorAll('[data-sec576="combat"] button').length;
@@ -955,3 +955,24 @@ function cerfNouveau638(cb){new THREE.GLTFLoader().parse(CERA.buf.slice(0),'',g=
  for(const [M,sc] of L){const C=M.an.filter(a=>a.cerf&&a.m&&a.A&&!a.m.userData.cerf638&&!a.c638&&!a.mort);if(!C.length)continue;
   if(CERA.buf===null){cerfCharger();continue}if(!CERA.buf)continue;
   C.forEach(a=>{a.c638=1;cerfNouveau638((w,mx,A)=>{try{if(!M.an.includes(a)||a.mort){return}const o=a.m;w.position.copy(o.position);w.rotation.copy(o.rotation);w.visible=o.visible;sc.remove(o);sc.add(w);a.m=w;a.mx=mx;a.A=A;a.c638=0}catch(e){}})})}}catch(e){}})();
+
+// v639 : « vérifie que le sable gris est au bord du littoral » (l'auteur, test final). En incarnation, p616 ne faisait que
+// teinter la bande du rivage : on y voyait toujours l'herbe ou la litière de la forêt, assombrie, jusqu'à l'eau. La grève a
+// maintenant sa vraie matière, les sables dessinés du jeu (p359) posés sur la bande, fondus vers les terres :
+// galets de basalte gris (Saint-Denis, Sainte-Marie, Sainte-Suzanne), sable noir-gris (Saint-Paul, l'Étang-Salé, et par défaut),
+// corail (Saint-Gilles, Boucan, l'Hermitage, Saint-Leu, La Saline), sable doré (Saint-Pierre, Grande Anse), noir à olivine (l'Est).
+const SAB639={galets:'ganges_river_pebbles',noir:'coast_sand_01',corail:'shell_floor_01','doré':'sable_dore359',olivine:'sable_olivine359'};
+function sable639(I){try{if(!I||I.s639||!I.plage616||!I.plage616.n||!I.surPlage616||typeof TEX125==='undefined')return;const k=SAB639[I.plage616.type]||'coast_sand_01';if(!TEX125[k])return;
+ const ter=I.S3.children.find(m=>m.isMesh&&m.material&&m.material.vertexColors&&m.geometry&&m.geometry.attributes.color&&m.geometry.attributes.position.count>2000);if(!ter)return;I.s639=1;
+ const g=ter.geometry,pa=g.attributes.position,N=pa.count,al=new Float32Array(N),dans=new Uint8Array(N);ter.updateMatrixWorld();const M=ter.matrixWorld,v=new THREE.Vector3();
+ for(let i=0;i<N;i++){const y=pa.getY(i);if(y>-.9&&y<2.4&&I.surPlage616(pa.getX(i),pa.getZ(i))){dans[i]=1;al[i]=y<1.2?1:Math.max(0,1-(y-1.2)/1.2)}}
+ const idx=g.index?g.index.array:null,nt=idx?idx.length/3:N/3,P=[],A=[],U=[];
+ for(let t=0;t<nt;t++){const a=idx?idx[t*3]:t*3,b=idx?idx[t*3+1]:t*3+1,c=idx?idx[t*3+2]:t*3+2;if(!(dans[a]||dans[b]||dans[c]))continue;
+  for(const q of [a,b,c]){v.set(pa.getX(q),pa.getY(q),pa.getZ(q)).applyMatrix4(M);P.push(v.x,v.y+.035,v.z);U.push(v.x/6,v.z/6);A.push(al[q])}}
+ if(!P.length)return;const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(P,3));G.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));G.setAttribute('a639',new THREE.Float32BufferAttribute(A,1));G.computeVertexNormals();
+ const tx=new THREE.TextureLoader().load(TEX125[k]);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.encoding=THREE.sRGBEncoding;try{tx.anisotropy=4}catch(e){}
+ const mt=new THREE.MeshLambertMaterial({map:tx,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
+ mt.onBeforeCompile=sh=>{sh.vertexShader='attribute float a639;\nvarying float v639;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nv639=a639;');
+  sh.fragmentShader='varying float v639;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\ndiffuseColor.a*=smoothstep(0.0,0.6,v639);')};mt.customProgramCacheKey=()=>'s639';
+ const m=new THREE.Mesh(G,mt);m.renderOrder=1;m.userData.s639=1;m.name='plage639';I.S3.add(m);I.sab639={k,tri:P.length/9}}catch(e){console.warn('v639',e)}}
+{const b0=incBoucle287;incBoucle287=function(){const r=b0.apply(this,arguments);try{const I=typeof INC!=='undefined'?INC:null;if(I&&I.S3&&I.pl616&&!I.s639)sable639(I)}catch(e){}return r}}
