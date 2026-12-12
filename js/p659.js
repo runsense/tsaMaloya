@@ -51,3 +51,19 @@ function manche659(el,G,sc){try{if(!el||el.querySelector('#vic659'))return;const
  requestAnimationFrame(()=>v.classList.add('on'));try{if(typeof roulement658==='function')roulement658()}catch(e){}
  for(let i=0;i<50;i++)setTimeout(()=>{const p=document.createElement('i');p.style.left=(10+Math.random()*80)+'%';p.style.setProperty('--d',((Math.random()-.5)*140)+'px');p.style.animationDuration=(1.8+Math.random()*1.4)+'s';v.appendChild(p)},200+Math.random()*1800);
  setTimeout(()=>v.classList.add('ban'),700);setTimeout(()=>{hud.forEach(h=>{h.style.opacity='';h.style.pointerEvents=''});v.style.transition='opacity .6s';v.style.opacity=0;setTimeout(()=>v.remove(),700)},3000)}catch(e){}}
+// ---------- v660 : sur le terrain, en préparation ----------
+// · Au lieu de la phrase « L'ennemi viendra par le haut » : trois fanions d'alerte rouges plantés au bord du haut, qui claquent au vent,
+//   et des chevrons qui descendent vers vos lignes.
+// · Les cases où l'on peut poser quelqu'un : des cercles tracés dans le sable (pointillés), qui respirent doucement.
+function alarme659(x,ox,oy,cs,COLS,ROWS,G){try{const t=performance.now()/1000;x.save();
+ // les cercles de placement, sur vos rangs (les trois du bas)
+ const pris={};(G.plateau||[]).forEach(u=>{pris[u.cx+','+u.cy]=1});
+ for(let i=0;i<COLS;i++)for(let j=3;j<ROWS;j++){if(pris[i+','+j])continue;const X=ox+(i+.5)*cs,Y=oy+(j+.55)*cs,r=cs*(.3+.015*Math.sin(t*2+i+j));
+  x.fillStyle='rgba(90,60,30,.12)';x.beginPath();x.ellipse(X,Y,r,r*.62,0,0,7);x.fill();x.setLineDash([4,4]);x.lineDashOffset=-t*6;x.strokeStyle='rgba(255,236,190,.55)';x.lineWidth=1.5;x.beginPath();x.ellipse(X,Y,r,r*.62,0,0,7);x.stroke();x.setLineDash([])}
+ // trois fanions d'alerte au bord du haut
+ [.18,.5,.82].forEach((f,k)=>{const X=ox+cs*COLS*f,Y=oy+cs*.15,h=cs*.9;x.strokeStyle='#3a2a1a';x.lineWidth=2.5;x.beginPath();x.moveTo(X,Y+h);x.lineTo(X,Y);x.stroke();
+  x.fillStyle='#c8321e';x.beginPath();x.moveTo(X,Y);for(let q=0;q<=8;q++){const u=q/8;x.lineTo(X+u*cs*.62,Y+cs*.08*u+Math.sin(t*7+k+u*4)*cs*.05*u)}for(let q=8;q>=0;q--){const u=q/8;x.lineTo(X+u*cs*.62,Y+cs*.36-cs*.1*u+Math.sin(t*7+k+u*4)*cs*.05*u)}x.closePath();x.fill();
+  x.strokeStyle='rgba(60,10,5,.6)';x.lineWidth=1;x.stroke();x.fillStyle='#e8d8b0';x.beginPath();x.arc(X,Y+h,cs*.05,0,7);x.fill();
+  // les chevrons qui descendent
+  for(let c=0;c<3;c++){const u=((t*.8+c/3)%1),cy=oy+cs*(1.2+u*1.3),a=(1-u)*.55;x.strokeStyle='rgba(220,60,40,'+a+')';x.lineWidth=3;x.beginPath();x.moveTo(X-cs*.16,cy-cs*.08);x.lineTo(X,cy+cs*.06);x.lineTo(X+cs*.16,cy-cs*.08);x.stroke()}});
+ x.restore()}catch(e){}}

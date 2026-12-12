@@ -11,6 +11,8 @@
 //    avaient leur objectif derrière une porte que rien n'ouvrait.
 //  · Les captifs délivrés filent vraiment vers la sortie (ils restaient sur place). =====
 const INF537={T:2.4,cur:null};
+// v660 : là où l'on ne peut pas aller, une croix rouge à l'endroit cliqué (au lieu du message « On ne passe pas par là »)
+function croix660(x,y,t){try{const d=document.createElement('div');d.className='x660';d.style.left=x+'px';d.style.top=y+'px';if(t)d.innerHTML='<small>'+t+'</small>';document.body.appendChild(d);setTimeout(()=>d.remove(),950)}catch(e){}}
 const ROLE537={couteau:'couteau : Espace, de dos',pierre:'fronde : Espace vers le pointeur',brume:'brume : Espace, 4 s invisible',nage:'nage : passe l’eau',sabot:'mèche : rester sur ✦'};
 function th537(lieu){return /Inde|Madras|Port-Louis|Yémen|Moka/i.test(lieu)?'chaux':/Mozambique|nuit|conte|Fournaise|grotte|Cilaos|Mafate|Salazie|Dimitile|Cimendef|Piton|Bras/i.test(lieu)?'pieux':'pierre'}
 // une mission, d'où qu'elle vienne, sous une seule forme
@@ -19,7 +21,7 @@ function mission537(src,k){
   return {src,k,n:D.n,lieu:D.lieu,t:D.t,map:D.map,g:D.g||[],m:D.m||null,but:{fusils:'rite',geole:'libre1',messager:'mot'}[k]||D.but||'doc',nuit:!!D.fog,
    her:[{k:'espion',n:'L’espion',sk:'couteau',mod:'jeune_pagne'}],ennemi:null,th:'pieux',decor:'habitation',sur:'L’espion des Hauts'}}
  const D=typeof CMD!=='undefined'&&CMD.M[k];if(!D)return null;const HER=CMD.HER,nm=(typeof NOMS441!=='undefined'&&NOMS441[k])||{};
- return {src,k,n:D.n,lieu:D.lieu,t:D.t,map:D.map,g:D.g||[],m:null,but:D.but,nuit:/nuit|conte|cimeti/i.test(D.lieu+' '+D.n),
+ return {src,k,n:D.n,lieu:D.lieu,t:D.t,map:D.map,g:D.g||[],m:null,but:D.but,nuit:/nuit|conte|cimeti/i.test(D.lieu+' '+D.n)||k==='morne',lune:k==='morne',fuite:k==='morne',
   her:D.her.map(hk=>{const x=nm[hk]||[HER[hk].n,HER[hk].sk];return {k:hk,n:x[0],sk:HER[hk].sk,mod:hk==='myst'&&/kal/.test(k)?'conte_kal':((D.mod&&D.mod[hk])||(typeof MOD441!=='undefined'&&MOD441[hk])||'jeune_pagne')}}),
   ennemi:D.ennemi||(/Madras|Inde/.test(D.lieu)?'anglais':null),th:th537(D.lieu),decor:/cimeti/i.test(D.lieu+' '+D.n)?'cimetiere':'brousse',sur:D.sur||'Commandos d’outre-mer'}}
 // les commandes, pour l'écran d'avant-mission (les mêmes pour toutes)
@@ -32,14 +34,14 @@ function cmd537(src,k){const D=mission537(src,k);if(!D)return [];const L=['ZQSD 
 function infil537(src,k,fin){const D=mission537(src,k);if(!D){if(fin)fin({ok:false,mission:k});return}
  const T=INF537.T;window.BTUON=1;
  const el=document.createElement('div');el.id='cmd441';el.dataset.src=src;el.style.cssText='position:fixed;inset:0;z-index:96;background:#000;color:#f2ead6;font:14px system-ui;user-select:none';
- el.innerHTML='<canvas style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas><div id="cN441" style="position:absolute;inset:0;pointer-events:none"></div>'+
+ el.innerHTML='<canvas style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas><div id="cN441" style="position:absolute;inset:0;pointer-events:none"></div><div id="ov660" style="position:absolute;inset:0;pointer-events:none;overflow:hidden"></div>'+
   '<div style="position:absolute;left:0;right:0;top:0;padding:8px 12px;background:#14110ddd;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b>🕵 '+D.n+'</b><small style="opacity:.75">'+D.lieu+'</small><span id="cI441" style="margin-left:auto"></span><button class="bt sec" id="cQ441" style="margin:0">Quitter</button></div>'+
   '<div id="cD441" style="position:absolute;left:50%;top:48px;transform:translateX(-50%);width:220px;height:8px;background:#0008;border-radius:4px;overflow:hidden"><i style="display:block;height:100%;width:0;background:#d83a26"></i></div>'+
   '<div id="cP441" style="position:absolute;left:0;right:0;bottom:0;padding:8px 12px;background:#14110ddd"></div>';
  document.body.appendChild(el);
  const stl=document.createElement('style');stl.textContent='#radio222,#radio222p,#fig263b,#jour90,#aube90,#mus438b{display:none!important}'+
   '#cP441 .por{display:inline-flex;flex-direction:column;align-items:flex-start;padding:5px 10px;margin:0 6px 4px 0;border:2px solid #6a5a40;border-radius:8px;background:#221c14;color:#f2ead6;cursor:pointer;font:13px system-ui}'+
-  '#cP441 .por.on{border-color:#e8be5a;box-shadow:0 0 10px rgba(232,190,90,.6)}#cP441 .a537{margin:0 2px 4px 0;width:auto;display:inline-block}#cP441 .a537.on{border-color:#e8be5a;color:#ffe2a0}';document.head.appendChild(stl);
+  '#cP441 .por.on{border-color:#e8be5a;box-shadow:0 0 10px rgba(232,190,90,.6)}#cP441 .a537{margin:0 2px 4px 0;width:auto;display:inline-block}#cP441 .a537.on{border-color:#e8be5a;color:#ffe2a0}'+/* v660 : les actions en médaillons (remarque de l’auteur, Marrons du Morne) */'#cP441 .rg660{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap}#cP441 .meds660{display:flex;gap:10px;align-items:flex-end;margin:0 auto;flex-wrap:wrap;justify-content:center}'+'#cP441 .md660{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;padding:0;cursor:pointer;color:#efe2c4;font:11px Georgia,serif}'+'#cP441 .md660 i{position:relative;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;font-style:normal;font-size:24px;background:radial-gradient(circle at 38% 32%,#4a3c28,#1c150d 72%);border:2px solid #a8864a;box-shadow:inset 0 0 0 3px rgba(0,0,0,.35),0 3px 10px rgba(0,0,0,.55);overflow:hidden;transition:transform .15s,border-color .2s,box-shadow .2s}'+'#cP441 .md660 i::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(rgba(10,8,6,.72) calc(var(--cd,0)*1turn),transparent 0)}'+'#cP441 .md660:hover i{transform:translateY(-2px);border-color:#e8be5a}#cP441 .md660.on i{border-color:#f0c860;box-shadow:inset 0 0 0 3px rgba(0,0,0,.35),0 0 14px rgba(240,200,96,.75)}'+'#cP441 .md660.pret i{border-color:#f0c860;animation:pret660 1.2s ease-in-out infinite}@keyframes pret660{50%{box-shadow:inset 0 0 0 3px rgba(0,0,0,.35),0 0 18px rgba(240,200,96,.9)}}'+'#cP441 .md660.eteint i{filter:grayscale(.8) brightness(.7)}#cP441 .md660 b{position:absolute;right:-4px;top:38px;min-width:18px;padding:0 4px;border-radius:9px;background:#e8be5a;color:#1a120a;font:700 10px system-ui;line-height:16px;text-align:center;z-index:2}'+'#cP441 .md660 small{opacity:.85;max-width:84px;text-align:center;line-height:1.15}#cP441 .md660.p660 i{width:40px;height:40px;font-size:17px}#cP441 .md660.p660 b{top:26px}'+'#cP441 .q660{width:30px;height:30px;border-radius:50%;border:1.5px solid #a8864a;background:#1c150d;color:#e8be5a;font:700 15px Georgia,serif;cursor:pointer;flex:none}#cP441 .q660.on{background:#e8be5a;color:#1a120a}'+'.x660{position:fixed;z-index:120;pointer-events:none;width:34px;height:34px;margin:-17px 0 0 -17px;animation:x660 .9s ease-out forwards}.x660::before,.x660::after{content:"";position:absolute;left:15px;top:0;width:4px;height:34px;border-radius:2px;background:#d8321e;box-shadow:0 0 6px rgba(0,0,0,.6)}.x660::before{transform:rotate(45deg)}.x660::after{transform:rotate(-45deg)}'+'.x660 small{position:absolute;left:50%;top:38px;transform:translateX(-50%);white-space:nowrap;font:12px Georgia,serif;color:#ffe0d0;text-shadow:0 1px 3px #000}@keyframes x660{0%{transform:scale(.4);opacity:0}20%{transform:scale(1.1);opacity:1}70%{opacity:1}100%{transform:scale(1);opacity:0}}'+'#ov660 u{position:absolute;text-decoration:none;transform:translate(-50%,-100%);font:900 26px Georgia,serif;text-shadow:0 0 3px #000,0 2px 6px rgba(0,0,0,.8);pointer-events:none}#ov660 u.q{color:#f4d03a}#ov660 u.ex{color:#e8321e;font-size:32px;animation:ex660 .5s ease-in-out infinite alternate}#ov660 u.dg{font-size:28px;filter:drop-shadow(0 0 6px rgba(255,220,120,.9))}@keyframes ex660{to{transform:translate(-50%,-112%) scale(1.12)}}@keyframes hs660{0%{opacity:1}100%{opacity:0}}'+'#cmd441 .bd660{position:absolute;left:0;right:0;height:0;background:#000;z-index:8;transition:height .8s}#cmd441 .bd660.h{top:0}#cmd441 .bd660.b{bottom:0}#cmd441.cine660 .bd660{height:13%}'+'#cmd441 .leg660{position:absolute;left:50%;bottom:15%;transform:translateX(-50%);z-index:9;width:min(760px,90vw);text-align:center;color:#f2ead6;opacity:0;transition:opacity 1.2s;text-shadow:0 2px 8px #000}#cmd441 .leg660.on{opacity:1}#cmd441 .leg660 b{display:block;font:700 26px Georgia,serif;letter-spacing:.04em;color:#f4d27a}#cmd441 .leg660 small{display:block;margin-top:6px;font:italic 13px Georgia,serif;opacity:.9}'+'#cmd441 .pas660{position:absolute;right:16px;bottom:calc(13% + 10px);z-index:10;background:rgba(0,0,0,.5);color:#f2ead6;border:1px solid #a8864a;border-radius:14px;padding:4px 12px;font:13px Georgia,serif;cursor:pointer}';document.head.appendChild(stl);
  const cv=el.querySelector('canvas');let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true})}catch(e){el.remove();stl.remove();window.BTUON=0;return src==='esp'?ESP279.ouvrir(k,fin):CMD.ouvrir(k,fin)}
  R.setPixelRatio(Math.min(devicePixelRatio||1,1.5));
  // ---------- la carte ----------
@@ -50,6 +52,9 @@ function infil537(src,k,fin){const D=mission537(src,k);if(!D){if(fin)fin({ok:fal
  // ---------- la scène ----------
  const SC=new THREE.Scene(),sky=nuit?0x0b1020:0x9fbfc8;R.setClearColor(sky);SC.fog=new THREE.Fog(sky,nuit?42:90,nuit?95:200);const cam=new THREE.PerspectiveCamera(46,1,.1,400);
  SC.add(new THREE.HemisphereLight(nuit?0x6a7a9a:0xe8f0e8,nuit?0x101418:0x3a3a2a,nuit?.6:.95));const sun=new THREE.DirectionalLight(nuit?0xa8b8e0:0xfff0d0,nuit?.5:.85);sun.position.set(-30,60,20);SC.add(sun);
+ /* v660 : au Morne, la nuit est claire — lune basse, lumière froide (les gardes portent leurs lanternes) */
+ if(D.lune){sun.color.setHex(0x9fb4e8);sun.intensity=.75;sun.position.set(-40,55,-35);const lu=new THREE.Mesh(new THREE.CircleGeometry(4,32),new THREE.MeshBasicMaterial({color:0xf4f0dc,fog:false})),ha=new THREE.Mesh(new THREE.CircleGeometry(10,32),new THREE.MeshBasicMaterial({color:0x8a9ac8,transparent:true,opacity:.16,fog:false,depthWrite:false}));
+  lu.position.set(-80,52,-100);ha.position.set(-80.5,52,-100.5);lu.lookAt(0,10,0);ha.lookAt(0,10,0);SC.add(lu);SC.add(ha)}
  const M=c=>new THREE.MeshLambertMaterial({color:c});let sd=13;const rn=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
  {const g=new THREE.PlaneGeometry(RW*T+100,RH*T+100,30,20).rotateX(-Math.PI/2),pa=g.attributes.position,col=new Float32Array(pa.count*3);
   for(let i=0;i<pa.count;i++){const x=pa.getX(i),z=pa.getZ(i),n=.9+.15*Math.sin(x*.6)*Math.cos(z*.5),de=Math.abs(x)<RW*T/2&&Math.abs(z)<RH*T/2;col.set(D.th==='lave'?[.17*n+.02*Math.sin(x*2.3+z*.7),.16*n,.15*n]:de?[.44*n,.36*n,.25*n]:/Yémen|Inde|Madras/i.test(D.lieu)?[.42*n,.36*n,.22*n]:[.18*n,.28*n,.14*n],i*3)}
@@ -124,6 +129,19 @@ function infil537(src,k,fin){const D=mission537(src,k);if(!D){if(fin)fin({ok:fal
   else if(c==='X'){const an=new THREE.Mesh(new THREE.RingGeometry(.8,1.1,24).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xf0f0d0,transparent:true,opacity:.6}));an.position.set(X,.05,Z);SC.add(an);try{const sp=txt430('sortie',72,1);sp.position.set(X,1.8,Z);SC.add(sp)}catch(e){}OBJ.X={x:i+.5,y:j+.5}}
   else if(c==='F'){const f=new THREE.Mesh(new THREE.BoxGeometry(.08,.08,1.5),M(0x3a2a1a));f.rotation.x=-1.1;f.position.set(X,.7,Z-.3);SC.add(f);OBJ.F=f}
   else if(c==='V'){const v=new THREE.Mesh(new THREE.BoxGeometry(.7,.25,.5),M(0xd8d0c0));v.position.set(X,.13,Z);SC.add(v);OBJ.V=v}}
+ /* v660 : fougères au pied des buissons et le long des murs (pas de champs de cannes au Morne en 1722 : la colonie française de l'île de France
+    date de 1721, les premières sucreries des années 1740) ; et au loin, le Morne Brabant, le rocher des marrons */
+ const MORNE660={};
+ if(D.lune&&typeof fougere290==='function'){const pts=[];for(let j=1;j<RH-1;j++)for(let i=1;i<RW-1;i++){const c=MP[j][i];if(c==='b')for(let q=0;q<5;q++)pts.push([i+.5+(rn()-.5)*1.3,j+.5+(rn()-.5)*1.3,.9+rn()*.7]);
+   else if(c==='.'&&[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>tile(i+a,j+b)==='#')&&rn()<.45)pts.push([i+.5+(rn()-.5)*.6,j+.5+(rn()-.5)*.6,.6+rn()*.5])}
+  const fm=new THREE.InstancedMesh(fougere290(),new THREE.MeshLambertMaterial({color:0x2e5a2c,side:THREE.DoubleSide}),pts.length),m4=new THREE.Matrix4(),q4=new THREE.Quaternion(),e4=new THREE.Euler();
+  pts.forEach(([x,y,k],n)=>{e4.set(0,rn()*6.28,0);q4.setFromEuler(e4);m4.compose(new THREE.Vector3(wx(x),0,wz(y)),q4,new THREE.Vector3(k*1.3,k,k*1.3));fm.setMatrixAt(n,m4);fm.setColorAt(n,new THREE.Color(0x2e5a2c).offsetHSL((rn()-.5)*.04,0,(rn()-.5)*.08))});SC.add(fm)}
+ if(D.fuite){const P0=PORTAIL[0]||[0,RH-2],out=P0[0]===0?[-1,0]:P0[0]===RW-1?[1,0]:P0[1]===0?[0,-1]:[0,1];MORNE660.p=P0;MORNE660.out=out;MORNE660.m=[P0[0]+out[0]*30+out[1]*8,P0[1]+out[1]*30+out[0]*8];
+  const geo=new THREE.CylinderGeometry(9,27,34,28,8,false),pa=geo.attributes.position,col=new Float32Array(pa.count*3),v=new THREE.Vector3();
+  for(let n=0;n<pa.count;n++){v.fromBufferAttribute(pa,n);const hy=(v.y+17)/34,a=Math.atan2(v.z,v.x),fal=Math.cos(a-.6)>.3?1.25:1;/* une face en falaise, un sommet presque plat */
+   const nz=1+.12*Math.sin(a*5+hy*7)+.08*Math.sin(a*11-hy*3);v.x*=nz*(hy>.6?fal:1);v.z*=nz*(hy>.6?fal:1);if(hy>.97)v.y-=Math.cos(a)*1.2;pa.setXYZ(n,v.x,v.y,v.z);
+   const c=hy<.35?[.18,.27,.19]:hy<.55?[.22,.28,.24]:[.27,.29,.29];col.set(c.map(z=>z*(.85+.3*Math.random())),n*3)}
+  geo.setAttribute('color',new THREE.BufferAttribute(col,3));geo.computeVertexNormals();const mo=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({vertexColors:true,flatShading:true}));mo.name='morne660';mo.scale.set(1.2,1,.8);mo.position.set(wx(MORNE660.m[0]),15,wz(MORNE660.m[1]));SC.add(mo);MORNE660.mo=mo}
  let stop=false;try{if(TH!=='lave')dehors441(SC,RW*T,RH*T,TH,COTE,()=>stop)}catch(e){}
  // ---------- les gens ----------
  const charge=(o,m)=>{try{p3Charge(m);const at=()=>{if(stop)return;if(!P3.buf[m]){if(P3.ok[m]===0)return;setTimeout(at,250);return}p3Instance(m).then(X=>{if(stop)return;o.root=X.g.scene;o.anim=X.g.animations;o.mx=X.mx;SC.add(o.root)}).catch(()=>{})};at()}catch(e){}};
@@ -134,9 +152,15 @@ function infil537(src,k,fin){const D=mission537(src,k);if(!D){if(fin)fin({ok:fal
   g:D.g.map(p=>({p,i:0,x:p[0][0]+.5,y:p[0][1]+.5,dir:0,att:0,ko:false,bruit:null,mv:0,m:false})),obj:false,t:0,msg:D.t,fini:false,ok:false,cap:[],tObj:0,vet:{},cri:0,alerteG:0,al:0,plan:0};
  if(D.m)G.g.push({p:D.m,i:0,x:D.m[0][0]+.5,y:D.m[0][1]+.5,dir:0,att:0,ko:false,bruit:null,mv:0,m:true});
  G.g.forEach(g=>{charge(g,D.garde||(g.m?'p7_colon':D.ennemi==='anglais'?'soldat_en':'milicien'));/* v587 : une mission peut avoir ses propres gardiens (les tunnels : pas des miliciens) */const n=18,geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(new Float32Array((n+2)*3),3));const idx=[];for(let q=1;q<=n;q++)idx.push(0,q,q+1);geo.setIndex(idx);
-  g.cone=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:g.m?0xe03c28:0xf0d250,transparent:true,opacity:.28,depthWrite:false,side:THREE.DoubleSide}));g.cone.frustumCulled=false;SC.add(g.cone)});
+  g.cone=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:g.m?0xe03c28:0xf0d250,transparent:true,opacity:.28,depthWrite:false,side:THREE.DoubleSide}));g.cone.frustumCulled=false;SC.add(g.cone);/* v660 : la nuit, chaque garde porte sa lanterne : on le voit venir de loin */if(nuit){g.lan=new THREE.PointLight(0xffb860,1.3,9);SC.add(g.lan);g.lanM=new THREE.Mesh(new THREE.SphereGeometry(.14,10,8),new THREE.MeshBasicMaterial({color:0xffd27a,fog:false}));SC.add(g.lanM)}});
  window.__cmd441={G,D,MP};/* tout de suite : le plan et le temps d'observation le lisent */
  const selA=new THREE.Mesh(new THREE.RingGeometry(.5,.65,24).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xffd27a}));selA.position.y=.06;SC.add(selA);
+ /* v660 : la fronde montre sa trajectoire (arc en pointillés) et le cercle où le bruit portera ; au-dessus des gardes : ? jaune (il cherche),
+    ! rouge (il vous voit), poignard (de dos, à portée du couteau) */
+ const fr660={l:new THREE.Line(new THREE.BufferGeometry().setFromPoints(Array.from({length:25},()=>new THREE.Vector3())),new THREE.LineDashedMaterial({color:0xf0d27a,dashSize:.35,gapSize:.22,transparent:true,opacity:.95,depthTest:false})),
+  r:new THREE.Mesh(new THREE.RingGeometry(.95,1,72).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xf0d27a,transparent:true,opacity:.5,depthWrite:false,side:THREE.DoubleSide})),
+  p:new THREE.Mesh(new THREE.CircleGeometry(.35,20).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xf0d27a,transparent:true,opacity:.75,depthWrite:false}))};
+ [fr660.l,fr660.r,fr660.p].forEach(o=>{o.visible=false;o.renderOrder=5;o.frustumCulled=false;SC.add(o)});
  // ---------- la logique ----------
  function chemin(h,tx,ty){const sx=Math.floor(h.x),sy=Math.floor(h.y);if(!passe(h,tx,ty))return [];const prev={},kk=(a,b)=>a+','+b,f=[[sx,sy]];prev[kk(sx,sy)]=null;
   while(f.length){const [a,b]=f.shift();if(a===tx&&b===ty)break;for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){const na=a+dx,nb=b+dy;if(!(kk(na,nb) in prev)&&passe(h,na,nb)){prev[kk(na,nb)]=[a,b];f.push([na,nb])}}}
@@ -158,11 +182,11 @@ function infil537(src,k,fin){const D=mission537(src,k);if(!D){if(fin)fin({ok:fal
  function couteau(h){let best=null,bd=9;G.g.forEach(g=>{if(g.ko)return;const d=Math.hypot(g.x-h.x,g.y-h.y);if(d<bd){bd=d;best=g}});
   if(!best||bd>1.7){centre('Approchez-vous d’un garde, par-derrière',['Espace'],1200);G.msg='Personne à portée : approchez-vous d’un garde, par-derrière.';ui();return}
   let da=Math.atan2(h.y-best.y,h.x-best.x)-best.dir;da=Math.atan2(Math.sin(da),Math.cos(da));if(Math.abs(da)<1.2){centre('Il vous fait face : passez dans son dos',['Espace'],1200);return}
-  best.ko=true;jouer(best,'chute_mort',1);if(best.cone)best.cone.visible=false;jouer(h,'baton_coup',1);G.msg=best.m?'Le couteau, par-derrière : le maître tombe sans un cri.':'Le couteau, par-derrière : il tombe sans un cri.';ui()}
+  best.ko=true;jouer(best,'chute_mort',1);if(best.cone)best.cone.visible=false;jouer(h,'baton_coup',1);/* v660 : arrêt sur image, une ombre d'encre */G.hs=performance.now()+170;try{const f=document.createElement('div');f.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:4;background:radial-gradient(circle,transparent 35%,rgba(70,8,4,.55));animation:hs660 .55s ease-out forwards';el.appendChild(f);setTimeout(()=>f.remove(),600)}catch(e){}G.msg=best.m?'Le couteau, par-derrière : le maître tombe sans un cri.':'Le couteau, par-derrière : il tombe sans un cri.';ui()}
  function competence(){const h=G.h[G.sel];if(G.fini)return;const sk=h.sk;
   if(sk==='couteau'){couteau(h);return}
   if(sk==='pierre'){if(h.cd>0){centre('La fronde se recharge…',['Espace'],900);return}const p=souris;if(!p){centre('Visez avec la souris, puis Espace',['🖱','Espace'],1200);return}const tx=p.x/T+RW/2,ty=p.z/T+RH/2;if(Math.hypot(tx-h.x,ty-h.y)>8){centre('Trop loin pour la fronde',['Espace'],900);return}
-   h.cd=4;jouer(h,'sagaie',1);bruit(tx,ty,6);G.msg=h.n+' lance une pierre : les gardes vont voir le bruit.';ui();return}
+   h.cd=4;jouer(h,'sagaie',1);tir660(h,tx,ty);G.msg=h.n+' fait tourner sa fronde… et lâche la pierre.';ui();return}
   if(sk==='brume'){if(h.cd>0){centre('La brume revient bientôt…',['Espace'],900);return}h.brume=4;h.cd=12;G.msg='La brume des esprits enveloppe '+h.n+' : invisible quatre secondes.';ui();return}
   if(sk==='nage'){centre('Le plongeur passe l’eau : cliquez de l’autre côté',['🖱'],1400);return}
   if(sk==='sabot')centre('Le sapeur pose la mèche en restant sur l’objectif ✦',['✦'],1400)}
@@ -208,19 +232,24 @@ function infil537(src,k,fin){const D=mission537(src,k);if(!D){if(fin)fin({ok:fal
   G.cap.forEach(c=>{if(c.parti)return;if(!c.arr&&!c.path.length&&OBJ.X){c.path=chemin(c,Math.floor(OBJ.X.x),Math.floor(OBJ.X.y));if(!c.path.length)c.arr=1}
    if(c.path.length){const [px,py]=c.path[0],dx=px-c.x,dy=py-c.y,d=Math.hypot(dx,dy),sp=2*dt;if(d<=sp){c.x=px;c.y=py;c.path.shift();if(!c.path.length)c.arr=1}else{c.x+=dx/d*sp;c.y+=dy/d*sp}c.dir=Math.atan2(dy,dx)}
    if(c.arr&&OBJ.X&&Math.hypot(c.x-OBJ.X.x,c.y-OBJ.X.y)<1.2){c.parti=1;if(c.root)c.root.visible=false}});
-  if(G.obj&&OBJ.X&&G.h.some(h=>Math.hypot(h.x-OBJ.X.x,h.y-OBJ.X.y)<1.3)){G.fini=true;G.ok=true;G.msg='Mission réussie : '+D.n+'.';ui()}}
+  if(G.obj&&OBJ.X&&G.h.some(h=>Math.hypot(h.x-OBJ.X.x,h.y-OBJ.X.y)<1.3)){G.fini=true;G.ok=true;G.msg='Mission réussie : '+D.n+'.';if(D.fuite&&MORNE660.mo)cineDebut660();ui()}}
  // ---------- l'interface ----------
  const aide=['ZQSD ou ↑↓ : marcher · ←→ : tourner · Maj : courir · clic au sol : y aller','V : vue derrière / du dessus',G.h.length>1?'1, 2, 3, Tab ou clic : changer d’équipier':'','Espace : la compétence · E : ouvrir une porte · C : ramper',D.map.some(r=>r.includes('F'))?'F : tirer':'','M : le plan','clic droit glissé : tourner · molette : rapprocher','cônes jaunes : les gardes'+(D.m?' · cône rouge : le maître':'')].filter(Boolean).join(' · ');
  function ui(){const P=el.querySelector('#cP441'),h=G.h[G.sel];
   el.querySelector('#cI441').textContent=[h.n,h.ramp?'rampe':'',h.brume>0?'invisible':'',h.deg?'en cafre de '+h.deg:'',h.fusil?'fusil '+(h.tir?'chargé':'vide'):'','gardes : '+G.g.filter(g=>!g.ko).length].filter(Boolean).join(' · ');
   const btn=(a,t,on)=>'<button class="bt sec a537'+(on?' on':'')+'" tabindex="-1" data-a="'+a+'">'+t+'</button>';let b='';
+  /* v660 : quatre médaillons (compétence, porte, ramper, plan) ; l'aide est repliée derrière « ? » */
+  const med=(a,ic,lab,key,on,cl)=>'<button class="md660'+(on?' on':'')+(cl?' '+cl:'')+'" tabindex="-1" data-a="'+a+'" title="'+lab+(key?' ['+key+']':'')+'"><i>'+ic+'</i>'+(key?'<b>'+key+'</b>':'')+'<small>'+lab+'</small></button>';
   if(G.fini)b='<button class="bt" tabindex="-1" data-a="fin">'+(G.ok?'Continuer':'Recommencer')+'</button>'+(G.ok?'':' <button class="bt sec" tabindex="-1" data-a="aband">Abandonner</button>');
-  else{const sk=h.sk;b+=sk==='couteau'?btn('sk','🔪 Couteau [Espace]'):sk==='pierre'?btn('sk','🪨 Fronde [Espace]'+(h.cd>0?' ⏳':'')):sk==='brume'?btn('sk','🌫 Brume [Espace]'+(h.cd>0?' ⏳':'')):sk==='nage'?btn('sk','🌊 Nage : passe l’eau'):btn('sk','🧨 Mèche : rester sur ✦');
-   b+=btn('e','🔓 Ouvrir une porte [E]',!!h.ouvre)+btn('c','🐍 Ramper [C]',h.ramp)+(h.fusil&&h.tir?btn('f','🔫 Tirer [F]'):'');
-   if(G.vet.v)b+=btn('hc','👕 Cafre de champ',h.deg==='champ')+btn('hm','👕 Cafre de maison',h.deg==='maison')+btn('h0','Sans déguisement',!h.deg);
-   b+=btn('m','🗺 Plan [M]')}
-  P.innerHTML='<p style="margin:0 0 6px">'+G.msg+'</p><div>'+G.h.map((x,i)=>'<button class="por'+(i===G.sel?' on':'')+'" tabindex="-1" data-i="'+i+'"><b>'+(i+1)+'. '+x.n+'</b><small style="opacity:.75">'+(ROLE537[x.sk]||'')+'</small></button>').join('')+'</div>'+
-   '<div style="display:flex;gap:2px;flex-wrap:wrap;align-items:center">'+b+'</div><small style="opacity:.6">'+aide+'</small>';
+  else{const sk=h.sk,SK={couteau:['🔪','Couteau'],pierre:['🪨','Fronde'],brume:['🌫','Brume'],nage:['🌊','Nage'],sabot:['🧨','Mèche']}[sk]||['✦','Action'];
+   b+=med('sk',SK[0],SK[1],sk==='nage'||sk==='sabot'?'':'Espace',false,'sk660')+med('e','🚪','Porte','E',!!h.ouvre,'po660')+med('c','🐍','Ramper','C',h.ramp)+med('m','🗺','Plan','M');
+   if(h.fusil&&h.tir)b+=med('f','🔫','Tirer','F',false,'p660');
+   if(G.vet.v)b+=med('hc','👕','Cafre de champ','',h.deg==='champ','p660')+med('hm','👔','Cafre de maison','',h.deg==='maison','p660')+med('h0','🧍','Sans déguisement','',!h.deg,'p660')}
+  let aideOn=false;try{aideOn=localStorage.getItem('aide660')==='1'}catch(e){}
+  P.innerHTML='<p style="margin:0 0 6px">'+G.msg+'</p><div class="rg660"><div>'+G.h.map((x,i)=>'<button class="por'+(i===G.sel?' on':'')+'" tabindex="-1" data-i="'+i+'"><b>'+(i+1)+'. '+x.n+'</b><small style="opacity:.75">'+(ROLE537[x.sk]||'')+'</small></button>').join('')+'</div>'+
+   '<div class="meds660">'+b+'</div><button class="q660'+(aideOn?' on':'')+'" tabindex="-1" title="Les touches">?</button></div>'+(aideOn?'<small style="opacity:.6;display:block;margin-top:4px">'+aide+'</small>':'');
+  const q=P.querySelector('.q660');if(q)q.onclick=()=>{try{localStorage.setItem('aide660',aideOn?'0':'1')}catch(e){}ui()};
+  ui.sk=P.querySelector('.sk660');ui.po=P.querySelector('.po660');
   P.querySelectorAll('button').forEach(x=>x.onmousedown=e=>e.preventDefault());
   P.querySelectorAll('.por').forEach(x=>x.onclick=()=>{G.sel=+x.dataset.i;pan=[0,0];ui()});
   P.querySelectorAll('[data-a]').forEach(x=>x.onclick=()=>{const a=x.dataset.a;if(a==='sk')competence();if(a==='e')ouvrir();if(a==='c')ramper();if(a==='f')tirer();if(a==='hc')habit('champ');if(a==='hm')habit('maison');if(a==='h0')habit(null);if(a==='m'&&typeof plan527==='function')plan527();
@@ -241,22 +270,76 @@ function infil537(src,k,fin){const D=mission537(src,k);if(!D){if(fin)fin({ok:fal
   const h=G.h[G.sel],tt=tile(tx,ty);
   if(tt==='M'||tt==='E'||tt==='K'){G.msg=tt==='M'?'La maison du maître : on n’y entre pas.':tt==='E'?'L’entrepôt : on n’y entre pas.':'Une case : on n’y entre pas.';ui();return}
   if(porte(tt)){if(Math.hypot(tx+.5-h.x,ty+.5-h.y)>1.6){const v=[[tx+1,ty],[tx-1,ty],[tx,ty+1],[tx,ty-1]].filter(([a,b])=>passe(h,a,b)).sort((A,B)=>Math.hypot(A[0]+.5-h.x,A[1]+.5-h.y)-Math.hypot(B[0]+.5-h.x,B[1]+.5-h.y))[0];if(v)h.path=chemin(h,v[0],v[1]);G.msg='Une porte fermée 🔒 : approchez, puis E pour l’ouvrir.';ui();return}ouvrir();return}
-  h.ouvre=null;h.path=chemin(h,tx,ty);if(!h.path.length&&!(Math.floor(h.x)===tx&&Math.floor(h.y)===ty)){G.msg=tt==='~'?'Seul le plongeur traverse l’eau.':'On ne passe pas par là.';ui()}};
+  h.ouvre=null;h.path=chemin(h,tx,ty);if(!h.path.length&&!(Math.floor(h.x)===tx&&Math.floor(h.y)===ty)){croix660(e.clientX,e.clientY,tt==='~'?'seul le plongeur nage':'')}};
  cv.addEventListener('wheel',e=>{e.preventDefault();const p=sol(e),k2=Math.exp(e.deltaY*.0012),nd=Math.max(8,Math.min(60,dist*k2));if(vue3p){d3=Math.max(2.4,Math.min(14,d3*k2));return}if(p&&cx!=null){const f=1-nd/dist,dx=(p.x-cx)*f,dz=(p.z-cz)*f;pan[0]+=dx;pan[1]+=dz;cx+=dx;cz+=dz}dist=nd},{passive:false});
+ const PJ660=[];
+ function tir660(h,tx,ty){const pi=new THREE.Mesh(new THREE.SphereGeometry(.11,8,6),new THREE.MeshLambertMaterial({color:0x6a665e})),on=new THREE.Mesh(new THREE.RingGeometry(.9,1,64).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xf0d27a,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}));
+  pi.renderOrder=on.renderOrder=6;SC.add(pi);SC.add(on);on.position.set(wx(tx),.12,wz(ty));PJ660.push({h,tx,ty,pi,on,t0:performance.now(),d:Math.hypot(tx-h.x,ty-h.y)})}
+ function pj660(t){for(let i=PJ660.length-1;i>=0;i--){const P=PJ660[i],u=(t-P.t0)/1000,h=P.h;
+   if(u<.28){/* armer : la pierre tourne au-dessus de la tête */const a=u*30;P.pi.position.set(wx(h.x)+Math.cos(a)*.45,2.05,wz(h.y)+Math.sin(a)*.45)}
+   else if(u<.28+.5){/* le vol, en cloche */const v=(u-.28)/.5,A=[wx(h.x),1.9,wz(h.y)],B=[wx(P.tx),.12,wz(P.ty)],hh=Math.min(4.5,1+P.d*.4);P.pi.position.set(A[0]+(B[0]-A[0])*v,A[1]+(B[1]-A[1])*v+Math.sin(Math.PI*v)*hh,A[2]+(B[2]-A[2])*v)}
+   else{if(!P.bruit){P.bruit=1;bruit(P.tx,P.ty,6);P.pi.position.set(wx(P.tx),.1,wz(P.ty));G.msg='La pierre claque sur la roche : les gardes vont voir le bruit.';ui()}
+    const w=Math.min(1,(u-.78)/.8),k=.2+w*6*T;P.on.scale.set(k,1,k);P.on.material.opacity=.75*(1-w);if(w>=1){SC.remove(P.on);if(u>4){SC.remove(P.pi);PJ660.splice(i,1)}}}}}
+ function fronde660(t){const h=G.h[G.sel],on=!G.fini&&!G.plan&&h.sk==='pierre'&&!!souris;fr660.l.visible=fr660.r.visible=fr660.p.visible=on;if(!on)return;
+  const tx=souris.x/T+RW/2,ty=souris.z/T+RH/2,d=Math.hypot(tx-h.x,ty-h.y),ok=d<=8&&h.cd<=0,col=ok?0xf0d27a:0xd8321e;
+  const A=new THREE.Vector3(wx(h.x),1.5,wz(h.y)),B=new THREE.Vector3(souris.x,.12,souris.z),hh=Math.min(4.5,1+d*.4),P=fr660.l.geometry.attributes.position;
+  for(let i=0;i<25;i++){const u=i/24;P.setXYZ(i,A.x+(B.x-A.x)*u,A.y+(B.y-A.y)*u+Math.sin(Math.PI*u)*hh,A.z+(B.z-A.z)*u)}P.needsUpdate=true;fr660.l.computeLineDistances();fr660.l.geometry.computeBoundingSphere();
+  [fr660.l,fr660.r,fr660.p].forEach(o=>o.material.color.setHex(col));fr660.r.position.set(B.x,.1,B.z);const k=6*T*(1+.035*Math.sin(t/170));fr660.r.scale.set(k,1,k);fr660.p.position.set(B.x,.11,B.z)}
+ const ov660=el.querySelector('#ov660'),mk660=new Map();
+ function marques660(){const W=innerWidth,H=innerHeight,s=G.h[G.sel];let dg=false;
+  G.g.forEach(g=>{let u=mk660.get(g);if(!u){u=document.createElement('u');ov660.appendChild(u);mk660.set(g,u)}let c='',tx='';
+   if(!g.ko&&!G.fini&&!G.plan&&(!nuit||G.h.some(h=>Math.hypot(g.x-h.x,g.y-h.y)<=8))){
+    if(G.h.some(h=>h.det>.25&&voit(g,h)>0)){c='ex';tx='!'}
+    else{let dos=false;if(s.sk==='couteau'&&Math.hypot(g.x-s.x,g.y-s.y)<1.7){let da=Math.atan2(s.y-g.y,s.x-g.x)-g.dir;da=Math.atan2(Math.sin(da),Math.cos(da));dos=Math.abs(da)>=1.2}
+     if(dos){c='dg';tx='🗡';dg=true}else if(g.bruit){c='q';tx='?'}}}
+   if(!c){u.style.display='none';return}const p=new THREE.Vector3(wx(g.x),2.35,wz(g.y)).project(cam);if(p.z>1||p.z<-1){u.style.display='none';return}
+   u.style.display='';if(u.className!==c){u.className=c;u.textContent=tx}u.style.left=((p.x+1)/2*W)+'px';u.style.top=((1-p.y)/2*H)+'px'});
+  // les médaillons vivent : recharge en cadran, porte qui s'allume à côté d'une porte fermée, couteau qui s'allume quand un dos est à portée
+  const h=s;if(ui.sk&&ui.sk.isConnected){const mx=h.sk==='pierre'?4:h.sk==='brume'?12:1;ui.sk.querySelector('i').style.setProperty('--cd',Math.max(0,Math.min(1,h.cd/mx)).toFixed(3));ui.sk.classList.toggle('pret',h.sk==='couteau'&&dg)}
+  if(ui.po&&ui.po.isConnected){const a=Math.floor(h.x),b=Math.floor(h.y),pr=[[a+1,b],[a-1,b],[a,b+1],[a,b-1]].some(([i,j])=>porte(tile(i,j)));ui.po.classList.toggle('pret',pr&&!h.ouvre);ui.po.classList.toggle('eteint',!pr&&!h.ouvre)}}
+ // ---------- v660 : la fuite vers le Morne Brabant (fin de la mission du Morne) ----------
+ // Les captifs délivrés et leurs libérateurs sortent par le portail et courent vers le rocher ; la caméra s'élève et le découvre sous la lune ;
+ // une conque sonne (la toutoute), une autre lui répond depuis la montagne. ✅ Le Morne Brabant (Maurice) a servi de refuge aux marrons ;
+ // c'est un paysage culturel inscrit au patrimoine mondial (2008). 🗣 La légende des marrons qui s'en seraient jetés en 1835, croyant venue
+ // la troupe qui apportait en fait l'abolition. 🎮 La scène est imaginée.
+ function conque660(ret,vol){try{const A=new (window.AudioContext||window.webkitAudioContext)(),o=A.destination,t=A.currentTime+(ret||0),lp=A.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;lp.connect(o);
+  const ga=A.createGain();ga.gain.setValueAtTime(0,t);ga.gain.linearRampToValueAtTime(.32*(vol||1),t+.45);ga.gain.setValueAtTime(.3*(vol||1),t+1.6);ga.gain.linearRampToValueAtTime(0,t+2.3);ga.connect(lp);
+  [[1,.7],[2,.25],[3,.1]].forEach(([k,g])=>{const os=A.createOscillator(),gg=A.createGain();os.type=k===1?'triangle':'sine';os.frequency.setValueAtTime(186*k,t);os.frequency.linearRampToValueAtTime(198*k,t+.5);os.frequency.setValueAtTime(198*k,t+1.7);os.frequency.linearRampToValueAtTime(176*k,t+2.3);
+   const lf=A.createOscillator(),lg=A.createGain();lf.frequency.value=5.2;lg.gain.value=2.2*k;lf.connect(lg).connect(os.frequency);gg.gain.value=g;os.connect(gg).connect(ga);os.start(t);os.stop(t+2.4);lf.start(t);lf.stop(t+2.4)});setTimeout(()=>{try{A.close()}catch(e){}},(ret||0)*1000+3000)}catch(e){}}
+ function cineDebut660(){const M=MORNE660;G.cine={t0:performance.now(),cam0:cam.position.clone()};el.classList.add('cine660');
+  const caches=[...el.children].filter(c=>c.tagName!=='CANVAS'&&!/^(cN441|ov660)$/.test(c.id)&&!c.classList.contains('bd660'));caches.forEach(c=>{c.dataset.op660=c.style.opacity||'';c.style.transition='opacity .6s';c.style.opacity=0;c.style.pointerEvents='none'});G.cine.caches=caches;G.cine.lg=null;
+  ['h','b'].forEach(k=>{const b=document.createElement('div');b.className='bd660 '+k;el.appendChild(b)});const lg=document.createElement('div');lg.className='leg660';lg.innerHTML='<b>Vers le Morne</b>Les liens sont tombés. Ils courent vers le rocher où l’on ne vient pas les chercher.<small>✅ Le Morne Brabant, à Maurice, a servi de refuge aux marrons ; c’est aujourd’hui un paysage inscrit au patrimoine mondial (2008). 🗣 On raconte qu’en 1835, voyant monter une troupe, des marrons s’en jetèrent — elle venait annoncer l’abolition.</small>';el.appendChild(lg);G.cine.lg=lg;
+  const ps=document.createElement('button');ps.className='pas660';ps.textContent='Passer ›';ps.onclick=()=>cineFin660();el.appendChild(ps);G.cine.ps=ps;
+  // le chemin : le portail, un peu dehors, puis le rocher
+  const P0=M.p,out=M.out,W1=[P0[0]+.5,P0[1]+.5],W2=[P0[0]+.5+out[0]*5,P0[1]+.5+out[1]*5],W3=[M.m[0]-out[0]*9,M.m[1]-out[1]*9];
+  G.cap.forEach((c,i)=>{c.parti=0;c.arr=0;c.path=[];if(c.root)c.root.visible=true;if(OBJ.X){c.x=OBJ.X.x+(i%2?.5:-.4);c.y=OBJ.X.y+(i<2?.4:-.4)}});
+  G.cine.cour=[...G.cap,...G.h].map((o,i)=>({o,wp:[W1,W2,W3].map(([a,b])=>[a+((i*.37)%1-.5)*1.4,b+((i*.61)%1-.5)*1.4]),dep:i*.18}));
+  setTimeout(()=>conque660(0,1),1300);setTimeout(()=>conque660(0,.45),4200)}
+ /* la fin de la scène rend l'interface (Continuer) mais garde la caméra sur les coureurs et le rocher : derrière, plus rien n'est à voir */
+ function cineFin660(){const C=G.cine;if(!C||C.fini)return;C.fini=1;el.classList.remove('cine660');C.caches.forEach(c=>{c.style.opacity=c.dataset.op660;c.style.pointerEvents=''});[...el.querySelectorAll('.bd660,.leg660,.pas660')].forEach(x=>x.remove());ui()}
+ function cine660(t){const C=G.cine,u=(t-C.t0)/1000,M=MORNE660,mw=new THREE.Vector3(wx(M.m[0]),0,wz(M.m[1])),p=new THREE.Vector3(wx(M.p[0]+.5),0,wz(M.p[1]+.5)),dir=mw.clone().sub(p).setY(0).normalize();
+  SC.fog.far=Math.min(260,(nuit?95:200)+u*60);
+  // les coureurs
+  C.cour.forEach(R=>{const o=R.o;if(u<R.dep||!R.wp.length){o.mv=0;if(!R.wp.length&&o.arr!==undefined)o.arr=1;return}const [a,b]=R.wp[0],dx=a-o.x,dy=b-o.y,d=Math.hypot(dx,dy);if(d<.3){R.wp.shift();return}
+   const st=Math.min(d,3.2*Math.min(.05,(t-(R.tp||t))/1000||.016));R.tp=t;o.x+=dx/d*st;o.y+=dy/d*st;o.dir=Math.atan2(dy,dx);o.mv=1;o.ramp=false;if(o.arr!==undefined)o.arr=0});
+  // la caméra : basse, derrière le groupe qui court ; elle s'élève peu à peu et découvre le rocher sous la lune
+  if(u>1.8&&C.lg)C.lg.classList.add('on');let gx=0,gz=0,n=0;C.cour.forEach(R=>{if(u>=R.dep&&R.o.root&&R.o.root.visible!==false){gx+=wx(R.o.x);gz+=wz(R.o.y);n++}});if(n){gx/=n;gz/=n}else{gx=p.x;gz=p.z}
+  const k=Math.min(1,u/2),e=k*k*(3-2*k),k2=Math.max(0,Math.min(1,(u-3)/4.6)),cible=new THREE.Vector3(gx,0,gz).addScaledVector(dir,-(8+k2*4)).add(new THREE.Vector3(0,3.2+k2*5,0)),reg=new THREE.Vector3(gx,1.4,gz).addScaledVector(dir,10).lerp(mw.clone().setY(20),.15+k2*.5);
+  cam.position.copy(C.cam0).lerp(cible,e);cam.lookAt(reg);if(u>7.6&&!C.fini)cineFin660()}
  // ---------- le rendu ----------
  const nuitV=el.querySelector('#cN441');
  function taille(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}taille();addEventListener('resize',taille);
  const pose=(o,x,y,dir,clip)=>{if(!o.root)return;o.root.position.set(wx(x),tile(Math.floor(x),Math.floor(y))==='~'?-.5:0,wz(y));o.root.rotation.y=Math.atan2(Math.cos(dir),Math.sin(dir));if(clip)jouer(o,clip)};
  const COUP=['sagaie','baton_coup','fusil'];let t0=performance.now();const tOuv=t0;
- function boucle(t){if(stop)return;const dt=Math.min(.1,(t-t0)/1000);t0=t;window.__cmd441={G,D,MP};if(!G.plan&&!G.inv0&&t-tOuv>900){G.inv0=1;centre(G.h.length>1?'Choisissez un équipier, cliquez au sol pour avancer':'Cliquez au sol pour avancer',G.h.length>1?['1','2','🖱']:['🖱'],3500)}/* l'invite de départ, une fois le plan refermé */if(!G.plan)for(let r=dt;r>1e-4;r-=.05)maj(Math.min(.05,r));const da=G.plan?0:dt;
+ function boucle(t){if(stop)return;const dt=Math.min(.1,(t-t0)/1000);t0=t;window.__cmd441={G,D,MP};if(!G.plan&&!G.inv0&&t-tOuv>900){G.inv0=1;centre(G.h.length>1?'Choisissez un équipier, cliquez au sol pour avancer':'Cliquez au sol pour avancer',G.h.length>1?['1','2','🖱']:['🖱'],3500)}/* l'invite de départ, une fois le plan refermé */const hs660=G.hs>performance.now();if(!G.plan&&!hs660)for(let r=dt;r>1e-4;r-=.05)maj(Math.min(.05,r));const da=G.plan||hs660?0:dt;
   G.h.forEach(h=>{const cov=tile(Math.floor(h.x),Math.floor(h.y))==='b',enCoup=COUP.includes(h.clip)&&h.mx&&h.mx._actions&&h.mx._actions[0]&&h.mx._actions[0].isRunning();
-   pose(h,h.x,h.y,h.dir,enCoup?null:G.fini&&!G.ok?'repos_debout':h.ouvre?'cueillir':h.mv?(h.ramp?'marche_blesse':cov?'marche':'course'):(h.ramp||cov?'cacher':'repos_debout'));if(h.mx)h.mx.update(da);
+   pose(h,h.x,h.y,h.dir,enCoup?null:G.fini&&!G.ok?'repos_debout':h.ouvre?'cueillir':h.mv?(h.ramp?((h.anim||[]).some(a=>a.name==='chasse_traque')?'chasse_traque':'marche_blesse'):cov?'marche':'course'):(h.ramp||cov?'cacher':'repos_debout'));if(h.mx)h.mx.update(da);
    arme(h,(h.sk==='couteau'?['couteau']:[]).concat(h.fusil?['fusil']:[]));
    if(h.root){const tr=h.brume>0;if(h.tr!==tr){h.tr=tr;h.root.traverse(m=>{if(m.isMesh&&m.material){m.material.transparent=tr;m.material.opacity=tr?.35:1}})}}});
   G.cap.forEach(c=>{pose(c,c.x,c.y,c.dir||0,c.arr?'repos_debout':'course');if(c.mx)c.mx.update(da)});
-  const pres=g=>!nuit||G.h.some(h=>Math.hypot(g.x-h.x,g.y-h.y)<=8);
+  const pres=g=>!nuit||(g.lan&&!g.ko)||G.h.some(h=>Math.hypot(g.x-h.x,g.y-h.y)<=8);
   G.g.forEach(g=>{if(!g.ko)pose(g,g.x,g.y,g.dir,g.mv?'marche':g.m?'colon_inspecte':'garde');else pose(g,g.x,g.y,g.dir,null);if(g.mx)g.mx.update(da);if(!g.m&&!g.ko)arme(g,['fusil']);
-   const vis=pres(g);if(g.root)g.root.visible=vis;g.cone.visible=!g.ko&&vis;
+   const vis=pres(g);if(g.root)g.root.visible=vis;g.cone.visible=!g.ko&&vis;if(g.lan){const on=!g.ko,lx=wx(g.x)+Math.cos(g.dir+.5)*.4,lz=wz(g.y)+Math.sin(g.dir+.5)*.4,ly=1.05+Math.sin(t/260+g.p.length)*.04*(g.mv?2:.5);g.lan.visible=g.lanM.visible=on;g.lan.position.set(lx,ly+.1,lz);g.lanM.position.set(lx,ly,lz);g.lan.intensity=1.2+Math.sin(t/90+g.x)*.08}
    if(g.cone.visible){const A=g.cone.geometry.attributes.position,RR=portee(g),n=18;A.setXYZ(0,wx(g.x),.07,wz(g.y));for(let q=0;q<=n;q++){const a=g.dir-.62+1.24*q/n;let r=RR;for(let s2=.2;s2<=RR;s2+=.2){if(dur(tile(Math.floor(g.x+Math.cos(a)*s2),Math.floor(g.y+Math.sin(a)*s2)))){r=s2;break}}A.setXYZ(q+1,wx(g.x+Math.cos(a)*r),.07,wz(g.y+Math.sin(a)*r))}A.needsUpdate=true;g.cone.geometry.computeBoundingSphere()}});
   const s=G.h[G.sel];selA.position.set(wx(s.x),.06,wz(s.y));const tx=wx(s.x)+pan[0],tz=wz(s.y)+pan[1];if(cx==null){cx=tx;cz=tz}cx+=(tx-cx)*.12;cz+=(tz-cz)*.12;
   if(vue3p){/* derrière le personnage, à hauteur d'épaule ; un mur entre lui et la caméra la rapproche (comme le relief dans p287) */
@@ -264,9 +347,9 @@ function infil537(src,k,fin){const D=mission537(src,k);if(!D){if(fin)fin({ok:fal
     let d=d3;const dx=Math.sin(yaw)*Math.cos(p3),dy=Math.sin(p3),dz=Math.cos(yaw)*Math.cos(p3);if(occl.length){ray.set(new THREE.Vector3(hx,ty,hz),new THREE.Vector3(dx,dy,dz));ray.near=.2;ray.far=d3;const hit=ray.intersectObjects(occl,false)[0];ray.near=0;ray.far=Infinity;if(hit)d=Math.max(.6,hit.distance-.25)}
     const np=new THREE.Vector3(hx+dx*d,ty+dy*d,hz+dz*d);if(camP3){np.x=camP3.x+(np.x-camP3.x)*.25;np.y=camP3.y+(np.y-camP3.y)*.25;np.z=camP3.z+(np.z-camP3.z)*.25}camP3=np.clone();cam.position.copy(np);cam.lookAt(hx,ty,hz);cx=hx;cz=hz}
    else{camP3=null;cam.position.set(cx+Math.sin(yaw)*Math.cos(pitch)*dist,Math.sin(pitch)*dist,cz+Math.cos(yaw)*Math.cos(pitch)*dist);cam.lookAt(cx,0,cz)}
-  R.render(SC,cam);el.querySelector('#cD441 i').style.width=((G.al||0)*100)+'%';
+  try{fronde660(t);pj660(t);if(G.cine)cine660(t)}catch(e){}R.render(SC,cam);try{marques660()}catch(e){}el.querySelector('#cD441 i').style.width=((G.al||0)*100)+'%';
   if(nuit){const p=new THREE.Vector3(wx(s.x),0,wz(s.y)).project(cam),q=new THREE.Vector3(wx(s.x)+4.6*T,0,wz(s.y)).project(cam),W=innerWidth,H=innerHeight,X=(p.x+1)/2*W,Y=(1-p.y)/2*H,r=Math.max(60,Math.hypot((q.x-p.x)/2*W,(q.y-p.y)/2*H));
-   nuitV.style.background='radial-gradient(circle at '+X+'px '+Y+'px, rgba(0,0,10,0) '+(r*.75)+'px, rgba(2,4,14,.84) '+(r*1.3)+'px)'}
+   nuitV.style.background='radial-gradient(circle at '+X+'px '+Y+'px, rgba(0,0,10,0) '+(r*.75)+'px, rgba(2,4,14,'+(D.lune?.62:.84)+') '+(r*1.3)+'px)'}
   requestAnimationFrame(boucle)}
  function quit(silent){if(stop)return;stop=true;window.BTUON=0;removeEventListener('keydown',kd,true);removeEventListener('keyup',ku,true);removeEventListener('resize',taille);removeEventListener('mouseup',mu);
   try{const p=document.getElementById('plan527');if(p)p.remove()}catch(e){}try{R.dispose()}catch(e){}el.remove();stl.remove();window.__cmd441=null;if(fin&&!silent)fin({ok:G.ok,mission:k,alerte:!G.ok})}

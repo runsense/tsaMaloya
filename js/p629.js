@@ -102,7 +102,7 @@ try{Object.assign(TR363,{'Cimendef, « pas esclave »':'Cimendef, « not a slave
 // ---- le plan du commando (M) passe à l'aquarelle : avant, des aplats de couleur sur fond noir, seul écran du jeu hors du style.
 // Le fond (sol, murs, eau, cannes, buissons) devient des lavis sur papier, bords irréguliers, pigment plus sombre aux limites, grain ;
 // les rondes, les regards des gardes, les héros numérotés et les icônes restent nets par-dessus, pour rester lisibles.
-{const p0=plan527;plan527=function(on){const P=CanvasRenderingContext2D.prototype,f0=P.fillRect,rec=[];let cv0=null;
+{const p0=plan527;plan527=function(on){/* v660 : le plan est désormais un croquis au charbon (p527) : plus de lavis par-dessus */if(typeof papier527==='function')return p0.apply(this,arguments);const P=CanvasRenderingContext2D.prototype,f0=P.fillRect,rec=[];let cv0=null;
  P.fillRect=function(x,y,w,h){if(w>3&&Math.abs(w-h)<.5&&this.canvas&&this.canvas.width>=w*6){cv0=this.canvas;rec.push([x,y,w,this.fillStyle]);return}return f0.apply(this,arguments)};
  let r;try{r=p0.apply(this,arguments)}finally{P.fillRect=f0}
  try{const d=document.getElementById('plan527');const cv=d&&d.querySelector('canvas');if(cv&&cv===cv0&&rec.length)lavis629(cv,rec)}catch(e){console.warn('p629 plan',e)}return r}}

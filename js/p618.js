@@ -26,7 +26,7 @@ function dj618(C){const G=C.G,SC=C.SC,MP=C.MP,T=(typeof INF537!=='undefined'&&IN
  // on y voit : une lumière froide d'ambiance (avant, la galerie était presque noire et l'on ne distinguait pas les bêtes)
  SC.add(new THREE.HemisphereLight(0x8aa0c8,0x3a2418,.75));
  // le bouton du feu dans la barre d'actions
- try{const bar=[...document.querySelectorAll('button')].find(b=>/Brume \[Espace\]/.test(b.textContent));if(bar&&!document.getElementById('feu618')){const x=document.createElement('button');x.id='feu618';x.className=bar.className;x.style.cssText=bar.style.cssText;x.textContent='✨ Feu des esprits [F]';x.onclick=ev=>{ev.preventDefault();feu618()};bar.after(x)}}catch(e){}
+ feuBtn618();
  // une lueur de lave autour de la bête
  const lum=new THREE.PointLight(0xff5a10,1.2,7);SC.add(lum);DJ618.lum=lum;
  const tile=(a,b)=>(MP[b]&&MP[b][a])||'#',mur=c=>c==='#'||c==='D'||c==='=';
@@ -59,3 +59,10 @@ addEventListener('keydown',e=>{try{if(!DJ618.on||(e.key||'').toLowerCase()!=='f'
 addEventListener('contextmenu',e=>{try{if(!DJ618.on)return;e.preventDefault()}catch(x){}},true);
 addEventListener('mousedown',e=>{try{if(!DJ618.on||e.button!==2||!e.shiftKey)return;feu618()}catch(x){}},true);
 try{Object.assign(window.TR363=window.TR363||{},{'Le feu des esprits revient… ':'The spirit fire returns… ','Aucune créature en vue à moins de sept pas':'No creature in sight within seven steps','La bête de lave s’éteint, et la pierre gravée luit.':'The lava beast dies out, and the carved stone glows.','Le feu des esprits disperse les chauves-souris.':'The spirit fire scatters the bats.','Le caméléon de pierre se fige, endormi.':'The stone chameleon freezes, asleep.','La bête de lave rugit : encore un feu des esprits.':'The lava beast roars: one more spirit fire.','La lave la frôle : les bêtes l’ont repérée !':'The lava grazes her: the beasts have spotted her!'})}catch(e){}
+
+// v660 : la barre d'actions est faite de médaillons, et elle est redessinée à chaque changement : le médaillon du feu y est remis
+// chaque fois qu'il manque (avant, on cherchait un bouton « Brume [Espace] » qui n'existe plus).
+function feuBtn618(){try{if(!DJ618.on||document.getElementById('feu618'))return;const m=document.querySelector('#cP441 .meds660');
+ if(m){const x=document.createElement('button');x.id='feu618';x.className='md660';x.tabIndex=-1;x.title='Feu des esprits [F]';x.innerHTML='<i>✨</i><b>F</b><small>Feu des esprits</small>';x.onmousedown=ev=>ev.preventDefault();x.onclick=ev=>{ev.preventDefault();feu618()};const sk=m.querySelector('.sk660');if(sk)sk.after(x);else m.prepend(x);return}
+ const bar=[...document.querySelectorAll('button')].find(b=>/Brume \[Espace\]/.test(b.textContent));if(bar){const x=document.createElement('button');x.id='feu618';x.className=bar.className;x.style.cssText=bar.style.cssText;x.textContent='✨ Feu des esprits [F]';x.onclick=ev=>{ev.preventDefault();feu618()};bar.after(x)}}catch(e){}}
+setInterval(feuBtn618,300);

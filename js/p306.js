@@ -48,7 +48,12 @@ function prl306Mer(x,W,H,t,y0){const g=x.createLinearGradient(0,y0,0,H);g.addCol
 function prl306Ciel(x,W,y1,a,b){const g=x.createLinearGradient(0,0,0,y1);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,W,y1)}
 // les tableaux
 const PRLT306={
- '1153':(x,W,H,t)=>{if(PIMG306['1153']&&PIMG306['1153'].naturalWidth){prl306Papier(x,W,H,t);const im=PIMG306['1153'],z=Math.min(1,t/16),sc=Math.min(W/im.naturalWidth,H/im.naturalHeight)*(1+z*.35),dw=im.naturalWidth*sc,dh=im.naturalHeight*sc;x.drawImage(im,(W-dw)/2,(H-dh)/2+z*dh*.08,dw,dh);x.fillStyle='rgba(30,20,10,.72)';x.fillRect(0,H-30,W,30);x.font='italic '+Math.max(12,W*.024|0)+'px Georgia,serif';x.fillStyle='#f4ead0';x.textAlign='center';x.fillText('La carte d’al-Idrisi (1154), copie ancienne — le sud est en haut',W/2,H-10);x.textAlign='left';return}prl306Papier(x,W,H,t);const cx=W/2,cy=H/2-6,R=Math.min(W,H)*.42;
+ '1153':(x,W,H,t)=>{if(PIMG306['1153']&&PIMG306['1153'].naturalWidth){prl306Papier(x,W,H,t);/* v663 (l'auteur) : la carte tourne d'un demi-tour — le nord revient en haut, comme sur nos cartes — puis s'efface sur l'île */
+   const im=PIMG306['1153'],z=Math.min(1,t/16),sc=Math.min(W/im.naturalWidth,H/im.naturalHeight)*(1+z*.35),dw=im.naturalWidth*sc,dh=im.naturalHeight*sc,u=Math.max(0,Math.min(1,(t-4)/3)),rot=Math.PI*u*u*(3-2*u),fo=Math.max(0,Math.min(1,(t-9)/2.5));
+   x.save();x.translate(W/2,H/2+z*dh*.08);x.rotate(rot);x.drawImage(im,-dw/2,-dh/2,dw,dh);x.restore();
+   /* puis le tableau s'efface : derrière, l'île en 3D du prologue */if(PRL306.cv)PRL306.cv.style.opacity=String(1-fo);
+   x.fillStyle='rgba(30,20,10,.72)';x.fillRect(0,H-30,W,30);x.font='italic '+Math.max(12,W*.024|0)+'px Georgia,serif';x.fillStyle='#f4ead0';x.textAlign='center';
+   x.fillText(u<.05?'La carte d’al-Idrisi (1154), copie ancienne — le sud est en haut':u<1?'… on la retourne…':'Retournée : le nord en haut, comme sur nos cartes',W/2,H-10);x.textAlign='left';return}prl306Papier(x,W,H,t);const cx=W/2,cy=H/2-6,R=Math.min(W,H)*.42;
   // à la manière d'al-Idrisi : un disque, le sud en haut, l'océan qui entoure le monde, des montagnes en écailles, des fleuves bleus
   x.fillStyle='#244e6a';x.beginPath();x.arc(cx,cy,R+12,0,7);x.fill();x.fillStyle='#3d7896';x.beginPath();x.arc(cx,cy,R,0,7);x.fill();
   x.save();x.beginPath();x.arc(cx,cy,R,0,7);x.clip();

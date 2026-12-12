@@ -44,7 +44,7 @@ const ECH=(()=>{
  const POSEC={anciens:['desb','kal','marron'],detache:['marron','kal'],grandport:['gouv'],madras:['gouv']};
  function poseur(k){const L=POSEC[k]||Object.keys(POSE);return POSE[L[Math.floor(Math.random()*L.length)]]}
  const RELIQ={grisgris:{n:'Gris-gris',d:'Le premier des vôtres pris dans une bataille revient à la fin.'},brume:{n:'Brume des esprits',d:'Les tireurs ennemis ne voient rien pendant les deux premiers tours.'},lave:{n:'Pierre de lave',d:'Plus de rochers sur l’échiquier : de quoi se cacher.'},tambour:{n:'Tambour du kabar',d:'Vos guerriers commencent la bataille aguerris.'}};
- function carte(R){const L=[];for(let r=0;r<5;r++){const n=r===4?1:r===0?2:2+Math.floor(R()*2);const row=[];for(let i=0;i<n;i++){const t=r===4?'boss':r===0?'combat':['combat','combat','decouv','rune','recrue','enigme'][Math.floor(R()*6)];row.push({t,x:(i+1)/(n+1),r})}L.push(row)}
+ function carte(R){const L=[];/* v660 (l’auteur, 12/12) : « un seul au départ » — un seul premier combat, les routes se séparent ensuite */for(let r=0;r<5;r++){const n=r===4||r===0?1:2+Math.floor(R()*2);const row=[];for(let i=0;i<n;i++){const t=r===4?'boss':r===0?'combat':['combat','combat','decouv','rune','recrue','enigme'][Math.floor(R()*6)];row.push({t,x:(i+1)/(n+1),r})}L.push(row)}
   // chaque nœud mène à un ou deux nœuds du rang suivant
   L.forEach((row,r)=>row.forEach((nd,i)=>{if(r===4)return;const nx=L[r+1];nd.vers=nx.map((q,j)=>j).filter(j=>Math.abs(nx[j].x-nd.x)<.3);if(!nd.vers.length){let bj=0;nx.forEach((q,j)=>{if(Math.abs(q.x-nd.x)<Math.abs(nx[bj].x-nd.x))bj=j});nd.vers=[bj]}}));
   // v473 : routes courtes seulement (plus de longue diagonale qui croise tout) ; chaque lieu garde au moins une route qui y mène
