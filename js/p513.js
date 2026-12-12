@@ -27,4 +27,7 @@ setInterval(()=>{try{const I=typeof INC!=='undefined'&&INC;if(!I||!I.P||!I.h||I.
  if(!I.t513)I.t513=performance.now();if(performance.now()-I.t513>12000&&!I.aide513){I.aide513=1;[...(I.el||document).querySelectorAll('div')].filter(e=>/ZQSD : marcher/.test(e.textContent)&&e.children.length<3&&e.textContent.length<400).forEach(e=>{e.dataset.a513=e.innerHTML;e.innerHTML='<span style="opacity:.75">H : les touches</span>'})}
 }catch(e){}},250);
 function retour513(I,bi){try{const i=Math.max(0,bi-3),p=I.P[i];I.h.x=p[0];I.h.z=p[1];I.trace=[];I.saut=1;if(typeof incMsg287==='function')incMsg287('Vous retrouvez le sentier.')}catch(e){}}
-addEventListener('keydown',e=>{try{if((e.key==='h'||e.key==='H')&&typeof INC!=='undefined'&&INC&&INC.aide513){[...(INC.el||document).querySelectorAll('[data-a513]')].forEach(x=>{const t=x.innerHTML;x.innerHTML=x.dataset.a513;x.dataset.a513=t})}}catch(_){}});
+addEventListener('keydown',e=>{try{if((e.key==='h'||e.key==='H')&&typeof INC!=='undefined'&&INC&&(INC.aide513||(INC.el||document).querySelector('[data-h655]'))){[...(INC.el||document).querySelectorAll('[data-a513]')].forEach(x=>{const t=x.innerHTML;x.innerHTML=x.dataset.a513;x.dataset.a513=t})}}catch(_){}});
+
+// v655 : l'aide des touches s'ouvre aussi d'un clic (dans le bandeau du bas)
+addEventListener('click',e=>{try{const t=e.target.closest&&e.target.closest('[data-h655]');if(!t)return;const h=t.innerHTML;t.innerHTML=t.dataset.a513;t.dataset.a513=h}catch(_){}});

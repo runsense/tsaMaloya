@@ -476,12 +476,30 @@ function fougeres632(I){try{if(!I||!I.S3||I.f632||typeof pose627!=='function')re
 }catch(e){}}
 {const o=incOuvrir287;incOuvrir287=function(){const r=o.apply(this,arguments);try{const I=INC;setTimeout(()=>{if(INC===I)fougeres632(I)},1200)}catch(e){}return r}}
 
+// v653 : « la texture du sol est trop répétitive » — pavage stochastique, comme le conseille l'auteur (Voronoï) : le sol est découpé en
+// cellules de Voronoï irrégulières ; chaque cellule lit la texture tournée d'un angle au hasard et décalée au hasard ; près des frontières,
+// les deux cellules voisines se fondent. Plus aucune grille ne se répète, quelle que soit la surface.
+const VOR653='float h653(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\n'+
+ 'vec4 cel653(sampler2D t,vec2 u,vec2 c){float a=h653(c+3.7)*6.2832;float cs=cos(a),sn=sin(a);vec2 v=mat2(cs,-sn,sn,cs)*u+vec2(h653(c+5.1),h653(c+9.3));return texture2D(t,v);}\n'+
+ 'vec4 vor653(sampler2D t,vec2 u,float s){vec2 p=u/s,i=floor(p),f=fract(p);float d1=9.,d2=9.;vec2 c1=i,c2=i;\n'+
+ ' for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=vec2(float(x),float(y));vec2 o=vec2(h653(i+g),h653(i+g+17.3))*.8+.1;vec2 r=g+o-f;float d=dot(r,r);if(d<d1){d2=d1;c2=c1;d1=d;c1=i+g;}else if(d<d2){d2=d;c2=i+g;}}\n'+
+ ' float w=smoothstep(0.,.32,sqrt(d2)-sqrt(d1));vec4 A=cel653(t,u,c1),B=cel653(t,u,c2);vec4 m=mix(B,A,.5+.5*w);\n'+
+ ' float k=1./sqrt(.5+.5*w*w);vec4 moy=(A+B)*.5;return clamp(moy+(m-moy)*mix(k,1.,w),0.,1.);}\n';
+function antiRep653(mat,s){try{if(!mat||!mat.map||mat.userData.ar653)return;mat.userData.ar653=1;const o0=mat.onBeforeCompile;
+ mat.onBeforeCompile=function(sh,r){if(o0&&o0!==THREE.Material.prototype.onBeforeCompile)o0.call(this,sh,r);if(/vor653\(/.test(sh.fragmentShader))return;
+  sh.fragmentShader=sh.fragmentShader.replace('#include <map_pars_fragment>','#include <map_pars_fragment>\n'+VOR653).replace('#include <map_fragment>','#ifdef USE_MAP\n vec4 texelColor=vor653(map,vUv,'+(s||.9).toFixed(2)+');texelColor=mapTexelToLinear(texelColor);diffuseColor*=texelColor;\n#endif')};
+ mat.customProgramCacheKey=()=>'ar653'+(s||.9);mat.needsUpdate=true}catch(e){}}
+// v653 : « fais varier les textures dans tout le jeu, surtout les incarnations » — toute grande surface (plus de 12 m) qui répète une même image
+// au moins 3 fois reçoit le pavage de Voronoï ; les motifs qui doivent rester réguliers (natte, cartes, tissages, murs de brique) ne sont pas touchés.
+function solsVaries653(S){if(!S)return 0;let n=0;S.traverse(o=>{const m=o.material;if(!o.isMesh||!m||Array.isArray(m)||!m.map||m.userData.ar653||m.onBeforeCompile!==THREE.Material.prototype.onBeforeCompile)return;const t=m.map;if(t.wrapS!==THREE.RepeatWrapping||Math.max(t.repeat.x,t.repeat.y)<3)return;
+ if(/natte|carte|brique|tissu|mur|toit|tole|planche/i.test((o.name||'')+(m.name||'')+(t.name||'')))return;if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();const r=o.geometry.boundingSphere.radius*Math.max(o.scale.x,o.scale.z);if(r<6)return;antiRep653(m,.9);n++});return n}
+{const b0=incBoucle287;incBoucle287=function(){const r=b0.apply(this,arguments);try{const I=INC;if(I&&I.S3&&performance.now()-(I.tv653||0)>3000){I.tv653=performance.now();I.nv653=(I.nv653||0)+solsVaries653(I.S3)}}catch(e){}return r}}
 // v632 : « la texture est pas mal, mais plus variée, fougère sous fougère » — le sol des incarnations mêle maintenant deux sols
 // (le principal et un second, en larges plaques) et casse la répétition : la même image lue à deux échelles, tournée.
 function varie632(mat,k){try{const k2={tapis_fougeres:'sol_fougeres_secs',sol_fougeres_secs:'tapis_fougeres',boue_mouillee:'tapis_fougeres',chiendent:'trainasse',trainasse:'chiendent',gazon_zoysia:'chiendent'}[k];if(!k2||!TEX125[k2+'_v'])return;
  const t2=new THREE.TextureLoader().load(TEX125[k2+'_v']);t2.wrapS=t2.wrapT=THREE.RepeatWrapping;mat.userData.t632=t2;
- mat.onBeforeCompile=sh=>{sh.uniforms.map632={value:t2};sh.fragmentShader=sh.fragmentShader.replace('#include <map_pars_fragment>','#include <map_pars_fragment>\nuniform sampler2D map632;\nfloat h632(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nfloat n632(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h632(i),h632(i+vec2(1,0)),f.x),mix(h632(i+vec2(0,1)),h632(i+vec2(1,1)),f.x),f.y);}')
-  .replace('#include <map_fragment>','#ifdef USE_MAP\n vec2 u=vUv;mat2 R=mat2(.799,-.602,.602,.799),R2=mat2(.326,.946,-.946,.326);\n vec4 a=texture2D(map,u),a2=texture2D(map,R*u*.77+vec2(.37,.11)),a3=texture2D(map,R2*u*1.31+vec2(.71,.53)),b=texture2D(map632,R2*u*.89+vec2(.5,.27));\n float n=n632(u*.045)*.65+n632(u*.15)*.35,w1=n632(u*.11+3.1),w2=n632(u*.13+7.7);\n vec4 c=mix(mix(a,a2,smoothstep(.3,.7,w1)),a3,smoothstep(.45,.8,w2)*.75);\n c=mix(c,b,smoothstep(.52,.72,n));\n float m647=n632(u*.021+11.)*.6+n632(u*.067+5.)*.4;c.rgb*=mix(vec3(.80,.86,.76),vec3(1.12,1.07,.98),m647);\n diffuseColor*=mapTexelToLinear(c);\n#endif')};mat.needsUpdate=true}catch(e){}}
+ mat.onBeforeCompile=sh=>{sh.uniforms.map632={value:t2};sh.fragmentShader=sh.fragmentShader.replace('#include <map_pars_fragment>','#include <map_pars_fragment>\n'+VOR653+'uniform sampler2D map632;\nfloat h632(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nfloat n632(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h632(i),h632(i+vec2(1,0)),f.x),mix(h632(i+vec2(0,1)),h632(i+vec2(1,1)),f.x),f.y);}')
+  .replace('#include <map_fragment>','#ifdef USE_MAP\n vec2 u=vUv;mat2 R=mat2(.799,-.602,.602,.799),R2=mat2(.326,.946,-.946,.326);\n vec4 a=vor653(map,u,.9),a2=vor653(map,R*u*.77+vec2(.37,.11),.9),a3=a,b=vor653(map632,R2*u*.89+vec2(.5,.27),.9);/* v653 : pavage de Voronoï */\n float n=n632(u*.045)*.65+n632(u*.15)*.35,w1=n632(u*.11+3.1),w2=n632(u*.13+7.7);\n vec4 c=mix(a,a2,smoothstep(.35,.65,w1)*.5);\n c=mix(c,b,smoothstep(.52,.72,n));\n float m647=n632(u*.021+11.)*.6+n632(u*.067+5.)*.4;c.rgb*=mix(vec3(.80,.86,.76),vec3(1.12,1.07,.98),m647);\n diffuseColor*=mapTexelToLinear(c);\n#endif')};mat.needsUpdate=true}catch(e){}}
 // v632 : « il traverse les arbres… la charrette » — les objets posés par la nature des incarnations (p627) bloquent maintenant
 // le passage quand ils sont durs : arbres, bananiers, bambous, rochers, charrettes, barques, cabanes, bêtes. Les fougères, herbes,
 // fleurs et jardins restent traversables (on les enjambe). La charrette ne se prend pas : sur ces pentes, sous la pluie, même vide,

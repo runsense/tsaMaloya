@@ -43,7 +43,10 @@ function dit440(k,i,rep){try{const T=T427,o=T.tous&&T.tous[i];if(!o||!T.I)return
 // les objets misés, en 3D
 function objet440(k){const g=new THREE.Group(),M=c=>new THREE.MeshLambertMaterial({color:c});
  if(k==='piastre'){for(let i=0;i<3;i++){const p=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.012,14),M(0xd8b040));p.position.y=.006+i*.013;g.add(p)}}
- else if(k==='cafe'||k==='riz'){const s=new THREE.Mesh(new THREE.SphereGeometry(.09,10,8).scale(1,1.2,.8),M(k==='cafe'?0x8a6a44:0xe8e0cc));s.position.y=.1;g.add(s)}
+ else if(k==='cafe'||k==='riz'){/* v653 : « des boules » — un vrai petit sac de toile (gony), fond plat, ventru, col noué d'une ficelle, toile froissée au-dessus */
+  const P=[[0,0],[.05,0],[.075,.01],[.088,.04],[.09,.08],[.082,.12],[.06,.15],[.03,.168],[.022,.175],[.03,.185],[.045,.2],[.04,.215],[.0,.212]].map(p=>new THREE.Vector2(p[0],p[1]));
+  const ge=new THREE.LatheGeometry(P,12);ge.scale(1,1,.82);const pa=ge.attributes.position;for(let i=0;i<pa.count;i++){const x=pa.getX(i),y=pa.getY(i),z=pa.getZ(i),a=Math.atan2(z,x),n=(Math.sin(a*5+y*40)*.5+Math.sin(a*3.1-y*23)*.5)*(y>.17?.012:.004);pa.setX(i,x*(1+n/.06));pa.setZ(i,z*(1+n/.06))}ge.computeVertexNormals();
+  const sac=new THREE.Mesh(ge,M(k==='cafe'?0x7a6040:0xc2a878));g.add(sac);const fi=new THREE.Mesh(new THREE.TorusGeometry(.025,.005,5,12),M(0x5a4628));fi.rotation.x=Math.PI/2;fi.position.y=.174;g.add(fi)}
  else if(k==='titre'){const t=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,.2,8),M(0xf0e8d0));t.rotation.z=Math.PI/2;t.position.y=.025;g.add(t);const r=new THREE.Mesh(new THREE.TorusGeometry(.027,.006,5,10),M(0xa02020));r.rotation.y=Math.PI/2;r.position.y=.025;g.add(r)}
  else if(k==='bijou'){const r=new THREE.Mesh(new THREE.TorusGeometry(.03,.009,6,14),M(0xe0c040));r.rotation.x=Math.PI/2;r.position.y=.01;g.add(r)}
  else if(k==='cierge'){const c=new THREE.Mesh(new THREE.CylinderGeometry(.015,.015,.18,8),M(0xf4f0e0));c.position.y=.09;g.add(c);const f=new THREE.Mesh(new THREE.SphereGeometry(.012,6,5),new THREE.MeshBasicMaterial({color:0xffb040}));f.position.y=.19;g.add(f)}
@@ -51,14 +54,14 @@ function objet440(k){const g=new THREE.Group(),M=c=>new THREE.MeshLambertMateria
  else{const b=new THREE.Mesh(new THREE.SphereGeometry(.06,8,6).scale(1.3,1,1),M(0x8a7a6a));b.position.y=.07;g.add(b)}}
  else if(k==='miel'){const j=new THREE.Mesh(new THREE.CylinderGeometry(.04,.05,.09,10),M(0xc88a20));j.position.y=.045;g.add(j)}
  else if(k==='plumes'){for(let i=0;i<3;i++){const p=new THREE.Mesh(new THREE.ConeGeometry(.012,.16,4),M(0x5a4a3a));p.position.set(i*.025,.02,0);p.rotation.z=1.3;g.add(p)}}
- else{const p=new THREE.Mesh(new THREE.SphereGeometry(.04,8,6),M(0x3a2a1a));p.position.y=.04;g.add(p)}return g}
-function vol440(I,obj,a,b,fin){const t0=performance.now(),D=650;I.S3.add(obj);const f=()=>{if(INC!==I)return;const u=Math.min(1,(performance.now()-t0)/D);obj.position.set(a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u+Math.sin(u*Math.PI)*.35,a[2]+(b[2]-a[2])*u);if(u<1)requestAnimationFrame(f);else fin&&fin()};f()}
+ else{const p=new THREE.Mesh(new THREE.SphereGeometry(.04,8,6),M(0x3a2a1a));p.position.y=.04;g.add(p)}g.userData.t652=1;return g}
+function vol440(I,obj,a,b,fin,hh){if(hh==null)hh=.35;const t0=performance.now(),D=650;I.S3.add(obj);const f=()=>{if(INC!==I)return;const u=Math.min(1,(performance.now()-t0)/D);obj.position.set(a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u+Math.sin(u*Math.PI)*hh,a[2]+(b[2]-a[2])*u);if(u<1)requestAnimationFrame(f);else fin&&fin()};f()}
 function siegeMain440(i){const T=T427,o=T.tous[i],c=T.c;if(!o)return [c[0],c[1]+.6,c[2]];return [o.x+(c[0]-o.x)*.25,T.I.hAt(o.x,o.z)+.75,o.z+(c[2]-o.z)*.25]}
 function mises440(I){const T=T427,G=T.G;if(!G||!T.c)return;T.m440=T.m440||{};T.tok440=T.tok440||[];
  // le saisie souple (une fois)
  if(!T.nat440){T.nat440=1;I.S3.traverse(o=>{if(o.isMesh&&o.geometry&&o.geometry.type==='PlaneGeometry'&&o.geometry.parameters&&o.geometry.parameters.width===1.9){const p=o.geometry.parameters;o.geometry.dispose();o.geometry=new THREE.PlaneGeometry(1.9,1.45,24,18);o.material.side=THREE.DoubleSide;o.children.slice().forEach(ch=>o.remove(ch));drape440(o,I.hAt,.035)}})}
  Object.keys(G.mise||{}).forEach(i=>{const m=G.mise[i];const cle=i+':'+m.cote+':'+m.k+':'+(G.n440||0);if(T.m440[cle])return;T.m440[cle]=1;
-  const pile=T.sieges[m.cote==='d'?G.adv:G.gag],c=T.c,b=[c[0]+(pile[0]-c[0])*.42+(Math.random()-.5)*.25,c[1]+.04,c[2]+(pile[1]-c[2])*.42+(Math.random()-.5)*.25],ob=objet440(m.k),a0=tas652(I,+i,m.k);ob.userData.m652={i:+i,k:m.k};ob.position.set(...a0);geste652(I,+i,a0);setTimeout(()=>{if(INC!==I)return;T.tok440.push(ob);vol440(I,ob,tas652(I,+i,m.k),b)},330);
+  const pile=T.sieges[m.cote==='d'?G.adv:G.gag],c=T.c,b=[c[0]+(pile[0]-c[0])*.42+(Math.random()-.5)*.25,c[1]+.04,c[2]+(pile[1]-c[2])*.42+(Math.random()-.5)*.25],ob=objet440(m.k),a0=tas652(I,+i,m.k);ob.userData.m652={i:+i,k:m.k};ob.position.set(...a0);geste652(I,+i,a0);setTimeout(()=>{if(INC!==I)return;T.tok440.push(ob);vol440(I,ob,tas652(I,+i,m.k),b,null,+i===T.moi?.1:.35)},330);/* depuis son propre tas : bas, sous ses yeux, sans passer devant */
   dit440('mise',+i,{o:OBJ427[m.k][2],s:m.cote==='d'?'devant':'derrière'})})}
 // les paroles et les paiements aux bons moments
 {const a0=annonce427;annonce427=function(r,c){const res=a0.apply(this,arguments);try{dit440('annonce',T427.G.adv,{c:nomCarte425(r,c)+(c==null?' tout court':'')})}catch(e){}return res}}
@@ -89,20 +92,29 @@ function vu652(i,k){const T=T427,G=T.G,j=G.J[i];if(!j)return 0;let n=j.inv[k]||0
 function paie652(I,i,j,k,avant){const T=T427,G=T.G;T.att652=T.att652||{};const ok=(G.J[j].inv[k]||0)>avant,cle=j+':'+k;
  let ob=(T.tok440||[]).find(o=>{const m=o.userData.m652;return m&&m.i===i&&m.k===k&&!m.pris});let a;
  let dl=0;if(ob){ob.userData.m652.pris=1;a=ob.position.toArray()}else{a=tas652(I,i,k);geste652(I,i,a);dl=330;ob=objet440(k);ob.userData.t652=1;ob.position.set(...a);T.att652['-'+i+':'+k]=(T.att652['-'+i+':'+k]||0)+1}
- if(ok)T.att652[cle]=(T.att652[cle]||0)+1;const b=tas652(I,j,k);setTimeout(()=>{if(INC!==I)return;if(dl)T.att652['-'+i+':'+k]--;vol440(I,ob,a,b,()=>{if(ok)T.att652[cle]=Math.max(0,T.att652[cle]-1);try{I.S3.remove(ob)}catch(e){}})},dl)}
-function retour652(I,ob,m){const T=T427;T.att652=T.att652||{};const cle=m.i+':'+m.k;m.pris=1;T.att652[cle]=(T.att652[cle]||0)+1;vol440(I,ob,ob.position.toArray(),tas652(I,m.i,m.k),()=>{T.att652[cle]=Math.max(0,T.att652[cle]-1);try{I.S3.remove(ob)}catch(e){}})}
+ if(ok)T.att652[cle]=(T.att652[cle]||0)+1;const b=tas652(I,j,k);setTimeout(()=>{if(INC!==I)return;if(dl)T.att652['-'+i+':'+k]--;vol440(I,ob,a,b,()=>{if(ok)T.att652[cle]=Math.max(0,T.att652[cle]-1);try{I.S3.remove(ob)}catch(e){}},(i===T.moi||j===T.moi)?.1:.35)},dl)}
+function retour652(I,ob,m){const T=T427;T.att652=T.att652||{};const cle=m.i+':'+m.k;m.pris=1;T.att652[cle]=(T.att652[cle]||0)+1;vol440(I,ob,ob.position.toArray(),tas652(I,m.i,m.k),()=>{T.att652[cle]=Math.max(0,T.att652[cle]-1);try{I.S3.remove(ob)}catch(e){}},m.i===T.moi?.1:.35)}
 // les tas eux-mêmes : refaits seulement quand ce qu'ils montrent change
-function tasMaj652(I){const T=T427,G=T.G;if(!G||!T.tous||!T.c)return;if(T.tasI652!==I){T.tasI652=I;T.tas652={};T.y652={};T.slot652={};T.att652={}}
+function tasMaj652(I){const T=T427,G=T.G;if(!G||!T.tous||!T.c)return;if(T.gesI652!==I){T.gesI652=I;const r1=I.R.render.bind(I.R);I.R.render=(sc,cam)=>{try{bougeBras652()}catch(e){}return r1(sc,cam)}}if(T.tasI652!==I){T.tasI652=I;T.tas652={};T.y652={};T.slot652={};T.att652={}}
  G.J.forEach((j,i)=>{if(!T.tous[i])return;Object.keys(OBJ427).forEach(k=>{const n=Math.max(0,Math.min(6,vu652(i,k))),cle=i+':'+k;let e=T.tas652[cle];if(e&&e.n===n)return;if(!e&&!n)return;
   if(e){I.S3.remove(e.g)}const g=new THREE.Group();g.userData.t652=1;const p=tasOu652(I,i,k);g.position.set(...p);
   for(let q=0;q<n;q++){const o=objet440(k);o.userData.t652=1;if(k==='piastre')o.position.y=q*.04;else{const a=q*2.4,r=q?.06+.015*q:0;o.position.set(Math.cos(a)*r,0,Math.sin(a)*r);o.rotation.y=a}g.add(o)}
   I.S3.add(g);T.tas652[cle]={n,g}})})}
 {const b0=incBoucle287;incBoucle287=function(){const r=b0.apply(this,arguments);try{const I=INC;if(I&&I.k==='table427'&&T427.I===I)tasMaj652(I)}catch(e){}return r}}
 // v652 : le geste — le bras droit va chercher l'objet sur le tas (0,7 s), puis revient. Posé par-dessus l'animation assise, à chaque image.
-function bras652(o){if(!o||!o.root)return null;if(o.bras652&&o.bras652.r===o.root&&o.bras652.a.parent)return o.bras652;let a=null,f=null,m=null,d=null,c=null;o.root.traverse(x=>{if(!x.isBone)return;const n=x.name.replace(/^mixamorig:?/i,'');if(n==='RightArm')a=x;else if(n==='RightForeArm')f=x;else if(n==='RightHand')m=x;else if(n==='Spine')d=x;else if(n==='Neck')c=x});if(!(a&&f&&m))return null;o.bras652={r:o.root,a,f,m,d,c};return o.bras652}/* pas de cache tant que le modèle n'est pas chargé */
+function bras652(o){if(!o||!o.root)return null;if(o.bras652&&o.bras652.r===o.root&&o.bras652.a.parent)return o.bras652;let a=null,f=null,m=null,d=null,c=null,la=null,lf=null,lm=null;o.root.traverse(x=>{if(!x.isBone)return;const n=x.name.replace(/^mixamorig:?/i,'');if(n==='RightArm')a=x;else if(n==='RightForeArm')f=x;else if(n==='RightHand')m=x;else if(n==='LeftArm')la=x;else if(n==='LeftForeArm')lf=x;else if(n==='LeftHand')lm=x;else if(n==='Spine')d=x;else if(n==='Neck')c=x});if(!(a&&f&&m))return null;o.bras652={r:o.root,a,f,m,d,c,la,lf,lm};return o.bras652}/* pas de cache tant que le modèle n'est pas chargé */
 function geste652(I,i,cible){const T=T427;T.ges652=T.ges652||[];T.ges652.push({i,c:new THREE.Vector3(...cible),t0:performance.now()});
- if(T.gesI652!==I){T.gesI652=I;const r1=I.R.render.bind(I.R);I.R.render=(sc,cam)=>{try{bougeBras652()}catch(e){}return r1(sc,cam)}}}
-function bougeBras652(){const T=T427,now=performance.now();T.ges652=(T.ges652||[]).filter(g=>now-g.t0<700);const A=new THREE.Vector3(),B=new THREE.Vector3(),Q=new THREE.Quaternion(),Qp=new THREE.Quaternion(),Qw=new THREE.Quaternion();
- T.ges652.forEach(g=>{const o=T.tous&&T.tous[g.i],b=bras652(o);if(!b||!b.a)return;const w=Math.sin(Math.PI*(now-g.t0)/700);
-  [[b.d,b.c,.4],[b.a,b.f,1],[b.f,b.m,.85]].forEach(([os,suiv,k])=>{if(!os||!suiv)return;/* le dos se penche vers le tas, puis le bras et l'avant-bras s'y tendent */os.updateMatrixWorld(true);os.getWorldPosition(A);suiv.getWorldPosition(B);const cur=B.sub(A).normalize(),des=g.c.clone().sub(A).normalize();
-   Q.setFromUnitVectors(cur,des);Q.slerp(Qw.identity(),1-w*k);os.getWorldQuaternion(Qp);const nw=Q.multiply(Qp);os.parent.getWorldQuaternion(Qp);os.quaternion.copy(Qp.invert().multiply(nw));os.updateMatrixWorld(true)})})}
+}
+function vise652(chaine,C,w){const A=new THREE.Vector3(),B=new THREE.Vector3(),Q=new THREE.Quaternion(),Qp=new THREE.Quaternion(),Qw=new THREE.Quaternion();
+ chaine.forEach(([os,suiv,k])=>{if(!os||!suiv||!os.parent)return;os.updateMatrixWorld(true);os.getWorldPosition(A);suiv.getWorldPosition(B);const cur=B.sub(A).normalize(),des=C.clone().sub(A).normalize();
+  Q.setFromUnitVectors(cur,des);Q.slerp(Qw.identity(),1-w*k);os.getWorldQuaternion(Qp);const nw=Q.multiply(Qp);os.parent.getWorldQuaternion(Qp);os.quaternion.copy(Qp.invert().multiply(nw));os.updateMatrixWorld(true)})}
+function bougeBras652(){const T=T427,now=performance.now();T.ges652=(T.ges652||[]).filter(g=>now-g.t0<700);
+ T.ges652.forEach(g=>{const o=T.tous&&T.tous[g.i],b=bras652(o);if(!b)return;const w=Math.sin(Math.PI*(now-g.t0)/700);
+  vise652([[b.d,b.c,.4],[b.a,b.f,1],[b.f,b.m,.85]],g.c,w)});/* le dos se penche vers le tas, puis le bras et l'avant-bras s'y tendent */
+ // v653 : « il ne prend pas les cartes » — celui qui tient le paquet le tient dans ses deux mains, devant lui, pendant que les cartes sortent
+ try{const k=T.G&&T.G.gag,o=T.tous&&T.tous[k],b=bras652(o);const nw653=performance.now(),dt653=Math.min(.5,(nw653-(T.tt653||nw653))/1000);T.tt653=nw653;T.tp653=Math.max(0,Math.min(1,(T.tp653||0)+(T.tir?1:-1)*dt653*3));/* au temps réel : 1/3 s pour prendre le paquet */
+  if(b&&b.la&&T.tp653>0&&T.paquet){const tb=tete427(o);if(!tb)return;const hy=tb.getWorldPosition(new THREE.Vector3()).y,r=o.root.getWorldPosition(new THREE.Vector3()),c=T.c,dx=c[0]-r.x,dz=c[2]-r.z,dl=Math.hypot(dx,dz)||1;
+   const C=new THREE.Vector3(r.x+dx/dl*.34,r.y+(hy-r.y)*.45,r.z+dz/dl*.34),w=T.tp653;
+   vise652([[b.a,b.f,1],[b.f,b.m,.9]],C,w);vise652([[b.la,b.lf,1],[b.lf,b.lm,.9]],C,w);
+   const m=b.m.getWorldPosition(new THREE.Vector3()).add(b.lm.getWorldPosition(new THREE.Vector3())).multiplyScalar(.5);m.y+=.03;
+   T.paquet.position.lerp(m,w);T.paquet.rotation.set(0,Math.atan2(dx,dz),0)}}catch(e){}}

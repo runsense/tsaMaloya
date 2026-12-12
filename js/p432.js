@@ -7,7 +7,7 @@
 //   l'enchaînement réussi s'illumine en entier, avec son nom.
 // · Dans les petits jeux : une recherche par lettres du nom, et par genre. =====
 {const st=document.createElement('style');st.id='css432';st.textContent=
- '#vpMoi,#vpA,#incB300,#incA380{opacity:.36;transition:opacity .25s}#vpMoi:hover,#vpA:hover,#incB300:hover,#incA380:hover{opacity:1}'+
+ '#vpMoi,#vpA,#incB300,#incA380{opacity:.92;transition:opacity .25s}#vpMoi:hover,#vpA:hover,#incB300:hover,#incA380:hover{opacity:1}'+
  '.lit432{box-shadow:0 0 0 2px #ffd27a,0 0 16px 4px rgba(255,200,90,.75)!important;filter:brightness(1.35)}'+
  '#inv432{position:fixed;left:50%;top:56%;transform:translate(-50%,-50%);z-index:120;pointer-events:none;text-align:center;font:600 15px Georgia,serif;color:#f6ecd6;text-shadow:0 2px 6px #000;transition:opacity .25s}'+
  '#inv432 .k{display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:46px;padding:0 10px;margin:0 4px;border:2px solid #e8d4a0;border-radius:9px;background:rgba(20,16,10,.78);font:700 20px system-ui;color:#f6ecd6;box-shadow:inset 0 -4px 0 rgba(0,0,0,.45)}'+
