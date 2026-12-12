@@ -58,5 +58,6 @@ function boucle367(t){const el=document.getElementById('btu');if(!el){fin367();r
  const cy=B367.yaw,big=new T.Vector3(Math.sin(cy)*16,17,Math.cos(cy)*16+4),tg0=new T.Vector3(0,0,0);
  if(o&&z>.01){const a=o.g.rotation.y+Math.PI,p=o.g.position,near=new T.Vector3(p.x+Math.sin(a)*2.6,1.9,p.z+Math.cos(a)*2.6),tgn=new T.Vector3(p.x-Math.sin(a)*4,1.2,p.z-Math.cos(a)*4);
   C.position.copy(big.lerp(near,z));C.lookAt(tg0.lerp(tgn,z))}else{C.position.copy(big);C.lookAt(tg0)}
+ /* v664 : « manche gagnée » — caméra basse qui glisse le long du plateau (travelling), trois secondes */if(B367.cine){const u=(performance.now()-B367.cine.t0)/3200;if(u>=1)B367.cine=null;else{const e=u*u*(3-2*u),a=cy-.55+1.1*e,r=11-3.5*e;C.position.set(Math.sin(a)*r,.9+.7*e,Math.cos(a)*r+2);C.lookAt(0,1.1,0)}}
  R.render(B367.S,C)}
 function fin367(){if(!B367.R)return;try{B367.R.dispose()}catch(e){}B367.R=null;B367.cv=null;B367.U.clear();B367.on=0;B367.sel=null;B367.z=B367.zc=0}

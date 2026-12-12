@@ -56,9 +56,13 @@ function infil537(src,k,fin){const D=mission537(src,k);if(!D){if(fin)fin({ok:fal
  if(D.lune){sun.color.setHex(0x9fb4e8);sun.intensity=.75;sun.position.set(-40,55,-35);const lu=new THREE.Mesh(new THREE.CircleGeometry(4,32),new THREE.MeshBasicMaterial({color:0xf4f0dc,fog:false})),ha=new THREE.Mesh(new THREE.CircleGeometry(10,32),new THREE.MeshBasicMaterial({color:0x8a9ac8,transparent:true,opacity:.16,fog:false,depthWrite:false}));
   lu.position.set(-80,52,-100);ha.position.set(-80.5,52,-100.5);lu.lookAt(0,10,0);ha.lookAt(0,10,0);SC.add(lu);SC.add(ha)}
  const M=c=>new THREE.MeshLambertMaterial({color:c});let sd=13;const rn=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
- {const g=new THREE.PlaneGeometry(RW*T+100,RH*T+100,30,20).rotateX(-Math.PI/2),pa=g.attributes.position,col=new Float32Array(pa.count*3);
+ {const COTE0=/Maurice|Mozambique|Port-Louis|Madras|Inde, 1746|Saint-Paul|Saint-Pierre|Sainte-Suzanne|Saint-André/i.test(D.lieu);const g=new THREE.PlaneGeometry(RW*T+100,RH*T+100,30,20).rotateX(-Math.PI/2),pa=g.attributes.position,col=new Float32Array(pa.count*3);
   for(let i=0;i<pa.count;i++){const x=pa.getX(i),z=pa.getZ(i),n=.9+.15*Math.sin(x*.6)*Math.cos(z*.5),de=Math.abs(x)<RW*T/2&&Math.abs(z)<RH*T/2;col.set(D.th==='lave'?[.17*n+.02*Math.sin(x*2.3+z*.7),.16*n,.15*n]:de?[.44*n,.36*n,.25*n]:/Yémen|Inde|Madras/i.test(D.lieu)?[.42*n,.36*n,.22*n]:[.18*n,.28*n,.14*n],i*3)}
-  g.setAttribute('color',new THREE.BufferAttribute(col,3));SC.add(new THREE.Mesh(g,new THREE.MeshLambertMaterial({vertexColors:true})))}
+  /* v664 (l'auteur : « fait varier les textures dans tout le jeu ») : le sol a sa matière — terre de forêt, sable de côte, latérite des habitations,
+     cendre des tunnels — répétée sans se voir (la variation de p629 s'y applique) ; les teintes du dessus gardent les zones */
+  let mp=null;try{if(typeof tx125==='function'){const kk=D.th==='lave'?'burned_ground_01':D.decor==='habitation'?'red_laterite_soil_stones':COTE0?'coast_sand_01':'leaves_forest_ground';mp=tx125(kk,26)}}catch(e){}
+  if(mp)for(let i=0;i<col.length;i++)col[i]=Math.min(1,col[i]*1.9);
+  g.setAttribute('color',new THREE.BufferAttribute(col,3));SC.add(new THREE.Mesh(g,new THREE.MeshLambertMaterial(mp?{vertexColors:true,map:mp}:{vertexColors:true})))}
  const TH=D.th,COTE=/Maurice|Mozambique|Port-Louis|Madras|Inde, 1746|Saint-Paul|Saint-Pierre|Sainte-Suzanne|Saint-André/i.test(D.lieu);
  const MUR={pierre:M(0x5a5650),chaux:M(0xe6dcc6),pieux:M(0x6a4e32)},CHAP={pierre:M(0x4a4640),chaux:M(0xa84a2e),pieux:M(0x5a4028)};
  const bord=(i,j)=>i===0||j===0||i===RW-1||j===RH-1;

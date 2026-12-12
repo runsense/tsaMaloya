@@ -290,7 +290,7 @@ accJoue203=function(){};/* le menu ne la lance plus */
 // ===== v630 : « le chasseur et le chien, rencontre !! » — rattrapé par un chasseur et son chien, le duel se fait contre les deux :
 // le chien de l'adversaire est lâché dès le début du combat (la morsure d'avant le duel reste comptée dans vos forces).
 setInterval(()=>{try{if(!window.CHIEN630)return;const D=window.DUEL_EN;if(!D||!D.G||D.G.st381||!D.A||!D.B)return;window.CHIEN630=0;
- D.G.chiens=D.G.chiens||[];if(!D.G.chiens.some(c=>c.o===D.B))D.G.chiens.push({o:D.B,x:D.B.x,pv:22,cd:0,t:9,dir:D.B.s})}catch(e){}},300);
+ D.G.chiens=D.G.chiens||[];if(!D.G.chiens.some(c=>c.o===D.B&&c.c630))D.G.chiens.push({o:D.B,x:D.B.x,pv:22,cd:0,t:9,dir:D.B.s,c630:1})}catch(e){}},300);
 
 // ===== v630 : « la caverne elle-même n'est pas assez enfoncée » — l'entrée était un disque sombre plaqué sur la face du rocher. On creuse :
 // la bouche recule de 1,6 m, deux parois de roche bordent le couloir jusqu'à elle, et la caverne s'adosse au versant : la roche

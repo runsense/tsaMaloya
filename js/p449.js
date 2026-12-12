@@ -20,4 +20,4 @@ const PIR449=[
 try{PIR449.forEach(p=>{const f={n:p.n,d:p.d,col:p.col,pv:p.pv,vit:p.vit,arme:p.arme,arm:p.arm,sp:p.sp,spn:p.spn,sp2:p.sp2,sp2n:p.sp2n,sp3:p.sp3,sp3n:p.sp3n,st:p.st};
  DUE.F[p.k]=f;window.MOD3X=window.MOD3X||{};MOD3X[p.k]=p.m;const o={k:p.k,v:p.v,songe:'forban',dem:'Un abordage réussi, ou une table gagnée au Devant-derrière',f,m:p.m};PIR437.push(o);if(typeof PERS277!=='undefined'&&!PERS277.find(x=>x.k===p.k))PERS277.push(o)})}catch(e){console.warn('p449',e)}
 // un abordage réussi : un forban d'ailleurs rejoint la galerie des songes
-{const a0=abordage437;abordage437=function(fin){return a0.call(this,function(r){try{const ok=r&&(r.ok||r.gagne||r===true);if(ok){const V=(DEB277.lire().v)||{},L=PIR449.filter(p=>!V[p.v]);if(L.length)songe437(L[Math.floor(Math.random()*L.length)].v)}}catch(e){}return fin&&fin.apply(this,arguments)})}}
+{const a0=abordage437;abordage437=function(fin,opt){return a0.call(this,function(r){try{const ok=r&&(r.ok||r.gagne||r===true);if(ok){const V=(DEB277.lire().v)||{},L=PIR449.filter(p=>!V[p.v]);if(L.length)songe437(L[Math.floor(Math.random()*L.length)].v)}}catch(e){}return fin&&fin.apply(this,arguments)},opt)}}

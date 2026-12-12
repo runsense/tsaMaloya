@@ -40,7 +40,7 @@ function vs662(d,o){const A=DUE.F[VS662.a],B=DUE.F[VS662.b];if(!A||!B)return;con
 #duel .gpad .gm662 button::after{content:"";position:absolute;inset:0;border-radius:inherit;background:conic-gradient(rgba(0,0,0,.65) calc(var(--cd662,0)*1turn),transparent 0);pointer-events:none}
 #duel .gpad .gm662 button.pret186{box-shadow:0 0 10px rgba(200,150,255,.7)}`;document.head.appendChild(st)})();
 // les groupes de touches en couleur, la recharge en cadran, le guide des enchaînements sous les barres de vie
-setInterval(()=>{try{const el=document.getElementById('duel');if(!el){const g=document.getElementById('gd662');if(g)g.remove();return}
+setInterval(()=>{try{const el=document.getElementById('duel');if(!el){const g=document.getElementById('gd662');if(g)g.remove();return}{const g=document.getElementById('gd662'),D0=window.DUEL_EN;if(g)g.style.display=D0&&D0.G&&D0.G.fini?'none':''}
  el.querySelectorAll('.gpad .grp').forEach(g=>{if(g.dataset.c662)return;const t=(g.querySelector('small')||{}).textContent||'';g.dataset.c662=1;g.classList.add(/Poings/i.test(t)?'gp662':/Pieds/i.test(t)?'gk662':'gm662')});
  const D=window.DUEL_EN;if(D&&D.A){el.querySelectorAll('.gpad .gm662 button').forEach(bt=>{const k=bt.dataset.k,f=D.A.f||{},sp=k==='s'?f.sp:k==='u'?f.sp2:f.sp3,r=(D.A.cds&&D.A.cds[sp])||0,mx=bt.dataset.mx662=Math.max(+bt.dataset.mx662||0,r);bt.style.setProperty('--cd662',mx>0?Math.min(1,r/mx).toFixed(3):0);if(r<=0)bt.dataset.mx662=0})}
  // le guide : une seule fois par duel
@@ -81,3 +81,8 @@ function vsManche662(d,A,B){const fa=A&&A.f,fb=B&&B.f;if(!fa||!fb)return;const t
 #st381 .vm662 img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}#st381 .vm662 i.ok img{opacity:1}#st381 .vm662 .d img{transform:scaleX(-1)}
 #st381 .vm662 b{font:700 18px Georgia,serif}#st381 .vm662 .vs{font:900 54px/1 Georgia,serif;color:#e8be5a;text-shadow:2px 2px 0 #5a1a0a;transform:rotate(-8deg)}
 #st381 details.rg662{text-align:left;margin-top:6px}#st381 details.rg662>summary{cursor:pointer;text-align:center;font:13px Georgia,serif;color:#e8be5a;opacity:.85;list-style:none}#st381 details.rg662>summary::after{content:" ▾"}#st381 details.rg662[open]>summary::after{content:" ▴"}`;document.head.appendChild(st)})();
+// · L'entrée en scène : à la première manche, pendant le face-à-face, les deux combattants arrivent chacun de son bord, en marchant,
+//   et prennent leur place (le moteur anime la marche à partir du déplacement). « Commencer » avant la fin les pose aussitôt.
+{const p1=panneau381;panneau381=function(G,A,el,depart){const d=p1.apply(this,arguments);try{if(depart&&G&&G.r===1&&!G.ent662&&G.A&&G.B){G.ent662=1;const a=G.A,b=G.B,ax=a.x,bx=b.x,W=innerWidth,t0=performance.now();a.x=-W*.06;b.x=W*1.06;
+  (function pas(){const u=Math.min(1,(performance.now()-t0)/1600),e=1-Math.pow(1-u,2);if(!G.st381||G.fini){a.x=ax;b.x=bx;return}a.x=-W*.06+(ax+W*.06)*e;b.x=W*1.06+(bx-W*1.06)*e;if(u<1)requestAnimationFrame(pas)})()}}catch(e){}return d}}
+// (le coup de grâce existe déjà : à la victoire, le jeu propose « Coup final », avec le geste propre à chaque combattant, ou « Épargner »)

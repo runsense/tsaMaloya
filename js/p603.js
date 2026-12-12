@@ -70,7 +70,7 @@ function naval603(){const J=window.__jeu;if(!J||!J.N||NAV603.on||typeof THREE===
  function touche(b,B){const dx=b.o.position.x-B.x,dz=b.o.position.z-B.z,lo=dx*Math.sin(B.h)+dz*Math.cos(B.h),la=dx*Math.cos(B.h)-dz*Math.sin(B.h);return Math.abs(lo)<B.l*.5&&Math.abs(la)<B.l*.16+.3&&b.o.position.y<3.2}
  function grappins(){if(fini||grap>0)return;const d=Math.hypot(E.x-P.x,E.z-P.z);if(d>B603)return dire('Trop loin pour les grappins : venez bord à bord.',1.8);if(P.v>2.4)return dire('Réduisez la voile (↓) : à cette vitesse, les grappins ne tiennent pas.',2);
   grap=8;dire('Les grappins volent ! Les deux coques se touchent…',2);
-  if(v.type==='negrier'&&typeof abordage437==='function'){setTimeout(()=>{if(stop)return;el.style.visibility='hidden';try{abordage437(ok=>{el.style.visibility='';if(ok)finir('prise');else{P.q*=.6;N.p.q=P.q;dire('L’abordage échoue : le négrier se dégage.',3);E.voile=2;E.ia='fuit'}})}catch(e){el.style.visibility='';finir('prise')}},900);return}
+  if(v.type==='negrier'&&typeof abordage437==='function'){setTimeout(()=>{if(stop)return;el.style.visibility='hidden';try{abordage437(ok=>{el.style.visibility='';if(ok)finir('prise');else{P.q*=.6;N.p.q=P.q;dire('L’abordage échoue : le négrier se dégage.',3);E.voile=2;E.ia='fuit'}},typeof ABO666!=='undefined'?ABO666.naval:{mode:'pirate'})}catch(e){el.style.visibility='';finir('prise')}},900);return}
   const sv=(S0.sv||{}),r=()=>.6+Math.random()*.6,a=P.q*1.3*(sv.bokator?1.3:1)*(sv.muaythai?1.15:1)*(sv.lethwei?1.2:1)*r(),b=E.q*r();
   setTimeout(()=>{if(stop)return;if(a>b)finir('prise');else{P.q-=2+Math.random()*3;E.q-=1+Math.random()*2;dire('L’abordage est repoussé !',2.5)}},1600)}
  const B603=v.type==='fregate'?8.5:7.5;

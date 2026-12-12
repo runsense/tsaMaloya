@@ -40,7 +40,7 @@ function abo661(){const A=window.__ABO,el=document.getElementById('abo437');if(!
  if(H.pv<AB661.pv0)AB661.fu+=(AB661.pv0-H.pv)/45;AB661.pv0=H.pv;
  A.ENN.forEach(o=>{const p=AB661.pvE.get(o);if(p!=null&&o.pv<p){const dd=p-o.pv;AB661.fu+=dd/70;if(AB661.rage>now&&!o.mort){o.pv-=dd;if(o.pv<=0&&!o.mort){o.mort=1;jo661(o,'chute_mort')}}}AB661.pvE.set(o,o.pv)});
  AB661.fu=Math.min(1,AB661.fu);const fu=d.querySelector('.fu');fu.querySelector('i').style.width=(AB661.rage>now?((AB661.rage-now)/6000*100):AB661.fu*100)+'%';fu.classList.toggle('plein',AB661.fu>=1&&AB661.rage<now);
- d.querySelector('.lg').innerHTML=AB661.rage>now?'<span class="ra">La colère des fers !</span>':AB661.fu>=1?'<span class="ra">R : la colère des fers</span>':'Colère des fers';el.classList.toggle('rage661',AB661.rage>now);
+ const cf=(window.__ABO&&window.__ABO.mode&&window.__ABO.mode!=='captif')?['La furie de l’abordage !','R : la furie de l’abordage','Furie de l’abordage']:['La colère des fers !','R : la colère des fers','Colère des fers'];/* v666 : un corsaire ou un pirate n'a pas de fers */d.querySelector('.lg').innerHTML=AB661.rage>now?'<span class="ra">'+cf[0]+'</span>':AB661.fu>=1?'<span class="ra">'+cf[1]+'</span>':cf[2];el.classList.toggle('rage661',AB661.rage>now);
  // les arcs rouges : un marin qui frappe hors de l'écran
  const ar=el.querySelector('#arc661'),W=innerWidth,Hh=innerHeight;let n=0;
  A.ENN.forEach(o=>{if(o.mort||!(o.prep>0))return;const v=new THREE.Vector3(o.x,nav.position.y+1.2,o.z).project(cam),der=v.z>1;let x=v.x,y=v.y;if(der){x=-x;y=-y}if(!der&&Math.abs(x)<.92&&Math.abs(y)<.92)return;
@@ -60,7 +60,7 @@ function abo661(){const A=window.__ABO,el=document.getElementById('abo437');if(!
   if(AB661.flib){const w=Math.min(1,(now-AB661.cine)/7000);AB661.flib.position.set(-70+w*48,-1+Math.sin(now/600)*.15,46-w*30);AB661.flib.rotation.z=Math.sin(now/700)*.04}}}
 function jo661(o,c){try{const a=(o.anim||[]).find(x=>x.name===c);if(a&&o.mx){o.mx.stopAllAction();const ac=o.mx.clipAction(a);ac.setLoop(THREE.LoopOnce);ac.clampWhenFinished=true;ac.reset().play();o.clip=c}}catch(e){}}
 function cine661(el,A){const nav=A.nav,S3=A.S3;el.classList.add('cine661');['h','b'].forEach(k=>{const b=document.createElement('div');b.className='bd661 '+k;el.appendChild(b)});
- const lg=document.createElement('div');lg.className='leg661';lg.textContent='Ce qui reste de l’équipage hisse le pavillon blanc. Au large, une chaloupe de flibustiers approche.';el.appendChild(lg);setTimeout(()=>lg.classList.add('on'),700);
+ const lg=document.createElement('div');lg.className='leg661';lg.textContent=(A.mode==='corsaire')?'L’équipage amène son pavillon. Le navire corsaire se range bord à bord.':'Ce qui reste de l’équipage hisse le pavillon blanc. Au large, une chaloupe de flibustiers approche.';el.appendChild(lg);setTimeout(()=>lg.classList.add('on'),700);
  // le pavillon blanc, qui monte le long du grand mât
  const g=new THREE.PlaneGeometry(1.4,.9,10,4);g.translate(.7,0,0);const D=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:0xf4f0e4,side:THREE.DoubleSide}));D.userData.p0=Float32Array.from(g.attributes.position.array);D.rotation.y=Math.PI/2;D.position.set(-5.8,1.6,0);nav.add(D);AB661.drap=D;
  // la chaloupe des flibustiers : coque, mât, voile, pavillon noir
@@ -73,4 +73,11 @@ addEventListener('keydown',e=>{try{const el=document.getElementById('abo437'),A=
  if(q==='r'&&AB661.fu>=1&&AB661.rage<now){AB661.fu=0;AB661.rage=now+6000;try{invite432([],'La colère des fers !',1200,{tout:1})}catch(x){}}
  if(q==='e'&&AB661.cib){const o=AB661.cib;AB661.cib=null;o.mort=1;o.pv=0;jo661(o,'chute_mort');A.G.gel=.22;A.G.sec=.45;AB661.jet.push({o,t0:now,z0:o.z,x0:o.x,s:Math.sign(o.z)||1})}}catch(_){}},true);
 (function b661(){try{abo661()}catch(e){}requestAnimationFrame(b661)})();
-try{Object.assign(window.TR363=window.TR363||{},{'Colère des fers':'Wrath of the irons','R : la colère des fers':'R: wrath of the irons','La colère des fers !':'Wrath of the irons!','Par-dessus bord !':'Overboard!','Ce qui reste de l’équipage hisse le pavillon blanc. Au large, une chaloupe de flibustiers approche.':'What is left of the crew hoists the white flag. Offshore, a boat of freebooters approaches.'})}catch(e){}
+try{Object.assign(window.TR363=window.TR363||{},{'Colère des fers':'Wrath of the irons','R : la colère des fers':'R: wrath of the irons','La colère des fers !':'Wrath of the irons!','La furie de l’abordage !':'Boarding fury!','R : la furie de l’abordage':'R: boarding fury','Furie de l’abordage':'Boarding fury','L’équipage amène son pavillon. Le navire corsaire se range bord à bord.':'The crew strikes its colours. The privateer comes alongside.','Par-dessus bord !':'Overboard!','Ce qui reste de l’équipage hisse le pavillon blanc. Au large, une chaloupe de flibustiers approche.':'What is left of the crew hoists the white flag. Offshore, a boat of freebooters approaches.'})}catch(e){}
+// · Les fers : en plus de marteler Espace, une touche s'affiche au centre (Q, D, Z ou S) ; la bonne touche, à temps, fait craquer le fer
+//   d'un coup (quatre coups d'Espace) ; trop tard, une autre touche vient. Le maintien d'Espace (accessibilité) marche toujours.
+const QTE661={k:null,t0:0};
+setInterval(()=>{try{const A=window.__ABO,el=document.getElementById('abo437');if(!A||!el||A.G.ph!=='fers'){QTE661.k=null;return}const now=performance.now();
+ if(!QTE661.k||now-QTE661.t0>1500){QTE661.k=['q','d','z','s'][Math.floor(Math.random()*4)];QTE661.t0=now;try{invite432([QTE661.k.toUpperCase()],'Brisez vos fers ! Vite, cette touche',1400,{on:1})}catch(e){}}}catch(e){}},150);
+addEventListener('keydown',e=>{try{const A=window.__ABO;if(!A||A.G.ph!=='fers'||!QTE661.k)return;const q=(e.key||'').toLowerCase();if(q!==QTE661.k)return;e.preventDefault();
+ QTE661.k=null;A.G.mash=(A.G.mash||0)+4;try{invite432([],'Le fer craque !',700,{tout:1})}catch(x){}setTimeout(()=>dispatchEvent(new KeyboardEvent('keydown',{key:' '})),30)}catch(_){}},true);
