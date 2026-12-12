@@ -24,7 +24,7 @@ function allure528(I){const C=I&&I.C,h=C&&C.heros;if(!h)return {v:1,a:1,t:''};co
  if(/chasseur/.test(r)||/Mussard/.test(h.n))return {v:1.04,a:1.05,t:''};
  if(/jeune_pagne|femme_sagaie|p1a_chasseur|moraingy/.test(m))return {v:1.12,a:1.12,t:''};
  return {v:1,a:1,t:''}}
-setInterval(()=>{try{const I=typeof INC!=='undefined'&&INC;if(!I||!I.C)return;const A=allure528(I);I.allure528=A.v;if(I.h&&I.h.mx)I.h.mx.timeScale=A.a;
+setInterval(()=>{try{const I=typeof INC!=='undefined'&&INC;if(!I||!I.C)return;const A=allure528(I);I.allure528=A.v*(typeof froid657==='function'?froid657(I):1);if(I.h&&I.h.mx)I.h.mx.timeScale=A.a;
  if(A.t&&!I.allT528&&I.st){I.allT528=1;setTimeout(()=>{try{if(INC===I&&typeof incMsg287==='function')incMsg287(A.t)}catch(e){}},6000)}}catch(e){}},500);
 // les enchaînements se lisent en gestes, avec leurs deux touches : chiffres du haut, et pavé numérique (« 4 → 3 » ne disait pas
 // si 4 était un pied ou un pouvoir — au pavé, 4 est un pouvoir)

@@ -163,7 +163,7 @@ function incOuvrir287(k,ci){const E=INC287[k];if(!E)return;ci=ci||0;const C=E.ch
  // le héros et ses compagnons
  const poser=(d,x,z)=>{const o={d,x,z,ang:0,root:null,mx:null,clip:''};const n=d.m;p3Charge(n);const at=()=>{if(!INC)return;if(!P3.buf[n]){if(P3.ok[n]===0)return;setTimeout(at,300);return}p3Instance(n).then(I=>{if(!INC)return;o.root=I.g.scene;o.anim=I.g.animations;o.mx=I.mx;S3.add(o.root);incClip287(o,'repos_debout')}).catch(()=>{})};setTimeout(at,30);return o};
  const h0=poser(C.heros,P[1][0],P[1][1]);const cps=(C.comp||[]).map((d,i)=>poser(d,P[0][0]-i,P[0][1]-1-i));
- INC={k,ci,E,C,R,S3,cam,el,P,N,hAt,mer287:(x,z)=>{try{return alt(x/sc+o0[0],z/sc+o0[1])<=0}catch(e){return false}}/* v643 : la vraie mer (altitude réelle ≤ 0), pour ne poser le sable et les galets qu'au bord de la mer */,riv:RIVP,TT,sky,arb,AG,ag,dPiste,proche,CH,qui,h:h0,cps,keys:{},yaw:0,pit:-.2,dist:6,baisse:0,souffle:3,cp:0,trace:[],last:performance.now(),fini:0,vu:0,sc,o0,RP,minimap:null};
+ INC={k,ci,E,C,R,S3,cam,el,P,N,hAt,mer287:(x,z)=>{try{return alt(x/sc+o0[0],z/sc+o0[1])<=0}catch(e){return false}},altR:(x,z)=>{try{return alt(x/sc+o0[0],z/sc+o0[1])}catch(e){return 0}}/* v657 : l'altitude réelle (m), pour le froid de l'eau *//* v643 : la vraie mer (altitude réelle ≤ 0), pour ne poser le sable et les galets qu'au bord de la mer */,riv:RIVP,TT,sky,arb,AG,ag,dPiste,proche,CH,qui,h:h0,cps,keys:{},yaw:0,pit:-.2,dist:6,baisse:0,souffle:3,cp:0,trace:[],last:performance.now(),fini:0,vu:0,sc,o0,RP,minimap:null};
  {const p=P[0],q=P[3];INC.yaw=Math.atan2(-(q[0]-p[0]),-(q[1]-p[1]))}
  incEntrees287();incCarte287();incHud287();
  incNarre287(C.t+(C.an?' · '+C.an:''),C.intro,C.v,()=>{incMsg287(C.obj);requestAnimationFrame(incBoucle287)})}
