@@ -6,7 +6,7 @@
 // une reconstitution du jeu, pas une archive d'un jour précis. =====
 const VIE405={};
 function role405(I){const C=I&&I.C;if(!C)return 'marron';const h=C.heros||{},m=h.m||'',n=(h.n||'')+' '+(C.t||'')+' '+(C.intro||'');
- if(/gouverneur/i.test(m+' '+h.n))return 'gouverneur';if(/commandeur/i.test(m+' '+h.n))return 'commandeur';if(/arriv|débarqu|métropole|engagé/i.test(n))return 'arrivant';
+ if(/gouverneur/i.test(m+' '+h.n))return 'gouverneur';if(/commandeur/i.test(m+' '+h.n))return 'commandeur';if(/engagé/i.test(h.n||''))return 'engage';if(/arriv|débarqu|métropole|engagé/i.test(n))return 'arrivant';
  const c=typeof camp344==='function'?camp344(I):null;if(c==='marin344')return 'corsaire';if(c==='colon344')return 'colon';return 'marron'}
 function an405(I){const m=I&&I.C&&String(I.C.an||'').match(/1[5-9]\d\d|20\d\d/);if(m)return +m[0];return +((typeof S!=='undefined'&&S&&S.year)||1700)}
 // ---------- les objets de chaque état ----------
@@ -52,6 +52,9 @@ const TACHE405={
  corsaire:[{de:6,a:7,t:'Relever le quart et inspecter le gréement',dur:3,ko:()=>'Une manœuvre a lâché dans la nuit.'},
   {de:11,a:13,t:'Faire le point à midi (hauteur du soleil)',dur:4,ko:()=>{fx405({vivres:-2},'Point manqué : le navire dérive et perd deux jours.');return 'Point manqué : deux jours perdus.'}},
   {de:20,a:22,t:'Doubler la veille de nuit',dur:4,ko:()=>'Une voile est passée sans être vue.'}],
+ engage:[{de:6,a:9,t:'Passer la visite du médecin du lazaret',dur:4,ko:()=>'Pas de visite : la quarantaine s’allonge pour tout le convoi.'},
+  {de:11,a:13,t:'Se laver à la fontaine du lazaret',dur:3,ko:()=>'Pas d’eau ce midi : la chaleur pèse dans la cour.'},
+  {de:17,a:19,t:'Recevoir la ration du soir',dur:3,ko:()=>'Pas de ration ce soir : on partage celle des autres.'}],
  arrivant:[{de:9,a:12,t:'Se présenter au gouverneur avec sa lettre',dur:5,ko:()=>'Personne ne vous a reçu : pas de terre pour vous cette saison.'},
   {de:13,a:16,t:'Acheter des vivres au magasin',c:I=>I.inv405&&I.inv405.bourse<6,ko:()=>'Rien acheté : le soir, vous dépendez de la charité des voisins.'},
   {de:17,a:19,t:'Trouver un abri pour la nuit',dur:4,ko:()=>'Une nuit dehors sous l’averse : la fièvre vous guette.'}]};
@@ -63,6 +66,7 @@ function statut405(I){const r=role405(I),y=an405(I),C=I.C||{},h=C.heros||{},ep=y
   gouverneur:['Gouverneur',y<1767?'Nommé par la Compagnie des Indes':'Nommé par le roi','Débarqué depuis peu — il ne connaît l’île que par les rapports',{}],
   commandeur:['Commandeur','Esclave ou libre de couleur placé au-dessus de l’atelier — position fragile entre le maître et les siens',{'Connaissance du pays':55,'Discrétion':30,'Autorité':45}],
   corsaire:['Corsaire',y<1715?'Flibustier devenu corsaire':'Lettre de marque en poche',{'Connaissance du pays':20,'Discrétion':35,'Autorité':70,'Mer':90}],
+  engage:['Engagé',y<1848?'Sous contrat, au temps de l’esclavage':'Sous contrat de cinq ans — en quarantaine au lazaret',{'Connaissance du pays':5,'Discrétion':30,'Autorité':10,'Liens au pays natal':85}],
   arrivant:['Arrivant de métropole','Débarqué il y a quelques jours',{'Connaissance du pays':8,'Discrétion':15,'Autorité':20,'Fortune':15}]}[r];
  if(r==='gouverneur'){T[2]={'Connaissance du pays':25,'Discrétion':5,'Autorité':95,'Fortune':80};T[1]=T[1]+' · '+'Débarqué depuis peu'}
  return {r,y,ep,titre:T[0],anc:T[1],q:T[2],nom:(I.h&&I.h.d&&I.h.d.n)||h.n||''}}

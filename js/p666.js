@@ -22,18 +22,18 @@ const ABO666={
  naval:{mode:'pirate',lieu:'Le négrier pris à l’abordage · 🎮',msg0:'Les grappins mordent. Vous sautez à bord du négrier : les marins vous font face, battez-vous !'}};
 // ---------- l'espion : les missions des chapitres ----------
 try{if(typeof ESP279!=='undefined'&&ESP279.M){const E=ESP279.M;
- E.greffe1806={n:'Le coffre du greffe',lieu:'Saint-Paul, le greffe, 1806 · 🎮',fog:true,her666:{n:'Clémence',mod:'colone'},but:'doc',
+ E.greffe1806={n:'Le coffre du greffe',lieu:'Saint-Paul, le greffe, 1806 · 🎮',fog:true,her666:{n:'Clémence',mod:'colone'},but:'doc',objEn666:'Vous prenez les papiers…',objFait666:'Les papiers de 1663 sont sous votre châle. Ressortez par la ruelle.',
   t:'Demain, le vieux coffre du greffe sera « allégé ». Cette nuit, Clémence y retourne : la salle des archives est fermée (la porte se crochète). Prenez les papiers de 1663 (✦) et ressortez par la ruelle (X). Les gens du gouverneur font la ronde.',
   map:["########################", "#h..bbbb....KKKK..bbbb.#", "#...bbbb....KKKK..bbbb.#", "#......................#", "#..KKKK...cccccc...KK..#", "#..KKKK...c....c...KK..#", "#.........c..O.c.......#", "#..bbb....ccDccc...bb..#", "#..bbb.................#", "#.......KKK....KKKK....#", "#..KK...KKK....KKKK..b.#", "#..KK................b.#", "#...bbbbb.....bbbb....X#", "########################"],g:[[[1, 3], [22, 3]], [[8, 8], [17, 8], [17, 3], [8, 3]], [[5, 11], [20, 11]]]};
- E.alphabet1736={n:'L’abécédaire de la sacristie',lieu:'Saint-Paul, 1736 · 🎮',fog:true,her666:{n:'Nanon',mod:'servante'},garde666:'homme_chemise',but:'doc',
+ E.alphabet1736={n:'L’abécédaire de la sacristie',lieu:'Saint-Paul, 1736 · 🎮',fog:true,her666:{n:'Nanon',mod:'servante'},garde666:'homme_chemise',but:'doc',objEn666:'Vous prenez l’abécédaire…',objFait666:'L’abécédaire est sous votre tablier. Rentrez avant l’aube.',
   t:'Le prêtre ferme les yeux, mais le sacristain veille. L’abécédaire dort dans la sacristie, fermée (la porte se crochète). Prenez-le (✦) et rentrez avant l’aube (X).',
   map:["########################", "#h...bbbb.......bbbb...#", "#....bbbb..KKKK.bbbb...#", "#..........KKKK........#", "#..cccccc..KKKK...KKK..#", "#..c..O.c.........KKK..#", "#..c....c..............#", "#..cccDcc....bbbb......#", "#............bbbb..KK..#", "#..KKK.............KK..#", "#..KKK....KKKKK........#", "#.........KKKKK....bb..#", "#..bbbb............bb.X#", "########################"],g:[[[2, 8], [11, 8]], [[9, 3], [9, 9]], [[16, 5], [16, 11]]]};
  if(E.geole)E.geole1738=Object.assign({},E.geole,{n:'Le messager de Fatie',lieu:'Une habitation des Bas, 1738 · 🎮',but:'libre1',
   t:'Le messager de Fatie a été pris avec le message. On l’a enfermé dans la geôle de l’habitation : demain, on le fera parler. Crochetez la porte, délivrez-le (✦), puis fuyez ensemble par la ravine (X). La nuit, on ne voit que ce qui est proche.'});
- if(E.plan)E.plan1758=Object.assign({},E.plan,{n:'Les ravines de la saison',lieu:'Saint-Louis, au pied du Dimitile, 1758 · 🎮',
+ if(E.plan)E.plan1758=Object.assign({},E.plan,{n:'Les ravines de la saison',lieu:'Saint-Louis, au pied du Dimitile, 1758 · 🎮',objFait666:'Le papier des ravines est à vous. Rejoignez la sortie.',
   t:'Les grandes chasses reprennent. Le chef de détachement a marqué sur un papier les ravines qu’il fouillera cette saison. Volez-le (✦) et sortez (X) : Dimitile saura où ne pas être.'})}}catch(e){console.warn('p666 esp',e)}
 // la mission dit qui l'on incarne et qui garde (Clémence et Nanon ne sont pas « l'espion » en pagne)
-try{if(typeof mission537==='function'){const m0=mission537;mission537=function(src,k){const r=m0.apply(this,arguments);try{const D=src==='esp'&&typeof ESP279!=='undefined'&&ESP279.M[k];if(r&&D){if(D.her666)r.her=[{k:'espion',n:D.her666.n,sk:'couteau',mod:D.her666.mod}];if(D.garde666)r.garde=D.garde666}}catch(e){}return r}}}catch(e){}
+try{if(typeof mission537==='function'){const m0=mission537;mission537=function(src,k){const r=m0.apply(this,arguments);try{const D=src==='esp'&&typeof ESP279!=='undefined'&&ESP279.M[k];if(r&&D){if(D.her666)r.her=[{k:'espion',n:D.her666.n,sk:'couteau',mod:D.her666.mod}];if(D.garde666)r.garde=D.garde666;if(D.objFait666)r.objFait=D.objFait666;if(D.objEn666)r.objEn=D.objEn666}}catch(e){}return r}}}catch(e){}
 // ---------- les batailles d'escouades des épopées ----------
 const N666=k=>Array(k).fill(null);
 try{if(typeof BSCEN!=='undefined')Object.assign(BSCEN,{
@@ -75,7 +75,7 @@ try{const bq=btFermer;btFermer=function(){const t=BT666;const r=bq.apply(this,ar
 // ---------- « Corsaires et Anglais » : la marche de la Grande Chaloupe précède La prise de Bourbon, pas le raid de 1809 ----------
 // (p508 a inséré le raid sur Saint-Paul avant La prise de Bourbon ; la marche du milicien, rangée par numéro de chapitre, glissait sur le raid)
 try{if(typeof PAS327!=='undefined'&&PAS327.corsaires&&typeof EPC291!=='undefined'){const L=EPC291.corsaires.ch,c=PAS327.corsaires.c,i=L.findIndex(x=>/prise de Bourbon/.test(x.t));
- if(i>1&&c[1]&&!c[i]&&L[1]&&L[1].r508){c[i]=c[1];delete c[1]}}}catch(e){console.warn('p666 pas',e)}
+ if(i>1&&c[1]&&!c[i]&&L[1]&&L[1].r508){c[i]=c[1];delete c[1];/* les voix de la marche la suivent */if(typeof SC581!=='undefined'&&SC581.epc327_corsaires_1&&!SC581['epc327_corsaires_'+i]){SC581['epc327_corsaires_'+i]=SC581.epc327_corsaires_1;delete SC581.epc327_corsaires_1}}}}catch(e){console.warn('p666 pas',e)}
 // ---------- en anglais ----------
 try{Object.assign(window.TR363=window.TR363||{},{
  'un abordage':'a boarding','une mission d’espion':'a spy mission','une bataille d’escouades':'a squad battle','abordage':'boarding','espion':'spy','escouades':'squads',

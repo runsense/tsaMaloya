@@ -2,7 +2,7 @@
 // l'histoire, le départ en 1794, les épopées, puis les utopies de ce côté (Personnages de fiction). =====
 const COTE319={misson:'m',roiElu:'m',gardienne:'m',aurore:'c',maquis:'c'};
 function utopies319(c){const e=$('ecran'),K=Object.keys(EPC291).filter(k=>EPC291[k].fic&&(COTE319[k]||'c')===c);
- e.innerHTML='<div class="bloc"><h1>'+(c==='m'?'Les utopies marronnes':'Les utopies coloniales')+'</h1><p class="note">Des personnages de fiction, chacun d’une utopie du jeu. Chaque chapitre dit ce qui est inventé et ce qui est réel.</p>'+K.map(k=>{const E=EPC291[k];return '<button class="op dif" data-epc="'+k+'"><b>'+E.n+'</b><small>Personnage de fiction — de l’utopie '+E.fic+' · '+E.an+' · '+E.ch.filter(x=>x.jeu).map(x=>({cmd:'commando',ech:'échecs',bat:'bataille',duel:'duel',abo:'abordage',esp:'espion',bt:'escouades'})[x.jeu[0]]).join(', ')+'</small></button>'}).join('')+'<button class="bt sec" id="epuR">Retour</button></div>';
+ e.innerHTML='<div class="bloc"><h1>'+(c==='m'?'Les utopies marronnes':'Les utopies coloniales')+'</h1><p class="note">Des personnages de fiction, chacun d’une utopie du jeu. Chaque chapitre dit ce qui est inventé et ce qui est réel.</p>'+K.map(k=>{const E=EPC291[k];return '<button class="op dif" data-epc="'+k+'"><b>'+E.n+'</b><small>Personnage de fiction — de l’utopie '+E.fic+' · '+E.an+' · '+E.ch.filter(x=>x.jeu).map(x=>({cmd:'commando',ech:'échecs',bat:'bataille',duel:'duel',abo:'abordage',esp:'espion',bt:'escouades',dd:'cartes'})[x.jeu[0]]).join(', ')+'</small></button>'}).join('')+'<button class="bt sec" id="epuR">Retour</button></div>';
  e.querySelectorAll('[data-epc]').forEach(x=>x.onclick=()=>{e.hidden=true;epcJouer291(x.dataset.epc,0)});$('epuR').onclick=()=>choixVoie()}
 {const st=document.createElement('style');st.textContent=
  '.tab319{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:6px}.tab319 h3{margin:0;font:600 13px system-ui;letter-spacing:.08em;text-transform:uppercase;padding-bottom:4px;border-bottom:1px solid currentColor}'+
@@ -16,7 +16,7 @@ function utopies319(c){const e=$('ecran'),K=Object.keys(EPC291).filter(k=>EPC291
  court(g('v-m'),'Les dix qui fuient vers la montagne : cacher les camps, survivre, garder la liberté.');
  court(g('v-c'),'La petite colonie de Saint-Paul, Louis Payen et les siens. Leurs serviteurs malgaches fuient dans les Hauts.');
  court(g('v-epo'),'Devenir roi ou reine : le chemin à pied, de la plantation au camp.');
- court(g('v-epc'),'La Bourdonnais, corsaires, traite illégale, 1848 : duel, commando, bataille ou échecs.');
+ court(g('v-epc'),'La Bourdonnais, corsaires, traite illégale, 1848, les engagés : abordage, escouades, espion, commando, échecs.');
  const m94=g('v-m94'),c94=g('v-c94');if(m94)m94.textContent='Commencer en 1794 côté marrons';if(c94)c94.textContent='Commencer en 1794 côté colonie';
  const ut=c=>{const b=document.createElement('button');b.className='op dif ut319';const n=Object.keys(EPC291||{}).filter(k=>EPC291[k].fic&&(COTE319[k]||'c')===c).map(k=>EPC291[k].n.split(',')[0]);
   b.innerHTML='<b>'+(c==='m'?'Les utopies marronnes':'Les utopies coloniales')+'</b><small>Personnages de fiction : '+n.join(' · ')+'.</small>';b.onclick=()=>utopies319(c);return b};

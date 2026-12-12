@@ -206,8 +206,8 @@ function infil537(src,k,fin){const D=mission537(src,k);if(!D){if(fin)fin({ok:fal
   if(b==='free'||b==='libre1'){if(OBJ.O)OBJ.O.g.children.forEach((c,i)=>{if(i<8)c.visible=false});const L=b==='free'?['jeune_pagne','femme_travail','vieux','p6_enfant']:['homme_chemise'];
    L.forEach((m,i)=>{const c={x:OBJ.O.x+(i%2?.6:-.6),y:OBJ.O.y+(i<2?.6:-.6),dir:0,path:[],sk:'',arr:0};charge(c,m);G.cap.push(c)});
    G.msg=b==='free'?'Les liens tombent : ils filent vers la sortie. Rejoignez-la à votre tour.':'La porte de la geôle s’ouvre : il vous suit. La ravine, vite.';ui();return}
-  G.msg=b==='sabot'?'La mèche est posée : filez vers la sortie !':b==='vol'?'C’est dans le sac : rejoignez la sortie sans être vus.':b==='rite'?(src==='esp'?'La poudre est mouillée : les fusils ne partiront pas demain. Vite, la sortie.':'Le rite est accompli : à la sortie.'):
-   b==='mot'?'Elle a entendu : la nuit de la nouvelle lune, par la ravine. Repartez par la sortie.':k==='plan'?'Le plan de la battue est à vous. Rejoignez la sortie.':k==='registre'?'Le registre est sous votre chemise. Rejoignez la sortie.':'C’est fait. Rejoignez la sortie.';ui()}
+  G.msg=b==='sabot'?'La mèche est posée : filez vers la sortie !':b==='vol'?'C’est dans le sac : rejoignez la sortie sans être vus.':b==='rite'?(D.objFait||(src==='esp'?'La poudre est mouillée : les fusils ne partiront pas demain. Vite, la sortie.':'Le rite est accompli : à la sortie.')):
+   b==='mot'?'Elle a entendu : la nuit de la nouvelle lune, par la ravine. Repartez par la sortie.':k==='plan'?'Le plan de la battue est à vous. Rejoignez la sortie.':k==='registre'?'Le registre est sous votre chemise. Rejoignez la sortie.':(D.objFait||'C’est fait. Rejoignez la sortie.');ui()}
  function maj(dt){if(G.fini)return;G.t+=dt;const sel=G.h[G.sel];
   let ix=0,iy=0;if(K.z||K.w||K.arrowup)iy-=1;if(K.s||K.arrowdown)iy+=1;if(K.q||K.a||(!vue3p&&K.arrowleft))ix-=1;if(K.d||(!vue3p&&K.arrowright))ix+=1;if(vue3p){if(K.arrowleft)yaw+=dt*1.9;if(K.arrowright)yaw-=dt*1.9}
   G.h.forEach(h=>{h.cd=Math.max(0,h.cd-dt);h.brume=Math.max(0,h.brume-dt);h.mv=0;const t0=tile(Math.floor(h.x),Math.floor(h.y)),sp=(h.ramp?1.1:(K.shift&&h===sel?1.4:1)*2.4)*(t0==='~'?.6:t0==='b'?.75:1)*dt;
@@ -230,7 +230,7 @@ function infil537(src,k,fin){const D=mission537(src,k);if(!D){if(fin)fin({ok:fal
    else if(!sel.ouvre){const a=Math.floor(sel.x),b=Math.floor(sel.y);if([[a+1,b],[a-1,b],[a,b+1],[a,b-1]].some(([i,j])=>porte(tile(i,j)))){G.tInv=G.t;centre('Ouvrir la porte',['E'],500)}}}
   // l'objectif
   if(!G.obj&&OBJ.O){const sur=G.h.filter(h=>Math.hypot(h.x-OBJ.O.x,h.y-OBJ.O.y)<1.25),ici=sur.find(qualifie);
-   if(ici){if(INSTANT[D.but]){G.obj=true;objFait()}else{G.tObj+=dt;centre(D.but==='sabot'?'La mèche…':D.but==='vol'?'Vous prenez…':D.src==='esp'?'Vous mouillez la poudre…':'Le rite…',['✦'],300,{on:1});if(G.tObj>=(D.but==='rite'&&src==='cmd'?3:2)){G.obj=true;objFait()}}}
+   if(ici){if(INSTANT[D.but]){G.obj=true;objFait()}else{G.tObj+=dt;centre(D.objEn||(D.but==='sabot'?'La mèche…':D.but==='vol'?'Vous prenez…':D.src==='esp'?'Vous mouillez la poudre…':'Le rite…'),['✦'],300,{on:1});if(G.tObj>=(D.but==='rite'&&src==='cmd'?3:2)){G.obj=true;objFait()}}}
    else{G.tObj=Math.max(0,G.tObj-dt);if(sur.length&&G.t-(G.tQ||0)>2.5){G.tQ=G.t;centre(D.but==='sabot'?'Seul le sapeur sait poser la mèche':'Seule la mystique sait faire le rite',['✦'],1500)}}}
   // les captifs délivrés vont à la sortie, et disparaissent dehors
   G.cap.forEach(c=>{if(c.parti)return;if(!c.arr&&!c.path.length&&OBJ.X){c.path=chemin(c,Math.floor(OBJ.X.x),Math.floor(OBJ.X.y));if(!c.path.length)c.arr=1}
