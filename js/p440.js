@@ -58,15 +58,15 @@ function mises440(I){const T=T427,G=T.G;if(!G||!T.c)return;T.m440=T.m440||{};T.t
  // le saisie souple (une fois)
  if(!T.nat440){T.nat440=1;I.S3.traverse(o=>{if(o.isMesh&&o.geometry&&o.geometry.type==='PlaneGeometry'&&o.geometry.parameters&&o.geometry.parameters.width===1.9){const p=o.geometry.parameters;o.geometry.dispose();o.geometry=new THREE.PlaneGeometry(1.9,1.45,24,18);o.material.side=THREE.DoubleSide;o.children.slice().forEach(ch=>o.remove(ch));drape440(o,I.hAt,.035)}})}
  Object.keys(G.mise||{}).forEach(i=>{const m=G.mise[i];const cle=i+':'+m.cote+':'+m.k+':'+(G.n440||0);if(T.m440[cle])return;T.m440[cle]=1;
-  const pile=T.sieges[m.cote==='d'?G.adv:G.gag],c=T.c,b=[c[0]+(pile[0]-c[0])*.42+(Math.random()-.5)*.25,c[1]+.04,c[2]+(pile[1]-c[2])*.42+(Math.random()-.5)*.25],ob=objet440(m.k);ob.position.set(...siegeMain440(+i));T.tok440.push(ob);vol440(I,ob,siegeMain440(+i),b);
+  const pile=T.sieges[m.cote==='d'?G.adv:G.gag],c=T.c,b=[c[0]+(pile[0]-c[0])*.42+(Math.random()-.5)*.25,c[1]+.04,c[2]+(pile[1]-c[2])*.42+(Math.random()-.5)*.25],ob=objet440(m.k),a0=tas652(I,+i,m.k);ob.userData.m652={i:+i,k:m.k};ob.position.set(...a0);geste652(I,+i,a0);setTimeout(()=>{if(INC!==I)return;T.tok440.push(ob);vol440(I,ob,tas652(I,+i,m.k),b)},330);
   dit440('mise',+i,{o:OBJ427[m.k][2],s:m.cote==='d'?'devant':'derrière'})})}
 // les paroles et les paiements aux bons moments
 {const a0=annonce427;annonce427=function(r,c){const res=a0.apply(this,arguments);try{dit440('annonce',T427.G.adv,{c:nomCarte425(r,c)+(c==null?' tout court':'')})}catch(e){}return res}}
 {const t0=tirage427;tirage427=function(){try{dit440('tire',T427.G.gag)}catch(e){}return t0.apply(this,arguments)}}
-{const d0=donne427;donne427=function(de,a,k){const G=T427.G,i=G.J.indexOf(de),j=G.J.indexOf(a);const r=d0.apply(this,arguments);try{const I=T427.I;if(I&&i>=0&&j>=0){const ob=objet440(k);vol440(I,ob,siegeMain440(i),siegeMain440(j).map((v,q)=>q===1?I.hAt(T427.tous[j].x,T427.tous[j].z)+.05:v),()=>{setTimeout(()=>{try{I.S3.remove(ob)}catch(e){}},1500)});
+{const d0=donne427;donne427=function(de,a,k){const G=T427.G,i=G.J.indexOf(de),j=G.J.indexOf(a),n652=(a.inv[k]||0);const r=d0.apply(this,arguments);try{const I=T427.I;if(I&&i>=0&&j>=0){paie652(I,i,j,k,n652);
    setTimeout(()=>dit440(/libre/.test(r)?'libere':'gagne',j),300);setTimeout(()=>dit440('perd',i),900)}}catch(e){}return r}}
 {const p0=mise427;mise427=function(){try{const T=T427,G=T.G;const avant=Object.keys(G.mise||{}).length;setTimeout(()=>{try{}catch(e){}},0)}catch(e){}return p0.apply(this,arguments)}}
-{const n0=nettoie427;nettoie427=function(){try{const T=T427;(T.tok440||[]).forEach(o=>{try{T.I.S3.remove(o)}catch(e){}});T.tok440=[];T.G.n440=(T.G.n440||0)+1}catch(e){}return n0.apply(this,arguments)}}
+{const n0=nettoie427;nettoie427=function(){try{const T=T427;(T.tok440||[]).forEach(o=>{try{const m=o.userData.m652;if(m&&!m.pris&&T.I&&INC===T.I)retour652(T.I,o,m);else T.I.S3.remove(o)}catch(e){}});T.tok440=[];T.G.n440=(T.G.n440||0)+1}catch(e){}return n0.apply(this,arguments)}}
 
 // la voix : la synthèse du navigateur, une voix par joueur (plus grave, plus aiguë, plus lente, plus vive) ; 🗣 pour couper
 const VOIX440={on:true};try{VOIX440.on=localStorage.getItem('voix440')!=='0'}catch(e){}
@@ -74,3 +74,35 @@ function parle440(t,i){try{if(!VOIX440.on||!window.speechSynthesis)return;const 
  if(L.length)u.voice=L[i%L.length];u.pitch=[.75,1.25,.9,1.1,.65,1.35][i%6];u.rate=[.9,1.05,.85,1.1,.8,1][i%6];u.volume=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 {const b0=incBoucle287;incBoucle287=function(){const I=INC;const r=b0.apply(this,arguments);try{if(I&&I.k==='table427'&&I.el&&!I.el.querySelector('#v440')){const b=document.createElement('button');b.id='v440';b.className='bt sec';b.style.cssText='position:absolute;right:12px;top:12px;margin:0;z-index:5';
   const maj=()=>{b.textContent=VOIX440.on?'🗣 Voix':'🔇 Voix';b.title=VOIX440.on?'Les joueurs parlent (synthèse vocale du navigateur) : toucher pour couper':'Toucher pour entendre les joueurs'};maj();b.onclick=()=>{VOIX440.on=!VOIX440.on;try{localStorage.setItem('voix440',VOIX440.on?'1':'0')}catch(e){}if(!VOIX440.on)try{speechSynthesis.cancel()}catch(e){}maj()};I.el.appendChild(b)}}catch(e){}return r}}
+
+// ---------- v652 : « les autres doivent avoir leurs réserves visibles autour d'eux, qu'ils prennent et mettent sur le jeu, pas qui apparaissent par magie »
+// Chaque joueur a son tas posé par terre à sa droite : une pile par sorte de bien (piastres, café, poules…), autant d'objets qu'il en possède
+// (6 au plus par pile). Une mise part de ce tas vers la natte ; un paiement part de la mise posée (ou du tas du perdant) et arrive sur le tas
+// du gagnant ; à la fin de la manche, les mises gagnantes retournent sur le tas de leur joueur. Le tas compte : ce qu'on possède, moins ce
+// qui est posé sur la natte, moins ce qui est encore en l'air vers lui — rien n'apparaît avant d'être arrivé.
+function tasOu652(I,i,k){const T=T427,o=T.tous&&T.tous[i];if(!o)return [T.c[0],T.c[1],T.c[2]];const c=T.c,dx=c[0]-o.x,dz=c[2]-o.z,dl=Math.hypot(dx,dz)||1,ux=dx/dl,uz=dz/dl,sx=-uz,sz=ux;
+ T.slot652=T.slot652||{};const ks=T.slot652[i]=T.slot652[i]||[];if(!ks.includes(k))ks.push(k);const n=ks.indexOf(k),col=n%2,lig=Math.floor(n/2)%4;const x=o.x+sx*(.32+col*.16)+ux*(.3-lig*.16),z=o.z+sz*(.32+col*.16)+uz*(.3-lig*.16);
+ T.y652=T.y652||{};const cle=x.toFixed(2)+','+z.toFixed(2);if(T.y652[cle]==null){let y=I.hAt(x,z);try{const R=new THREE.Raycaster(new THREE.Vector3(x,y+1.2,z),new THREE.Vector3(0,-1,0),0,2);const h=R.intersectObjects(I.S3.children,true).find(h=>!h.object.isSkinnedMesh&&!h.object.isSprite&&h.object.visible&&!(h.object.userData&&h.object.userData.t652)&&!(h.object.parent&&h.object.parent.userData&&h.object.parent.userData.t652));if(h&&h.point.y>y-.05&&h.point.y<y+.4)y=h.point.y}catch(e){}T.y652[cle]=y}
+ return [x,T.y652[cle],z]}
+function tas652(I,i,k){const p=tasOu652(I,i,k),T=T427,G=T.G,j=G&&G.J[i];const n=Math.max(0,Math.min(6,vu652(i,k)));return [p[0],p[1]+.02+(k==='piastre'?n*.04:.06),p[2]]}
+function vu652(i,k){const T=T427,G=T.G,j=G.J[i];if(!j)return 0;let n=j.inv[k]||0;(T.tok440||[]).forEach(o=>{const m=o.userData.m652;if(m&&m.i===i&&m.k===k&&!m.pris)n--});const a=T.att652&&T.att652[i+':'+k],r=T.att652&&T.att652['-'+i+':'+k];return n-(a||0)+(r||0)}
+function paie652(I,i,j,k,avant){const T=T427,G=T.G;T.att652=T.att652||{};const ok=(G.J[j].inv[k]||0)>avant,cle=j+':'+k;
+ let ob=(T.tok440||[]).find(o=>{const m=o.userData.m652;return m&&m.i===i&&m.k===k&&!m.pris});let a;
+ let dl=0;if(ob){ob.userData.m652.pris=1;a=ob.position.toArray()}else{a=tas652(I,i,k);geste652(I,i,a);dl=330;ob=objet440(k);ob.userData.t652=1;ob.position.set(...a);T.att652['-'+i+':'+k]=(T.att652['-'+i+':'+k]||0)+1}
+ if(ok)T.att652[cle]=(T.att652[cle]||0)+1;const b=tas652(I,j,k);setTimeout(()=>{if(INC!==I)return;if(dl)T.att652['-'+i+':'+k]--;vol440(I,ob,a,b,()=>{if(ok)T.att652[cle]=Math.max(0,T.att652[cle]-1);try{I.S3.remove(ob)}catch(e){}})},dl)}
+function retour652(I,ob,m){const T=T427;T.att652=T.att652||{};const cle=m.i+':'+m.k;m.pris=1;T.att652[cle]=(T.att652[cle]||0)+1;vol440(I,ob,ob.position.toArray(),tas652(I,m.i,m.k),()=>{T.att652[cle]=Math.max(0,T.att652[cle]-1);try{I.S3.remove(ob)}catch(e){}})}
+// les tas eux-mêmes : refaits seulement quand ce qu'ils montrent change
+function tasMaj652(I){const T=T427,G=T.G;if(!G||!T.tous||!T.c)return;if(T.tasI652!==I){T.tasI652=I;T.tas652={};T.y652={};T.slot652={};T.att652={}}
+ G.J.forEach((j,i)=>{if(!T.tous[i])return;Object.keys(OBJ427).forEach(k=>{const n=Math.max(0,Math.min(6,vu652(i,k))),cle=i+':'+k;let e=T.tas652[cle];if(e&&e.n===n)return;if(!e&&!n)return;
+  if(e){I.S3.remove(e.g)}const g=new THREE.Group();g.userData.t652=1;const p=tasOu652(I,i,k);g.position.set(...p);
+  for(let q=0;q<n;q++){const o=objet440(k);o.userData.t652=1;if(k==='piastre')o.position.y=q*.04;else{const a=q*2.4,r=q?.06+.015*q:0;o.position.set(Math.cos(a)*r,0,Math.sin(a)*r);o.rotation.y=a}g.add(o)}
+  I.S3.add(g);T.tas652[cle]={n,g}})})}
+{const b0=incBoucle287;incBoucle287=function(){const r=b0.apply(this,arguments);try{const I=INC;if(I&&I.k==='table427'&&T427.I===I)tasMaj652(I)}catch(e){}return r}}
+// v652 : le geste — le bras droit va chercher l'objet sur le tas (0,7 s), puis revient. Posé par-dessus l'animation assise, à chaque image.
+function bras652(o){if(!o||!o.root)return null;if(o.bras652&&o.bras652.r===o.root&&o.bras652.a.parent)return o.bras652;let a=null,f=null,m=null,d=null,c=null;o.root.traverse(x=>{if(!x.isBone)return;const n=x.name.replace(/^mixamorig:?/i,'');if(n==='RightArm')a=x;else if(n==='RightForeArm')f=x;else if(n==='RightHand')m=x;else if(n==='Spine')d=x;else if(n==='Neck')c=x});if(!(a&&f&&m))return null;o.bras652={r:o.root,a,f,m,d,c};return o.bras652}/* pas de cache tant que le modèle n'est pas chargé */
+function geste652(I,i,cible){const T=T427;T.ges652=T.ges652||[];T.ges652.push({i,c:new THREE.Vector3(...cible),t0:performance.now()});
+ if(T.gesI652!==I){T.gesI652=I;const r1=I.R.render.bind(I.R);I.R.render=(sc,cam)=>{try{bougeBras652()}catch(e){}return r1(sc,cam)}}}
+function bougeBras652(){const T=T427,now=performance.now();T.ges652=(T.ges652||[]).filter(g=>now-g.t0<700);const A=new THREE.Vector3(),B=new THREE.Vector3(),Q=new THREE.Quaternion(),Qp=new THREE.Quaternion(),Qw=new THREE.Quaternion();
+ T.ges652.forEach(g=>{const o=T.tous&&T.tous[g.i],b=bras652(o);if(!b||!b.a)return;const w=Math.sin(Math.PI*(now-g.t0)/700);
+  [[b.d,b.c,.4],[b.a,b.f,1],[b.f,b.m,.85]].forEach(([os,suiv,k])=>{if(!os||!suiv)return;/* le dos se penche vers le tas, puis le bras et l'avant-bras s'y tendent */os.updateMatrixWorld(true);os.getWorldPosition(A);suiv.getWorldPosition(B);const cur=B.sub(A).normalize(),des=g.c.clone().sub(A).normalize();
+   Q.setFromUnitVectors(cur,des);Q.slerp(Qw.identity(),1-w*k);os.getWorldQuaternion(Qp);const nw=Q.multiply(Qp);os.parent.getWorldQuaternion(Qp);os.quaternion.copy(Qp.invert().multiply(nw));os.updateMatrixWorld(true)})})}

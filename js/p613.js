@@ -63,7 +63,7 @@ setInterval(()=>{try{const I=typeof INC!=='undefined'?INC:null;if(!I||!I.mais584
   if(T.proche613&&T.proche613.size){o3.scale.set(0,0,0);T.proche613.forEach(i=>{o3.updateMatrix();T.corps.setMatrixAt(i,o3.matrix);T.tete.setMatrixAt(i,o3.matrix)});T.corps.instanceMatrix.needsUpdate=true;T.tete.instanceMatrix.needsUpdate=true}
  }catch(e){}return r}}
 // --- 5. assis sur un banc ; debout au passage du maître ---
-{const p0=sc581Pose;sc581Pose=function(I,o){const r=p0.apply(this,arguments);try{if(I&&I.S3&&o&&/^(assis|s_asseoir)$/.test(o.clip||'')&&!o.banc613){const b=new THREE.Mesh(new THREE.BoxGeometry(.55,.4,.45),new THREE.MeshLambertMaterial({color:0x6a4a2c}));b.position.set(o.x||0,(I.hAt?I.hAt(o.x||0,o.z||0):0)+.2,o.z||0);b.rotation.y=o.ang||0;I.S3.add(b);o.banc613=b}
+{const p0=sc581Pose;sc581Pose=function(I,o){const r=p0.apply(this,arguments);try{if(I&&I.S3&&I.k!=='table427'/* v651 : à la table, un seul siège (p440) — plus de billot créé puis caché */&&o&&/^(assis|s_asseoir)$/.test(o.clip||'')&&!o.banc613){const b=new THREE.Mesh(new THREE.BoxGeometry(.55,.4,.45),new THREE.MeshLambertMaterial({color:0x6a4a2c}));b.position.set(o.x||0,(I.hAt?I.hAt(o.x||0,o.z||0):0)+.2,o.z||0);b.rotation.y=o.ang||0;I.S3.add(b);o.banc613=b}
   if(I&&o){(I.pnj613=I.pnj613||[]).push(o)}}catch(e){}return r}}
 setInterval(()=>{try{const I=typeof INC!=='undefined'?INC:null;if(!I||!I.h||!I.pnj613||!maitre613(I))return;I.pnj613.forEach(o=>{if(!o.root||!o.banc613)return;const d=Math.hypot(o.root.position.x-I.h.x,o.root.position.z-I.h.z);
   if(d<8&&!o.leve613){o.leve613=1;o.c613=o.cl;sc581Clip(o,'repos_debout')}else if(d>13&&o.leve613){o.leve613=0;o.cl=null;sc581Clip(o,o.c613||'assis')}})}catch(e){}},400);
