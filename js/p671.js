@@ -39,15 +39,15 @@ function madaCarte671(cv,tx,t){const g=cv.getContext('2d'),W=cv.width,H=cv.heigh
  g.strokeStyle='rgba(90,60,30,.6)';g.lineWidth=3;g.strokeRect(3,3,W-6,H-6);return vus}
 // le panneau de la carte
 const C671={el:null,cv:null,tx:'',raf:0};
-function carteOuvre671(tx){if(!C671.el){const d=document.createElement('div');d.id='mada671';d.style.cssText='position:fixed;left:max(14px,2vw);top:7vh;transform:scale(.96);width:min(40vw,52vh);aspect-ratio:1;z-index:9700;pointer-events:none;opacity:0;transition:opacity .7s,transform .7s;box-shadow:0 10px 40px rgba(0,0,0,.55);border-radius:4px';
+function carteOuvre671(tx,src){C671.src=src||'';if(!C671.el){const d=document.createElement('div');d.id='mada671';d.style.cssText='position:fixed;left:max(14px,2vw);top:7vh;transform:scale(.96);width:min(40vw,52vh);aspect-ratio:1;z-index:9700;pointer-events:none;opacity:0;transition:opacity .7s,transform .7s;box-shadow:0 10px 40px rgba(0,0,0,.55);border-radius:4px';
   const cv=document.createElement('canvas');cv.width=840;cv.height=840;cv.style.cssText='width:100%;height:100%;display:block;border-radius:4px';d.appendChild(cv);document.body.appendChild(d);C671.el=d;C671.cv=cv}
  C671.tx=tx;requestAnimationFrame(()=>{if(C671.el){C671.el.style.opacity=1;C671.el.style.transform='scale(1)'}});
  if(!C671.raf){const t0=performance.now();const pas=()=>{if(!C671.el){C671.raf=0;return}madaCarte671(C671.cv,C671.tx,(performance.now()-t0)/1000);C671.raf=requestAnimationFrame(pas)};C671.raf=requestAnimationFrame(pas)}}
-function carteFerme671(){const d=C671.el;if(!d)return;C671.el=null;d.style.opacity=0;setTimeout(()=>d.remove(),700)}
+function carteFerme671(src){const d=C671.el;if(!d)return;if(src&&C671.src&&C671.src!==src)return;C671.el=null;d.style.opacity=0;setTimeout(()=>d.remove(),700)}
 // les navires en 3D
 const N671={L:[]};
-function naviresFin671(){N671.L.forEach(n=>{try{scene.remove(n.g)}catch(e){}});N671.L=[]}
-function navires671(tx,duree,cible,ech){try{if(typeof bateauMesh!=='function'||typeof scene==='undefined')return;naviresFin671();
+function naviresFin671(src){if(src&&N671.src&&N671.src!==src)return;N671.L.forEach(n=>{try{scene.remove(n.g)}catch(e){}});N671.L=[]}
+function navires671(tx,duree,cible,ech,src){try{if(typeof bateauMesh!=='function'||typeof scene==='undefined')return;naviresFin671();N671.src=src||'';
  const passe=/passent sans|sans s’arrêter|la connaissent déjà|au large/i.test(tx),n=/flotte|escadre|convoi|navires|pirates|Portugais/i.test(tx)?3:1;
  const [cx,cz]=cible||xz(55.27,-21.01),c=typeof PNx!=='undefined'?[PNx,PNz]:[cx+5,cz];let a=Math.atan2(cz-c[1],cx-c[0]);
  // un point de mer devant la côte visée
@@ -59,13 +59,14 @@ function navires671(tx,duree,cible,ech){try{if(typeof bateauMesh!=='function'||t
    const x=s.c[0]+Math.cos(A)*Rr,z=s.c[1]+Math.sin(A)*Rr,px=s.g.position.x,pz=s.g.position.z;s.g.position.set(x,.02*s.ech+Math.sin(now/300+s.t0)*.012*s.ech,z);if(Math.hypot(x-px,z-pz)>1e-4)s.g.rotation.y=Math.atan2(-(z-pz),x-px);s.g.rotation.z=Math.sin(now/500+s.t0)*.05});
   requestAnimationFrame(pas)};requestAnimationFrame(pas)}catch(e){console.warn('p671 nav',e)}}
 // ---------- les cinématiques ----------
-{const s0=cineSuiv;cineSuiv=function(){const r=s0.apply(this,arguments);try{const C=CINE;if(!C){carteFerme671();naviresFin671();return r}const sh=C.shots[C.i]||{},tx=String(sh.txt||'').replace(/<[^>]+>/g,' ')+' '+(sh.journal?(sh.journal.une+' '+sh.journal.texte+' '+sh.journal.titre):'');
-  if(MADA_RE.test(tx))carteOuvre671(tx);else carteFerme671();
-  if(NAV_RE.test(tx)){let cible=null;try{if(/Saint-Denis|barachois/i.test(tx))cible=xz(55.45,-20.87);else if(sh.ll)cible=xz(sh.ll[0],sh.ll[1])}catch(e){}navires671(tx,Math.max(2500,(sh.d||6000)*.9),cible,5)}else naviresFin671()}catch(e){console.warn('p671',e)}return r}}
-{const f0=cineFin;cineFin=function(){try{carteFerme671();naviresFin671()}catch(e){}return f0.apply(this,arguments)}}
+{const s0=cineSuiv;cineSuiv=function(){const r=s0.apply(this,arguments);try{const C=CINE;if(!C){carteFerme671('cine');naviresFin671('cine');return r}const sh=C.shots[C.i]||{},tx=String(sh.txt||'').replace(/<[^>]+>/g,' ')+' '+(sh.journal?(sh.journal.une+' '+sh.journal.texte+' '+sh.journal.titre):'');
+  if(MADA_RE.test(tx))carteOuvre671(tx,'cine');else carteFerme671('cine');
+  if(NAV_RE.test(tx)){let cible=null;try{if(/Saint-Denis|barachois/i.test(tx))cible=xz(55.45,-20.87);else if(sh.ll)cible=xz(sh.ll[0],sh.ll[1])}catch(e){}navires671(tx,Math.max(2500,(sh.d||6000)*.9),cible,5,'cine')}else naviresFin671('cine')}catch(e){console.warn('p671',e)}return r}}
+{const f0=cineFin;cineFin=function(){try{carteFerme671('cine');naviresFin671('cine')}catch(e){}return f0.apply(this,arguments)}}
 // ---------- dans l'histoire : les fiches d'événement ----------
 {const d0=debut418;debut418=function(id,e){const r=d0.apply(this,arguments);try{let tx='';try{tx=(e.t||'')+' '+(typeof e.b==='string'?e.b:'')}catch(x){}
-  if(MADA_RE.test(tx))carteOuvre671(tx);else carteFerme671();
-  // le navire que p418 pose au large vient jusqu'à la côte ; d'autres le suivent quand on parle de flotte ou de convoi
-  const bt=typeof SC418!=='undefined'&&SC418.feu;if(bt&&bt.isGroup&&NAV_RE.test(tx)&&/flotte|escadre|convoi|navires|débarqu|arriv/i.test(tx)){const p=bt.position.clone();scene.remove(bt);SC418.feu=null;navires671(tx,5200,[p.x,p.z],1)}}catch(x){console.warn('p671 ev',x)}return r}}
-{const f0=fin418;fin418=function(){try{carteFerme671();naviresFin671()}catch(e){}return f0.apply(this,arguments)}}
+  if(MADA_RE.test(tx))carteOuvre671(tx,'ev');else carteFerme671('ev');
+  // (12/12) le navire que p418 pose au large reste (un départ, une arrivée) ; quand on parle de flotte, d'escadre, de convoi ou de navires,
+  // d'autres arrivent à côté de lui
+  const bt=typeof SC418!=='undefined'&&SC418.feu;if(bt&&bt.isGroup&&/flotte|escadre|convoi|navires/i.test(tx)){const p=bt.position;navires671(tx,5200,[p.x,p.z],1,'ev')}}catch(x){console.warn('p671 ev',x)}return r}}
+{const f0=fin418;fin418=function(){try{carteFerme671('ev');naviresFin671('ev')}catch(e){}return f0.apply(this,arguments)}}

@@ -16,7 +16,7 @@ function naval603(){const J=window.__jeu;if(!J||!J.N||NAV603.on||typeof THREE===
  const nav=document.getElementById('nav');if(nav)nav.hidden=true;
  const el=document.createElement('div');el.id='nav603';el.style.cssText='position:fixed;inset:0;z-index:9990;background:#9ab8c8;color:#f2ead6;font:14px system-ui;user-select:none';
  el.innerHTML='<canvas style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas>'+
-  '<div style="position:absolute;left:0;right:0;top:0;padding:8px 12px;background:#14110dcc;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><b>⛵ Combat naval</b><span id="nv603t"></span><span style="margin-left:auto"></span><button class="bt sec" id="nv603tour" style="margin:0">Combat par tours</button></div>'+
+  '<div style="position:absolute;left:0;right:0;top:0;padding:8px 12px;background:#14110dcc;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><b>⛵ Combat naval</b><span id="nv603t"></span><span style="margin-left:auto"></span><button class="bt sec" id="nv603tour" style="margin:0 120px 0 0">Combat par tours</button></div>'+
   '<div id="nv603b" style="position:absolute;left:12px;top:52px;width:250px;background:#14110dcc;border-radius:8px;padding:8px 10px;font-size:13px"></div>'+
   '<div id="nv603v" style="position:absolute;right:14px;top:56px;width:92px;height:92px;border-radius:50%;background:#14110dcc;display:grid;place-items:center"><div id="nv603f" style="font-size:34px;line-height:1">➜</div><small style="position:absolute;bottom:6px;font-size:11px;opacity:.8">vent</small></div>'+
   '<div id="nv603m" style="position:absolute;left:50%;top:22%;transform:translateX(-50%);text-align:center;font:600 18px Georgia,serif;text-shadow:0 1px 4px #000;max-width:80vw"></div>'+
@@ -94,7 +94,7 @@ function naval603(){const J=window.__jeu;if(!J||!J.N||NAV603.on||typeof THREE===
   if(A.v>1&&Math.random()<dt*6)fumee(A.x-Math.sin(A.h)*A.l*.5,.2,A.z-Math.cos(A.h)*A.l*.5,1.4,0xe8f4f8)}
  function hud(){const bar=(a,b,c)=>'<div style="height:7px;background:#3a2a22;border-radius:3px;margin:2px 0 6px"><i style="display:block;height:100%;width:'+Math.max(0,Math.min(100,a/b*100))+'%;background:'+c+';border-radius:3px"></i></div>';
   const d=Math.hypot(E.x-P.x,E.z-P.z),r=ang(P.h-W);
-  el.querySelector('#nv603b').innerHTML='<b>Votre sloop</b><br><small>Coque</small>'+bar(P.c,P.cM,'#c9a24a')+'<small>Équipage '+Math.round(P.q)+'</small>'+bar(P.q,P.qM,'#7fa36b')+
+  el.querySelector('#nv603b').innerHTML='<b>'+((typeof NAV677!=='undefined'&&NAV677.cfg&&NAV677.cfg.moi)||'Votre sloop')+'</b><br><small>Coque</small>'+bar(P.c,P.cM,'#c9a24a')+'<small>Équipage '+Math.round(P.q)+'</small>'+bar(P.q,P.qM,'#7fa36b')+
    '<small>Voile : '+['amenée','à moitié','pleine'][P.voile]+' · '+allureNom(r)+' · '+(P.v*1.94).toFixed(1)+' nœuds</small><br><small>Bâbord '+(P.rg>0?'⏳ '+P.rg.toFixed(0)+' s':'✅ prêt')+' · Tribord '+(P.rd>0?'⏳ '+P.rd.toFixed(0)+' s':'✅ prêt')+'</small>'+
    '<hr style="border:0;border-top:1px solid #4a4035;margin:6px 0"><b>'+N.e.n+'</b><br><small>Coque</small>'+bar(E.c,E.cM,'#c9553a')+'<small>Équipage '+Math.round(E.q)+'</small>'+bar(E.q,E.qM,'#a06a5a')+'<small>Distance : '+Math.round(d*4)+' m'+(d<B603?' · <b>bord à bord</b>':'')+'</small>';
   /* v596 : « je comprends pas quand les canons sont chargés, et encore moins comment aborder » — un bandeau au centre, en bas :
