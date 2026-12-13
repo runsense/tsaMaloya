@@ -36,7 +36,7 @@ function sc581Dialogue(I,o,fin){I.pause=1;const box=document.createElement('div'
   // les personnes à écouter : on s'approche, elles parlent ; on ne passe pas sans les avoir entendues
   for(const o of S.pnj){if(!o.lignes||S.ok[o.n])continue;const d=Math.hypot(h.x-o.x,h.z-o.z);
    if(d<2.6){S.ok[o.n]=1;sc581Clip(o,'parler');sc581Dialogue(I,o,()=>{sc581Clip(o,o.apres||'repos_debout');if(o.fin)try{incMsg287(o.fin)}catch(e){}});return r}
-   if(o.ecoute&&I.cp>o.f+.05){const [x,z]=sc581Pos(I,o.f,-(o.cote||1),1.2);h.x=x;h.z=z;if(!S.rappel||now-S.rappel>4000){S.rappel=now;incMsg287(o.n+' vous fait signe : écoutez ce qu’on a à vous dire avant d’aller plus loin (✦).')}}}
+   if(o.ecoute&&I.cp>o.f+.05){/* v675 : « bloqué là » — on était ramené de l'autre côté du sentier, à 3,4 m de la personne (il faut être à moins de 2,6 m pour qu'elle parle) : ramené à chaque image, on ne pouvait plus la rejoindre. On est maintenant ramené à 1,6 m d'elle, du même côté : elle parle aussitôt. */const [x,z]=sc581Pos(I,o.f,(o.cote||1),Math.max(0,(o.ecart||2.2)-1.6));h.x=x;h.z=z;if(!S.rappel||now-S.rappel>4000){S.rappel=now;incMsg287(o.n+' vous fait signe : écoutez ce qu’on a à vous dire avant d’aller plus loin (✦).')}}}
   // les groupes qui parlent de lui quand on passe
   (D.groupes||[]).forEach((g,gi)=>{if(S.bul[gi])return;const [x,z]=sc581Pos(I,g.f,g.cote||-1,g.ecart||3.5);if(!(S.gp=S.gp||{})[gi]){S.gp[gi]=1;(g.m||[]).forEach((m,j)=>{const o={m,x:x+(j-.5)*1.1,z:z+(j%2)*.6,ang:j?-1.2:1.2,clip:'parler'};S.pnj.push(o);sc581Pose(I,o)})}
    if(Math.hypot(h.x-x,h.z-z)<9){S.bul[gi]=1;let k=0;const dire=()=>{if(INC!==I||k>=g.phrases.length)return;try{incMsg287('« '+g.phrases[k]+' »')}catch(e){}k++;setTimeout(dire,3800)};dire()}});
