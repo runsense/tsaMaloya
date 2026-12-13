@@ -2,7 +2,7 @@
 // ===== p381 : avant chaque manche, le combat attend le départ. Un panneau montre les commandes, les pouvoirs du combattant,
 // ses coups spéciaux et ses enchaînements ; « Commencer » (ou Entrée, ou Espace) lance la manche. Le même panneau s'ouvre
 // pendant le combat avec le bouton « 📖 Coups » (ou la touche H), qui met le combat en pause. =====
-function aide381(A){const f=A.f,st=f.st,STN={varma:'varma kalai',savate:'boxe française',anglaise:'boxe anglaise',kalari:'kalarippayattu',capoeira:'capoeira',moraingy:'moraingy',kungfu:'kung-fu',escrime:'escrime française'};
+function aide381(A){const f=A.f,st=f.st,STN={varma:'varma kalai',savate:'boxe française',anglaise:'boxe anglaise',kalari:'kalarippayattu',capoeira:'capoeira',moraingy:'moraingy',kungfu:'kung-fu',escrime:'escrime française',fullcontact:'boxe américaine (full-contact)',muaythai:'boxe thaï',karate:'karaté',mma:'MMA',moring:'moringue',gifle:'gifle',fouet:'fouet',lutte:'lutte',diamanga:'diamanga'};
  const dir={b:'↓',h:'↑',av:'avant',ar:'arrière'},btn={p:'poing',k:'pied'};
  const sp=(typeof MV372!=='undefined'&&st&&MV372[st])||[];
  const cmb=(typeof cmbListe379==='function')?cmbListe379(f):[];const NOMK={p1:'4',p2:'5',p3:'6',k1:'1',k2:'2',k3:'3',up:'S+6 (uppercut)',bal:'S+3 (balayette)',ret:'arrière+3 (coup retourné)'};

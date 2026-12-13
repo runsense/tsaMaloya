@@ -820,7 +820,7 @@ function reteinte634(scene,R){try{scene.traverse(o=>{if(!o.isMesh||!o.material)r
   o.material=Array.isArray(o.material)?N:N[0]})}catch(e){console.warn('reteinte634',e)}}
 function parure634(scene,L){try{const os={};scene.traverse(b=>{if(b.isBone&&!os[b.name])os[b.name]=b});scene.updateMatrixWorld(true);
   const W=n=>os[n]?os[n].getWorldPosition(new THREE.Vector3()):null;const H=W('Head'),HE=W('head_end')||W('HeadTop_End'),N=W('neck')||W('Neck');if(!H)return;
-  const u=HE?H.distanceTo(HE):.2;const top=HE||H.clone().add(new THREE.Vector3(0,u,0));
+  const u=HE?H.distanceTo(HE):.2;/* v678 : le haut de la tête se prend à la verticale de la tête (sur certains corps, l'os « head_end » part de côté : les chapeaux flottaient à côté) */const top=H.clone().add(new THREE.Vector3(0,u,0));
   const M=c=>new THREE.MeshLambertMaterial({color:c});
   const attache=(bone,mesh,wpos)=>{const b=os[bone];if(!b)return;b.updateMatrixWorld(true);const inv=new THREE.Matrix4().copy(b.matrixWorld).invert();const p=wpos.clone().applyMatrix4(inv);mesh.position.copy(p);
    const q=new THREE.Quaternion();b.getWorldQuaternion(q);mesh.quaternion.copy(q.invert());const s=new THREE.Vector3();b.getWorldScale(s);mesh.scale.set(1/s.x,1/s.y,1/s.z);b.add(mesh)};
