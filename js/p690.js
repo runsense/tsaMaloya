@@ -36,7 +36,7 @@ try{Object.assign(window.TR363=window.TR363||{},{
  'Mi kas mon sinn':'I break my chain','La chaîne brisée':'The broken chain','Pour Dieu et la liberté':'For God and liberty','Libertalia':'Libertalia',
  'À qui saura comprendre':'To whoever can understand','À l’abordage':'Board her!','Le fils du forban':'The pirate’s son','Paré à virer':'Ready about','À la cale !':'Into the hold!',
  'Pas de quartier':'No quarter','Plus de drapeau':'No more flag','Double solde':'Double pay','Ma foi est à moi':'My faith is my own','Kenavo !':'Kenavo! (farewell)',
- 'Fady !':'Fady! (taboo)',
+ 'Fady !':'Fady! (taboo)','L’eau qui guérit':'The healing water',
  'Dann oui na pwin batay':'In a yes there is no fight','Kabri i manz salad':'The goat eats the salad','Mi sa arrang out portrait':'I’ll rearrange your face','Tangaz la pété':'It’s all kicked off',
  'Fé pa le kok si ou lé pa paré':'Don’t play the rooster if you’re not ready','Plak atèr':'Down on the ground','Krazé':'Crushed','Met le fé':'Set it on fire','Fé pa le mariol ek mwin !':'Don’t show off with me!','Aret plané té !':'Stop messing about!','Koud’pié retourné':'Spinning kick','Fé le mariol':'Showing off','Bwar out tizane':'Drink your herbal tea','Le sikidy la di':'The sikidy has spoken','Le doekoem a parlé':'The doekoem has spoken'})}catch(e){}
 
@@ -58,3 +58,58 @@ function bulle690(n,t){try{let d=document.getElementById('repl690');if(!d){d=doc
 const REPL690={cimendef:'Fé pa le mariol ek mwin !',simangalove:'Aret plané té !'};
 if(typeof start381==='function'){const s0=start381;start381=function(G,A,B,el,dire){const r=s0.apply(this,arguments);try{if(G&&G.r===1&&!G.repl690&&typeof dire==='function'){
  const L=[A,B].filter(c=>c&&c.f&&REPL690[c.f.k]);if(L.length){G.repl690=1;/* le panneau d'avant-match (st381) couvre l'écran : la réplique part quand il se ferme, après « Manche 1 · combattez ! » */const t0=Date.now();const iv=setInterval(()=>{if(G.st381&&Date.now()-t0<120000)return;clearInterval(iv);const d0=Math.max(300,2300-(Date.now()-t0));L.forEach((c,i)=>setTimeout(()=>{const t=REPL690[c.f.k];bulle690(c.f.n,t)},d0+i*2700))},200)}}}catch(e){console.warn('repl690',e)}return r}}
+
+// 6) v681 « oui en moringue lui » : le roulèr du kabar se bat en moringue (il était en moraingy, l'art malgache)
+try{if(typeof DUE!=='undefined'&&DUE.F.kabar)DUE.F.kabar.st='moring'}catch(e){}
+// 7) v681 « la morès, et même les marrons » : la morès (mauresque), le pantalon de toile ample, blanc, des moringueurs (torse et
+//    pieds nus 🗣) — pour Dimitile, Cimendef et le roulèr du kabar, et pour les marrons (Laverdure, Anchaing, Fatie, Baal).
+//    Des pans de toile accrochés au bassin, aux cuisses et aux jambes (ils suivent les gestes ; la peau n'est pas repeinte).
+function mores690(scene,coul){try{let body=null;scene.traverse(o=>{if(o.isSkinnedMesh&&o.geometry&&o.geometry.attributes.position&&(!body||o.geometry.attributes.position.count>body.geometry.attributes.position.count))body=o});if(!body)return;
+ // v682 : la morès est une pièce de toile riggée sur le squelette du corps (elle plie aux genoux et aux hanches, sans se casser) ;
+ // elle se construit dans l'espace de liaison du corps (les os tels qu'à la liaison), quelle que soit la pose du moment
+ const sk=body.skeleton,B=sk.bones,ix=n=>B.findIndex(b=>b.name===n),P=n=>{const i=ix(n);return i<0?null:new THREE.Vector3().setFromMatrixPosition(new THREE.Matrix4().copy(sk.boneInverses[i]).invert())};
+ const H=P('Hips'),LU=P('LeftUpLeg'),RU=P('RightUpLeg');if(!H||!LU||!RU)return;const w=LU.distanceTo(RU),pos=[],sIdx=[],sW=[],ind=[];
+ const ring=(c,d,r,seg,wts)=>{const a=new THREE.Vector3(1,0,0);if(Math.abs(d.dot(a))>.9)a.set(0,0,1);const u=new THREE.Vector3().crossVectors(d,a).normalize(),v=new THREE.Vector3().crossVectors(d,u).normalize();const s0=pos.length/3;
+  for(let k=0;k<seg;k++){const t=k/seg*Math.PI*2,p=c.clone().add(u.clone().multiplyScalar(Math.cos(t)*r)).add(v.clone().multiplyScalar(Math.sin(t)*r*.92));pos.push(p.x,p.y,p.z);const w4=wts.slice(0,4);while(w4.length<4)w4.push([0,0]);sIdx.push(...w4.map(x=>x[0]));sW.push(...w4.map(x=>x[1]))}return s0};
+ const tube=(R,seg)=>{for(let r=0;r<R.length-1;r++)for(let k=0;k<seg;k++){const a=R[r]+k,b=R[r]+(k+1)%seg,c=R[r+1]+k,d=R[r+1]+(k+1)%seg;ind.push(a,c,b,b,c,d)}};
+ const SEG=16,h=ix('Hips');
+ ['Left','Right'].forEach(c=>{const U=P(c+'UpLeg'),K=P(c+'Leg'),F=P(c+'Foot'),iu=ix(c+'UpLeg'),ik=ix(c+'Leg');if(!U||!K||!F||iu<0||ik<0)return;
+  const d1=K.clone().sub(U).normalize(),d2=F.clone().sub(K).normalize(),dk=d1.clone().add(d2).normalize(),R=[];
+  // du haut de la cuisse (un peu au-dessus de l'os, sous la ceinture) jusqu'à la cheville : large et ample, la toile tombe droit
+  const N1=6,N2=6;for(let k=0;k<=N1;k++){const t=k/N1;const c0=U.clone().lerp(K,t).add(new THREE.Vector3(0,k===0?w*.18:0,0));const r=w*(.66-.14*t);const wk=t>.75?(t-.75)/.25*.5:0,wh=k===0?.35:k===1?.12:0;
+   R.push(ring(c0,k===N1?dk:d1,r,SEG,[[iu,1-wk-wh],[ik,wk],[h,wh]].filter(x=>x[1]>0)))}
+  for(let k=1;k<=N2;k++){const t=k/N2;const c0=K.clone().lerp(F,t*.96);const r=w*(.52-.04*t);const wk=t<.25?.5+t/.25*.5:1;R.push(ring(c0,d2,r,SEG,[[ik,wk],[iu,1-wk]].filter(x=>x[1]>0)))}
+  tube(R,SEG)});
+ // la ceinture de toile, nouée à la taille, qui couvre le bassin jusqu'à l'entrejambe
+ {const mi=LU.clone().add(RU).multiplyScalar(.5),R=[];for(let k=0;k<=3;k++){const t=k/3;const c0=new THREE.Vector3(mi.x,H.y+w*.22-(H.y+w*.22-(mi.y-w*.12))*t,mi.z);R.push(ring(c0,new THREE.Vector3(0,-1,0),w*(.86+.14*t),SEG,[[h,1]]))}tube(R,SEG)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('skinIndex',new THREE.Uint16BufferAttribute(sIdx,4));g.setAttribute('skinWeight',new THREE.Float32BufferAttribute(sW,4));g.setIndex(ind);g.computeVertexNormals();
+ const m=new THREE.MeshLambertMaterial({color:coul||0xefebe1,side:THREE.DoubleSide});m.skinning=true;const M=new THREE.SkinnedMesh(g,m);M.name='mores690';M.frustumCulled=false;
+ body.parent.add(M);M.position.copy(body.position);M.quaternion.copy(body.quaternion);M.scale.copy(body.scale);M.bind(sk,body.bindMatrix)}catch(e){console.warn('mores690',e)}}
+/* posée à la création du combattant, sans passer par LOOK687 (qui changerait aussi la taille et le teint de Dimitile et Cimendef) */
+const MORES690=['dimitile','cimendef','kabar','laverdure284','anchaing284','fatie284','baal284'];
+if(typeof mx188Ajoute==='function'){const a1=mx188Ajoute;mx188Ajoute=function(o,f){const r=a1.apply(this,arguments);try{if(o&&o.g&&f&&MORES690.includes(f.k)&&!o.g.scene.userData.mores690){o.g.scene.userData.mores690=1;mores690(o.g.scene)}}catch(e){}return r}}
+
+// 8) v681 « Dimitile et Cimendef n'ont pas les traits de leurs portraits ! visage et même carrures ! faudrait au moins un peu ».
+//    D'après leurs portraits peints (p635) : Cimendef, un colosse au crâne ras et à la barbe noire, la massue sur l'épaule ;
+//    Dimitile, sec et nerveux, les cheveux tressés collés au crâne, un collier de dents et de griffes, la sagaie.
+//    Leur corps 3D ne change pas de visage (il faudrait un modèle à eux) : on leur donne la carrure, le teint, la barbe,
+//    les tresses et le collier. 🎮
+function nattes690(scene,coul){try{const os={};scene.traverse(b=>{if(b.isBone&&!os[b.name])os[b.name]=b});const H=os.Head,HE=os.head_end||os.HeadTop_End;if(!H)return;scene.updateMatrixWorld(true);
+ const W=b=>b.getWorldPosition(new THREE.Vector3());const h=W(H),u=HE?h.distanceTo(W(HE)):.2;const F=os.headfront?W(os.headfront):null;const nf=F?new THREE.Vector3(F.x-h.x,0,F.z-h.z).normalize():new THREE.Vector3(0,0,1);
+ const up=new THREE.Vector3(0,1,0),lat=new THREE.Vector3().crossVectors(up,nf).normalize();const C=h.clone().add(up.clone().multiplyScalar(u*.5)),R=u*.56;
+ const mat=new THREE.MeshLambertMaterial({color:coul||0x15100c});const g=new THREE.Group();
+ // six tresses de l'avant du front jusqu'à la nuque, côte à côte
+ for(let i=0;i<6;i++){const phi=(i-2.5)*.28;const P=[];for(let j=0;j<=8;j++){const th=-.75+j*(2.55/8);const d=up.clone().multiplyScalar(Math.cos(th)).add(nf.clone().multiplyScalar(-Math.sin(th)));d.multiplyScalar(Math.cos(phi)).add(lat.clone().multiplyScalar(Math.sin(phi))).normalize();P.push(C.clone().add(d.multiplyScalar(R)))}
+  g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P),24,u*.055,6,false),mat))}
+ const M=new THREE.Matrix4().copy(H.matrixWorld).invert();g.applyMatrix4(M);g.name='sig687';H.add(g)}catch(e){console.warn('nattes690',e)}}
+function dents690(scene){try{const os={};scene.traverse(b=>{if(b.isBone&&!os[b.name])os[b.name]=b});const N=os.neck||os.Neck,Sp=os.Spine02,H=os.Head,HE=os.head_end;if(!N||!Sp||!H)return;scene.updateMatrixWorld(true);
+ const W=b=>b.getWorldPosition(new THREE.Vector3());const u=HE?W(H).distanceTo(W(HE)):.2;const n=W(N);const F=os.headfront?W(os.headfront):null;const h=W(H);const nf=F?new THREE.Vector3(F.x-h.x,0,F.z-h.z).normalize():new THREE.Vector3(0,0,1);const lat=new THREE.Vector3().crossVectors(new THREE.Vector3(0,1,0),nf).normalize();
+ const g=new THREE.Group(),os2=new THREE.MeshLambertMaterial({color:0xeee4cc}),cord=new THREE.MeshLambertMaterial({color:0x4a3220});
+ // le cordon sur la poitrine et, pendus, des dents et des griffes (petits cônes ivoire) alternés de perles
+ for(let i=0;i<=10;i++){const a=(i/10-.5)*2.2;const p=n.clone().add(nf.clone().multiplyScalar(u*.55*Math.cos(a*.6)+u*.12)).add(lat.clone().multiplyScalar(Math.sin(a)*u*.62)).add(new THREE.Vector3(0,-u*.35-Math.cos(a*.9)*u*.32,0));
+  const m=i%2?new THREE.Mesh(new THREE.ConeGeometry(u*.045,u*.2,5),os2):new THREE.Mesh(new THREE.SphereGeometry(u*.05,6,4),cord);m.position.copy(p);if(i%2)m.rotation.x=Math.PI;g.add(m)}
+ g.applyMatrix4(new THREE.Matrix4().copy(Sp.matrixWorld).invert());g.name='sig687';Sp.add(g)}catch(e){console.warn('dents690',e)}}
+if(typeof LOOK687!=='undefined'){
+ LOOK687.cimendef=Object.assign({},LOOK687.cimendef||{},{taille:1.07,corps:1.2,teint:.82,par:[['barbe',0x15100c]]});
+ LOOK687.dimitile=Object.assign({},LOOK687.dimitile||{},{taille:1.03,corps:.96,teint:.82,par:[['nattes',0x15100c],['dents']]})}
+if(typeof signes687==='function'){const s2=signes687;signes687=function(scene,L){const r=s2.apply(this,arguments);try{const t=(L||[]).find(x=>x[0]==='nattes');if(t)nattes690(scene,t[1]);if((L||[]).some(x=>x[0]==='dents'))dents690(scene)}catch(e){}return r}}

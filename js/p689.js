@@ -102,7 +102,7 @@ try{Object.assign(MXSTY188,{
  muaythai:{idle:'Garde_Thai',p3:'Elbow_Punch',up:'Knee_Jabs_To_Uppercut',k1:'Kicking',k2:'Roundhouse_Kick',k3:'Mma_Kick',ka:'Flying_Knee_Punch_Combo',bal:'Leg_Sweep_1'},
  fullcontact:{idle:'Boxing',p2:'Cross_Punch',p3:'Punching_Bag_3',up:'Uppercut_Jab',k1:'Roundhouse_Kick',k2:'Mma_Kick',k3:'Inside_Crescent_Kick',ka:'Hurricane_Kick',bal:'Flip_Kick'},
  karate:{idle:'Karate634',p3:'Elbow_Punch',k1:'Roundhouse_Kick',k2:'Kicking',k3:'Inside_Crescent_Kick',ka:'Hurricane_Kick',bal:'Leg_Sweep_1'}});
- MXSTY188.escrime.idle='Garde_Escrime'}catch(e){}
+ MXSTY188.escrime.idle='Garde_Escrime';/* v682 : l'entrée de la boxe thaï remplacée en entier avait perdu le Ram Muay (le salut avant la 1ʳᵉ manche) */MXSTY188.muaythai.ram='RamMuay634'}catch(e){}
 try{const c=(typeof CHAMP277!=='undefined')&&CHAMP277.find(x=>x.k==='chboxe');const f=(c&&c.f)||(window.DUE&&DUE.F.chboxe);if(f){f.st='fullcontact';f.arme={n:'Gants de boxe',po:116,d:14};
  f.d='Des hauts de Saint-Denis aux titres mondiaux de boxe américaine, le full-contact : poings et pieds au-dessus de la ceinture, le crochet qui part court, le retourné sauté (image mythique d’un champion réel, sans nom).';if(window.DUE)DUE.F.chboxe=f}}catch(e){}
 // La Buse en forban : le corps « pirate1720 » de son incarnation (avant : l'homme en chemise)

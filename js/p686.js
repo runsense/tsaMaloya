@@ -7,7 +7,7 @@
 // la durée d'un geste passe par la table des coups (FORGE366.ATK), que le duel relit à son ouverture.
 const FX686={tete:{kb:50},corps:{kb:50},flanc:{kb:50},ventre:{kb:60},uppercut:{kb:60},gros:{kb:90},bouscule:{kb:110},balaye:{chute:1},leve:{levite:1,fx:'200,170,255'},feu:{vx:1000,vy:900,spin:13,fx:'255,90,20'},ko:{vx:950,vy:420,spin:9,fx:'255,235,190'}};
 // l'arme qui apparaît dans la main pendant le geste (le sabre pour les coups de sabre, etc.)
-function arme686(a,g){try{if(typeof ARME372==='undefined')return;const L=/* v681 : la savate deux-doigts et la bouteille de sirop apparaissent en main pendant leur geste */g==='Savate_Deux_Doigts'?['acc690_savate']:g==='Gorgee'?['acc690_bouteille']:/Sword|Bayonet/.test(g)?['machette','-couteau_ceinture']:/Axe/.test(g)?['hache']:/Club/.test(g)?['baton']:/Rifle/.test(g)?['fusil']:null;if(L)ARME372['mx_'+a]=L}catch(e){}}
+function arme686(a,g){try{if(typeof ARME372==='undefined')return;const L=/* v681 : la savate deux-doigts et la bouteille de sirop apparaissent en main pendant leur geste */g==='Savate_Deux_Doigts'?['acc690_savate']:g==='Gorgee'?['acc690_bouteille']:/Sword|Bayonet/.test(g)?['machette','acc692_main','-couteau_ceinture','-acc692_lame']:/Axe/.test(g)?['hache']:/Club/.test(g)?['baton']:/Rifle/.test(g)?['fusil']:null;if(L)ARME372['mx_'+a]=L}catch(e){}}
 function applique686(){try{if(typeof COMBDEP686!=='undefined'&&typeof COMB686!=='undefined')for(const k in COMBDEP686)if(!COMB686[k])COMB686[k]=COMBDEP686[k];if(typeof COMB686==='undefined'||typeof DUE==='undefined'||!DUE.F)return;const F=window.FORGE366=window.FORGE366||{};F.ATK=F.ATK||{};
  for(const k in COMB686){const f=DUE.F[k],C=COMB686[k];if(!f||!C)continue;const mx=f.mx=Object.assign({},f.mx||{});
   // le coup final
