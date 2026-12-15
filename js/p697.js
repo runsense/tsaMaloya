@@ -34,3 +34,7 @@ if(typeof solInc632==='function'){const s0=solInc632;solInc632=function(C){if(C&
 // la végétation des incarnations (p337, p506, p627) se règle par région : au volcan, presque rien — quelques branles (bruyères) sur les
 // vieilles coulées, des touffes rases et grises. ✅ Branles et ambavilles colonisent les coulées anciennes des Hauts du volcan.
 if(typeof region337==='function'){const r0=region337;region337=function(C){if(C&&C.lave697)return {n:'volcan',arb:['plante_branle'],k:.08,herbe:[0x5d5a48,0x4a4838,0x6a6450]};return r0.apply(this,arguments)}}
+// v687 : la nature des modèles de la communauté (p627) se choisit aussi par région ; une région inconnue retombait sur la « mi-pente »
+// (bananiers, songes, bambous, palmistes) — c'étaient les arbres et la grande feuille restés sur la lave. Au volcan : des blocs de lave,
+// des tas de pierres, quelques touffes rases.
+try{if(typeof NAT627!=='undefined')NAT627.volcan=[['rochers',1],['tasrochers',.8],['rocherplat',.6],['carex',.25],['brindilles',.3]]}catch(e){}
