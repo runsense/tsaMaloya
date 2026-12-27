@@ -861,9 +861,9 @@ EV.garde186={sys:1,tag:'Archive',an:'',get t(){return S&&S.voieC?'L’alarme sur
 {const jt=jourTick;jourTick=function(){const r=jt.apply(this,arguments);try{if(!S||modeHist()||S.fin||!camps().length||VP)return r;const q=S.evq||(S.evq=[]);if(q.includes('garde186'))return r;
   const tq=S.traque||0,p=S.voieC?(S.year>=1730&&S.year<1848?.025:.008):(tq>50?.03:0);if(Math.random()<p)q.push('garde186')}catch(e){}return r}}
 // ===== Le menu et tous les boutons grossissent un peu sous le pointeur (ou au clavier), comme les boutons du jeu =====
-{const st=document.createElement('style');st.textContent='button,.bt,.act,.tab,[data-k],[data-q],.r,a.bt{transition:transform .14s ease,box-shadow .14s ease,filter .14s ease}'+
- 'button:not(:disabled):hover,button:not(:disabled):focus-visible,.bt:not(:disabled):hover,.act:not(:disabled):hover,.act:not(:disabled):focus-visible,.tab:hover,a.bt:hover,#ru186 .r:hover{transform:scale(1.07);filter:brightness(1.12);box-shadow:0 4px 14px rgba(0,0,0,.35);position:relative;z-index:2}'+'button:not(:disabled):hover,.bt:not(:disabled):hover,.act:not(:disabled):hover,button:not(:disabled):focus-visible{transform:scale(1.07)!important}'+
- 'button:not(:disabled):active,.bt:not(:disabled):active,.act:not(:disabled):active{transform:scale(.98)}'+
+{const st=document.createElement('style');st.textContent='button,.bt,.act,.tab,[data-k],[data-q],.r,a.bt{transition:scale .14s ease,transform .14s ease,box-shadow .14s ease,filter .14s ease}'+
+ 'button:not(:disabled):hover,button:not(:disabled):focus-visible,.bt:not(:disabled):hover,.act:not(:disabled):hover,.act:not(:disabled):focus-visible,.tab:hover,a.bt:hover,#ru186 .r:hover{scale:1.07;filter:brightness(1.12);box-shadow:0 4px 14px rgba(0,0,0,.35)}'+
+ 'button:not(:disabled):active,.bt:not(:disabled):active,.act:not(:disabled):active{scale:.98}'+
  '@media (prefers-reduced-motion:reduce){button,.bt,.act,.tab{transition:none}}';document.head.appendChild(st)}
 
 // Espace sur un plateau incliné : on empêche le défilement de la page et le « clic » du bouton qui a le focus (le jeu reçoit quand même la touche)
