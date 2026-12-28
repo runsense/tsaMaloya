@@ -17,9 +17,10 @@ function borne711(mx,root){if(mx.b711)return;mx.b711=1;const B=[],T=repos711(roo
    /* à terre (28/12 : « un décalage des perso sur le sol ») : le geste de chute emporte le corps loin de sa place et le laisse au-dessus
       du sol. Quand la tête est tombée sous la mi-hauteur, on ramène les hanches au-dessus de la place du combattant (son ombre) et
       on pose le point le plus bas du corps au sol. */
-   const hp=B.find(o=>o.hip),hd=B.find(o=>o.b.name==='Head');if(hp&&hd&&window.SOL711ON){root.updateMatrixWorld(true);const V=new THREE.Vector3(),R0=root.getWorldPosition(new THREE.Vector3()),hy=hd.b.getWorldPosition(V).y-R0.y;mx.H711=Math.max(mx.H711||0,hy);
-    if(mx.ko711&&mx.H711>0&&hy<mx.H711*.45){let mn=1e9;for(const o of B){if(/Hips|Spine|Head|Hand|Foot|neck|Leg|Arm/i.test(o.b.name)){const y=o.b.getWorldPosition(V).y;if(y<mn)mn=y}}
-     const W=hp.b.getWorldPosition(new THREE.Vector3());W.x+=(R0.x-W.x)*.85;W.z+=(R0.z-W.z)*.85;W.y-=(mn-R0.y-mx.H711*.04);hp.b.parent.worldToLocal(W);hp.b.position.copy(W);mx.sol711=(mx.sol711||0)+1}}
+   const hp=B.find(o=>o.hip),ko=mx._actions.find(a=>/^(mx_ko|chute_mort)$/.test(a.getClip().name)&&(a.isRunning()||(a.paused&&a.time>0))&&a.enabled&&a.getEffectiveWeight()>.5);
+   if(hp&&ko&&!window.SOL711OFF){const f=Math.max(0,Math.min(1,(ko.time/Math.max(.1,ko.getClip().duration)-.3)/.4));if(f>0){root.updateMatrixWorld(true);const V=new THREE.Vector3(),R0=root.getWorldPosition(new THREE.Vector3());let mn=1e9,mxh=-1e9;for(const o of B){const y=o.b.getWorldPosition(V).y;if(y<mn)mn=y;if(y>mxh)mxh=y}
+     mx.H711=mx.H711||0;const marge=(mx.T711||(mx.T711=Math.max(1e-6,mxh-mn)))*0;const W=hp.b.getWorldPosition(new THREE.Vector3()),ep=(mx.G711||0)+(mx.E711||1)*.04;W.x+=(R0.x-W.x)*.85*f;W.z+=(R0.z-W.z)*.85*f;W.y-=(mn-R0.y-ep)*f;hp.b.parent.worldToLocal(W);hp.b.position.copy(W);mx.sol711=(mx.sol711||0)+1}}
+   else if(hp&&!ko&&!mx.E711){root.updateMatrixWorld(true);const V=new THREE.Vector3();let a=1e9,b2=-1e9;for(const o of B){const y=o.b.getWorldPosition(V).y;if(y<a)a=y;if(y>b2)b2=y}if(b2-a>0){mx.E711=b2-a;mx.G711=a-root.getWorldPosition(new THREE.Vector3()).y}}
   }catch(e){}return r}}
 setInterval(()=>{try{const D=window.DUEL_EN,F3=D&&D.D3&&D.D3.f;if(!F3)return;for(const k in F3){const v=F3[k];if(v&&v.mx&&!v.mx.b711){const root=v.g?v.g.scene:(v.root||v.o);if(root)borne711(v.mx,root)}}}catch(e){}},300);
 {const st=document.createElement('style');st.textContent='#vent572{right:auto!important;left:50%!important;top:96px!important;transform:translateX(-50%)}';document.head.appendChild(st)}
